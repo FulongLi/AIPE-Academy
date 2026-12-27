@@ -88,7 +88,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
 
 ### 2. `lines-and-cables`
 
-- **Title:** Lines and cables: resistance, reactance and voltage drop · 线路与电缆：电阻、电抗与电压降
+- **Title:** Lines and cables: resistance, reactance and voltage drop · 线路与电缆：电阻、电抗与电压降落
 - **Module:** `ps.components`
 - **In one line:** Find the voltage drop and the loss of a feeder from the power it carries.
 - **The reader can:**

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 136.26" width="720" height="222.96" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从电网看，同步发电机就是一个电抗后面的电压源</title>
+<desc id="figure-desc">一个自左向右的电路：交流电压源，即 2.53 标幺值的电动势 E；与它串联的是 1.8 标幺值的同步电抗，其中流过电流 I；右边是电机接在母线 2 上的两个端子，端子之间是 1 标幺值的端电压 V。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">从电网看，同步发电机就是一个电抗后面的电压源</text>
+<text x="6" y="22.55" class="s secf">发电机组一相的等效电路，隐极，忽略电阻；以它自身的额定容量 60 kVA 为基准的标幺值。假设数据</text>
+<g transform="translate(0 8.46)">
+<rect x="107.93" y="62.5" width="33.8" height="39" rx="2.44" class="accent f"/>
+<polyline points="124.83,56 189.83,56" class="ink"/>
+<polyline points="241.83,56 303.97,56" class="ink"/>
+<polyline points="124.83,108 303.97,108" class="ink"/>
+<path d="M 124.83 95 L 124.83 108" class="ink"/>
+<path d="M 137.83 82 C 137.83 89.18 132 95 124.83 95 C 117.65 95 111.83 89.18 111.83 82 C 111.83 74.82 117.65 69 124.83 69 C 132 69 137.83 74.82 137.83 82 Z" class="ink"/>
+<path d="M 124.83 56 L 124.83 69" class="ink"/>
+<path d="M 117.68 82 C 120.02 73.94 122.49 73.94 124.83 82 C 127.17 90.06 129.64 90.06 131.98 82" class="ink"/>
+<path d="M 226.23 56 C 226.23 54.62 226.77 53.3 227.75 52.32 C 228.72 51.35 230.05 50.8 231.43 50.8 C 232.8 50.8 234.13 51.35 235.1 52.32 C 236.08 53.3 236.63 54.62 236.63 56" class="ink"/>
+<path d="M 215.83 56 C 215.83 53.13 218.15 50.8 221.03 50.8 C 223.9 50.8 226.23 53.13 226.23 56" class="ink"/>
+<path d="M 205.43 56 C 205.43 53.13 207.75 50.8 210.63 50.8 C 213.5 50.8 215.83 53.13 215.83 56" class="ink"/>
+<path d="M 195.03 56 C 195.03 53.13 197.35 50.8 200.23 50.8 C 201.6 50.8 202.93 51.35 203.9 52.32 C 204.88 53.3 205.43 54.62 205.43 56" class="ink"/>
+<path d="M 241.83 56 L 236.63 56" class="ink"/>
+<path d="M 189.83 56 L 195.03 56" class="ink"/>
+<line x1="254.83" y1="46.9" x2="289.55" y2="46.9" class="s2 thick"/>
+<polygon points="293.83,46.9 289.55,45.1 289.55,48.7" class="s2f" style="stroke:none"/>
+<line x1="326.33" y1="108" x2="326.33" y2="60.28" class="sec"/>
+<polygon points="326.33,56 324.53,60.28 328.12,60.28" class="secf" style="stroke:none"/>
+<line x1="306.83" y1="108" x2="326.33" y2="108" class="sec dot"/>
+<line x1="306.83" y1="56" x2="326.33" y2="56" class="sec dot"/>
+<circle cx="306.83" cy="56" r="2.86" class="ink white"/>
+<circle cx="306.83" cy="108" r="2.86" class="ink white"/>
+<text x="104.03" y="80.01" class="" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+<text x="104.03" y="89.94" class="secf" text-anchor="end">2.53 pu</text>
+<text x="215.83" y="31.08" class="" text-anchor="middle">j<tspan font-style="italic">x</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="215.83" y="41.01" class="secf" text-anchor="middle">j1.8 pu</text>
+<text x="318.53" y="45.98" class="" text-anchor="start">母线 2</text>
+<text x="274.33" y="40.52" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<text x="331.53" y="84.98" class="" text-anchor="start"><tspan font-style="italic">V</tspan> = 1 pu</text>
+</g>
+<g transform="translate(0 120.12)">
+<text x="6" y="10.63" class="s secf">原动机决定有功功率，励磁决定电动势。端电压由电网保持。</text>
+</g>
+</svg>

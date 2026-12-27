@@ -26,9 +26,9 @@
 |---|---|---|
 | 基础 Foundations | [DC circuit fundamentals](curriculum/foundations/circuits/dc-circuit-fundamentals.md) | [第一节：一个简单电路用了多少电？](curriculum/01-foundations/first-lesson.zh-CN.md)、[先修路线](curriculum/01-foundations/prerequisite-path.zh-CN.md)；十八节图解课（中英文对照，草稿），如[直流电路基础](curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md)；顺序见[课程地图](generated/curriculum-map.md) |
 | 电力电子 Power Electronics | [Buck converter fundamentals](curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md) → [开放 Buck 实验](curriculum/03-converters/buck-open-lab.md) → [Buck 设计教程](curriculum/03-converters/buck-converter.md) | 五十五节图解课（中英文对照，草稿），从[开关单元](curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md)开始；顺序见[课程地图](generated/curriculum-map.md) |
-| 电力系统 Power Systems | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | 暂无；20 课已列入[课程计划](docs/course-plans/power-systems.md)，尚未写成 |
-| 电机与驱动 Electric Machines and Drives | 暂无课程 | 暂无；16 课已列入[课程计划](docs/course-plans/machines-and-drives.md)，尚未写成 |
-| 可再生能源 Renewable Energy | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | 暂无；15 课已列入[课程计划](docs/course-plans/renewable-energy.md)，尚未写成 |
+| 电力系统 Power Systems | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | 图解课正在分批编写（共 20 课，中英文对照，草稿），见[课程计划](docs/course-plans/power-systems.md)；已写成的课见[课程地图](generated/curriculum-map.md) |
+| 电机与驱动 Electric Machines and Drives | 尚无示范课 | 图解课正在分批编写（共 16 课，中英文对照，草稿），见[课程计划](docs/course-plans/machines-and-drives.md)；已写成的课见[课程地图](generated/curriculum-map.md) |
+| 可再生能源 Renewable Energy | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | 图解课正在分批编写（共 15 课，中英文对照，草稿），见[课程计划](docs/course-plans/renewable-energy.md)；已写成的课见[课程地图](generated/curriculum-map.md) |
 
 数学按需要穿插学习：做电阻电路时先用代数，研究充放电时再补微积分，进入反馈控制时再补变换与系统理论。完整目录见[课程总览](curriculum/README.md)与[知识体系](curriculum/taxonomy.json)；学术范围参考见 [MIT OpenCourseWare 基准](references/mit-ocw-baseline.md)（外部资源，AIPE Academy 与 MIT 无隶属关系）。
 

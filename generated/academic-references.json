@@ -1364,6 +1364,8 @@
         "Problem Set Solutions"
       ],
       "lessons": [
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
         "solar-pv-fundamentals"
       ],
       "level": [
@@ -1539,7 +1541,10 @@
         "Written Assignments",
         "Problem Sets"
       ],
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
       "level": [
         "Undergraduate",
         "Graduate"
@@ -2646,11 +2651,19 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "lines-and-cables",
+        "lines-and-cables-zh",
         "magnetic-circuits-and-inductance",
         "magnetic-circuits-and-inductance-zh",
+        "per-unit-network-and-single-line-diagram",
+        "per-unit-network-and-single-line-diagram-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
-        "three-phase-fundamentals"
+        "synchronous-generator-in-the-network",
+        "synchronous-generator-in-the-network-zh",
+        "three-phase-fundamentals",
+        "three-phase-transformer-connections",
+        "three-phase-transformer-connections-zh"
       ],
       "level": [
         "Undergraduate"
@@ -3576,6 +3589,8 @@
         "llc-gain-curve-fundamentals-zh",
         "loss-breakdown-and-efficiency-curves",
         "loss-breakdown-and-efficiency-curves-zh",
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
         "mosfet-and-igbt-structure",
         "mosfet-and-igbt-structure-zh",
         "multilevel-inverters",
@@ -4592,7 +4607,10 @@
       "learning_resource_types": [
         "Lecture Notes"
       ],
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -4781,6 +4799,10 @@
         "Activity Assignments"
       ],
       "lessons": [
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
         "solar-pv-fundamentals"
       ],
       "level": [
