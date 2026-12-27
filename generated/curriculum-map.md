@@ -551,7 +551,7 @@ Requires: `ps.three-phase`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Lines and cables: resistance, reactance and voltage drop (`/academy/power-systems/lines-and-cables/`, en) | lesson | draft | Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out | `per-unit-network-and-single-line-diagram` |
-| 线路与电缆：电阻、电抗与电压降 (`/academy/power-systems/lines-and-cables-zh/`, zh-CN) | lesson | draft | 由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容 | `per-unit-network-and-single-line-diagram-zh` |
+| 线路与电缆：电阻、电抗与电压降落 (`/academy/power-systems/lines-and-cables-zh/`, zh-CN) | lesson | draft | 由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容 | `per-unit-network-and-single-line-diagram-zh` |
 
 ### 3.4 Transformers in power networks (`ps.transformers`)
 
