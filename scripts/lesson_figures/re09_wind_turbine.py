@@ -11,8 +11,8 @@ from _plant import WIND, kw
 OUT = "assets/renewable-energy/wind-energy"
 PREFIX = "re09-"
 REGION = {"below cut-in": ("below cut-in: the turbine stands", "低于切入风速：风力机静止"),
-          "best tip-speed ratio": ("best tip-speed ratio: the generator sets the speed", "最佳叶尖速比：发电机决定转速"),
-          "rated power": ("rated power: the blades are pitched", "额定功率：叶片变桨"),
+          "best tip-speed ratio": ("best tip-speed ratio: generator torque", "最佳叶尖速比：发电机转矩控制"),
+          "rated power": ("rated power: blades pitched", "额定功率：叶片变桨"),
           "above cut-out": ("above cut-out: the turbine is stopped", "高于切出风速：风力机停机")}
 
 
