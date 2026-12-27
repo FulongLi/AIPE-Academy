@@ -3683,8 +3683,12 @@
       "Describe a DC link between two AC networks by what each of its two converter stations controls",
       "Share a load between two sources on a DC bus by voltage droop, find what the cable resistance does to the sharing, and name what is harder with DC: breaking a fault current"
     ],
-    "references": [],
-    "academic_references": [],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
     "labs": [
       "labs/power-systems/ps_dc_network.py"
     ],
@@ -3725,8 +3729,12 @@
       "按两端换流站各自控制的量来描述连接两个交流电网的直流联络",
       "用电压下垂在直流母线上的两个电源之间分担负载，求出电缆电阻对分担的影响，并说出直流更难办的事：开断短路电流"
     ],
-    "references": [],
-    "academic_references": [],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011"
+    ],
     "labs": [
       "labs/power-systems/ps_dc_network.py"
     ],
