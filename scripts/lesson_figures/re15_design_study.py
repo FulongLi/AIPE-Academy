@@ -103,7 +103,7 @@ def fig_sweep(capacity: float = 20.0e3) -> Figure:
                    "一幅有三条上升曲线的图。1 个组串时，曲线在 8 kWh 处变平，略低于 50 %。2 个组串时，曲线直线上升到 32 kWh，在 74 % 附近变平。"
                    "3 个组串时，曲线一直直线上升到图的右端，超过 80 %。圆点标出所选的容量。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Battery {capacity / 1e3:.0f} kWh", f"电池 {capacity / 1e3:.0f} kWh"), "s")
-    fig.text(6.0, small * 2.3, T(f"1 string {shares[0]}, 2 strings {shares[1]}, 3 strings {shares[2]}", f"1 个组串 {shares[0]}，2 个 {shares[1]}，3 个 {shares[2]}"), "s")
+    fig.text(6.0, small * 2.3, T(f"strings: 1: {shares[0]}; 2: {shares[1]}; 3: {shares[2]}", f"组串数：1：{shares[0]}；2：{shares[1]}；3：{shares[2]}"), "s")
     plot = Plot(fig, 40, head, 380, 150.0, (0.0, 40.0), (40.0, 85.0))
     plot.grid([40.0, 50.0, 60.0, 70.0, 80.0], ["40", "50", "60", "70", unit("80", "%")], zero=False)
     plot.xaxis()
