@@ -35,7 +35,23 @@ Write 12 V and you have written a number and a unit. Three units of this course 
 - henry (H), inductance: webers per ampere
 
 $$
-\mathrm{W} = \mathrm{V\,A}, \qquad \mathrm{J} = \mathrm{W\,s}, \qquad \Omega = \frac{\mathrm{V}}{\mathrm{A}}, \qquad \mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}, \qquad \mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
+\mathrm{W} = \mathrm{V\,A}
+$$
+
+$$
+\mathrm{J} = \mathrm{W\,s}
+$$
+
+$$
+\Omega = \frac{\mathrm{V}}{\mathrm{A}}
+$$
+
+$$
+\mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}
+$$
+
+$$
+\mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
 $$
 
 ## Prefixes are powers of ten

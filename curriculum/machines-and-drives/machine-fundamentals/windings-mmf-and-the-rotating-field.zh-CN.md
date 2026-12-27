@@ -45,7 +45,15 @@ $$
 b、c 两个绕组沿圆周再转过 120° 和 240°，它们的电流在时间上滞后 120° 和 240°，见[Three-phase system fundamentals: balanced operation, power and the per-unit system](../../power-systems/ac-power-networks/three-phase-fundamentals.md)（英文）。把三个波相加：
 
 $$
-F(\theta, t) = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ) = \tfrac32 \cos(\theta - \omega t)
+F(\theta, t)
+$$
+
+$$
+{} = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ)
+$$
+
+$$
+{} = \tfrac32 \cos(\theta - \omega t)
 $$
 
 合成的是一个幅值恒为 1.50 的波，峰值位于 $$\theta = \omega t$$。在图示的时刻，三相电流分别是峰值的 +0.50、+0.50 和 −1.00，磁场的峰值在 60°。实验脚本在相隔 30° 的十二个时刻都得到同样的结果。

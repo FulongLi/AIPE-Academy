@@ -75,7 +75,11 @@ $$
 由它得到极限切除角 $$\delta_{cr}$$。短路期间加速度不变，功角随时间的平方增大，直到极限切除时间 $$t_{cr}$$（单位 s）：
 
 $$
-\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0, \qquad t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_0 P_m}}
+\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0
+$$
+
+$$
+t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_0 P_m}}
 $$
 
 G 输出 48 kW 时 $$t_{cr}$$ 为 0.171 s，而[过电流保护](../network-analysis/overcurrent-protection-and-coordination.zh-CN.md)一课的进线继电器在母线 2 短路时需要 0.223 s 才动作。按那里的整定值，发电机组会失步：按时间配合的过电流保护对它来说太慢。

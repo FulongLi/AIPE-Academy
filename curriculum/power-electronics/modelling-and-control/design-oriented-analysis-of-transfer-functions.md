@@ -35,7 +35,19 @@ Here $$s$$ is the complex frequency in rad/s, $$G_0$$ the gain in V, $$\omega_z 
 With input voltage $$V_{in}$$ (V), inductance $$L$$ (H), capacitance $$C$$ (F), load resistance $$R$$ and capacitor series resistance $$r_C$$ (Ω), as in the previous lesson:
 
 $$
-G_0 = V_{in}, \qquad \omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad \omega_z = \frac{1}{r_C\,C}, \qquad \frac{1}{Q} = \frac{\omega_0 L}{R} + \omega_0\,r_C\,C
+G_0 = V_{in}
+$$
+
+$$
+\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}
+$$
+
+$$
+\omega_z = \frac{1}{r_C\,C}
+$$
+
+$$
+\frac{1}{Q} = \frac{\omega_0 L}{R} + \omega_0\,r_C\,C
 $$
 
 ## A corner is where two impedances are equal

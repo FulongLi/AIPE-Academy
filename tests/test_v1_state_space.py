@@ -328,7 +328,8 @@ class StateSpace(LessonChecks, unittest.TestCase):
     def test_what_the_lesson_says_about_other_parts_of_the_course_is_so(self):
         # The dq lesson turns a pair into rotating axes with two equations; the buck lab integrates two state equations.
         dq = (ROOT / DQ).read_text(encoding="utf-8")
-        self.assertIn(r"x_d = x_\alpha\cos\theta + x_\beta\sin\theta, \qquad x_q = -x_\alpha\sin\theta + x_\beta\cos\theta", dq)
+        for equation in (r"x_d = x_\alpha\cos\theta + x_\beta\sin\theta", r"x_q = -x_\alpha\sin\theta + x_\beta\cos\theta"):
+            self.assertIn("$$\n" + equation + "\n$$", dq)      # each on a line of its own
         buck = " ".join((ROOT / BUCK_LAB).read_text(encoding="utf-8").split())
         self.assertIn("integrates the two state equations of a buck converter one switching interval at a time", buck)
         self.assertIn("`labs/power-electronics/buck_switching.py` integrates the two state equations of a buck converter one switching interval at a time", self.text())

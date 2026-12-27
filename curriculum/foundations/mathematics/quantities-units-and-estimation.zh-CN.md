@@ -35,7 +35,23 @@
 - 亨利（H），简称亨，电感：韦除以安
 
 $$
-\mathrm{W} = \mathrm{V\,A}, \qquad \mathrm{J} = \mathrm{W\,s}, \qquad \Omega = \frac{\mathrm{V}}{\mathrm{A}}, \qquad \mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}, \qquad \mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
+\mathrm{W} = \mathrm{V\,A}
+$$
+
+$$
+\mathrm{J} = \mathrm{W\,s}
+$$
+
+$$
+\Omega = \frac{\mathrm{V}}{\mathrm{A}}
+$$
+
+$$
+\mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}
+$$
+
+$$
+\mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
 $$
 
 ## 词头就是十的幂

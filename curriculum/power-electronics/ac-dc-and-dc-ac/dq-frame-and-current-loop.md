@@ -25,7 +25,11 @@ In the inverter module the bridge voltage was set by hand. A real inverter regul
 The first lesson on the inverter placed three quantities that add up to zero in a plane, with $$x_\alpha = (2x_a - x_b - x_c)/3$$ and $$x_\beta = (x_b - x_c)/\sqrt 3$$. A balanced set of peak value $$X$$ is then a vector of length $$X$$ rotating at $$\omega$$. Now look at it from axes that rotate with it, at the angle $$\theta = \omega t$$:
 
 $$
-x_d = x_\alpha\cos\theta + x_\beta\sin\theta, \qquad x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
+x_d = x_\alpha\cos\theta + x_\beta\sin\theta
+$$
+
+$$
+x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
 $$
 
 With d on the source voltage vector, $$v_d = E$$ (the peak phase voltage) and $$v_q = 0$$. A current lagging by $$\varphi$$ becomes $$i_d = \hat I\cos\varphi$$ and $$i_q = -\hat I\sin\varphi$$. Power follows as
@@ -47,7 +51,10 @@ The factor 3/2 belongs to this amplitude-invariant scaling. The power-invariant 
 Per phase the inductor obeys $$L\,di/dt = u - R\,i - v$$, with $$u$$ the bridge and $$v$$ the source voltage. Because the dq axes rotate, differentiating adds a term from the other axis:
 
 $$
-L\frac{di_d}{dt} = u_d - R\,i_d - v_d + \omega L\,i_q, \qquad
+L\frac{di_d}{dt} = u_d - R\,i_d - v_d + \omega L\,i_q
+$$
+
+$$
 L\frac{di_q}{dt} = u_q - R\,i_q - v_q - \omega L\,i_d
 $$
 

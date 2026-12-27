@@ -43,7 +43,11 @@ $$
 处，电容和串联电感相互抵消。串联支路上没有压降，无论负载多大，增益都是 1。频率 $$f_n$$ 以 $$f_r$$ 为单位，电感比 $$L_n = L_m/L_r$$，品质因数 $$Q = \sqrt{L_r/C_r}/R_{ac}$$，则增益为
 
 $$
-M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}, \qquad V_{out} = M\,\frac{V_{in}}{2\,n}
+M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}
+$$
+
+$$
+V_{out} = M\,\frac{V_{in}}{2\,n}
 $$
 
 在串联谐振频率以下，增益升到一个峰，因为 $$L_m$$ 也参与了谐振。轻载时 $$Q$$ 小，峰高；重载把峰压平。完全空载时，$$C_r$$ 与 $$L_r$$、$$L_m$$ 一起谐振，频率更低；负载加重，峰就从那里向 $$f_r$$ 移动。

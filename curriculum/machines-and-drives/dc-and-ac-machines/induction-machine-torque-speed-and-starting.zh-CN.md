@@ -29,7 +29,11 @@
 转矩等于气隙功率（即 $$R_r'/s$$ 上的功率）除以同步角速度 $$\omega_s$$，所以只需要求转子电流。把转子支路左边的全部电路换成它的戴维南等效电路（[节点法、网孔法与等效电路](../../foundations/circuits/circuit-analysis-methods.zh-CN.md)），其中 $$V_\varphi$$ 是相电压：
 
 $$
-V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}, \qquad R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
+V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}
+$$
+
+$$
+R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
 $$
 
 课程电机的 $$\lvert V_\text{th} \rvert$$ = 222.7 V，$$R_\text{th}$$ = 0.56 Ω，$$X_\text{th}$$ = 1.22 Ω。剩下的是一个单回路，转矩随之得出：
@@ -47,7 +51,11 @@ $$
 当 $$R_r'/s$$ 等于它前面阻抗的模时，它得到的功率最大。由此得到临界转差率和最大转矩：
 
 $$
-s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}, \qquad T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
+s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}
+$$
+
+$$
+T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
 $$
 
 最大转矩与 $$R_r'$$ 无关；临界转差率与 $$R_r'$$ 成正比。课程电机在转差率 19.7 % 处，即 1205 rpm，达到 153 N m。1.00 Ω 时峰值相同，位于 39.4 % 处。
@@ -86,7 +94,15 @@ $$
 由线电压 $$V$$、电流 $$I$$ 和功率 $$P$$（下标 $$k$$ 表示堵转，0 表示空载），以及用直流测得的 $$R_s$$：
 
 $$
-R_r' \approx \frac{P_k}{3 I_k^2} - R_s, \qquad X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}, \qquad X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
+R_r' \approx \frac{P_k}{3 I_k^2} - R_s
+$$
+
+$$
+X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}
+$$
+
+$$
+X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
 $$
 
 把漏电抗在定子和转子之间平分，是一个假设。读数是 400 V、6.57 A、313 W 和 66.6 V、14.29 A、655 W。由此得到励磁电抗 33.8 Ω（设计值 33.9 Ω），每侧漏电抗 1.23 Ω，即测得总值的一半（设计值 1.26 Ω），转子电阻 0.47 Ω（设计值 0.50 Ω）：偏低 6 %，因为堵转电流有一部分流过 $$X_m$$。

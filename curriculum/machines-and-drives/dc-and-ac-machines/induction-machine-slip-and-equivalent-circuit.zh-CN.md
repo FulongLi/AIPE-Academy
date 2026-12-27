@@ -63,7 +63,15 @@ $$
 铁耗和定子铜耗留在定子里。其余的功率穿过气隙，$$P_\text{ag} = 3\,I_r'^2\,R_r'/s$$，电阻的拆分把它分开：
 
 $$
-P_\text{Cu,r} = s\,P_\text{ag}, \qquad P_\text{mech} = (1 - s)\,P_\text{ag}, \qquad T = \frac{P_\text{ag}}{\omega_s}
+P_\text{Cu,r} = s\,P_\text{ag}
+$$
+
+$$
+P_\text{mech} = (1 - s)\,P_\text{ag}
+$$
+
+$$
+T = \frac{P_\text{ag}}{\omega_s}
 $$
 
 转差率就是气隙功率中使转子发热的份额，所以电机都设计成在小转差率下运行。摩擦与通风损耗再从 $$P_\text{mech}$$ 中取走一部分。气隙转矩 $$T$$ 等于气隙功率除以同步角速度 $$\omega_s = 2\pi n_s/60$$。

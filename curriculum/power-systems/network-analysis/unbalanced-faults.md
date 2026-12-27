@@ -55,7 +55,15 @@ Three times $$I_0$$ flows to earth.
 Each network gives its voltage at the fault: the source less the drop.
 
 $$
-V_1 = E - Z_1 I_1, \qquad V_2 = -Z_2 I_2, \qquad V_0 = -Z_0 I_0
+V_1 = E - Z_1 I_1
+$$
+
+$$
+V_2 = -Z_2 I_2
+$$
+
+$$
+V_0 = -Z_0 I_0
 $$
 
 The operator $$a$$, a third of a turn, puts them together:

@@ -29,8 +29,19 @@ Each circuit holds a resistance, an inductance and a speed-dependent source; the
 [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turned three phase quantities $$x_a$$, $$x_b$$, $$x_c$$ into two with an angle $$\theta$$. That transform is used here unchanged; it is amplitude-invariant, so dq values are peak values:
 
 $$
-x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr], \qquad
-x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
+x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+$$
+
+$$
+{} + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
+$$
+
+$$
+x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+$$
+
+$$
+{} + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
 $$
 
 Only the angle is new: the electrical angle of the rotor instead of the angle of the source voltage. The d axis lies on the magnets' flux, the q axis a quarter of an electrical turn ahead. With $$p$$ pole pairs, an electrical angle or speed is $$p$$ times the mechanical one:
@@ -60,7 +71,10 @@ The phase currents, 20 A peak, become 20 A on q and nothing on d. A controller i
 In each phase, $$v = R\,i + d\lambda/dt$$ with the flux linkage $$\lambda$$. On the rotor axes the flux linkages are $$L_d i_d + \psi$$ on d, with $$\psi$$ from the magnets, and $$L_q i_q$$ on q. Because the axes turn, the derivative brings the flux linkage of the other axis, times $$\omega$$, into each equation:
 
 $$
-v_d = R\,i_d + L_d\frac{di_d}{dt} - \omega L_q i_q, \qquad
+v_d = R\,i_d + L_d\frac{di_d}{dt} - \omega L_q i_q
+$$
+
+$$
 v_q = R\,i_q + L_q\frac{di_q}{dt} + \omega\,(L_d i_d + \psi)
 $$
 

@@ -49,7 +49,11 @@ $$
 稳态时电感电流周而复始，所以两个状态的伏秒相互抵消。把输出电压看作恒定：
 
 $$
-(V_{high} - V_{low})\,D\,T = V_{low}\,(1 - D)\,T \quad\Rightarrow\quad V_{low} = D\,V_{high}
+(V_{high} - V_{low})\,D\,T = V_{low}\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{low} = D\,V_{high}
 $$
 
 只看第一个状态，就得到电流纹波的峰峰值：

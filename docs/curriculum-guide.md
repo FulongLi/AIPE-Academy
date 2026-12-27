@@ -75,6 +75,17 @@ characters) outside captions, code, mathematics blocks and questions, the aim
 being 600 to 900; a lab; paired `$$` delimiters; at most 15 numbers in the
 worked example.
 
+A shared test adds one rule the build does not check
+(`tests/test_formula_widths.py`): no formula is wider than a phone's line. A
+renderer sets a formula on one line and does not break it, so a wide one makes
+a reader scroll sideways inside a sentence. The test estimates the width from
+the source and allows 15 em to a formula inside a sentence or a numbered step
+and 20 em to a display formula. Set one formula to a display, not several side
+by side with `\qquad`; break a long one at a relation or an operator into two
+displays, the second beginning with `{}` and that sign; inside a sentence,
+split a long formula into two that stand next to each other, so that the line
+can break between them.
+
 The worked example is short on purpose. A reader can follow about a dozen
 numbers; forty turn the example into a table. Keep the numbers that carry the
 argument, aim for 12 to 15, and leave the rest to the lab, which prints them

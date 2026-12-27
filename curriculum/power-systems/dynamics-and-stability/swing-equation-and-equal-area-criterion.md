@@ -75,7 +75,11 @@ $$
 It gives the critical clearing angle $$\delta_{cr}$$. During the fault the acceleration is constant, so the angle grows with the square of the time, up to the critical clearing time $$t_{cr}$$, in s:
 
 $$
-\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0, \qquad t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_0 P_m}}
+\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0
+$$
+
+$$
+t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_0 P_m}}
 $$
 
 For G at 48 kW $$t_{cr}$$ is 0.171 s, but the incomer relay of [Overcurrent protection](../network-analysis/overcurrent-protection-and-coordination.md) needs 0.223 s for a fault at bus 2. With those settings the set falls out of step: time-graded overcurrent protection is too slow for it.

@@ -27,7 +27,11 @@
 在这两个节点上分别列基尔霍夫电流定律，每个电流都按经电阻流出节点来计：
 
 $$
-\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0, \qquad \frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
+\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0
+$$
+
+$$
+\frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
 $$
 
 由第二式得 $$v_\mathrm{A} = 1.25\,v_\mathrm{B}$$；代入第一式，得到 $$v_\mathrm{B}$$ = 8 V，于是 $$v_\mathrm{A}$$ = 10 V。
@@ -43,7 +47,11 @@ $$
 沿每个网孔列基尔霍夫电压定律：
 
 $$
-R_1 i_1 + R_2 (i_1 - i_2) = V, \qquad R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
+R_1 i_1 + R_2 (i_1 - i_2) = V
+$$
+
+$$
+R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
 $$
 
 解得 $$i_1$$ = 5.83 A，$$i_2$$ = 1.67 A。所以流过 $$R_2$$ 的是 $$i_1 - i_2$$ = 4.17 A，方向向下，而 $$R_\mathrm{L} i_2$$ 正是 B 点同样的 8 V。

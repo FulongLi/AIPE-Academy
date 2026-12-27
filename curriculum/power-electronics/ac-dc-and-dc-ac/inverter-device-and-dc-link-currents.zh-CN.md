@@ -33,7 +33,10 @@
 把 $$d \cdot i_a$$（求有效值时用 $$d \cdot i_a^2$$）在电流为正的半个周期上取平均，得到开关的电流；另外半个周期给出二极管的电流：
 
 $$
-I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right), \qquad
+I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right)
+$$
+
+$$
 I_{S,rms} = \hat I\sqrt{\frac18 + \frac{M\cos\varphi}{3\pi}}
 $$
 

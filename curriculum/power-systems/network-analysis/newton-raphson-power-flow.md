@@ -29,7 +29,10 @@ Here the load at bus 3 draws 40 kW at a power factor of 0.9 lagging, and the con
 The [previous lesson](power-flow-problem-and-bus-admittance.md) built the bus admittance matrix, with elements $$G_{km} + jB_{km}$$ in pu. With it, a guess of the voltages gives the power bus $$k$$ injects. $$V_k$$ is the voltage magnitude in pu, and $$\theta_{km}$$ the angle of bus $$k$$ minus that of bus $$m$$, in rad:
 
 $$
-P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right), \qquad
+P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right)
+$$
+
+$$
 Q_k = V_k \sum_m V_m \left( G_{km}\sin\theta_{km} - B_{km}\cos\theta_{km} \right)
 $$
 

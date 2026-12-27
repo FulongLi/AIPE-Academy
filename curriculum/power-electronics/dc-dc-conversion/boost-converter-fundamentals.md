@@ -29,7 +29,11 @@ While the switch is on, the switch node is at zero and the whole source voltage 
 In steady state the two areas of the inductor voltage cancel over the period $$T$$:
 
 $$
-V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T \quad\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
+V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
 $$
 
 The on-interval alone gives the ripple of the current, peak to peak:

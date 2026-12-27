@@ -92,7 +92,7 @@ The course network in the base case, bus 1 held at 1 pu; every value is assumed.
 
 1. Admittances, $$y = 1/z$$: the transformer $$y_T$$ = 6.25 − j24.21 pu, cable A $$y_A$$ = 11.76 − j2.94 pu, cable B $$y_B$$ = 23.53 − j5.88 pu.
 2. Row 2 of the matrix: −6.25 + j24.21 pu, the sum 41.54 − j33.03 pu on the diagonal, −11.76 + j2.94 pu and −23.53 + j5.88 pu. Row 3 holds only −11.76 + j2.94 pu and, on the diagonal, 11.76 − j2.94 pu.
-3. Bus 3 hangs on cable A alone, so its line reads $$V_3 = V_2 + z_A (S_3/V_3)^{*}$$, with $$S_3$$ the negative of the load. Bus 2 injects nothing, so its line is an admittance-weighted mean: $$V_2 = (y_T V_1 + y_A V_3 + y_B V_4)/(y_T + y_A + y_B)$$.
+3. Bus 3 hangs on cable A alone, so its line reads $$V_3 = V_2 + z_A (S_3/V_3)^{*}$$, with $$S_3$$ the negative of the load. Bus 2 injects nothing, so its line is an admittance-weighted mean: $$V_2 = (y_T V_1 + y_A V_3 + y_B V_4)$$ $${}/(y_T + y_A + y_B)$$.
 4. Round 1. Bus 2 stays at 1 pu. At bus 3 the load of 0.4 + j0.1937 pu draws 0.4 − j0.1937 pu of current; its drop across 0.08 + j0.02 pu is subtracted from $$V_2$$: $$V_3$$ = 0.9641 + j0.0075 pu.
 5. Bus 4 the same way, with 0.1 pu injected: $$V_4$$ = 1.0040 + j0.0010 pu.
 6. Round 2. Bus 2, from the three voltages around it: 0.9933 − j0.0007 pu.

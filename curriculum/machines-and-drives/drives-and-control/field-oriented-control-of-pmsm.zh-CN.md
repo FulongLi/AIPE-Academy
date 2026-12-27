@@ -47,14 +47,25 @@ d 轴随转子一起转，所以控制器必须知道转子角度。本课由位
 设电阻为 $$R$$（Ω），电感为 $$L_d$$ 和 $$L_q$$（H），电角频率为 $$\omega = p\,\omega_\mathrm{m}$$（rad/s），$$\omega_\mathrm{m}$$ 是转轴的角速度，则电压（V）为
 
 $$
-v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q, \qquad
+v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q
+$$
+
+$$
 v_q = R\,i_q + L_q\,\frac{di_q}{dt} + \omega\,(L_d\,i_d + \psi)
 $$
 
 去掉含 $$\omega$$ 的各项，每个轴就是 dq 一课里的被控对象 $$1/(R + sL)$$，按那一课的规则，由穿越频率 $$f_{ci}$$（Hz）得到增益：
 
 $$
-K_{p,d} = 2\pi f_{ci}\,L_d, \qquad K_{p,q} = 2\pi f_{ci}\,L_q, \qquad K_i = 2\pi f_{ci}\,R
+K_{p,d} = 2\pi f_{ci}\,L_d
+$$
+
+$$
+K_{p,q} = 2\pi f_{ci}\,L_q
+$$
+
+$$
+K_i = 2\pi f_{ci}\,R
 $$
 
 取 502.5 Hz 时，它们是 18.9 Ω、31.6 Ω 和 1579 Ω/s。积分环节本有 90° 的裕度，采样和 PWM 的延时过后，两个轴都剩 62.8°。

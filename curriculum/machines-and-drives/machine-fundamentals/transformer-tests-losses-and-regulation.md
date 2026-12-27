@@ -31,7 +31,15 @@ Referring moves every element to one side of the ideal transformer; an impedance
 Apply the rated voltage to one winding and leave the other open. The only current is what the core needs, 1.5 % of the rated current, so $$R$$ and $$X$$ carry next to nothing and the wattmeter reads the core loss alone. From the rated line-to-line voltage $$V_r$$, the current $$I_0$$ and the power $$P_0$$:
 
 $$
-R_c = \frac{V_r^2}{P_0}, \qquad \lvert Y_0 \rvert = \frac{\sqrt{3}\,I_0}{V_r}, \qquad X_m = \frac{1}{\sqrt{\lvert Y_0 \rvert^2 - 1/R_c^2}}
+R_c = \frac{V_r^2}{P_0}
+$$
+
+$$
+\lvert Y_0 \rvert = \frac{\sqrt{3}\,I_0}{V_r}
+$$
+
+$$
+X_m = \frac{1}{\sqrt{\lvert Y_0 \rvert^2 - 1/R_c^2}}
 $$
 
 It is made on the low-voltage winding, where the rated voltage is easier to supply.
@@ -75,7 +83,11 @@ It is best where the two losses are equal, at $$x = \sqrt{P_0/P_k}$$. For T1 tha
 Regulation is the rise of the secondary voltage when the load is taken off, as a share of the rated voltage, with the primary voltage held. Take the secondary voltage at its rated value as the reference phasor ([Phasors, impedance and AC power](../../foundations/circuits/phasors-impedance-and-ac-power.md)) and the current phasor $$I$$ in per unit, of magnitude $$x$$ and lagging it by $$\varphi$$. With $$R$$ and $$X$$ in per unit, the regulation $$\varepsilon$$ is
 
 $$
-\varepsilon = \lvert 1 + (R + jX)\,I \rvert - 1 \approx x\,(R\cos\varphi + X\sin\varphi)
+\varepsilon = \lvert 1 + (R + jX)\,I \rvert - 1
+$$
+
+$$
+{} \approx x\,(R\cos\varphi + X\sin\varphi)
 $$
 
 The approximation keeps the part of the drop that lies along the secondary voltage. The part across it, 3.05 % here, turns the primary voltage and hardly lengthens it. Exactly, T1 has 2.63 %; the approximation gives 2.59 %.

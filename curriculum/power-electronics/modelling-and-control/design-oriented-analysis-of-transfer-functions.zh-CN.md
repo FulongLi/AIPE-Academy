@@ -35,7 +35,19 @@ $$
 输入电压 $$V_{in}$$（V）、电感 $$L$$（H）、电容 $$C$$（F）、负载电阻 $$R$$ 和电容串联电阻 $$r_C$$（Ω）与上一课相同：
 
 $$
-G_0 = V_{in}, \qquad \omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad \omega_z = \frac{1}{r_C\,C}, \qquad \frac{1}{Q} = \frac{\omega_0 L}{R} + \omega_0\,r_C\,C
+G_0 = V_{in}
+$$
+
+$$
+\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}
+$$
+
+$$
+\omega_z = \frac{1}{r_C\,C}
+$$
+
+$$
+\frac{1}{Q} = \frac{\omega_0 L}{R} + \omega_0\,r_C\,C
 $$
 
 ## 转折出现在两个阻抗相等的地方

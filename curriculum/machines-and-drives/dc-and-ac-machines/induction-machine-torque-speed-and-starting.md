@@ -29,7 +29,11 @@ The machine is the induction machine of the course drive: 7.5 kW, 400 V, 50 Hz, 
 The torque is the air-gap power, the power in $$R_r'/s$$, divided by the synchronous speed $$\omega_s$$, so only the rotor current is needed. Replace everything left of the rotor branch by its Thévenin equivalent ([Node, mesh and equivalent-circuit methods](../../foundations/circuits/circuit-analysis-methods.md)), with $$V_\varphi$$ the phase voltage:
 
 $$
-V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}, \qquad R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
+V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}
+$$
+
+$$
+R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
 $$
 
 For the course machine $$\lvert V_\text{th} \rvert$$ = 222.7 V, $$R_\text{th}$$ = 0.56 Ω and $$X_\text{th}$$ = 1.22 Ω. One loop is left, and the torque follows:
@@ -47,7 +51,11 @@ $$
 The power in $$R_r'/s$$ is largest when that resistance equals the magnitude of the impedance in front of it. That gives the breakdown slip and torque:
 
 $$
-s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}, \qquad T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
+s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}
+$$
+
+$$
+T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
 $$
 
 The breakdown torque holds no $$R_r'$$; its slip is proportional to $$R_r'$$. The course machine reaches 153 N m at a slip of 19.7 %, which is 1205 rpm. With 1.00 Ω the same peak lies at 39.4 %.
@@ -86,7 +94,15 @@ The tests mirror the two tests of [The power transformer: tests, losses and regu
 From line-to-line voltage $$V$$, current $$I$$ and power $$P$$ (subscript $$k$$ locked, 0 no load), and $$R_s$$ measured with direct current:
 
 $$
-R_r' \approx \frac{P_k}{3 I_k^2} - R_s, \qquad X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}, \qquad X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
+R_r' \approx \frac{P_k}{3 I_k^2} - R_s
+$$
+
+$$
+X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}
+$$
+
+$$
+X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
 $$
 
 Splitting the leakage reactance equally between stator and rotor is an assumption. The readings are 400 V, 6.57 A, 313 W and 66.6 V, 14.29 A, 655 W. They give a magnetising reactance of 33.8 Ω (design 33.9 Ω), a leakage reactance per side of 1.23 Ω, half the measured total (1.26 Ω), and a rotor resistance of 0.47 Ω (0.50 Ω): 6 % low, because part of the locked-rotor current flows through $$X_m$$.

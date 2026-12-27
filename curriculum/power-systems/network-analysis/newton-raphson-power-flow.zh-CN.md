@@ -29,7 +29,10 @@
 [上一课](power-flow-problem-and-bus-admittance.zh-CN.md)建立了节点导纳矩阵，它的元素是 $$G_{km} + jB_{km}$$（单位 pu）。有了它，由一组猜测的电压就能算出母线 $$k$$ 注入的功率。$$V_k$$ 是电压幅值（单位 pu），$$\theta_{km}$$ 是母线 $$k$$ 的相角减去母线 $$m$$ 的相角（单位 rad）：
 
 $$
-P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right), \qquad
+P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right)
+$$
+
+$$
 Q_k = V_k \sum_m V_m \left( G_{km}\sin\theta_{km} - B_{km}\cos\theta_{km} \right)
 $$
 

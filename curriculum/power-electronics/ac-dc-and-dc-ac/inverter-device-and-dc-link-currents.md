@@ -35,7 +35,10 @@ While $$i_a < 0$$ it alternates between the lower switch S2 and the upper diode 
 Averaging $$d \cdot i_a$$, and $$d \cdot i_a^2$$ for the RMS value, over the half period with positive current gives the switch; the other half gives the diode:
 
 $$
-I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right), \qquad
+I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right)
+$$
+
+$$
 I_{S,rms} = \hat I\sqrt{\frac18 + \frac{M\cos\varphi}{3\pi}}
 $$
 

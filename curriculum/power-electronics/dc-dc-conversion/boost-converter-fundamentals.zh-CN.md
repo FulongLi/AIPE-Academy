@@ -29,7 +29,11 @@
 稳态时，电感电压的两块面积在一个周期 $$T$$ 内相互抵消：
 
 $$
-V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T \quad\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
+V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
 $$
 
 只看导通区间，就得到电流纹波的峰峰值：

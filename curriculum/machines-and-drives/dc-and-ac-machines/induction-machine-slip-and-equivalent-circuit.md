@@ -63,7 +63,15 @@ Split it: $$R_r'/s = R_r' + R_r'\,(1-s)/s$$. The first part, 0.50 Ω, is the cop
 The core loss and the stator copper loss stay in the stator. The rest crosses the air gap, $$P_\text{ag} = 3\,I_r'^2\,R_r'/s$$, and the split of the resistance divides it:
 
 $$
-P_\text{Cu,r} = s\,P_\text{ag}, \qquad P_\text{mech} = (1 - s)\,P_\text{ag}, \qquad T = \frac{P_\text{ag}}{\omega_s}
+P_\text{Cu,r} = s\,P_\text{ag}
+$$
+
+$$
+P_\text{mech} = (1 - s)\,P_\text{ag}
+$$
+
+$$
+T = \frac{P_\text{ag}}{\omega_s}
 $$
 
 The slip is the share of the air-gap power that heats the rotor, so machines are built for a small slip. Friction and windage take a last part of $$P_\text{mech}$$. The air-gap torque $$T$$ is the air-gap power over the synchronous angular speed $$\omega_s = 2\pi n_s/60$$.

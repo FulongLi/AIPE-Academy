@@ -29,7 +29,15 @@
 $$N_s$$ 块相同的组件串联、$$N_p$$ 个相同的组串并联时，组件的曲线沿两个坐标轴被拉伸：
 
 $$
-V_{array} = N_s\,V_{module}, \qquad I_{array} = N_p\,I_{module}, \qquad P_{array} = N_s\,N_p\,P_{module}
+V_{array} = N_s\,V_{module}
+$$
+
+$$
+I_{array} = N_p\,I_{module}
+$$
+
+$$
+P_{array} = N_s\,N_p\,P_{module}
 $$
 
 形状不变，填充因子也不变。这只在所有组件都相同、受光也相同时成立；本课余下的部分讲的就是不满足这一条件时会怎样。

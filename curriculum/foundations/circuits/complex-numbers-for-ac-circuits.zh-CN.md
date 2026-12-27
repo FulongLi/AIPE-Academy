@@ -27,7 +27,15 @@
 极坐标形式用长度 $$\lvert z \rvert$$（称为模）和角度 $$\theta$$（也叫辐角）来表示同一根箭头，角度从横轴起逆时针计量：
 
 $$
-\lvert z \rvert = \sqrt{a^2 + b^2}, \qquad a = \lvert z \rvert\cos\theta, \qquad b = \lvert z \rvert\sin\theta
+\lvert z \rvert = \sqrt{a^2 + b^2}
+$$
+
+$$
+a = \lvert z \rvert\cos\theta
+$$
+
+$$
+b = \lvert z \rvert\sin\theta
 $$
 
 只有 $$a$$ 为正时，角度才等于 $$b/a$$ 的反正切。对 −3 + j4，这个比值给出 −53.1°，那是反向箭头的角度；真正的角度与它相差 180°，是 126.9°，是加还是减，以结果落在 −180° 到 180° 之间为准。函数 `atan2(b, a)` 会同时看两个分量的符号，自动做到这一点。

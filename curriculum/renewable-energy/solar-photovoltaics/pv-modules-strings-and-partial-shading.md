@@ -29,7 +29,15 @@ The bypass diode is a diode as in [Diodes and transistors as switches](../../fou
 With $$N_s$$ equal modules in series and $$N_p$$ equal strings in parallel, the curve of the module is stretched along both axes:
 
 $$
-V_{array} = N_s\,V_{module}, \qquad I_{array} = N_p\,I_{module}, \qquad P_{array} = N_s\,N_p\,P_{module}
+V_{array} = N_s\,V_{module}
+$$
+
+$$
+I_{array} = N_p\,I_{module}
+$$
+
+$$
+P_{array} = N_s\,N_p\,P_{module}
 $$
 
 The shape stays, and so does the fill factor. This holds only while all modules are alike and equally lit; the rest of the lesson is about what happens when they are not.

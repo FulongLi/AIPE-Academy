@@ -67,7 +67,15 @@ G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \d
 $$
 
 $$
-\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}, \qquad \omega_z = \frac{1}{r_C\,C}
+\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}
+$$
+
+$$
+Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}
+$$
+
+$$
+\omega_z = \frac{1}{r_C\,C}
 $$
 
 Slow changes pass with the gain $$V_{in}$$, in volts per unit of duty cycle. In decibels (twenty times the logarithm of the magnitude), 0 dB is 1 V per unit of duty cycle.

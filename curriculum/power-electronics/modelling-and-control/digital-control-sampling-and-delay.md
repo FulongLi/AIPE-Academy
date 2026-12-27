@@ -67,7 +67,11 @@ $$
 Each pole, the integrator included, asks for one more stored sample: a PI becomes one pole and one zero (1P1Z), a type 2 a 2P2Z, a type 3 a 3P3Z. The two-pole two-zero form gives the control value $$y[n]$$ (V) as
 
 $$
-y[n] = b_0\,e[n] + b_1\,e[n-1] + b_2\,e[n-2] - a_1\,y[n-1] - a_2\,y[n-2]
+y[n] = b_0\,e[n] + b_1\,e[n-1] + b_2\,e[n-2]
+$$
+
+$$
+{} - a_1\,y[n-1] - a_2\,y[n-2]
 $$
 
 Up to 10 kHz the difference equation is off the analogue response by at most 0.3 dB and −0.4°. At 40 kHz it is off by 1.7 dB and −19.9°, because the substitution squeezes every frequency below half the sampling frequency.
@@ -121,7 +125,7 @@ Standard-library Python. With AIPE Electrical Design installed the script compar
 1. $$T_d$$ = 1.5 × 20 μs = 30 μs, and 360° × 4000 Hz × 30 μs = 43.2°.
 2. No. The integrator drives the error it is given to zero, and that is the error of the sample. The mean lies above the reference by what the sample reads below the mean, 9.9 mV here. A design can subtract it from the reference, but only at one operating point: the ripple changes with input voltage and duty cycle.
 3. A sine wave at 100 − 70 = 30 kHz, which it cannot tell from a real one. The ripple it reads as a frequency of zero: a constant.
-4. $$y[n] = y[n-1] + \tfrac{\omega_i T}{2}\,(e[n] + e[n-1])$$, so $$b_0 = b_1$$ = 0.01 and $$a_1$$ = −1: a 1P1Z.
+4. $$y[n] = y[n-1]$$ $${} + \tfrac{\omega_i T}{2}\,(e[n] + e[n-1])$$, so $$b_0 = b_1$$ = 0.01 and $$a_1$$ = −1: a 1P1Z.
 5. A margin of $$x$$ dB is the factor $$10^{x/20}$$: about 1.2 and about 3.3. The loop gain is proportional to the input voltage, so a higher input voltage raises it; so does a smaller ramp of the modulator.
 
 </details>

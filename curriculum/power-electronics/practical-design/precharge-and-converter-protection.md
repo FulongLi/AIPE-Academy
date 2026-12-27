@@ -29,7 +29,15 @@ A resistor removes both. Everything below is a model with **assumed** values des
 The pre-charge relay closes first and charges the capacitance $$C$$, in F, through the resistance $$R$$, in Ω, from the source voltage $$V$$, in V. Voltage $$v_C$$ and current $$i$$ of the capacitor follow the time constant $$\tau$$, in s:
 
 $$
-v_C(t) = V\left(1 - e^{-t/\tau}\right), \qquad i(t) = \frac{V}{R}\,e^{-t/\tau}, \qquad \tau = RC
+v_C(t) = V\left(1 - e^{-t/\tau}\right)
+$$
+
+$$
+i(t) = \frac{V}{R}\,e^{-t/\tau}
+$$
+
+$$
+\tau = RC
 $$
 
 At a set share of $$V$$, here 95 %, the main contactor closes and the relay opens. The remaining 40 V meet only the cable: a last surge of 206 A.

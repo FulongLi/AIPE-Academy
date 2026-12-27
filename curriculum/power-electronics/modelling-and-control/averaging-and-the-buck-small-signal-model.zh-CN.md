@@ -67,7 +67,15 @@ G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \d
 $$
 
 $$
-\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}, \qquad \omega_z = \frac{1}{r_C\,C}
+\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}
+$$
+
+$$
+Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}
+$$
+
+$$
+\omega_z = \frac{1}{r_C\,C}
 $$
 
 慢变化以增益 $$V_{in}$$ 通过，单位是每单位占空比的伏数。用分贝（幅值对数的二十倍）表示时，0 dB 对应每单位占空比 1 V。

@@ -27,7 +27,15 @@ In rectangular form a complex number is written by its two parts, $$z = a + jb$$
 In polar form the same arrow is given by its length $$\lvert z \rvert$$, the magnitude, and its angle $$\theta$$, counted anticlockwise from the horizontal axis:
 
 $$
-\lvert z \rvert = \sqrt{a^2 + b^2}, \qquad a = \lvert z \rvert\cos\theta, \qquad b = \lvert z \rvert\sin\theta
+\lvert z \rvert = \sqrt{a^2 + b^2}
+$$
+
+$$
+a = \lvert z \rvert\cos\theta
+$$
+
+$$
+b = \lvert z \rvert\sin\theta
 $$
 
 The angle is the arctangent of $$b/a$$ only while $$a$$ is positive. For −3 + j4 the ratio gives −53.1°, the angle of the opposite arrow; the true angle is 180° away, 126.9°, added or subtracted so that the result stays between −180° and 180°. The function `atan2(b, a)` looks at both signs and does this by itself.

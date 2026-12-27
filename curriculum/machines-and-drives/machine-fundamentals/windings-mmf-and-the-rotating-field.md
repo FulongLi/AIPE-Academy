@@ -45,7 +45,15 @@ This wave stays at the axis of its winding and only changes size: one phase alon
 Windings b and c sit 120° and 240° further round, and their currents come 120° and 240° later, as in [Three-phase system fundamentals: balanced operation, power and the per-unit system](../../power-systems/ac-power-networks/three-phase-fundamentals.md). Add the three waves:
 
 $$
-F(\theta, t) = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ) = \tfrac32 \cos(\theta - \omega t)
+F(\theta, t)
+$$
+
+$$
+{} = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ)
+$$
+
+$$
+{} = \tfrac32 \cos(\theta - \omega t)
 $$
 
 The sum is one wave of the constant size 1.50, and its peak sits at $$\theta = \omega t$$. At the instant of the figure the currents are +0.50, +0.50 and −1.00 of their peak, and the peak of the field is at 60°. The lab finds the same at twelve instants 30° apart.

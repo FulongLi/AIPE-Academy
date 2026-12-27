@@ -35,13 +35,29 @@ The tool is the operator $$a = 1\angle 120°$$, a complex number that turns a ph
 Let $$I_a$$, $$I_b$$, $$I_c$$ be the phasors of the three line currents, in A. The zero-, positive- and negative-sequence components of phase a, $$I_0$$, $$I_1$$ and $$I_2$$ in A, are
 
 $$
-I_0 = \frac{I_a + I_b + I_c}{3}, \qquad I_1 = \frac{I_a + a I_b + a^2 I_c}{3}, \qquad I_2 = \frac{I_a + a^2 I_b + a I_c}{3}
+I_0 = \frac{I_a + I_b + I_c}{3}
+$$
+
+$$
+I_1 = \frac{I_a + a I_b + a^2 I_c}{3}
+$$
+
+$$
+I_2 = \frac{I_a + a^2 I_b + a I_c}{3}
 $$
 
 The components of phases b and c are those of phase a turned, so the way back is
 
 $$
-I_a = I_0 + I_1 + I_2, \qquad I_b = I_0 + a^2 I_1 + a I_2, \qquad I_c = I_0 + a I_1 + a^2 I_2
+I_a = I_0 + I_1 + I_2
+$$
+
+$$
+I_b = I_0 + a^2 I_1 + a I_2
+$$
+
+$$
+I_c = I_0 + a I_1 + a^2 I_2
 $$
 
 Voltages are treated alike. The sum of the three currents is $$3 I_0$$: the current in the neutral.
@@ -132,7 +148,7 @@ Predict first: the second command loads phases a and b and leaves phase c open. 
 
 1. $$I_0$$ = 10 A. $$I_1$$ and $$I_2$$ hold the factor $$1 + a + a^2$$ and are zero: the set is pure zero sequence.
 2. $$I_1 = (I_a + a I_b)/3$$ with $$I_b = a^2 I_a$$ and $$a^3 = 1$$: two thirds of 64.2 A, 42.8 A. $$I_2 = (1 + a) I_a / 3$$ and $$I_0 = (1 + a^2) I_a / 3$$ have the magnitude 21.4 A each. The unbalance is 50.0 %, smaller than with one phase loaded.
-3. $$V_1$$ is the mean, 222.3 V. $$V_2 = (230 + 230 a + 207 a^2)/3 = -23 a^2/3$$, a magnitude of 7.7 V. The unbalance is 3.4 %.
+3. $$V_1$$ is the mean, 222.3 V. $$V_2 = (230 + 230 a + 207 a^2)/3$$ $${} = -23 a^2/3$$, a magnitude of 7.7 V. The unbalance is 3.4 %.
 4. Zero-sequence current needs a return. The delta winding of T1 has three terminals and no return on the 11 kV side, so no zero-sequence current passes into the grid. Seen from 400 V the delta lets the current circulate, which joins T1 to the reference.
 5. T1 with its positive-sequence value plus 4 times cable B: 0.01 + j0.0387 plus 0.16 + j0.04, which is 0.17 + j0.0787 pu, a magnitude of 0.187 pu.
 
