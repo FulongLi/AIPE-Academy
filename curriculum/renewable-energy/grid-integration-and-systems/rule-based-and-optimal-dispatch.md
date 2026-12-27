@@ -46,9 +46,9 @@ Its weakness is its timing. Of the energy it discharges, only 6.8 kWh fall into 
 
 ## A search through the day
 
-![A plot of the state of charge over the day with the band of the peak hours: the curve of the rule and the curve of the best schedule for one price of the peak hours](../../../assets/renewable-energy/grid-integration-and-systems/re14-price.svg)
+![A plot of the state of charge over the day with the band of the peak hours: the curve of the rule and the curve of the best schedule for one usable capacity of the battery](../../../assets/renewable-energy/grid-integration-and-systems/re14-capacity.svg)
 
-*Figure 4. The best schedule for one price of the peak hours. On the AIPE website the price can be changed.*
+*Figure 4. The rule and the best schedule for one usable capacity of the battery. On the AIPE website the capacity can be changed.*
 
 The search works backwards. Put the state of charge on a grid of levels, here 81 of them. For the last step the cost of every level is known: only the one that ends at the state of charge of midnight is allowed. For every earlier step $$k$$ and level $$s$$, the cheapest way to the end is then the cheapest choice of the next level $$s'$$:
 
@@ -60,7 +60,9 @@ Here $$c_k(s, s')$$ is the bill of that one step. A few lines of [Python for eng
 
 The best schedule discharges 16.3 kWh in the peak hours. After them it takes 8.7 kWh at the DC bus from the network at the low price, to end the day where it began. For that the inverter must work backwards, as a rectifier, which the rule never asked of it.
 
-That last charge is forced by the condition on the end of the day, not earned. Energy bought at the low price to be used in hours of the same price only loses the round trip. Between the lowest price of the figure and the next one the schedule changes; above that it stays as it is, and only its saving grows.
+That last charge is forced by the condition on the end of the day, not earned. Energy bought at the low price to be used in hours of the same price only loses the round trip.
+
+The price of the peak hours matters less than one might think. With a peak price of 0.15, the price of the other hours, the search saves 0.03 over the rule; at 0.60 the schedule is the same as at 0.30 and saves 4.13. The schedule changes only between 0.15 and 0.20.
 
 ## What a forecast is worth
 
@@ -130,4 +132,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [A hybrid plant: array, turbine and battery on one DC bus](pv-storage-hybrid-system.md).
+Previous: [A hybrid plant: array, turbine and battery on one DC bus](pv-storage-hybrid-system.md). Next: [A design study: sizing array, battery and inverter for a site](renewable-system-design-study.md).

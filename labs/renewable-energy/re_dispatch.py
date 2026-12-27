@@ -37,7 +37,7 @@ Outputs
 -------
 JSON: the cost of the day without a battery, with the rule and with the best schedule; what the best schedule does
 (energy bought, sold, charged from the network, discharged in the peak hours); the same against the price of the
-peak hours; the cost of a wrong forecast; the series of the schedules.
+peak hours and against the capacity of the battery, from none to twice that of the design; the cost of a wrong forecast; the series of the schedules.
 
 Validation
 ----------
@@ -72,6 +72,7 @@ HOME = round((hybrid.START - hybrid.LOW) / GRID)           # the level of midnig
 STEP = plant.DAY_STEP
 OFF_PEAK, EXPORT = plant.TARIFF["off_peak"], plant.TARIFF["export"]
 PRICES = tuple(round(0.15 + 0.05 * k, 2) for k in range(10))   # money per kWh in the peak hours: the steps of the interactive figure
+SIZES = tuple(k / 3.0 for k in range(7))                   # of the battery of the design: the steps of the interactive figure
 TIE = 1e-7                                                 # money per level moved: among equal costs, the least use of the battery
 PIECES = 6                                                 # of a quarter, for the open-circuit voltage along the way
 
@@ -81,21 +82,22 @@ def level_soc(level: int) -> float:
 
 
 @functools.lru_cache(maxsize=None)
-def move(start: int, end: int) -> float | None:
+def move(start: int, end: int, size: float = 1.0) -> float | None:
     """Mean power at the DC bus in W (positive: discharge) of a quarter at constant current from one level to another;
-    None where the current limit forbids it."""
+    None where the current limit forbids it. `size` scales the battery as in re_hybrid_plant.py."""
     if start == end:
         return 0.0
     seconds = STEP * 3600.0
     s0, s1 = level_soc(start), level_soc(end)
     discharge = end < start
-    amps = (s0 - s1) * hybrid.CAPACITY / seconds if discharge else (s1 - s0) * hybrid.CAPACITY / (seconds * plant.COULOMBIC_EFFICIENCY)
-    if amps > hybrid.PACK["current"] + 1e-9:
+    capacity, resistance = hybrid.CAPACITY * size, hybrid.R / size
+    amps = (s0 - s1) * capacity / seconds if discharge else (s1 - s0) * capacity / (seconds * plant.COULOMBIC_EFFICIENCY)
+    if amps > hybrid.PACK["current"] * size * (1.0 + 1e-9):
         return None
     total = 0.0
     for k in range(PIECES):
         ocv = hybrid.N * plant.open_circuit_voltage(s0 + (s1 - s0) * (k + 0.5) / PIECES)
-        total += (ocv - amps * hybrid.R) * amps * hybrid.ETA_B if discharge else -(ocv + amps * hybrid.R) * amps / hybrid.ETA_B
+        total += (ocv - amps * resistance) * amps * hybrid.ETA_B if discharge else -(ocv + amps * resistance) * amps / hybrid.ETA_B
     return total / PIECES
 
 
@@ -124,7 +126,7 @@ def the_day(cloud: bool = False) -> tuple:
 
 
 @functools.lru_cache(maxsize=None)
-def best(peak: float, cloud: bool = False) -> tuple[int, ...]:
+def best(peak: float, cloud: bool = False, size: float = 1.0) -> tuple[int, ...]:
     """The cheapest levels at the end of each quarter, from the level of midnight back to it."""
     rows = the_day(cloud)
     inf = float("inf")
@@ -137,7 +139,7 @@ def best(peak: float, cloud: bool = False) -> tuple[int, ...]:
             for nxt in range(max(0, level - reach), min(LEVELS - 1, level + reach) + 1):
                 if ahead[nxt] == inf:
                     continue
-                power = move(level, nxt)
+                power = move(level, nxt, size)
                 if power is None:
                     continue
                 bought = exchange(pv, wind, load, power)
@@ -156,12 +158,12 @@ def best(peak: float, cloud: bool = False) -> tuple[int, ...]:
     return tuple(levels)
 
 
-def carry_out(levels: tuple[int, ...], peak: float, cloud: bool = False) -> dict:
+def carry_out(levels: tuple[int, ...], peak: float, cloud: bool = False, size: float = 1.0) -> dict:
     """A schedule of levels on a day: the series and the sums."""
     rows, level = [], HOME
     for (hour, pv, wind, load), nxt in zip(the_day(cloud), levels):
-        power = move(level, nxt)
-        bought = exchange(pv, wind, load, power)
+        power = move(level, nxt, size)
+        bought = None if power is None else exchange(pv, wind, load, power)
         if power is None or bought is None:
             raise ValueError("internal check failed: the schedule passes a limit")
         rows.append({"hour": hour, "battery": power, "soc": level_soc(nxt), "import": max(bought, 0.0), "export": max(-bought, 0.0),
@@ -183,9 +185,9 @@ def summed(rows: list[dict], peak: float) -> dict:
 
 
 @functools.lru_cache(maxsize=None)
-def by_rule(peak: float, battery: bool = True, cloud: bool = False) -> dict:
+def by_rule(peak: float, battery: bool = True, cloud: bool = False, size: float = 1.0) -> dict:
     """The day of re_hybrid_plant.py, with its rule or without the battery, costed at this peak price."""
-    run = hybrid.simulate(battery=battery, day=plant.day(cloud))
+    run = hybrid.simulate(battery=battery, day=plant.day(cloud), size=size)
     rows = [{"hour": row["hour"], "battery": row["battery"], "soc": row["soc"], "import": row["import"], "export": row["export"],
              "cost": money(row["import"] - row["export"], row["hour"], peak), "surplus": row["pv"] + row["wind"] - row["load"] / hybrid.ETA_I}
             for row in run["rows"]]
@@ -208,6 +210,25 @@ def compare(peak: float) -> dict:
             "best_saves_over_the_rule": q(rule["cost"] - optimum["cost"], "money"),
             "best_discharges_in_the_peak_hours": q(optimum["discharged_in_the_peak_hours"], "Wh"),
             "best_charges_from_the_network": q(optimum["charged_from_the_network"], "Wh")}
+
+
+@functools.lru_cache(maxsize=None)
+def at_size(size: float, peak: float = plant.TARIFF["peak"]) -> dict:
+    """The rule and the best schedule for a battery `size` times that of the design; with no battery both are the bare day."""
+    if size <= 0.0:
+        rule = optimum = by_rule(peak, battery=False)
+    else:
+        rule, optimum = by_rule(peak, size=size), carry_out(best(peak, False, size), peak, size=size)
+        if abs(rule["end"] - hybrid.START) > 1e-3:
+            raise ValueError("internal check failed: the rule does not end the day where it began")
+    return {"rule": rule, "best": optimum}
+
+
+def capacity_row(size: float, peak: float = plant.TARIFF["peak"]) -> dict:
+    runs = at_size(size, peak)
+    return {"size": q(size, "1"), "usable_capacity": q(size * hybrid.PACK["usable_energy"], "Wh"), "rule": q(runs["rule"]["cost"], "money"),
+            "best": q(runs["best"]["cost"], "money"), "best_saves_over_the_rule": q(runs["rule"]["cost"] - runs["best"]["cost"], "money"),
+            "best_discharges_in_the_peak_hours": q(runs["best"]["discharged_in_the_peak_hours"], "Wh")}
 
 
 def forecast(peak: float) -> dict:
@@ -243,6 +264,7 @@ def analyse(peak_price: float = plant.TARIFF["peak"]) -> dict:
                     "best_over_no_battery": q(bare["cost"] - optimum["cost"], "money"),
                     "share_of_the_cost_of_the_rule": q((rule["cost"] - optimum["cost"]) / rule["cost"], "1")},
         "against_peak_price": [compare(value) for value in PRICES],
+        "against_capacity": [capacity_row(size, peak) for size in SIZES],
         "forecast": forecast(peak),
         "series": {"hour": series(rule, "hour"), "rule_state_of_charge": series(rule, "soc"), "best_state_of_charge": series(optimum, "soc"),
                    "rule_battery": series(rule, "battery"), "best_battery": series(optimum, "battery"),

@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "re14-capacity",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "usable-capacity",
+    "kind": "range",
+    "label": {
+      "en": "Usable capacity of the battery",
+      "zh-CN": "电池的可用容量"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "re14-capacity.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0.0 kWh",
+        "zh-CN": "0.0 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 0.0 kWh the day costs 10.40 with the rule and 10.40 with the best schedule: the search saves 0.00.",
+        "zh-CN": "可用容量为 0.0 kWh 时，全天费用按规则为 10.40，按最优计划为 10.40：搜索省下 0.00。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "10.40",
+            "zh-CN": "10.40"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "10.40",
+            "zh-CN": "10.40"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "0.00",
+            "zh-CN": "0.00"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-capacity.f02",
+      "number": 5.5,
+      "value": {
+        "en": "5.5 kWh",
+        "zh-CN": "5.5 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 5.5 kWh the day costs 9.70 with the rule and 9.10 with the best schedule: the search saves 0.60.",
+        "zh-CN": "可用容量为 5.5 kWh 时，全天费用按规则为 9.70，按最优计划为 9.10：搜索省下 0.60。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "9.70",
+            "zh-CN": "9.70"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "9.10",
+            "zh-CN": "9.10"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "0.60",
+            "zh-CN": "0.60"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-capacity.f03",
+      "number": 10.9,
+      "value": {
+        "en": "10.9 kWh",
+        "zh-CN": "10.9 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 10.9 kWh the day costs 8.78 with the rule and 7.81 with the best schedule: the search saves 0.97.",
+        "zh-CN": "可用容量为 10.9 kWh 时，全天费用按规则为 8.78，按最优计划为 7.81：搜索省下 0.97。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "8.78",
+            "zh-CN": "8.78"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "7.81",
+            "zh-CN": "7.81"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "0.97",
+            "zh-CN": "0.97"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-capacity",
+      "number": 16.4,
+      "value": {
+        "en": "16.4 kWh",
+        "zh-CN": "16.4 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 16.4 kWh the day costs 7.85 with the rule and 6.53 with the best schedule: the search saves 1.32.",
+        "zh-CN": "可用容量为 16.4 kWh 时，全天费用按规则为 7.85，按最优计划为 6.53：搜索省下 1.32。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "7.85",
+            "zh-CN": "7.85"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "6.53",
+            "zh-CN": "6.53"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "1.32",
+            "zh-CN": "1.32"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-capacity.f05",
+      "number": 21.8,
+      "value": {
+        "en": "21.8 kWh",
+        "zh-CN": "21.8 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 21.8 kWh the day costs 6.91 with the rule and 5.25 with the best schedule: the search saves 1.66.",
+        "zh-CN": "可用容量为 21.8 kWh 时，全天费用按规则为 6.91，按最优计划为 5.25：搜索省下 1.66。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "6.91",
+            "zh-CN": "6.91"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "5.25",
+            "zh-CN": "5.25"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "1.66",
+            "zh-CN": "1.66"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-capacity.f06",
+      "number": 27.3,
+      "value": {
+        "en": "27.3 kWh",
+        "zh-CN": "27.3 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 27.3 kWh the day costs 6.03 with the rule and 4.44 with the best schedule: the search saves 1.59.",
+        "zh-CN": "可用容量为 27.3 kWh 时，全天费用按规则为 6.03，按最优计划为 4.44：搜索省下 1.59。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "6.03",
+            "zh-CN": "6.03"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "4.44",
+            "zh-CN": "4.44"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "1.59",
+            "zh-CN": "1.59"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-capacity.f07",
+      "number": 32.8,
+      "value": {
+        "en": "32.8 kWh",
+        "zh-CN": "32.8 kWh"
+      },
+      "alt": {
+        "en": "With a usable capacity of 32.8 kWh the day costs 6.41 with the rule and 4.39 with the best schedule: the search saves 2.02.",
+        "zh-CN": "可用容量为 32.8 kWh 时，全天费用按规则为 6.41，按最优计划为 4.39：搜索省下 2.02。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "6.41",
+            "zh-CN": "6.41"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "4.39",
+            "zh-CN": "4.39"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "2.02",
+            "zh-CN": "2.02"
+          }
+        }
+      ]
+    }
+  ]
+}
