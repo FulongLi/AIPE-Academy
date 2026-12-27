@@ -217,7 +217,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. grade two inverse-time relays in series with a time margin and read their curves
   4. explain why a fault fed by converters can stay below the pick-up current, and name what is used instead
 - **Prerequisites:** `symmetrical-fault-currents`, `unbalanced-faults`
-- **Worked example:** The relay of cable A (pick-up 100 A) and the relay of the incomer of bus 2 (180 A) with the assumed relay law: time settings that keep 0.3 s between them for a fault at bus 3; the 19 A of the converter in the island, which neither relay sees.
+- **Worked example:** The relay of cable A (pick-up 100 A), set to 0.3 s for a fault at bus 3 (time setting 0.363), and the relay of the incomer of bus 2 (180 A) with the assumed relay law. Graded 0.3 s apart at the bus-3 fault (0.376), the two are only 0.107 s apart at the 3.22 kA of a fault at bus 2, the largest current both relays see, because with this law the margin shrinks as the current grows; so the incomer is graded there (0.703). The 19 A of the converter in the island, which neither relay sees.
 - **Interactive figure:** Fault current, ten steps from 150 A to 3.2 kA on a logarithmic scale: the operating times of the two relays and the margin between them.
 - **Batch:** 2
 
