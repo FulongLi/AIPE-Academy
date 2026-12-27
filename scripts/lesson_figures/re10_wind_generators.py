@@ -176,7 +176,7 @@ def fig_rating() -> Figure:
 def fig_stages() -> Figure:
     s = data()["course_turbine"]["at_the_wind_speed"]
     rows_ = [(T("at the shaft", "轴上"), v(s["shaft"]), kw(v(s["shaft"])), "s3"),
-             (T("at the DC bus, after generator and active rectifier", "直流母线处，经过发电机和有源整流器之后"), v(s["dc_bus"]), kw(v(s["dc_bus"])), WIND),
+             (T("at the DC bus, after generator and rectifier", "直流母线处，经过发电机和有源整流器之后"), v(s["dc_bus"]), kw(v(s["dc_bus"])), WIND),
              (T("on the AC side, after the inverter", "交流侧，经过逆变器之后"), v(s["ac_side"]), kw(v(s["ac_side"])), "s2")]
     small = size("small")
     fig = Figure(len(rows_) * small * 2.9 + 10.0,
