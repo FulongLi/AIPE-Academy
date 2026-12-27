@@ -308,7 +308,7 @@ def fig_flow(slip: float | None = None) -> Figure:
 def flow_step(slip: float) -> dict:
     row = slip_row(slip)
     return {
-        "number": 100.0 * slip,
+        "number": round(100.0 * slip, 4),      # the rated slip is found by a solver: its last digits differ between machines
         "value": both(lambda: slip_text(slip)),
         "alt": both(lambda: T(
             f"At a slip of {slip_text(slip)} the machine takes {kw(v(row['input_power']))} at {amps(row)}; {kw(v(row['air_gap_power']))} cross "
