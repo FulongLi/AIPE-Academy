@@ -610,20 +610,25 @@
           "id": "re.pv-systems",
           "lessons": [
             "solar-resource-and-array-yield",
-            "pv-inverter-architectures"
+            "solar-resource-and-array-yield-zh",
+            "pv-inverter-architectures",
+            "pv-inverter-architectures-zh"
           ]
         },
         {
           "id": "re.storage",
           "lessons": [
-            "storage-technologies-and-sizing"
+            "storage-technologies-and-sizing",
+            "storage-technologies-and-sizing-zh"
           ]
         },
         {
           "id": "re.batteries",
           "lessons": [
             "battery-models-and-state-of-charge",
-            "battery-management-and-charging"
+            "battery-models-and-state-of-charge-zh",
+            "battery-management-and-charging",
+            "battery-management-and-charging-zh"
           ]
         },
         {
@@ -1488,68 +1493,6 @@
       "estimated_time": 10,
       "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "solar-resource-and-array-yield",
-      "kind": "planned",
-      "title": "Sun on the array: resource, temperature and yield",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Estimate the energy an array yields in a day from irradiance and temperature.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "energy-power-and-conversion-efficiency"
-      ]
-    },
-    {
-      "slug": "pv-inverter-architectures",
-      "kind": "planned",
-      "title": "From array to grid: system architectures and the DC link",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Compare string, central and module-level conversion and state what the grid-side inverter controls.",
-      "prerequisites": [
-        "solar-resource-and-array-yield",
-        "maximum-power-point-tracking",
-        "dq-frame-and-current-loop",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
-    },
-    {
-      "slug": "storage-technologies-and-sizing",
-      "kind": "planned",
-      "title": "Storage: energy, power and how often",
-      "module": "re.storage",
-      "language": "en",
-      "learning_objective": "Describe a store by energy, power and duration and size one for a duty.",
-      "prerequisites": [
-        "energy-power-and-conversion-efficiency",
-        "steady-state-equivalent-circuit-and-efficiency"
-      ]
-    },
-    {
-      "slug": "battery-models-and-state-of-charge",
-      "kind": "planned",
-      "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
-      "module": "re.batteries",
-      "language": "en",
-      "learning_objective": "Describe a battery by an equivalent circuit and estimate its state of charge.",
-      "prerequisites": [
-        "storage-technologies-and-sizing",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "battery-management-and-charging",
-      "kind": "planned",
-      "title": "Battery management: limits, balancing and charging",
-      "module": "re.batteries",
-      "language": "en",
-      "learning_objective": "Explain what a battery management system watches and follow a charge at constant current and constant voltage.",
-      "prerequisites": [
-        "battery-models-and-state-of-charge",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
     },
     {
       "slug": "wind-turbine-power-and-control-regions",

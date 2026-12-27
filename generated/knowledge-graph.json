@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 182,
+  "lesson_count": 192,
   "modules": [
     {
       "academic_references": [],
@@ -3047,7 +3047,12 @@
       "domain": "renewable-energy",
       "id": "re.pv-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
+      ],
       "related": [
         "re.system-design",
         "ps.grid-converters"
@@ -3058,7 +3063,7 @@
         "pe.inverters",
         "pe.control"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Arrays, string and central inverters, grid-connected and off-grid PV systems.",
         "zh": "阵列、组串式与集中式逆变器、并网与离网光伏系统。"
@@ -3138,12 +3143,15 @@
       "domain": "renewable-energy",
       "id": "re.storage",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "related": [],
       "requires": [
         "pe.topologies"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Storage technologies and their roles, energy and power ratings, round-trip efficiency, and bidirectional converter interfaces.",
         "zh": "储能技术及其作用、能量与功率额定值、充放电效率，以及双向变换器接口。"
@@ -3176,13 +3184,18 @@
       "domain": "renewable-energy",
       "id": "re.batteries",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
+        "battery-models-and-state-of-charge",
+        "battery-models-and-state-of-charge-zh"
+      ],
       "parent": "re.storage",
       "related": [],
       "requires": [
         "re.storage"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Electrochemical cells, battery chemistries, state of charge, ageing and battery management systems.",
         "zh": "电化学电池、电池体系、荷电状态、老化与电池管理系统。"

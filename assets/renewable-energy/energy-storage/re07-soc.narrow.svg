@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 477.24" width="290" height="314.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Counting charge drifts with time; reading the voltage at rest is exact only where the curve is steep</title>
+<desc id="figure-desc">Two plots. Above, a straight line of error against time that reaches 4.8 per cent after 24 hours. Below, six bars, one for each piece of the open-circuit voltage curve: 0 to 10 per cent: 0.125, 10 to 20 per cent: 1, 20 to 50 per cent: 3, 50 to 80 per cent: 5, 80 to 90 per cent: 2.5, 90 to 100 per cent: 0.167.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Counting charge drifts with time;</text>
+<text x="6" y="51.28" class="t">reading the voltage at rest is exact</text>
+<text x="6" y="76.92" class="t">only where the curve is steep</text>
+<text x="6" y="101.12" class="s secf">Error of the state of charge in %. Above:</text>
+<text x="6" y="125.32" class="s secf">counted, with a sensor offset of 0.1 A.</text>
+<text x="6" y="149.52" class="s secf">Below: read at rest with 5 mV of error, piece</text>
+<text x="6" y="173.72" class="s secf">by piece</text>
+<g transform="translate(0 188.74)">
+<line x1="58" y1="92.55" x2="420" y2="92.55" class="grid thin"/>
+<text x="48.9" y="98.39" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="75.09" x2="420" y2="75.09" class="grid thin"/>
+<text x="48.9" y="80.93" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="57.64" x2="420" y2="57.64" class="grid thin"/>
+<text x="48.9" y="63.48" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="40.18" x2="420" y2="40.18" class="grid thin"/>
+<text x="48.9" y="46.02" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="22.73" x2="420" y2="22.73" class="grid thin"/>
+<text x="48.9" y="28.57" class="s secf num" text-anchor="end">5 %</text>
+<line x1="58" y1="110" x2="420" y2="110" class="zero thin"/>
+<line x1="58" y1="110" x2="420" y2="110" class="zero thin"/>
+<polyline points="58,110 420,26.22" class="s2 thick"/>
+<text x="58" y="130.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="130.86" class="s secf num" text-anchor="middle">6</text>
+<text x="239" y="130.86" class="s secf num" text-anchor="middle">12</text>
+<text x="329.5" y="130.86" class="s secf num" text-anchor="middle">18</text>
+<text x="430.01" y="130.86" class="s secf num" text-anchor="end">24 h</text>
+<line x1="58" y1="231.94" x2="420" y2="231.94" class="grid thin"/>
+<text x="48.9" y="237.78" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="214.48" x2="420" y2="214.48" class="grid thin"/>
+<text x="48.9" y="220.33" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="197.03" x2="420" y2="197.03" class="grid thin"/>
+<text x="48.9" y="202.87" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="179.57" x2="420" y2="179.57" class="grid thin"/>
+<text x="48.9" y="185.42" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="162.12" x2="420" y2="162.12" class="grid thin"/>
+<text x="48.9" y="167.96" class="s secf num" text-anchor="end">5 %</text>
+<line x1="58" y1="249.39" x2="420" y2="249.39" class="zero thin"/>
+<line x1="58" y1="249.39" x2="420" y2="249.39" class="zero thin"/>
+<rect x="59.50" y="247.21" width="33.20" height="2.18" class="s4f" style="stroke:none"/>
+<text x="59.5" y="207.91" class="s num" text-anchor="start">0.125</text>
+<rect x="95.70" y="231.94" width="33.20" height="17.45" class="s4f" style="stroke:none"/>
+<text x="112.3" y="227.94" class="s num" text-anchor="middle">1</text>
+<rect x="131.90" y="197.03" width="105.60" height="52.36" class="s4f" style="stroke:none"/>
+<text x="184.7" y="193.03" class="s num" text-anchor="middle">3</text>
+<rect x="240.50" y="162.12" width="105.60" height="87.27" class="s4f" style="stroke:none"/>
+<text x="293.3" y="158.12" class="s num" text-anchor="middle">5</text>
+<rect x="349.10" y="205.76" width="33.20" height="43.64" class="s4f" style="stroke:none"/>
+<text x="365.7" y="201.76" class="s num" text-anchor="middle">2.5</text>
+<rect x="385.30" y="246.48" width="33.20" height="2.91" class="s4f" style="stroke:none"/>
+<text x="418.5" y="181.73" class="s num" text-anchor="end">0.167</text>
+<text x="58" y="270.26" class="s secf num" text-anchor="middle">0</text>
+<text x="130.4" y="270.26" class="s secf num" text-anchor="middle">20</text>
+<text x="239" y="270.26" class="s secf num" text-anchor="middle">50</text>
+<text x="347.6" y="270.26" class="s secf num" text-anchor="middle">80</text>
+<text x="430.01" y="270.26" class="s secf num" text-anchor="end">100 %</text>
+</g>
+<g transform="translate(0 468.14)">
+
+</g>
+</svg>

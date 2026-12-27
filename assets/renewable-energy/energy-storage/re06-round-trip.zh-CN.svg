@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 163.62" width="720" height="267.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一次充放电循环把每个环节走两遍：进一次，出一次</title>
+<desc id="figure-desc">六根逐级缩短的水平条：从直流母线取用，100.0 %；充电时经过变换器之后，98.0 %；充电时经过单体电阻之后，94.8 %；扣除不能返回的电荷之后，94.3 %；放电时经过单体电阻之后，90.7 %；放电时经过变换器之后：回到直流母线，88.9 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一次充放电循环把每个环节走两遍：进一次，出一次</text>
+<text x="6" y="22.55" class="s secf">以 10 kW 充电再放电时，每经过一个环节后剩下的能量占从直流母线取用能量的份额</text>
+<g transform="translate(0 27.78)">
+<text x="8" y="10.97" class="s secf" text-anchor="start">从直流母线取用</text>
+<rect x="8" y="13.53" width="330.00" height="6.60" rx="1.5" class="s4f" style="stroke:none"/>
+<text x="344" y="19.4" class="s num" text-anchor="start">100.0 %</text>
+<text x="8" y="32.23" class="s secf" text-anchor="start">充电时经过变换器之后</text>
+<rect x="8" y="34.80" width="323.40" height="6.60" rx="1.5" class="s4f" style="stroke:none"/>
+<text x="337.4" y="40.67" class="s num" text-anchor="start">98.0 %</text>
+<text x="8" y="53.5" class="s secf" text-anchor="start">充电时经过单体电阻之后</text>
+<rect x="8" y="56.07" width="312.72" height="6.60" rx="1.5" class="s4f" style="stroke:none"/>
+<text x="326.72" y="61.93" class="s num" text-anchor="start">94.8 %</text>
+<text x="8" y="74.77" class="s secf" text-anchor="start">扣除不能返回的电荷之后</text>
+<rect x="8" y="77.33" width="311.20" height="6.60" rx="1.5" class="s4f" style="stroke:none"/>
+<text x="325.2" y="83.2" class="s num" text-anchor="start">94.3 %</text>
+<text x="8" y="96.03" class="s secf" text-anchor="start">放电时经过单体电阻之后</text>
+<rect x="8" y="98.60" width="299.40" height="6.60" rx="1.5" class="s4f" style="stroke:none"/>
+<text x="313.4" y="104.47" class="s num" text-anchor="start">90.7 %</text>
+<text x="8" y="117.3" class="s secf" text-anchor="start">放电时经过变换器之后：回到直流母线</text>
+<rect x="8" y="119.87" width="293.42" height="6.60" rx="1.5" class="s4f" style="stroke:none"/>
+<text x="307.42" y="125.73" class="s num" text-anchor="start">88.9 %</text>
+</g>
+<g transform="translate(0 159.96)">
+
+</g>
+</svg>

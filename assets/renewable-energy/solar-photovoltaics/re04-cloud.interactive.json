@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "re04-cloud",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "cloud-share",
+    "kind": "range",
+    "label": {
+      "en": "Share of the irradiance the cloud lets through",
+      "zh-CN": "云透过的辐照度份额"
+    }
+  },
+  "default": 9,
+  "steps": [
+    {
+      "frame": "re04-cloud.f01",
+      "number": 10,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 10 % of the irradiance through, the day brings 5.57 kWh/m² and the array delivers 44.2 kWh to the DC bus, a performance ratio of 0.899.",
+        "zh-CN": "云透过 10 % 的辐照度时，全天日照为 5.57 kWh/m²，阵列向直流母线送出 44.2 kWh，性能比为 0.899。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "5.57 kWh/m²",
+            "zh-CN": "5.57 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "44.2 kWh",
+            "zh-CN": "44.2 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.899",
+            "zh-CN": "0.899"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f02",
+      "number": 20,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 20 % of the irradiance through, the day brings 5.69 kWh/m² and the array delivers 45.3 kWh to the DC bus, a performance ratio of 0.900.",
+        "zh-CN": "云透过 20 % 的辐照度时，全天日照为 5.69 kWh/m²，阵列向直流母线送出 45.3 kWh，性能比为 0.900。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "5.69 kWh/m²",
+            "zh-CN": "5.69 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "45.3 kWh",
+            "zh-CN": "45.3 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.900",
+            "zh-CN": "0.900"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f03",
+      "number": 30,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 30 % of the irradiance through, the day brings 5.81 kWh/m² and the array delivers 46.3 kWh to the DC bus, a performance ratio of 0.901.",
+        "zh-CN": "云透过 30 % 的辐照度时，全天日照为 5.81 kWh/m²，阵列向直流母线送出 46.3 kWh，性能比为 0.901。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "5.81 kWh/m²",
+            "zh-CN": "5.81 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "46.3 kWh",
+            "zh-CN": "46.3 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.901",
+            "zh-CN": "0.901"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f04",
+      "number": 40,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 40 % of the irradiance through, the day brings 5.94 kWh/m² and the array delivers 47.3 kWh to the DC bus, a performance ratio of 0.902.",
+        "zh-CN": "云透过 40 % 的辐照度时，全天日照为 5.94 kWh/m²，阵列向直流母线送出 47.3 kWh，性能比为 0.902。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "5.94 kWh/m²",
+            "zh-CN": "5.94 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "47.3 kWh",
+            "zh-CN": "47.3 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.902",
+            "zh-CN": "0.902"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f05",
+      "number": 50,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 50 % of the irradiance through, the day brings 6.06 kWh/m² and the array delivers 48.4 kWh to the DC bus, a performance ratio of 0.903.",
+        "zh-CN": "云透过 50 % 的辐照度时，全天日照为 6.06 kWh/m²，阵列向直流母线送出 48.4 kWh，性能比为 0.903。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "6.06 kWh/m²",
+            "zh-CN": "6.06 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "48.4 kWh",
+            "zh-CN": "48.4 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.903",
+            "zh-CN": "0.903"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f06",
+      "number": 60,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 60 % of the irradiance through, the day brings 6.18 kWh/m² and the array delivers 49.4 kWh to the DC bus, a performance ratio of 0.903.",
+        "zh-CN": "云透过 60 % 的辐照度时，全天日照为 6.18 kWh/m²，阵列向直流母线送出 49.4 kWh，性能比为 0.903。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "6.18 kWh/m²",
+            "zh-CN": "6.18 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "49.4 kWh",
+            "zh-CN": "49.4 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.903",
+            "zh-CN": "0.903"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f07",
+      "number": 70,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 70 % of the irradiance through, the day brings 6.31 kWh/m² and the array delivers 50.3 kWh to the DC bus, a performance ratio of 0.903.",
+        "zh-CN": "云透过 70 % 的辐照度时，全天日照为 6.31 kWh/m²，阵列向直流母线送出 50.3 kWh，性能比为 0.903。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "6.31 kWh/m²",
+            "zh-CN": "6.31 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "50.3 kWh",
+            "zh-CN": "50.3 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.903",
+            "zh-CN": "0.903"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f08",
+      "number": 80,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 80 % of the irradiance through, the day brings 6.43 kWh/m² and the array delivers 51.3 kWh to the DC bus, a performance ratio of 0.902.",
+        "zh-CN": "云透过 80 % 的辐照度时，全天日照为 6.43 kWh/m²，阵列向直流母线送出 51.3 kWh，性能比为 0.902。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "6.43 kWh/m²",
+            "zh-CN": "6.43 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "51.3 kWh",
+            "zh-CN": "51.3 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.902",
+            "zh-CN": "0.902"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud.f09",
+      "number": 90,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 90 % of the irradiance through, the day brings 6.55 kWh/m² and the array delivers 52.2 kWh to the DC bus, a performance ratio of 0.901.",
+        "zh-CN": "云透过 90 % 的辐照度时，全天日照为 6.55 kWh/m²，阵列向直流母线送出 52.2 kWh，性能比为 0.901。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "6.55 kWh/m²",
+            "zh-CN": "6.55 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "52.2 kWh",
+            "zh-CN": "52.2 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.901",
+            "zh-CN": "0.901"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re04-cloud",
+      "number": 100,
+      "value": {
+        "en": "100 %",
+        "zh-CN": "100 %"
+      },
+      "alt": {
+        "en": "With a cloud that lets 100 % of the irradiance through, the day brings 6.68 kWh/m² and the array delivers 53.1 kWh to the DC bus, a performance ratio of 0.899.",
+        "zh-CN": "云透过 100 % 的辐照度时，全天日照为 6.68 kWh/m²，阵列向直流母线送出 53.1 kWh，性能比为 0.899。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Sun of the day",
+            "zh-CN": "全天日照"
+          },
+          "value": {
+            "en": "6.68 kWh/m²",
+            "zh-CN": "6.68 kWh/m²"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy at the DC bus",
+            "zh-CN": "直流母线处的能量"
+          },
+          "value": {
+            "en": "53.1 kWh",
+            "zh-CN": "53.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Performance ratio",
+            "zh-CN": "性能比"
+          },
+          "value": {
+            "en": "0.899",
+            "zh-CN": "0.899"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "re07-ocv",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "state-of-charge",
+    "kind": "range",
+    "label": {
+      "en": "State of charge",
+      "zh-CN": "荷电状态"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "re07-ocv.f01",
+      "number": 0,
+      "value": {
+        "en": "0 %",
+        "zh-CN": "0 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 0 % the pack rests at 358.4 V; with 25 A flowing out it stands at 342.4 V, with 25 A flowing in at 374.4 V.",
+        "zh-CN": "荷电状态为 0 % 时，电池组静置电压为 358.4 V；以 25 A 放电时为 342.4 V，以 25 A 充电时为 374.4 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "358.4 V",
+            "zh-CN": "358.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "342.4 V",
+            "zh-CN": "342.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "374.4 V",
+            "zh-CN": "374.4 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f02",
+      "number": 10,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 10 % the pack rests at 409.6 V; with 25 A flowing out it stands at 393.6 V, with 25 A flowing in at 425.6 V.",
+        "zh-CN": "荷电状态为 10 % 时，电池组静置电压为 409.6 V；以 25 A 放电时为 393.6 V，以 25 A 充电时为 425.6 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "409.6 V",
+            "zh-CN": "409.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "393.6 V",
+            "zh-CN": "393.6 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "425.6 V",
+            "zh-CN": "425.6 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f03",
+      "number": 20,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 20 % the pack rests at 416.0 V; with 25 A flowing out it stands at 400.0 V, with 25 A flowing in at 432.0 V.",
+        "zh-CN": "荷电状态为 20 % 时，电池组静置电压为 416.0 V；以 25 A 放电时为 400.0 V，以 25 A 充电时为 432.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "416.0 V",
+            "zh-CN": "416.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "400.0 V",
+            "zh-CN": "400.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "432.0 V",
+            "zh-CN": "432.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f04",
+      "number": 30,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 30 % the pack rests at 418.1 V; with 25 A flowing out it stands at 402.1 V, with 25 A flowing in at 434.1 V.",
+        "zh-CN": "荷电状态为 30 % 时，电池组静置电压为 418.1 V；以 25 A 放电时为 402.1 V，以 25 A 充电时为 434.1 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "418.1 V",
+            "zh-CN": "418.1 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "402.1 V",
+            "zh-CN": "402.1 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "434.1 V",
+            "zh-CN": "434.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f05",
+      "number": 40,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 40 % the pack rests at 420.3 V; with 25 A flowing out it stands at 404.3 V, with 25 A flowing in at 436.3 V.",
+        "zh-CN": "荷电状态为 40 % 时，电池组静置电压为 420.3 V；以 25 A 放电时为 404.3 V，以 25 A 充电时为 436.3 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "420.3 V",
+            "zh-CN": "420.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "404.3 V",
+            "zh-CN": "404.3 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "436.3 V",
+            "zh-CN": "436.3 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv",
+      "number": 50,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 50 % the pack rests at 422.4 V; with 25 A flowing out it stands at 406.4 V, with 25 A flowing in at 438.4 V.",
+        "zh-CN": "荷电状态为 50 % 时，电池组静置电压为 422.4 V；以 25 A 放电时为 406.4 V，以 25 A 充电时为 438.4 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "422.4 V",
+            "zh-CN": "422.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "406.4 V",
+            "zh-CN": "406.4 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "438.4 V",
+            "zh-CN": "438.4 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f07",
+      "number": 60,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 60 % the pack rests at 423.7 V; with 25 A flowing out it stands at 407.7 V, with 25 A flowing in at 439.7 V.",
+        "zh-CN": "荷电状态为 60 % 时，电池组静置电压为 423.7 V；以 25 A 放电时为 407.7 V，以 25 A 充电时为 439.7 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "423.7 V",
+            "zh-CN": "423.7 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "407.7 V",
+            "zh-CN": "407.7 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "439.7 V",
+            "zh-CN": "439.7 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f08",
+      "number": 70,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 70 % the pack rests at 425.0 V; with 25 A flowing out it stands at 409.0 V, with 25 A flowing in at 441.0 V.",
+        "zh-CN": "荷电状态为 70 % 时，电池组静置电压为 425.0 V；以 25 A 放电时为 409.0 V，以 25 A 充电时为 441.0 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "425.0 V",
+            "zh-CN": "425.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "409.0 V",
+            "zh-CN": "409.0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "441.0 V",
+            "zh-CN": "441.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f09",
+      "number": 80,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 80 % the pack rests at 426.2 V; with 25 A flowing out it stands at 410.2 V, with 25 A flowing in at 442.2 V.",
+        "zh-CN": "荷电状态为 80 % 时，电池组静置电压为 426.2 V；以 25 A 放电时为 410.2 V，以 25 A 充电时为 442.2 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "426.2 V",
+            "zh-CN": "426.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "410.2 V",
+            "zh-CN": "410.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "442.2 V",
+            "zh-CN": "442.2 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f10",
+      "number": 90,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 90 % the pack rests at 428.8 V; with 25 A flowing out it stands at 412.8 V, with 25 A flowing in at 444.8 V.",
+        "zh-CN": "荷电状态为 90 % 时，电池组静置电压为 428.8 V；以 25 A 放电时为 412.8 V，以 25 A 充电时为 444.8 V。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "428.8 V",
+            "zh-CN": "428.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "412.8 V",
+            "zh-CN": "412.8 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "444.8 V",
+            "zh-CN": "444.8 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re07-ocv.f11",
+      "number": 100,
+      "value": {
+        "en": "100 %",
+        "zh-CN": "100 %"
+      },
+      "alt": {
+        "en": "At a state of charge of 100 % the pack rests at 467.2 V; with 25 A flowing out it stands at 451.2 V, with 25 A flowing in at 483.2 V. The voltage on charge lies above the highest pack voltage: the current would have to be lowered.",
+        "zh-CN": "荷电状态为 100 % 时，电池组静置电压为 467.2 V；以 25 A 放电时为 451.2 V，以 25 A 充电时为 483.2 V。充电时的电压高于电池组的最高电压：必须降低电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "At rest",
+            "zh-CN": "静置时"
+          },
+          "value": {
+            "en": "467.2 V",
+            "zh-CN": "467.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Discharging",
+            "zh-CN": "放电时"
+          },
+          "value": {
+            "en": "451.2 V",
+            "zh-CN": "451.2 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Charging",
+            "zh-CN": "充电时"
+          },
+          "value": {
+            "en": "483.2 V",
+            "zh-CN": "483.2 V"
+          }
+        }
+      ]
+    }
+  ]
+}

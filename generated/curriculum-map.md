@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 8 | 0 | 4 | 16 |
 | Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
-| Renewable Energy | 11 | 1 | 6 | 0 | 0 | 12 |
-| **All** | 71 | 5 | 169 | 8 | 34 | 40 |
+| Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
+| **All** | 71 | 5 | 179 | 8 | 34 | 35 |
 
 ## 1. Foundations
 
@@ -903,42 +903,38 @@ Requires: `re.pv`, `pe.buck`.
 
 Requires: `re.pv`, `re.mppt`, `pe.inverters`, `pe.control`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Sun on the array: resource, temperature and yield: Estimate the energy an array yields in a day from irradiance and temperature.
-- From array to grid: system architectures and the DC link: Compare string, central and module-level conversion and state what the grid-side inverter controls.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Sun on the array: resource, temperature and yield (`/academy/renewable-energy/solar-resource-and-array-yield/`, en) | lesson | draft | Say what tilt, orientation and season change in the irradiance an array receives | `pv-modules-strings-and-partial-shading`, `energy-power-and-conversion-efficiency` |
+| 阵列上的阳光：资源、温度与发电量 (`/academy/renewable-energy/solar-resource-and-array-yield-zh/`, zh-CN) | lesson | draft | 说出倾角、朝向和季节怎样改变阵列接收到的辐照度 | `pv-modules-strings-and-partial-shading-zh`, `energy-power-and-conversion-efficiency-zh` |
+| From array to grid: system architectures and the DC link (`/academy/renewable-energy/pv-inverter-architectures/`, en) | lesson | draft | Compare central, string and module-level conversion by what each tracks and what shade costs in each | `solar-resource-and-array-yield`, `maximum-power-point-tracking`, `dq-frame-and-current-loop`, `cascaded-loops-limits-and-anti-windup` |
+| 从阵列到电网：系统结构与直流母线 (`/academy/renewable-energy/pv-inverter-architectures-zh/`, zh-CN) | lesson | draft | 比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少 | `solar-resource-and-array-yield-zh`, `maximum-power-point-tracking-zh`, `dq-frame-and-current-loop-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.5 Energy storage (`re.storage`)
 
 Requires: `pe.topologies`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Storage: energy, power and how often: Describe a store by energy, power and duration and size one for a duty.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Storage: energy, power and how often (`/academy/renewable-energy/storage-technologies-and-sizing/`, en) | lesson | draft | Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration | `energy-power-and-conversion-efficiency`, `steady-state-equivalent-circuit-and-efficiency` |
+| 储能：能量、功率与循环次数 (`/academy/renewable-energy/storage-technologies-and-sizing-zh/`, zh-CN) | lesson | draft | 用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上 | `energy-power-and-conversion-efficiency-zh`, `steady-state-equivalent-circuit-and-efficiency-zh` |
 
 ### 5.6 Battery technologies and management (`re.batteries`)
 
 Requires: `re.storage`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The battery as a circuit: open-circuit voltage, resistance and state of charge: Describe a battery by an equivalent circuit and estimate its state of charge.
-- Battery management: limits, balancing and charging: Explain what a battery management system watches and follow a charge at constant current and constant voltage.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The battery as a circuit: open-circuit voltage, resistance and state of charge (`/academy/renewable-energy/battery-models-and-state-of-charge/`, en) | lesson | draft | Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for | `storage-technologies-and-sizing`, `capacitors-inductors-and-rc-rl-transients` |
+| 把电池看成电路：开路电压、内阻与荷电状态 (`/academy/renewable-energy/battery-models-and-state-of-charge-zh/`, zh-CN) | lesson | draft | 用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么 | `storage-technologies-and-sizing-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Battery management: limits, balancing and charging (`/academy/renewable-energy/battery-management-and-charging/`, en) | lesson | draft | State what a battery management system watches and what it does at a limit | `battery-models-and-state-of-charge`, `cascaded-loops-limits-and-anti-windup` |
+| 电池管理：限值、均衡与充电 (`/academy/renewable-energy/battery-management-and-charging-zh/`, zh-CN) | lesson | draft | 说出电池管理系统监视什么，以及到了限值时它做什么 | `battery-models-and-state-of-charge-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.7 Wind energy (`re.wind`)
 
