@@ -122,4 +122,4 @@ python labs/renewable-energy/re_ramps_smoothing.py --ramp-limit 0.4
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电压抬升与承载力：一条馈线能接纳多少](hosting-capacity-and-voltage-rise.zh-CN.md)。
+上一课：[风力机：风中的功率与功率曲线](../wind-energy/wind-turbine-power-and-control-regions.zh-CN.md)。

@@ -136,4 +136,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Battery management: limits, balancing and charging](../energy-storage/battery-management-and-charging.md).
+Previous: [Battery management: limits, balancing and charging](../energy-storage/battery-management-and-charging.md). Next: [Variability: ramps, smoothing and curtailment](../grid-integration-and-systems/variability-ramps-and-smoothing.md).

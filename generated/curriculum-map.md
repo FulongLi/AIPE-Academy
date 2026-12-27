@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
-| **All** | 71 | 5 | 163 | 8 | 34 | 43 |
+| Renewable Energy | 11 | 1 | 20 | 0 | 0 | 5 |
+| **All** | 71 | 5 | 167 | 8 | 34 | 41 |
 
 ## 1. Foundations
 
@@ -953,12 +953,15 @@ Requires: `re.storage`.
 
 Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Wind turbines: the power in the wind and the power curve (`/academy/renewable-energy/wind-turbine-power-and-control-regions/`, en) | lesson | draft | Compute the power of the wind through a rotor and the share a turbine can take, with its limit | `energy-power-and-conversion-efficiency` |
+| 风力机：风中的功率与功率曲线 (`/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/`, zh-CN) | lesson | draft | 计算风通过风轮的功率，以及风力机能取走的份额和它的极限 | `energy-power-and-conversion-efficiency-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
-- Wind turbines: the power in the wind and the power curve: Compute the power a turbine takes from the wind and explain the regions of its power curve.
 - Wind generators and their converters: Compare doubly-fed and full-converter wind turbines.
 
 </details>
@@ -967,13 +970,16 @@ Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
 Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**1 of 2 lessons written** · 0 website articles · 1 planned
 
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Variability: ramps, smoothing and curtailment (`/academy/renewable-energy/variability-ramps-and-smoothing/`, en) | lesson | draft | Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes | `pv-inverter-architectures`, `storage-technologies-and-sizing` |
+| 波动性：功率爬坡、平滑与限电 (`/academy/renewable-energy/variability-ramps-and-smoothing-zh/`, zh-CN) | lesson | draft | 用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡 | `pv-inverter-architectures-zh`, `storage-technologies-and-sizing-zh` |
 
-<details><summary>Planned, not written: 2</summary>
+<details><summary>Planned, not written: 1</summary>
 
 - Voltage rise and hosting capacity: how much a feeder can take: Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.
-- Variability: ramps, smoothing and curtailment: Quantify the ramp of a plant under a passing cloud and size what smooths it.
 
 </details>
 

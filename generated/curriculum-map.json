@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 163,
+    "draft": 167,
     "external": 34,
     "outline": 8,
-    "planned": 43
+    "planned": 41
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6441,8 +6441,8 @@
     {
       "counts": {
         "available": 1,
-        "draft": 16,
-        "planned": 7
+        "draft": 20,
+        "planned": 5
       },
       "domain": "renewable-energy",
       "modules": [
@@ -6993,18 +6993,52 @@
           "id": "re.wind",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_wind_turbine.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the power a turbine takes from the wind and explain the regions of its power curve."
+                "Compute the power of the wind through a rotor and the share a turbine can take, with its limit",
+                "Explain the tip-speed ratio, why a variable rotor speed keeps the power coefficient at its best, and what controls the turbine in each region of its power curve",
+                "Compute the energy of a year from a distribution of wind speeds, and the capacity factor"
               ],
               "prerequisites": [
                 "energy-power-and-conversion-efficiency"
               ],
               "slug": "wind-turbine-power-and-control-regions",
-              "title": "Wind turbines: the power in the wind and the power curve"
+              "title": "Wind turbines: the power in the wind and the power curve",
+              "translations": {
+                "zh-CN": "wind-turbine-power-and-control-regions-zh"
+              },
+              "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_wind_turbine.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算风通过风轮的功率，以及风力机能取走的份额和它的极限",
+                "解释叶尖速比、为什么变速能让风能利用系数保持在最佳值，以及功率曲线各区段分别由什么来控制",
+                "由风速分布计算一年的能量和容量系数"
+              ],
+              "prerequisites": [
+                "energy-power-and-conversion-efficiency-zh"
+              ],
+              "slug": "wind-turbine-power-and-control-regions-zh",
+              "title": "风力机：风中的功率与功率曲线",
+              "translations": {
+                "en": "wind-turbine-power-and-control-regions"
+              },
+              "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/"
             },
             {
               "availability": "planned",
@@ -7059,19 +7093,54 @@
               "title": "Voltage rise and hosting capacity: how much a feeder can take"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_ramps_smoothing.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Quantify the ramp of a plant under a passing cloud and size what smooths it."
+                "Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes",
+                "Compute the battery power and energy that hold the plant to a ramp limit",
+                "Compare smoothing by storage with curtailment by what each loses, and say what headroom lets a plant offer to frequency control"
               ],
               "prerequisites": [
                 "pv-inverter-architectures",
                 "storage-technologies-and-sizing"
               ],
               "slug": "variability-ramps-and-smoothing",
-              "title": "Variability: ramps, smoothing and curtailment"
+              "title": "Variability: ramps, smoothing and curtailment",
+              "translations": {
+                "zh-CN": "variability-ramps-and-smoothing-zh"
+              },
+              "url": "/academy/renewable-energy/variability-ramps-and-smoothing/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_ramps_smoothing.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡",
+                "计算把电站限制在爬坡率限值之内所需的电池功率和能量",
+                "从各自的损失比较储能平滑与限电，并说出备用能让电站为频率控制提供什么"
+              ],
+              "prerequisites": [
+                "pv-inverter-architectures-zh",
+                "storage-technologies-and-sizing-zh"
+              ],
+              "slug": "variability-ramps-and-smoothing-zh",
+              "title": "波动性：功率爬坡、平滑与限电",
+              "translations": {
+                "en": "variability-ramps-and-smoothing"
+              },
+              "url": "/academy/renewable-energy/variability-ramps-and-smoothing-zh/"
             }
           ],
           "requires": [
