@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 558.14" width="290" height="367.87" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 582.34" width="290" height="383.82" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">高于基速后转矩下降，功率在一段转速内基本持平</title>
-<desc id="figure-desc">两幅转速从 0 到 10000 rpm 的曲线图。上图是最大转矩：在基速 3582 rpm 以下保持 36.0 N m，之后下降，经过 5000 rpm 时的 29.3 N m 和 6000 rpm 时的 23.4 N m，在约 9679 rpm 处降到零。下图是功率：在基速以下沿直线上升，之后弯成一个宽阔的顶部，5000 rpm 时为 15.3 kW，6000 rpm 时为 14.7 kW，并在同一最高转速处降到零。下图中的水平虚线标出 10.0 kW。</desc>
+<desc id="figure-desc">两幅转速从 0 到 10000 rpm 的曲线图。上图是可达最大转矩：在基速 3582 rpm 以下保持 36.0 N m，之后下降，经过 5000 rpm 时的 29.3 N m 和 6000 rpm 时的 23.4 N m，在约 9679 rpm 处降到零。下图是功率：在基速以下沿直线上升，之后弯成一个宽阔的顶部，5000 rpm 时为 15.3 kW，6000 rpm 时为 14.7 kW，并在同一最高转速处降到零。下图中的水平虚线标出 10.0 kW。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">高于基速后转矩下降，功率在一段转速内基本持</text>
 <text x="6" y="51.28" class="t">平</text>
-<text x="6" y="75.48" class="s secf">在逆变器的电流和电压范围内，最大转矩（N m，上）及</text>
-<text x="6" y="99.68" class="s secf">其功率（kW，下）随转速（rpm）的变化；虚线：电流极</text>
-<text x="6" y="123.88" class="s secf">限下的基速（上）和逆变器工作点的 10.0 kW（下）</text>
-<g transform="translate(0 138.9)">
+<text x="6" y="75.48" class="s secf">在逆变器的电流和电压范围内，可达最大转矩（N m，</text>
+<text x="6" y="99.68" class="s secf">上）及其功率（kW，下）随转速（rpm）的变化；虚线：</text>
+<text x="6" y="123.88" class="s secf">电流极限下的基速（上）和逆变器工作点的 10.0 kW（</text>
+<text x="6" y="148.08" class="s secf">下）</text>
+<g transform="translate(0 163.1)">
 <line x1="58" y1="132" x2="418" y2="132" class="grid thin"/>
 <text x="48.9" y="137.84" class="s secf num" text-anchor="end">0</text>
 <line x1="58" y1="72" x2="418" y2="72" class="grid thin"/>
@@ -50,11 +51,11 @@
 <text x="250.14" y="176.73" class="s" text-anchor="end">15.3 kW</text>
 <text x="281.59" y="180.49" class="s" text-anchor="start">14.7 kW</text>
 </g>
-<g transform="translate(0 448.9)">
+<g transform="translate(0 473.1)">
 <line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
-<text x="48.48" y="40.89" class="s">最大转矩</text>
-<line x1="129.24" y1="35.55" x2="162.62" y2="35.55" class="s2 thick"/>
-<text x="171.72" y="40.89" class="s">对应的功率</text>
+<text x="48.48" y="40.89" class="s">可达最大转矩</text>
+<line x1="162.62" y1="35.55" x2="196" y2="35.55" class="s2 thick"/>
+<text x="205.1" y="40.89" class="s">对应的功率</text>
 <text x="6" y="71.77" class="s secf">电流极限下的基速：3582 rpm。最高转速：约</text>
 <text x="6" y="95.97" class="s secf">9679 rpm。</text>
 </g>

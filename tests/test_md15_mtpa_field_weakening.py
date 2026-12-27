@@ -81,10 +81,28 @@ class MtpaAndFieldWeakening(LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(high["largest_speed_without_resistance"]), v(table["no_load_speed_limit"]))
         for entry, mine in zip(table["capability"], d["design_table"]):
             self.assertEqual((v(mine["speed"]), v(mine["torque"]), v(mine["power"])), (v(entry["speed"]), v(entry["torque"]), v(entry["power"])))
-        for row in d["against_speed"] + [d["at_speed"]]:
-            found = drive.pm_capability(v(row["speed"]))
-            self.assertEqual((v(row["torque"]), v(row["i_d"]), v(row["i_q"])), (found["torque"], found["i_d"], found["i_q"]))
-        self.assertEqual((v(high["torque"]), v(high["i_d"])), (drive.pm_capability(9000.0)["torque"], drive.pm_capability(9000.0)["i_d"]))
+        # The torque (and so the power) printed is the course drive's; the two currents printed are the exact point
+        # where the current circle meets the voltage limit, which the grid of the course drive's search misses by
+        # less than 0.03 A. The exact pair gives never less torque than the one printed, and at most 0.03 N m more.
+        limit, voltage = drive.pm_current_limit(), drive.phase_voltage_limit()
+        for row in d["against_speed"] + [d["at_speed"], lab.speed_row(9000.0)]:
+            found, exact = drive.pm_capability(v(row["speed"])), lab.largest_torque(v(row["speed"]))
+            self.assertEqual(v(row["torque"]), found["torque"])
+            self.assertEqual((v(row["i_d"]), v(row["i_q"])), (exact["i_d"], exact["i_q"]))
+            self.assertAlmostEqual(math.hypot(v(row["i_d"]), v(row["i_q"])), limit, places=9)
+            self.assertLessEqual(drive.pm_voltage(v(row["i_d"]), v(row["i_q"]), drive.pm_omega(v(row["speed"]))), voltage * (1.0 + 1e-9))
+            if row["field_weakening"]:
+                self.assertAlmostEqual(drive.pm_voltage(v(row["i_d"]), v(row["i_q"]), drive.pm_omega(v(row["speed"]))), voltage, places=6)
+            self.assertLess(abs(v(row["i_d"]) - found["i_d"]), 0.03)
+            self.assertLess(abs(v(row["i_q"]) - found["i_q"]), 0.03)
+            pair = drive.pm_torque(v(row["i_d"]), v(row["i_q"]))
+            self.assertEqual(v(row["torque_of_the_pair"]), pair)
+            self.assertLessEqual(v(row["torque"]), pair + 1e-9)
+            self.assertLess(pair - v(row["torque"]), 0.03)
+        # The exact currents at the speeds a reader checked by hand.
+        for speed, pair in ((4000.0, ("\u221211.16", "19.74")), (4500.0, ("\u221214.47", "17.47")), (7500.0, ("\u221221.34", "7.68"))):
+            self.assertEqual((f(v(row_at(d, speed)["i_d"]), 2), f(v(row_at(d, speed)["i_q"]), 2)), pair)
+        self.assertEqual((v(high["torque"]), v(high["i_d"])), (drive.pm_capability(9000.0)["torque"], lab.largest_torque(9000.0)["i_d"]))
 
     def test_the_limits_in_the_plane(self):
         d = lab.analyse()
@@ -165,13 +183,13 @@ class MtpaAndFieldWeakening(LessonChecks, unittest.TestCase):
             below = v(row["speed"]) < v(base["at_current_limit_mtpa"])
             self.assertEqual(row["field_weakening"], not below)
             self.assertTrue(row["reachable"])
-            self.assertAlmostEqual(v(row["current"]), drive.pm_current_limit(), delta=0.02)
+            self.assertAlmostEqual(v(row["current"]), drive.pm_current_limit(), places=9)
             self.assertAlmostEqual(v(row["power"]), v(row["torque"]) * v(row["speed"]) * math.pi / 30.0)
             if below:
-                self.assertAlmostEqual(v(row["i_d"]), v(top["i_d"]), delta=0.01)
+                self.assertAlmostEqual(v(row["i_d"]), v(top["i_d"]), places=9)
                 self.assertLess(v(row["voltage"]), voltage)
             else:
-                self.assertAlmostEqual(v(row["voltage"]), voltage, delta=0.2)
+                self.assertAlmostEqual(v(row["voltage"]), voltage, places=6)
                 self.assertGreater(drive.pm_voltage(v(top["i_d"]), v(top["i_q"]), drive.pm_omega(v(row["speed"]))), voltage)
             # The course drive's search and the point where the limits meet: never more, at most 0.03 N m less.
             mine = lab.largest_torque(v(row["speed"]))

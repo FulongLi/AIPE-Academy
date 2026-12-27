@@ -158,7 +158,7 @@ def fig_axes() -> Figure:
     stator(fig, cx, cy, radius, three, None, names=False)
     for angle, cls in ((theta, "accent f"), (theta + 180.0, "accent f")):
         sector(fig, cx, cy, radius * 0.44, radius * 0.6, angle - 52.0, angle + 52.0, cls)
-    for angle, name in ((theta + 22.0, "N"), (theta + 202.0, "S")):
+    for angle, name in ((theta - 30.0, "N"), (theta + 150.0, "S")):
         x, y = at(cx, cy, radius * 0.52, angle)
         fig.text(x, y + size("small") * 0.35, name, "s", "middle")
     x, y = at(cx, cy, radius * 1.1, 90.0)
@@ -170,12 +170,13 @@ def fig_axes() -> Figure:
     arc(fig, cx, cy, radius * 0.24, 0.0, theta, "ink thin")
     x, y = at(cx, cy, radius * 0.33, theta / 2.0)
     fig.text(x, y + size("small") * 0.35, THETA, "s", "middle", raw=True)
-    x, y = at(cx, cy, radius * 0.62, theta)
-    fig.arrow(cx, cy, x, y, f"{D_AXIS} thick", f"{D_AXIS}f")
-    x, y = at(cx, cy, radius * 0.62, theta + 90.0)
-    fig.arrow(cx, cy, x, y, f"{Q_AXIS} thick", f"{Q_AXIS}f")
-    for angle, name, side in ((theta, "d", -13.0), (theta + 90.0, "q", 15.0)):
-        x, y = at(cx, cy, radius * 0.7, angle + side)
+    # Each arrow ends inside the rotor and carries its name just beyond its tip, on its own line: clear of the
+    # conductors, which lie on the stator ring, and of the names of the poles.
+    tip = radius * 0.64 - size("small") * 1.45
+    for angle, name, colour in ((theta, "d", D_AXIS), (theta + 90.0, "q", Q_AXIS)):
+        x, y = at(cx, cy, tip, angle)
+        fig.arrow(cx, cy, x, y, f"{colour} thick", f"{colour}f")
+        x, y = at(cx, cy, tip + size("small") * 0.7, angle)
         fig.text(x, y + size("small") * 0.35, name, "s", "middle")
     turning(fig, cx, cy, radius * 1.22, 150.0, 216.0, "ink", "inkf")
     x, y = (244.0, 40.0) if not narrow() else (8.0, 346.0)

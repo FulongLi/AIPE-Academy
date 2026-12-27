@@ -2,7 +2,7 @@
 
 The current of the stator winding in the plane of the rotor flux at the rated point (the key picture), the angle by
 which the flux runs ahead of the rotor against time, the torque against the torque current at a held flux, the block
-diagram of indirect field orientation through the block-diagram kit, the build-up of the flux and a torque step
+diagrams of indirect field orientation (references and currents; the angle) through the block-diagram kit, the build-up of the flux and a torque step
 against time, and the same plane with a wrong rotor time constant in the controller (md16-detuning, which can be
 stepped through on the website). Original drawings; nothing here is traced or redrawn from a book, paper, datasheet
 or website. Every number is computed by the lab.
@@ -211,41 +211,66 @@ def fig_torque_line() -> Figure:
     return fig
 
 
-# ---- figure 4: the block diagram of indirect field orientation
+# ---- figure 4: the block diagrams of indirect field orientation
 def fig_loop() -> Figure:
-    fig = Figure(200.0, T("Indirect field orientation: the flux angle is the rotor angle plus the integral of the slip the controller commands",
-                          "间接磁场定向：磁链角等于转子角度加上控制器给定转差的积分"),
-                 T("Block diagram of the drive; angles are electrical. The flux reference sets the flux current reference, which the slip calculator and the current control also take",
-                   "传动系统的框图；角度均为电角度。磁链给定决定励磁电流给定，转差计算和电流控制也都用到它"),
-                 T("A block diagram. On one line from left to right: the speed reference enters a summing junction, and the speed PI controller "
-                   "turns the error into the reference of the torque current. A highlighted block, the slip calculator, divides it by the rotor "
-                   "time constant the controller believes and by the reference of the flux current: the result is the slip frequency. An "
-                   "integrator turns it into the slip angle. A second summing junction adds the rotor angle, which returns from the sensor "
-                   "on the machine: the sum is the angle of the rotor flux. With it the current control works in the frame of the flux, the "
-                   "inverter applies its voltages and the machine turns. The speed returns, one level lower, to the first junction.",
-                   "一幅框图。从左到右排成一行：转速给定进入求和点，转速 PI 控制器把误差变成转矩电流给定。突出显示的方框是转差计算："
-                   "它把转矩电流给定除以控制器认定的转子时间常数和励磁电流给定，结果就是转差频率。积分器把它变成转差角。"
-                   "第二个求和点加上由电机上的传感器返回的转子角度：两者之和就是转子磁链的角度。电流控制用这个角度在磁链坐标系中工作，"
-                   "逆变器施加电压，电机转动。转速在更低一层返回第一个求和点。"))
-    bd = BlockDiagram(fig, y=70)
-    bd.signal(sym("ω", "ref"))
-    outer = bd.sum(below=MINUS)
-    bd.block("PI", T("speed", "转速"))
-    bd.signal(sym("i", "q", "*"))
-    bd.block(sym("i", "q", "*/(") + sym("τ", "r", "*") + sym("i", "d", "*)"), T("slip", "转差"), accent=True)
-    bd.signal(sym("ω", "sl", "*"))
-    bd.block(glyph="integrator", sub=T("angle", "角度"))
-    angle = bd.sum(below="+")
-    bd.signal(sym("θ"))
-    bd.block("PI", T("currents", "电流"))
-    bd.block(glyph="pwm", sub=T("inverter", "逆变器"))
-    bd.block("IM", T("machine", "电机"))
-    bd.signal(sym("ω"))
-    bd.feedback(to=angle, via=[(sym("θ", "r"), T("sensor", "测量"))])
-    bd.feedback(to=outer, level=2)
-    bd.draw()
-    fig.note(T("The starred quantities are references; the star on the time constant marks the value the controller believes.",
-               "带星号的量是给定值；时间常数上的星号表示控制器认定的数值。"))
+    theta, theta_r = sym("θ"), sym("θ", "r")
+    i_d, i_q = sym("i", "d", "*"), sym("i", "q", "*")
+    fig = Figure(330.0, T("Indirect field orientation: two current references go to the current control, and the same two give the flux angle",
+                          "间接磁场定向：两个电流给定送到电流控制，同样的两个给定又给出磁链角"),
+                 T("Two block diagrams of one drive; angles are electrical. Above: where the two current references come from and where they go. "
+                   "Below: how the same references and the rotor angle give the angle the current control works with",
+                   "同一传动系统的两幅框图；角度均为电角度。上：两个电流给定从哪里来、到哪里去。下：同样的两个给定和转子角度怎样给出电流控制所用的角度"),
+                 T("Two block diagrams, one above the other. The upper one has two lines. On its upper line the reference of the rotor flux "
+                   "enters a block that divides it by the magnetising inductance: the result is the reference of the flux current. On its "
+                   "lower line the speed reference enters the speed PI controller, which gives the reference of the torque current. Both "
+                   "references enter one tall block that spans both lines, the current control in the dq frame, which works with the angle "
+                   "theta. Two more blocks span both lines after it: the inverter and the machine. The machine gives the rotor angle on the "
+                   "upper line and the speed on the lower line; the speed returns below to the speed controller. The lower diagram is one "
+                   "line: the same two current references enter a highlighted block, the slip calculator, which gives the commanded slip "
+                   "frequency. An integrator turns it into the slip angle. A summing junction adds the rotor angle, which enters from above: "
+                   "the sum is theta, the angle of the rotor flux.",
+                   "上下两幅框图。上面一幅有两条线。在上面一条线上，转子磁链给定进入一个方框，除以励磁电感，得到励磁电流给定。在下面一条线上，"
+                   "转速给定进入转速 PI 控制器，它给出转矩电流给定。两个给定都进入一个跨越两条线的高方框，即 dq 坐标系中的电流控制，它用角度 θ 工作。"
+                   "后面还有两个跨越两条线的方框：逆变器和电机。电机在上面一条线上给出转子角度，在下面一条线上给出转速；转速从下方返回转速控制器。"
+                   "下面一幅框图只有一条线：同样的两个电流给定进入突出显示的方框，即转差计算，它给出给定的转差频率。积分器把它变成转差角。"
+                   "求和点加上从上方进入的转子角度：两者之和就是 θ，即转子磁链的角度。"))
+    head = size("small") * 1.1
+    half = (size("text") * 1.35 + size("small") * 1.35 + units(22.0)) / 2.0     # no block of the kit is higher than twice this
+    fig.text(6.0, head, T("The references and the currents", "给定与电流"), "s secf")
+    d = BlockDiagram(fig, y=head + units(10.0) + half)
+    q = d.channel()
+    d.signal(sym("ψ", "r", "*"))
+    d.block("1/" + sym("L", "m"), T("flux", "磁链"))
+    d.signal(i_d)
+    control = d.block("2 × PI", "dq, " + theta)
+    inverter = d.block(glyph="pwm", sub=T("inverter", "逆变器"))
+    machine_block = d.block("IM")
+    d.signal(theta_r)
+    q.signal(sym("ω", "", "*"))
+    speed = q.block("PI", T("speed", "转速"))
+    q.signal(i_q)
+    q.share(control)
+    q.share(inverter)
+    q.share(machine_block)
+    q.signal(sym("ω"))
+    q.feedback(to=speed)
+    d.draw()
+    top = fig.bottom + units(14.0)
+    fig.text(6.0, top + head, T("The angle", "角度"), "s secf")
+    a = BlockDiagram(fig, y=top + head + units(26.0) + size("small") + half)        # room for the signal that enters from above
+    a.signal(i_d + ", " + i_q)
+    a.block(sym("i", "q", "*/(") + sym("τ", "r", "*") + sym("i", "d", "*)"), T("slip", "转差"), accent=True)
+    a.signal(sym("ω", "sl", "*"))
+    a.block(glyph="integrator", sub=T("angle", "角度"))
+    angle = a.sum(above="+")
+    a.signal(theta)
+    a.inject(angle, theta_r)
+    a.draw()
+    fig.note(T("The rotor angle comes from the position sensor on the shaft. With the flux angle the current control turns the measured phase "
+               "currents into dq and its voltages back into phase voltages.",
+               "转子角度来自轴上的位置传感器。电流控制用磁链角把测得的相电流变换到 dq，再把它的电压变换回相电压。"))
+    fig.note(T("IM: the induction machine. The starred quantities are references; the star on the time constant marks the value the controller believes.",
+               "IM：感应电机。带星号的量是给定值；时间常数上的星号表示控制器认定的数值。"))
     return fig
 
 
@@ -288,7 +313,7 @@ def fig_build_up() -> Figure:
     upper.curve([(0.0, 1.0), (end, 1.0)], "sec dash")
     upper.curve(list(zip(times, (v(row["flux_share"]) for row in rows))), FLUX + " thick")
     upper.marker(rise, v(d["share"]), FLUX + "f")
-    upper.label(rise, v(d["share"]), T(f"{share} after {num(rise, 2, 's')}", f"{num(rise, 2, 's')} 时达到 {share}"), "end", -units(9.0), size("small") * (1.5 if not narrow() else 2.6))
+    upper.label(rise, v(d["share"]), T(f"{share} after {num(rise, 2, 's')}", f"{num(rise, 2, 's')} 时达到 {share}"), "end", -units(9.0), size("small") * (1.5 if not narrow() else 3.5))  # under the curve, clear of it
     lower.curve(list(zip(times, (v(row["torque_together"]) for row in rows))), ACROSS + " dash")
     stepped = [(t, 0.0) for t in times if t <= rise] + [(rise, 0.0), (rise, at_step)] + [(v(row["time"]), v(row["torque"])) for row in rows if v(row["time"]) > rise + 5.0 * v(d["current_loop_time_constant"])]
     lower.curve(stepped, ACROSS + " thick")

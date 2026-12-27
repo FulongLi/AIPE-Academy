@@ -23,8 +23,8 @@
         "zh-CN": "5 Hz"
       },
       "alt": {
-        "en": "At 5 Hz and 51.5 V the curve ends at 150 rpm; the fan runs at 150 rpm with 8.31 A and 131.5 % of the rated flux. Breakdown torque: 65 N m, 39 N m without the boost. A real machine saturates at this flux.",
-        "zh-CN": "5 Hz、51.5 V 时曲线终止于 150 rpm；风机运行在 150 rpm，电流为 8.31 A，磁通为额定磁通的 131.5 %。最大转矩为 65 N m，不加补偿时为 39 N m。实际电机在这样的磁通下已经饱和。"
+        "en": "At 5 Hz and 51.5 V the curve ends at 150 rpm; the fan runs at 149.6 rpm with 8.31 A and 131.5 % of the rated flux. Breakdown torque: 65 N m, 39 N m without the boost. A real machine saturates at this flux.",
+        "zh-CN": "5 Hz、51.5 V 时曲线终止于 150 rpm；风机运行在 149.6 rpm，电流为 8.31 A，磁通为额定磁通的 131.5 %。最大转矩为 65 N m，不加补偿时为 39 N m。实际电机在这样的磁通下已经饱和。"
       },
       "readouts": [
         {
@@ -33,8 +33,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "150 rpm",
-            "zh-CN": "150 rpm"
+            "en": "149.6 rpm",
+            "zh-CN": "149.6 rpm"
           }
         },
         {
@@ -67,8 +67,8 @@
         "zh-CN": "10 Hz"
       },
       "alt": {
-        "en": "At 10 Hz and 90.0 V the curve ends at 300 rpm; the fan runs at 299 rpm with 7.34 A and 115.9 % of the rated flux. Breakdown torque: 90 N m, 71 N m without the boost. A real machine saturates at this flux.",
-        "zh-CN": "10 Hz、90.0 V 时曲线终止于 300 rpm；风机运行在 299 rpm，电流为 7.34 A，磁通为额定磁通的 115.9 %。最大转矩为 90 N m，不加补偿时为 71 N m。实际电机在这样的磁通下已经饱和。"
+        "en": "At 10 Hz and 90.0 V the curve ends at 300 rpm; the fan runs at 298.6 rpm with 7.34 A and 115.9 % of the rated flux. Breakdown torque: 90 N m, 71 N m without the boost. A real machine saturates at this flux.",
+        "zh-CN": "10 Hz、90.0 V 时曲线终止于 300 rpm；风机运行在 298.6 rpm，电流为 7.34 A，磁通为额定磁通的 115.9 %。最大转矩为 90 N m，不加补偿时为 71 N m。实际电机在这样的磁通下已经饱和。"
       },
       "readouts": [
         {
@@ -77,8 +77,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "299 rpm",
-            "zh-CN": "299 rpm"
+            "en": "298.6 rpm",
+            "zh-CN": "298.6 rpm"
           }
         },
         {
@@ -111,8 +111,8 @@
         "zh-CN": "15 Hz"
       },
       "alt": {
-        "en": "At 15 Hz and 128.7 V the curve ends at 450 rpm; the fan runs at 447 rpm with 7.06 A and 110.4 % of the rated flux. Breakdown torque: 108 N m, 94 N m without the boost. A real machine saturates at this flux.",
-        "zh-CN": "15 Hz、128.7 V 时曲线终止于 450 rpm；风机运行在 447 rpm，电流为 7.06 A，磁通为额定磁通的 110.4 %。最大转矩为 108 N m，不加补偿时为 94 N m。实际电机在这样的磁通下已经饱和。"
+        "en": "At 15 Hz and 128.7 V the curve ends at 450 rpm; the fan runs at 447.1 rpm with 7.06 A and 110.4 % of the rated flux. Breakdown torque: 108 N m, 94 N m without the boost. A real machine saturates at this flux.",
+        "zh-CN": "15 Hz、128.7 V 时曲线终止于 450 rpm；风机运行在 447.1 rpm，电流为 7.06 A，磁通为额定磁通的 110.4 %。最大转矩为 108 N m，不加补偿时为 94 N m。实际电机在这样的磁通下已经饱和。"
       },
       "readouts": [
         {
@@ -121,8 +121,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "447 rpm",
-            "zh-CN": "447 rpm"
+            "en": "447.1 rpm",
+            "zh-CN": "447.1 rpm"
           }
         },
         {
@@ -155,8 +155,8 @@
         "zh-CN": "20 Hz"
       },
       "alt": {
-        "en": "At 20 Hz and 167.4 V the curve ends at 600 rpm; the fan runs at 595 rpm with 7.02 A and 107.5 % of the rated flux. Breakdown torque: 121 N m, 110 N m without the boost.",
-        "zh-CN": "20 Hz、167.4 V 时曲线终止于 600 rpm；风机运行在 595 rpm，电流为 7.02 A，磁通为额定磁通的 107.5 %。最大转矩为 121 N m，不加补偿时为 110 N m。"
+        "en": "At 20 Hz and 167.4 V the curve ends at 600 rpm; the fan runs at 594.8 rpm with 7.02 A and 107.5 % of the rated flux. Breakdown torque: 121 N m, 110 N m without the boost.",
+        "zh-CN": "20 Hz、167.4 V 时曲线终止于 600 rpm；风机运行在 594.8 rpm，电流为 7.02 A，磁通为额定磁通的 107.5 %。最大转矩为 121 N m，不加补偿时为 110 N m。"
       },
       "readouts": [
         {
@@ -165,8 +165,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "595 rpm",
-            "zh-CN": "595 rpm"
+            "en": "594.8 rpm",
+            "zh-CN": "594.8 rpm"
           }
         },
         {
@@ -199,8 +199,8 @@
         "zh-CN": "25 Hz"
       },
       "alt": {
-        "en": "At 25 Hz and 206.2 V the curve ends at 750 rpm; the fan runs at 742 rpm with 7.20 A and 105.7 % of the rated flux. Breakdown torque: 130 N m, 123 N m without the boost.",
-        "zh-CN": "25 Hz、206.2 V 时曲线终止于 750 rpm；风机运行在 742 rpm，电流为 7.20 A，磁通为额定磁通的 105.7 %。最大转矩为 130 N m，不加补偿时为 123 N m。"
+        "en": "At 25 Hz and 206.2 V the curve ends at 750 rpm; the fan runs at 741.9 rpm with 7.19 A and 105.7 % of the rated flux. Breakdown torque: 130 N m, 123 N m without the boost.",
+        "zh-CN": "25 Hz、206.2 V 时曲线终止于 750 rpm；风机运行在 741.9 rpm，电流为 7.19 A，磁通为额定磁通的 105.7 %。最大转矩为 130 N m，不加补偿时为 123 N m。"
       },
       "readouts": [
         {
@@ -209,8 +209,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "742 rpm",
-            "zh-CN": "742 rpm"
+            "en": "741.9 rpm",
+            "zh-CN": "741.9 rpm"
           }
         },
         {
@@ -229,8 +229,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "7.20 A",
-            "zh-CN": "7.20 A"
+            "en": "7.19 A",
+            "zh-CN": "7.19 A"
           }
         }
       ]
@@ -243,8 +243,8 @@
         "zh-CN": "30 Hz"
       },
       "alt": {
-        "en": "At 30 Hz and 244.9 V the curve ends at 900 rpm; the fan runs at 888 rpm with 7.61 A and 104.4 % of the rated flux. Breakdown torque: 137 N m, 132 N m without the boost.",
-        "zh-CN": "30 Hz、244.9 V 时曲线终止于 900 rpm；风机运行在 888 rpm，电流为 7.61 A，磁通为额定磁通的 104.4 %。最大转矩为 137 N m，不加补偿时为 132 N m。"
+        "en": "At 30 Hz and 244.9 V the curve ends at 900 rpm; the fan runs at 888.2 rpm with 7.61 A and 104.4 % of the rated flux. Breakdown torque: 137 N m, 132 N m without the boost.",
+        "zh-CN": "30 Hz、244.9 V 时曲线终止于 900 rpm；风机运行在 888.2 rpm，电流为 7.61 A，磁通为额定磁通的 104.4 %。最大转矩为 137 N m，不加补偿时为 132 N m。"
       },
       "readouts": [
         {
@@ -253,8 +253,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "888 rpm",
-            "zh-CN": "888 rpm"
+            "en": "888.2 rpm",
+            "zh-CN": "888.2 rpm"
           }
         },
         {
@@ -287,8 +287,8 @@
         "zh-CN": "35 Hz"
       },
       "alt": {
-        "en": "At 35 Hz and 283.7 V the curve ends at 1050 rpm; the fan runs at 1034 rpm with 8.30 A and 103.3 % of the rated flux. Breakdown torque: 143 N m, 139 N m without the boost.",
-        "zh-CN": "35 Hz、283.7 V 时曲线终止于 1050 rpm；风机运行在 1034 rpm，电流为 8.30 A，磁通为额定磁通的 103.3 %。最大转矩为 143 N m，不加补偿时为 139 N m。"
+        "en": "At 35 Hz and 283.7 V the curve ends at 1050 rpm; the fan runs at 1033.8 rpm with 8.29 A and 103.3 % of the rated flux. Breakdown torque: 143 N m, 139 N m without the boost.",
+        "zh-CN": "35 Hz、283.7 V 时曲线终止于 1050 rpm；风机运行在 1033.8 rpm，电流为 8.29 A，磁通为额定磁通的 103.3 %。最大转矩为 143 N m，不加补偿时为 139 N m。"
       },
       "readouts": [
         {
@@ -297,8 +297,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "1034 rpm",
-            "zh-CN": "1034 rpm"
+            "en": "1033.8 rpm",
+            "zh-CN": "1033.8 rpm"
           }
         },
         {
@@ -317,8 +317,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "8.30 A",
-            "zh-CN": "8.30 A"
+            "en": "8.29 A",
+            "zh-CN": "8.29 A"
           }
         }
       ]
@@ -331,8 +331,8 @@
         "zh-CN": "40 Hz"
       },
       "alt": {
-        "en": "At 40 Hz and 322.5 V the curve ends at 1200 rpm; the fan runs at 1179 rpm with 9.28 A and 102.4 % of the rated flux. Breakdown torque: 147 N m, 144 N m without the boost.",
-        "zh-CN": "40 Hz、322.5 V 时曲线终止于 1200 rpm；风机运行在 1179 rpm，电流为 9.28 A，磁通为额定磁通的 102.4 %。最大转矩为 147 N m，不加补偿时为 144 N m。"
+        "en": "At 40 Hz and 322.5 V the curve ends at 1200 rpm; the fan runs at 1178.7 rpm with 9.27 A and 102.4 % of the rated flux. Breakdown torque: 147 N m, 144 N m without the boost.",
+        "zh-CN": "40 Hz、322.5 V 时曲线终止于 1200 rpm；风机运行在 1178.7 rpm，电流为 9.27 A，磁通为额定磁通的 102.4 %。最大转矩为 147 N m，不加补偿时为 144 N m。"
       },
       "readouts": [
         {
@@ -341,8 +341,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "1179 rpm",
-            "zh-CN": "1179 rpm"
+            "en": "1178.7 rpm",
+            "zh-CN": "1178.7 rpm"
           }
         },
         {
@@ -361,8 +361,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "9.28 A",
-            "zh-CN": "9.28 A"
+            "en": "9.27 A",
+            "zh-CN": "9.27 A"
           }
         }
       ]
@@ -375,8 +375,8 @@
         "zh-CN": "45 Hz"
       },
       "alt": {
-        "en": "At 45 Hz and 361.2 V the curve ends at 1350 rpm; the fan runs at 1323 rpm with 10.57 A and 101.6 % of the rated flux. Breakdown torque: 150 N m, 149 N m without the boost.",
-        "zh-CN": "45 Hz、361.2 V 时曲线终止于 1350 rpm；风机运行在 1323 rpm，电流为 10.57 A，磁通为额定磁通的 101.6 %。最大转矩为 150 N m，不加补偿时为 149 N m。"
+        "en": "At 45 Hz and 361.2 V the curve ends at 1350 rpm; the fan runs at 1322.8 rpm with 10.55 A and 101.6 % of the rated flux. Breakdown torque: 150 N m, 149 N m without the boost.",
+        "zh-CN": "45 Hz、361.2 V 时曲线终止于 1350 rpm；风机运行在 1322.8 rpm，电流为 10.55 A，磁通为额定磁通的 101.6 %。最大转矩为 150 N m，不加补偿时为 149 N m。"
       },
       "readouts": [
         {
@@ -385,8 +385,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "1323 rpm",
-            "zh-CN": "1323 rpm"
+            "en": "1322.8 rpm",
+            "zh-CN": "1322.8 rpm"
           }
         },
         {
@@ -405,8 +405,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "10.57 A",
-            "zh-CN": "10.57 A"
+            "en": "10.55 A",
+            "zh-CN": "10.55 A"
           }
         }
       ]
@@ -419,8 +419,8 @@
         "zh-CN": "50 Hz"
       },
       "alt": {
-        "en": "At 50 Hz and 400.0 V the curve ends at 1500 rpm; the fan runs at 1466 rpm with 12.15 A and 100.9 % of the rated flux. Breakdown torque: 153 N m, 153 N m without the boost.",
-        "zh-CN": "50 Hz、400.0 V 时曲线终止于 1500 rpm；风机运行在 1466 rpm，电流为 12.15 A，磁通为额定磁通的 100.9 %。最大转矩为 153 N m，不加补偿时为 153 N m。"
+        "en": "At 50 Hz and 400.0 V the curve ends at 1500 rpm; the fan runs at 1466.2 rpm with 12.13 A and 100.9 % of the rated flux. Breakdown torque: 153 N m, 153 N m without the boost.",
+        "zh-CN": "50 Hz、400.0 V 时曲线终止于 1500 rpm；风机运行在 1466.2 rpm，电流为 12.13 A，磁通为额定磁通的 100.9 %。最大转矩为 153 N m，不加补偿时为 153 N m。"
       },
       "readouts": [
         {
@@ -429,8 +429,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "1466 rpm",
-            "zh-CN": "1466 rpm"
+            "en": "1466.2 rpm",
+            "zh-CN": "1466.2 rpm"
           }
         },
         {
@@ -449,8 +449,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "12.15 A",
-            "zh-CN": "12.15 A"
+            "en": "12.13 A",
+            "zh-CN": "12.13 A"
           }
         }
       ]
@@ -463,8 +463,8 @@
         "zh-CN": "55 Hz"
       },
       "alt": {
-        "en": "At 55 Hz and 400.0 V the curve ends at 1650 rpm; the fan runs at 1600 rpm with 14.80 A and 90.5 % of the rated flux. Breakdown torque: 129 N m, 129 N m without the boost. The current is above the rated 14.29 A.",
-        "zh-CN": "55 Hz、400.0 V 时曲线终止于 1650 rpm；风机运行在 1600 rpm，电流为 14.80 A，磁通为额定磁通的 90.5 %。最大转矩为 129 N m，不加补偿时为 129 N m。电流高于额定电流 14.29 A。"
+        "en": "At 55 Hz and 400.0 V the curve ends at 1650 rpm; the fan runs at 1599.8 rpm with 14.77 A and 90.5 % of the rated flux. Breakdown torque: 129 N m, 129 N m without the boost. The current is above the rated 14.29 A.",
+        "zh-CN": "55 Hz、400.0 V 时曲线终止于 1650 rpm；风机运行在 1599.8 rpm，电流为 14.77 A，磁通为额定磁通的 90.5 %。最大转矩为 129 N m，不加补偿时为 129 N m。电流高于额定电流 14.29 A。"
       },
       "readouts": [
         {
@@ -473,8 +473,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "1600 rpm",
-            "zh-CN": "1600 rpm"
+            "en": "1599.8 rpm",
+            "zh-CN": "1599.8 rpm"
           }
         },
         {
@@ -493,8 +493,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "14.80 A",
-            "zh-CN": "14.80 A"
+            "en": "14.77 A",
+            "zh-CN": "14.77 A"
           }
         }
       ]
@@ -507,8 +507,8 @@
         "zh-CN": "60 Hz"
       },
       "alt": {
-        "en": "At 60 Hz and 400.0 V the curve ends at 1800 rpm; the fan runs at 1727 rpm with 18.41 A and 81.3 % of the rated flux. Breakdown torque: 110 N m, 110 N m without the boost. The current is above the rated 14.29 A.",
-        "zh-CN": "60 Hz、400.0 V 时曲线终止于 1800 rpm；风机运行在 1727 rpm，电流为 18.41 A，磁通为额定磁通的 81.3 %。最大转矩为 110 N m，不加补偿时为 110 N m。电流高于额定电流 14.29 A。"
+        "en": "At 60 Hz and 400.0 V the curve ends at 1800 rpm; the fan runs at 1727.1 rpm with 18.37 A and 81.3 % of the rated flux. Breakdown torque: 110 N m, 110 N m without the boost. The current is above the rated 14.29 A.",
+        "zh-CN": "60 Hz、400.0 V 时曲线终止于 1800 rpm；风机运行在 1727.1 rpm，电流为 18.37 A，磁通为额定磁通的 81.3 %。最大转矩为 110 N m，不加补偿时为 110 N m。电流高于额定电流 14.29 A。"
       },
       "readouts": [
         {
@@ -517,8 +517,8 @@
             "zh-CN": "带风机时转速"
           },
           "value": {
-            "en": "1727 rpm",
-            "zh-CN": "1727 rpm"
+            "en": "1727.1 rpm",
+            "zh-CN": "1727.1 rpm"
           }
         },
         {
@@ -537,8 +537,8 @@
             "zh-CN": "电流"
           },
           "value": {
-            "en": "18.41 A",
-            "zh-CN": "18.41 A"
+            "en": "18.37 A",
+            "zh-CN": "18.37 A"
           }
         }
       ]

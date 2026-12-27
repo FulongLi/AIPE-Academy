@@ -53,13 +53,14 @@ def fig_structure() -> Figure:
                    "the references with the two measured currents; a block with the two current PI controllers and the decoupling gives the two "
                    "voltage commands; a block turns them from dq into the three phase quantities with the rotor angle; the inverter with its "
                    "modulator applies them to the machine, whose output is the rotor angle and the speed. The currents return from the output of "
-                   "the inverter to the second junction; the speed, one level lower, returns to the first. A note says that the measured phase "
-                   "currents are turned into dq with the same angle on their way back, and that the reference of the d-axis current is zero.",
+                   "the inverter to the second junction; the speed, one level lower, returns to the first. Notes say that this picture is the cascade only, "
+                   "that the next figure shows the position sensor and the controller with its transforms and the third the two current loops with "
+                   "their decoupling, and that the reference of the d-axis current is zero.",
                    "一幅框图。从左到右排成一行：转速给定进入求和点，误差经过转速 PI 控制器和限幅器，限幅器的输出就是 q 轴电流给定。"
                    "第二个求和点把给定与测得的两个电流比较；一个方框里是两个电流 PI 控制器和解耦，它给出两个电压指令；"
                    "下一个方框用转子角度把它们从 dq 变换成三相量；逆变器及其调制器把电压加到电机上，电机的输出是转子角度和转速。"
                    "电流从逆变器的输出返回第二个求和点；转速在更低一层返回第一个求和点。"
-                   "一行说明指出：测得的相电流在返回途中用同一个角度变换到 dq，d 轴电流的给定为零。"))
+                   "图下的说明指出：这幅图只画出级联，下一幅图画出位置传感器和带变换的控制器，第三幅图画出两个电流环及其解耦；d 轴电流的给定为零。"))
     bd = BlockDiagram(fig, y=70)
     bd.signal(sym("ω", "m,ref"))
     outer = bd.sum(below=MINUS)
@@ -75,9 +76,11 @@ def fig_structure() -> Figure:
     bd.feedback(to=inner, take=inverter)
     bd.feedback(to=outer, level=2)
     bd.draw()
-    fig.note(T(f"On their way back the measured phase currents are turned into dq with the same angle {THETA}, which the position sensor gives. "
-               "The reference of the d-axis current is zero in this lesson.",
-               f"测得的相电流在返回途中用同一个角度 {THETA} 变换到 dq，这个角度由位置传感器给出。本课中 d 轴电流的给定为零。"))
+    fig.note(T(f"This picture is the cascade only. The next figure shows the position sensor that gives {THETA} and the controller that turns the "
+               "measured phase currents into dq with it; the third shows the two current loops with their decoupling. The three together are the structure.",
+               f"这幅图只画出级联。下一幅图画出给出 {THETA} 的位置传感器，以及用这个角度把测得的相电流变换到 dq 的控制器；"
+               "第三幅图画出两个电流环及其解耦。三幅图合起来才是完整的结构。"))
+    fig.note(T("The reference of the d-axis current is zero in this lesson.", "本课中 d 轴电流的给定为零。"))
     return fig
 
 
@@ -93,11 +96,12 @@ def fig_drive() -> Figure:
                    f"课程传动系统的永磁同步电机接在直流母线为 {link:.0f} V 的逆变器上；一条线代表三相；全部为假设值"),
                  T("A diagram. A block for the inverter at the top left is joined by one line, which stands for the three phases, to a machine "
                    "drawn as a circle. The shaft of the machine, a double line, leads to the left to a block for the position sensor and to the "
-                   "right to a block for the fan. A block for the controller lies below. Three arrows show the signals: the phase currents from "
+                   "right to a block for the fan. A block for the controller lies below; it names what the controller holds: the transform from the "
+                   "three phases to dq, the PI controllers and the transform back. Three arrows show the signals: the phase currents from "
                    "the line down to the controller, the rotor angle from the position sensor down to the controller, and the switching signals "
                    f"from the controller up to the inverter. A note says that the electrical angle is {pairs} times the angle of the shaft.",
                    "一幅示意图。左上方的逆变器方框用一条代表三相的线接到画成圆的电机。电机的转轴（双线）向左通到位置传感器方框，向右通到风机方框。"
-                   "下方是控制器方框。三个箭头表示信号：相电流从连线向下进入控制器，转子角度从位置传感器向下进入控制器，开关信号从控制器向上进入逆变器。"
+                   "下方是控制器方框，里面写明它包含的内容：三相到 dq 的变换、PI 控制器和反变换。三个箭头表示信号：相电流从连线向下进入控制器，转子角度从位置传感器向下进入控制器，开关信号从控制器向上进入逆变器。"
                    f"一行说明指出：电角度等于转轴角度的 {pairs} 倍。"))
     sch = Schematic(fig, y=20)
     sch.box(0, 0, 7, 4, [T("inverter", "逆变器"), f"{link:.0f} V"])
@@ -107,7 +111,7 @@ def fig_drive() -> Figure:
     sch.shaft(machine, (15.5, 4))
     sch.box(21.5, 3, 4, 2, [T("fan", "风机")])
     sch.shaft(machine, (21.5, 4))
-    sch.box(0, 9, 15.5, 3, [T("controller", "控制器")])
+    sch.box(0, 9, 15.5, 3, [T("controller", "控制器"), "abc " + ARROW + " dq, PI, dq " + ARROW + " abc"])
     sch.arrow((8, 2.3), (8, 9), label=sym("i", "abc"), side="right", thick=False)
     sch.arrow((13, 5), (13, 9), label=sym(THETA), side="right", cls="s3", thick=False)
     sch.arrow((3.5, 9), (3.5, 4), label="PWM", side="right", cls="s4", thick=False)
@@ -220,19 +224,19 @@ def fig_coupling(speed: float = lab.TAUGHT_SPEED) -> Figure:
                    "is held; the back-EMF is still fed forward (simulation)",
                    f"零时刻转矩给定上跳 {num(torque, 0, 'N m')} 后两个电流（A，峰值）随时间（ms）的变化；转速保持不变；仍保留反电动势前馈（仿真）"),
                  T(f"Drawn for a speed of {rpm(speed)}. Lines of text give the voltage that the step of the q-axis current couples into the d axis, "
-                   f"{coupled_text(row)}, the largest deviation of the d-axis current, {d_text(row)}, and how far the q-axis current falls short of "
-                   f"its reference after its first maximum, {sag_text(row)}. Above, the d-axis current against time: its reference is zero, and after "
+                   f"{coupled_text(row)}, the largest deviation of the d-axis current, {d_text(row)}, and the largest dip of the q-axis current below "
+                   f"its reference after its first peak, {sag_text(row)}. Above, the d-axis current against time: its reference is zero, and after "
                    f"the step it {'stays at zero' if speed == 0.0 else 'rises and then decays slowly'}. Below, the q-axis current, which steps from "
                    f"{num(before, 1, 'A')} to {num(after, 1, 'A')}, drawn as its rise above the value before the step, with its reference dashed.",
                    f"图中转速为 {rpm(speed)}。文字给出 q 轴电流的阶跃耦合到 d 轴的电压 {coupled_text(row)}、d 轴电流的最大偏差 {d_text(row)}，"
-                   f"以及 q 轴电流在第一个最大值之后低于给定的最大幅度 {sag_text(row)}。上面是 d 轴电流随时间的变化：它的给定为零，"
+                   f"以及 q 轴电流在第一个峰值之后跌到给定以下的最大幅度 {sag_text(row)}。上面是 d 轴电流随时间的变化：它的给定为零，"
                    f"阶跃之后它{'保持为零' if speed == 0.0 else '先上升再缓慢衰减'}。下面是 q 轴电流，由 {num(before, 1, 'A')} 阶跃到 {num(after, 1, 'A')}，"
                    "画的是它相对阶跃前的增量，虚线是给定。"),
                  fixed=True)
     fig.text(6, line(), T("Speed: ", "转速：") + rpm(speed))
     fig.text(6, 2 * line(), T("Coupled into the d axis: ", "耦合到 d 轴的电压：") + coupled_text(row))
     fig.text(6, 3 * line(), T("Largest d-axis current: ", "d 轴电流最大偏差：") + d_text(row))
-    fig.text(6, 4 * line(), T("q-axis current short by: ", "q 轴电流低于给定：") + sag_text(row))
+    fig.text(6, 4 * line(), T("Largest dip of the q-axis current: ", "q 轴电流的最大跌落：") + sag_text(row))
     step_plots(fig, top_y, [(row["trace"], before, "s1 thick", "s2 thick")], step, tall)
     return fig
 
@@ -244,13 +248,13 @@ def coupling_step(speed: float) -> dict:
         "value": both(lambda: rpm(speed)),
         "alt": both(lambda: T(
             f"A step of the torque reference at {rpm(speed)} without decoupling: it couples {coupled_text(row)} into the d axis, the d-axis "
-            f"current deviates by {d_text(row)} at most, and the q-axis current falls short of its reference by {sag_text(row)}.",
+            f"current deviates by {d_text(row)} at most, and after its first peak the q-axis current dips below its reference by {sag_text(row)} at most.",
             f"在 {rpm(speed)} 下、没有解耦时的转矩给定阶跃：耦合到 d 轴的电压为 {coupled_text(row)}，d 轴电流最多偏离 {d_text(row)}，"
-            f"q 轴电流低于给定 {sag_text(row)}。")),
+            f"q 轴电流在第一个峰值之后最多跌到给定以下 {sag_text(row)}。")),
         "readouts": [
             {"label": both(lambda: T("Voltage coupled into the d axis", "耦合到 d 轴的电压")), "value": both(lambda: coupled_text(row))},
             {"label": both(lambda: T("Largest deviation of the d-axis current", "d 轴电流的最大偏差")), "value": both(lambda: d_text(row))},
-            {"label": both(lambda: T("q-axis current short of its reference", "q 轴电流低于给定的幅度")), "value": both(lambda: sag_text(row))},
+            {"label": both(lambda: T("Largest dip of the q-axis current", "q 轴电流的最大跌落")), "value": both(lambda: sag_text(row))},
         ],
     }
 
@@ -276,8 +280,11 @@ def fig_decoupled() -> Figure:
                    f"没有解耦时（细线）升到 {num(v(without['i_d_deviation']), 2, 'A')}，到图的右端仍有 {num(v(without['i_d_at_end_of_window']), 2, 'A')}。"
                    f"下面是 q 轴电流相对阶跃前的增量：有解耦时在一毫秒内到达 {num(step, 0, 'A')} 的给定并保持；没有解耦时停在给定以下，缓慢地向它靠近。"))
     upper, lower = step_plots(fig, top_y, [(without["trace"], before, "s1 thin", "s2 thin"), (with_["trace"], before, "s1 thick", "s2 thick")], step, tall_plot())
-    upper.label(1.4, v(with_["i_d_deviation"]), num(v(with_["i_d_deviation"]), 2, "A"), "start", units(4), size("small") * 0.3)
-    upper.label(6.0, v(without["i_d_deviation"]), num(v(without["i_d_deviation"]), 2, "A"), "start", 0.0, -size("small") * 0.5)
+    # Each peak carries a dot and its value beside the dot: to the right of the lower peak, above the upper one.
+    for run, cls, dx, dy in ((with_, "s1f", units(7), size("small") * 0.35), (without, "s1f", units(5), -size("small") * 0.6)):
+        at_ms = 1e3 * v(run["time_of_i_d_deviation"])
+        upper.marker(at_ms, v(run["i_d_deviation"]), cls)
+        upper.label(at_ms, v(run["i_d_deviation"]), num(v(run["i_d_deviation"]), 2, "A"), "start", dx, dy)
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("d axis", "d 轴")), ("line", "s2", T("q axis", "q 轴")), ("dash", "sec", T("references", "给定"))])
     fig.note(T(f"Thick: with decoupling. Thin: without. For {num(held, 1, 'ms')} the command is longer than the inverter's limit and is scaled back.",

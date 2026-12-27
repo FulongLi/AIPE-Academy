@@ -76,7 +76,7 @@ The second pair gives more torque and yet a higher base speed: its negative $$i_
 
 Above its base speed the MTPA pair lies outside the voltage limit. The pair with the largest torque is then where the voltage limit crosses the current circle. As the speed rises it slides along the circle towards the negative d axis: more of the current weakens the flux and less is left for torque.
 
-That is field weakening. At 5000 rpm the pair is −16.65 A, 15.40 A.
+That is field weakening. At 5000 rpm the pair is −16.64 A, 15.41 A.
 
 ## Torque and power against speed
 
@@ -94,9 +94,9 @@ The centre of the voltage limits, −41.7 A, lies outside the current circle. So
 
 *Figure 7. Line-to-line peak of the back-EMF against the speed, and the DC-link voltage of 800 V.*
 
-At 9000 rpm the drive holds 461.9 V per phase only by its negative $$i_d$$. The back-EMF alone is 942 V per phase, a line-to-line peak of 1632 V: 2.04 times the DC-link voltage. If the inverter stops switching, the current vanishes and the weakening with it.
+At 9000 rpm the drive holds 461.9 V per phase only by its negative $$i_d$$. The back-EMF alone is 942 V per phase, a line-to-line peak of 1632 V: 2.04 times the DC-link voltage. If the inverter stops switching, the controlled d-axis current is lost and the full back-EMF appears at the terminals.
 
-The diodes of the bridge then rectify the back-EMF, and the machine charges the DC link beyond what it is built for. Only below 4411 rpm is that peak lower than the DC-link voltage.
+The diodes of the bridge rectify it into the DC link and charge it beyond what it is built for. Only below 4411 rpm is that peak lower than the DC-link voltage.
 
 ## Worked example
 

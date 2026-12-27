@@ -34,6 +34,7 @@ class PmsmConstructionFluxAndBackEmf(LessonChecks, unittest.TestCase):
         return [
             f(v(m["flux_linkage"]), 2, "Wb"), f(v(c["torque_constant"]), 1, "N m/A"), f(v(c["torque_constant"]), 1, "N m"),
             f(v(c["torque_constant_per_ampere_rms"]), 2, "N m/A"), f(v(c["back_emf_constant"]), 1, "V s/rad"),
+            f(v(c["torque_constant"]) / v(c["back_emf_constant"]), 1),      # "1.5 times the 1.0 V s/rad is the 1.5 N m/A"
             f(v(c["torque"]), 0, "N m"), f(v(c["current_peak"]), 0, "A"), f(v(c["current_rms"]), 1, "A"),
             f(v(d["inputs"]["speed"]), 0, "rpm"), f(v(e["peak"]), 0, "V"), f(v(e["rms"]), 0, "V"), f(v(e["line_rms"]), 0, "V"),
             f(v(c["electrical_power"]) / 1e3, 2, "kW"),

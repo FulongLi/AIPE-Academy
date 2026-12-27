@@ -38,9 +38,12 @@ Validation performed by the script
     (drive_design.pm_mtpa), and no other angle tried gives more torque. The point where the current circle meets the
     voltage limit, found here, is the largest torque that the course drive finds by searching the whole area inside
     both limits (drive_design.pm_capability): the search walks a grid, finds never more and, at every speed the
-    lesson uses, at most 0.03 N m less. The values printed are those of the course drive. Every point returned keeps
-    both limits. The two ways of writing the
-    back-EMF against the DC link give one ratio.
+    lesson uses, at most 0.03 N m less. The torque and the power printed are those of the course drive. The two
+    currents printed are the exact point where the circle meets the voltage limit (a bisection along the circle),
+    not the grid point of that search, which can differ from it in the last digit printed. The torque of the exact
+    pair is therefore up to 0.03 N m more than the torque printed beside it, which can show in the last digit
+    (at 7500 rpm: 15.5 N m by the pair, 15.4 N m printed). Every point returned keeps both limits. The two ways of
+    writing the back-EMF against the DC link give one ratio.
 
 Limits
     A calculation on a model with constant, assumed parameters, not a measurement: no saturation (which changes L_q
@@ -181,11 +184,13 @@ def power(torque: float, speed_rpm: float) -> float:
 
 
 def speed_row(speed_rpm: float, close: bool = True) -> dict:
-    """The operating point of largest torque at a speed: the course drive's search, with what this lab adds to it.
+    """The operating point of largest torque at a speed: the course drive's torque, the exact pair of currents.
 
     The search of the course drive walks a grid of i_d, so it finds a little less than the point where the two
-    limits meet, never more. `close` asks that it comes within 0.03 N m and 0.03 A of that point, which holds at the
-    speeds the lesson uses; close to the largest speed the curve is steep and the grid loses more."""
+    limits meet, never more, and its currents are off in the last digit printed. The row therefore gives the torque
+    and the power of the course drive and the currents of the exact point (`largest_torque`). `close` asks that the
+    search comes within 0.03 N m and 0.03 A of that point, which holds at the speeds the lesson uses; close to the
+    largest speed the curve is steep and the grid loses more."""
     omega = drive.pm_omega(speed_rpm)
     torque, i_d, i_q = design_capability(speed_rpm)
     mine = largest_torque(speed_rpm)
@@ -195,13 +200,17 @@ def speed_row(speed_rpm: float, close: bool = True) -> dict:
         if close:
             core.check(mine["torque"] - torque < 0.03, "the point on the current circle is the largest torque of the course drive")
             core.check(abs(i_d - mine["i_d"]) < 0.03 and abs(i_q - mine["i_q"]) < 0.03, "and so are its currents")
-        core.check(math.hypot(i_d, i_q) <= limit_current() * (1.0 + 1e-9), "the point keeps the current limit")
-        core.check(drive.pm_voltage(i_d, i_q, omega) <= limit_voltage() * (1.0 + 1e-6), "the point keeps the voltage limit")
+        core.check(math.hypot(i_d, i_q) <= limit_current() * (1.0 + 1e-9), "the point of the course drive keeps the current limit")
+        core.check(drive.pm_voltage(i_d, i_q, omega) <= limit_voltage() * (1.0 + 1e-6), "the point of the course drive keeps the voltage limit")
+        i_d, i_q = mine["i_d"], mine["i_q"]                              # printed: the exact point
+        core.check(abs(math.hypot(i_d, i_q) - limit_current()) < 1e-9, "the exact point lies on the current circle")
+        core.check(drive.pm_voltage(i_d, i_q, omega) <= limit_voltage() * (1.0 + 1e-9), "the exact point keeps the voltage limit")
     else:
         core.check(torque == 0.0, "above the largest speed the course drive finds no torque either")
     return {"speed": q(speed_rpm, "rpm"), "frequency": q(omega / (2.0 * math.pi), "Hz"),
             "reachable": reachable, "field_weakening": bool(reachable and mine["weakened"]),
             "torque": q(torque, "N m"), "power": q(power(torque, speed_rpm), "W"),
+            "torque_of_the_pair": q(mine["torque"] if reachable else 0.0, "N m"),
             "i_d": q(i_d, "A"), "i_q": q(i_q, "A"), "current": q(math.hypot(i_d, i_q), "A"),
             "current_angle": q(math.degrees(math.atan2(-i_d, i_q)) + 0.0 if reachable else 0.0, "deg"),
             "voltage": q(drive.pm_voltage(i_d, i_q, omega) if reachable else 0.0, "V"),
@@ -314,7 +323,8 @@ def analyse(speed: float = DEFAULT_SPEED, torque: float = drive.PM_TORQUE) -> di
                         "dq quantities are peak values with the amplitude-invariant scaling; the d axis lies on the rotor flux; motor convention; steady state.",
                         "The current limit is the current of the inverter; the voltage limit is the end of its linear range with a zero-sequence signal, V_dc / sqrt(3) peak per phase.",
                         "Torque and power are those of the air gap: the model holds no iron loss and no friction.",
-                        "The largest torque at a speed is the course drive's search of the area inside both limits; this lab checks it against the point where the two limits meet."],
+                        "The largest torque and its power at a speed are the course drive's search of the area inside both limits; this lab checks them against the point where the two limits meet.",
+                        "The currents i_d and i_q of that point are the exact intersection of the current circle and the voltage limit, not the grid point of the search; the torque of the exact pair (torque_of_the_pair) is at most 0.03 N m more than the torque given, which can differ in the last digit printed."],
         "limitations": core.LIMITATIONS + ["Constant inductances and flux linkage: no saturation, which in a real machine changes L_q and the MTPA angle; the fundamental only.",
                                            "The back-EMF is what the machine offers the diodes of an inverter that has stopped switching; what the DC link then reaches depends on its capacitor and on what is connected to it."],
     }

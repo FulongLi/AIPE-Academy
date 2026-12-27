@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 469.79" width="290" height="309.64" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The position sensor on the shaft tells the controller where the flux of the magnets points</title>
-<desc id="figure-desc">A diagram. A block for the inverter at the top left is joined by one line, which stands for the three phases, to a machine drawn as a circle. The shaft of the machine, a double line, leads to the left to a block for the position sensor and to the right to a block for the fan. A block for the controller lies below. Three arrows show the signals: the phase currents from the line down to the controller, the rotor angle from the position sensor down to the controller, and the switching signals from the controller up to the inverter. A note says that the electrical angle is 4 times the angle of the shaft.</desc>
+<desc id="figure-desc">A diagram. A block for the inverter at the top left is joined by one line, which stands for the three phases, to a machine drawn as a circle. The shaft of the machine, a double line, leads to the left to a block for the position sensor and to the right to a block for the fan. A block for the controller lies below; it names what the controller holds: the transform from the three phases to dq, the PI controllers and the transform back. Three arrows show the signals: the phase currents from the line down to the controller, the rotor angle from the position sensor down to the controller, and the switching signals from the controller up to the inverter. A note says that the electrical angle is 4 times the angle of the shaft.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The position sensor on the shaft tells</text>
 <text x="6" y="51.28" class="t">the controller where the flux of the</text>
@@ -18,7 +18,8 @@
 <rect x="351.25" y="65" width="60" height="30" rx="6.07" class="neutral f"/>
 <text x="381.25" y="85.84" class="s" text-anchor="middle">fan</text>
 <rect x="28.75" y="155" width="232.5" height="45" rx="6.07" class="neutral f"/>
-<text x="145" y="183.34" class="s" text-anchor="middle">controller</text>
+<text x="145" y="172.91" class="s" text-anchor="middle">controller</text>
+<text x="145" y="193.77" class="s secf" text-anchor="middle">abc → dq, PI, dq → abc</text>
 <polyline points="133.75,50 306.25,50" class="ink"/>
 <line x1="261.25" y1="77.75" x2="280" y2="77.75" class="ink"/>
 <line x1="261.25" y1="82.25" x2="280" y2="82.25" class="ink"/>

@@ -26,12 +26,17 @@
 
 *图 2　转子角为 50° 时定子和转子的各个坐标轴。*
 
-[dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)一课用一个角度 $$\theta$$ 把三相的三个量变成了两个量 $$x_d$$ 和 $$x_q$$。本课原样沿用那个变换，仍是等幅值变换：dq 各量都是峰值。
+[dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)一课用一个角度 $$\theta$$ 把三相的三个量 $$x_a$$、$$x_b$$、$$x_c$$ 变成了两个量。本课原样沿用那个变换；它是等幅值变换，所以 dq 各量都是峰值：
+
+$$
+x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr], \qquad
+x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
+$$
 
 新的只有角度：用转子的电角度代替电源电压的角度。于是 d 轴落在永磁体的磁链方向上，q 轴按电角度超前它四分之一周。极对数为 $$p$$ 时，电角度和电角速度是机械量的 $$p$$ 倍：
 
 $$
-\theta = p\,\theta_\text{m}, \qquad \omega = p\,\omega_\text{m}
+\theta = p\,\theta_\mathrm{m}, \qquad \omega = p\,\omega_\mathrm{m}
 $$
 
 定子电流的空间矢量指明它们的磁场指向哪里（见[绕组与旋转磁场](../machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md)）。图 2 中它指向 q 轴，与永磁体的磁链垂直。
@@ -69,7 +74,7 @@ $$
 
 *图 5　q 轴电流为 20 A 时，转矩及其两个部分随 d 轴电流的变化。*
 
-电功率是 $$\tfrac32\,(v_d i_d + v_q i_q)$$。稳态下，电阻压降对应铜耗，速度电压对应穿过气隙的功率。把这部分功率除以机械角速度 $$\omega/p$$，就得到转矩：
+电功率是 $$\tfrac32\,(v_d i_d + v_q i_q)$$。稳态下，电阻压降对应铜耗，速度电压对应穿过气隙的功率。把这部分功率除以机械角速度 $$\omega_\mathrm{m} = \omega/p$$，就得到转矩：
 
 $$
 T = \tfrac32\,p\,\bigl(\psi\,i_q + (L_d - L_q)\,i_d\,i_q\bigr)
@@ -102,7 +107,7 @@ $$
 3. d 轴：$$R\,i_d$$ 为零，所以 $$v_d = -\omega L_q i_q$$ = −251 V，全部来自交叉耦合。
 4. q 轴：$$R\,i_q$$ = 10 V，加上反电动势 $$\omega\psi$$ = 314 V，得 $$v_q$$ = 324 V。
 5. 合计：$$\sqrt{v_d^2 + v_q^2}$$ = 410.2 V（每相峰值），是逆变器 461.9 V 的 88.8 %。
-6. 功率：$$\tfrac32\,v_q i_q$$ = 9725 W：300 W 使铜发热，9425 W 穿过气隙。
+6. 功率：$$\tfrac32\,v_q i_q$$ = 9725 W：300 W 为铜耗，9425 W 穿过气隙。
 
 以上是用恒定的假设参数所作的计算，不是测量值。
 

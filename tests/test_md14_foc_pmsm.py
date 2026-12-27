@@ -44,8 +44,8 @@ class FieldOrientedControlOfPmsm(LessonChecks, unittest.TestCase):
             f(v(cl["d"]["proportional_gain"]), 1, OHM), f(v(cl["q"]["proportional_gain"]), 1, OHM), f(v(cl["d"]["integral_gain"]), 0, OHM + "/s"),
             f(v(cl["d"]["phase_margin"]), 1) + DEGREE, f(v(cl["q"]["phase_margin"]), 1) + DEGREE, f(v(cl["back_emf_at_rated_speed"]), 1, "V"),
             f(1e3 * v(cl["d"]["time_constant"]), 0, "ms"),
-            f(v(sl["proportional_gain"]), 2, "A s/rad"), f(v(sl["zero"]), 2, "Hz"), f(v(sl["lag_of_current_loop"]), 1) + DEGREE,
-            f(v(sl["phase_margin"]), 1) + DEGREE,
+            f(v(sl["proportional_gain"]), 2, "A s/rad"), f(v(sl["zero"]), 2, "Hz"), f(v(sl["margin_of_pi_and_inertia"]), 1) + DEGREE,
+            f(v(sl["margin_with_fan_damping"]), 2) + DEGREE, f(v(sl["lag_of_current_loop_at_crossover"]), 2) + DEGREE, f(v(sl["phase_margin"]), 1) + DEGREE,
             f(v(step["torque_step"]), 0, "N m"), f(v(step["i_q_before"]), 1, "A"), f(v(step["i_q_after"]), 1, "A"),
             f(v(plain["coupling_voltage"]), 1, "V"), f(v(plain["i_d_deviation"]), 2, "A"), f(v(plain["i_d_at_end_of_window"]), 2, "A"),
             f(v(plain["i_q_sag"]), 2, "A"), f(v(rows[lab.STEP_SPEEDS[1]]["speed"]), 0, "rpm"), f(v(rows[lab.STEP_SPEEDS[1]]["i_d_deviation"]), 2, "A"),
@@ -103,7 +103,8 @@ class FieldOrientedControlOfPmsm(LessonChecks, unittest.TestCase):
         # With the zero on the plant pole the loop gain is nearly the same integrator with the same delay: the margins agree.
         for axis in ("d", "q"):
             self.assertAlmostEqual(v(d["current_loops"][axis]["phase_margin"]), v(other["current_loop"]["phase_margin"]), delta=0.1)
-        self.assertAlmostEqual(v(d["speed_loop"]["lag_of_current_loop"]), v(other["speed_loop"]["lag_of_current_loop_at_crossover"]), delta=0.1)
+        self.assertAlmostEqual(v(d["speed_loop"]["lag_of_current_loop_at_crossover"]), v(other["speed_loop"]["lag_of_current_loop_at_crossover"]), delta=0.1)
+        self.assertEqual(v(d["speed_loop"]["margin_of_pi_and_inertia"]), v(other["speed_loop"]["margin_of_pi_and_inertia"]))
 
     def test_statements_about_the_numbers_hold(self):
         d = result()
@@ -116,7 +117,20 @@ class FieldOrientedControlOfPmsm(LessonChecks, unittest.TestCase):
         self.assertEqual(f(v(cl["d"]["phase_margin"]), 1), f(v(cl["q"]["phase_margin"]), 1))
         self.assertEqual(v(cl["d"]["integral_gain"]), v(cl["q"]["integral_gain"]))
         # The speed loop: what the q-axis loop lags comes off the margin; the zero is a fifth of the crossover.
-        self.assertAlmostEqual(v(sl["margin_without_current_loop"]) - v(sl["lag_of_current_loop"]), v(sl["phase_margin"]))
+        # Its parts by name: the PI on the inertia alone leaves the arctangent of the zero ratio (the zero takes the rest
+        # of the 90 degrees); at the actual crossover the fan's damping gives some of that back, and the closed
+        # q-axis loop lags. As printed, with two decimals, the last two give the margin the lesson prints with one.
+        self.assertAlmostEqual(v(sl["margin_of_pi_and_inertia"]), math.degrees(math.atan(cascade.ZERO_RATIO)))
+        self.assertGreater(v(sl["margin_with_fan_damping"]), v(sl["margin_of_pi_and_inertia"]))
+        self.assertGreater(v(sl["lag_of_current_loop_at_crossover"]), 0.0)
+        self.assertAlmostEqual(v(sl["margin_with_fan_damping"]) - v(sl["lag_of_current_loop_at_crossover"]), v(sl["phase_margin"]))
+        self.assertEqual(f(float(f(v(sl["margin_with_fan_damping"]), 2)) - float(f(v(sl["lag_of_current_loop_at_crossover"]), 2)), 1), f(v(sl["phase_margin"]), 1))
+        self.assertGreater(v(sl["crossover"]), drive.SPEED_LOOP_CROSSOVER)             # "the real crossover" is not the one asked for
+        # The dip of i_q the lesson quotes is the largest one below the reference after the first peak, not a value at the edge of the plot.
+        edge = lab.torque_step(drive.PM_SPEED, decoupling=False)["trace"]["i_q"][lab.TRACE_PERIODS]
+        self.assertLess(v(plain["i_q_after"]) - edge, 0.5 * v(plain["i_q_sag"]))
+        # Decoupling halves the peak of i_d, no more: what collapses is how long the disturbance lasts.
+        self.assertAlmostEqual(v(step["i_d_deviation"]) / v(plain["i_d_deviation"]), 0.5, delta=0.05)
         self.assertEqual(cascade.ZERO_RATIO, 5.0)
         # The torque step: 20 % of the rated torque is 6 N m and 4 A; at 3000 rpm it ends at the rated point.
         self.assertAlmostEqual(v(step["torque_step"]), lab.TORQUE_STEP * drive.PM_TORQUE)
@@ -205,9 +219,10 @@ class FieldOrientedControlOfPmsm(LessonChecks, unittest.TestCase):
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.", "Clamping",
                                           "a position sensor measures it", "peak values of a phase", "still fed forward", "its direction kept",
-                                          "no friction torque", "a question of its own",
+                                          "no friction torque", "a question of its own", "after its first peak", "exactly known", "only halves",
+                                          "Decoupling shortens the disturbance", "the three together are the structure",
                                           "dc-drive-with-cascaded-control.md", "dq-frame-and-current-loop.md", "cascaded-loops-limits-and-anti-windup.md")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "停止积分", "位置传感器", "每相的峰值", "方向不变", "没有摩擦转矩",
+                                  ("zh-CN", ("假设值", "不对应任何产品", "停止积分", "位置传感器", "每相的峰值", "方向不变", "没有摩擦转矩", "第一个峰值之后", "准确已知", "十倍频程", "解耦缩短扰动的时间",
                                              "dc-drive-with-cascaded-control.zh-CN.md", "cascaded-loops-limits-and-anti-windup.zh-CN.md"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
@@ -230,6 +245,11 @@ class FieldOrientedControlOfPmsm(LessonChecks, unittest.TestCase):
             readouts = [f(v(row["coupling_voltage"]), 1, "V"), f(v(row["i_d_deviation"]), 2, "A", sign=True), f(v(row["i_q_sag"]), 2, "A")]
             wanted.append({"readouts": {"en": readouts, "zh-CN": readouts}, "drawn": readouts + [f"{v(row['speed']):.0f} rpm"]})
         self.frames_show("md14-coupling", [f"{v(r['speed']):.0f} rpm" for r in rows], wanted)
+        # The third read-out is named for what it is: the largest dip of the q-axis current after its first peak.
+        for step in data["steps"]:
+            self.assertEqual(step["readouts"][2]["label"], {"en": "Largest dip of the q-axis current", "zh-CN": "q 轴电流的最大跌落"})
+            for file, content in self.frame_texts("md14-coupling", step).items():
+                self.assertIn("q 轴电流的最大跌落" if ".zh-CN." in file else "Largest dip of the q-axis current", content, file)
         # No curve leaves its plot: the axes hold every step.
         for row in rows:
             self.assertLess(max(row_trace := lab.torque_step(v(row["speed"]), decoupling=False)["trace"]["i_d"]), md14_foc_pmsm.D_RANGE[1])

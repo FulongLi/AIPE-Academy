@@ -14,7 +14,7 @@ Seen from its rotor, a permanent-magnet machine is two DC circuits, and one of t
 
 ![Block diagram: the speed reference enters a summing junction, then a speed PI controller and a limiter give the reference of the q-axis current; a second junction, two current PI controllers, a transform from dq to the three phases, the inverter and the machine follow; the currents return to the second junction and the speed to the first](../../../assets/machines-and-drives/drives-and-control/md14-structure.svg)
 
-*Figure 1. Field-oriented control: the speed controller asks for the q-axis current, limited to ±22.7 A peak.*
+*Figure 1. Field-oriented control: the speed controller asks for the q-axis current, limited to ±22.7 A peak. Figure 2 shows the position sensor and the controller that holds the transforms, Figure 3 the two current loops with decoupling; the three together are the structure.*
 
 The machine is the permanent-magnet machine of the course drive (`labs/machines-and-drives/drive_design.py`). All its parameters are representative and assumed; they describe no product.
 
@@ -24,7 +24,7 @@ $$
 T = K_t\,i_q, \qquad K_t = 1.5\,p\,\psi
 $$
 
-Here $$K_t$$ is 1.5 N m/A. So $$i_q$$ plays the part of the armature current in [The DC drive: a current loop inside a speed loop](dc-drive-with-cascaded-control.md), and the cascade is the same.
+Here $$K_t$$ is 1.5 N m/A, and $$i_q$$ plays the part of the armature current in [The DC drive: a current loop inside a speed loop](dc-drive-with-cascaded-control.md): the cascade is the same.
 
 ## The rotor angle sets the frame
 
@@ -44,7 +44,7 @@ The reference of $$i_d$$ is zero here; which $$i_d$$ serves the machine best is 
 
 *Figure 3. The two current loops, with the terms the controller adds.*
 
-With the resistance $$R$$ (Ω), the inductances $$L_d$$ and $$L_q$$ (H) and the electrical angular frequency $$\omega$$ (rad/s), which is $$p$$ times the angular speed $$\omega_m$$ of the shaft, the voltages (V) are
+With the resistance $$R$$ (Ω), the inductances $$L_d$$ and $$L_q$$ (H) and the electrical angular frequency $$\omega = p\,\omega_\mathrm{m}$$ (rad/s), with $$\omega_\mathrm{m}$$ that of the shaft, the voltages (V) are
 
 $$
 v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q, \qquad
@@ -69,19 +69,19 @@ The controller computes the terms in $$\omega$$ from the measured currents and s
 
 In Figure 4 the speed is held and the torque reference steps up by 20 % of the rated torque. At 3000 rpm the fan load takes 16.0 A, so $$i_q$$ steps to 20.0 A. The decoupling is off; the back-EMF is still fed forward.
 
-The step puts $$\omega L_q\,\Delta i_q$$ = 50.3 V on the d axis, and $$i_d$$ rises to 2.27 A. The zero of the PI lies on the plant pole, so the error decays only with $$L_d/R$$ = 12 ms. At the right edge $$i_d$$ is still 1.05 A, and $$i_q$$ fell 0.56 A short of its reference.
+The step puts $$\omega L_q\,\Delta i_q$$ = 50.3 V on the d axis, and $$i_d$$ rises to 2.27 A. The zero of the PI lies on the plant pole, so the error decays only with $$L_d/R$$ = 12 ms. At the right edge $$i_d$$ is still 1.05 A; $$i_q$$ had dipped 0.56 A below its reference after its first peak.
 
-At standstill nothing is coupled; at 500 rpm $$i_d$$ reaches 0.43 A. The disturbance grows with the speed.
+At standstill nothing is coupled; at 500 rpm $$i_d$$ reaches 0.43 A.
 
-## Decoupling removes most of it
+## Decoupling shortens the disturbance
 
 ![Two plots against time for the same step at 3000 rpm, with decoupling drawn thick and without drawn thin: with decoupling the d-axis current rises to about 1 A and is back at zero after a millisecond, and the q-axis current reaches its reference and stays there](../../../assets/machines-and-drives/drives-and-control/md14-decoupled.svg)
 
 *Figure 5. The same step with decoupling (thick) and without (thin).*
 
-With decoupling $$i_d$$ deviates by 1.08 A and is back within about a millisecond. It is not zero: the terms are computed from samples and act one switching period late.
+With decoupling the peak of $$i_d$$ only halves, to 1.08 A, but it is gone within about a millisecond. It is not zero: the terms are computed from samples and act one switching period late. They also assume $$L_d$$, $$L_q$$ and $$\psi$$ exactly known.
 
-Also, at 3000 rpm the step asks for more than the inverter's 461.9 V peak per phase. For 0.4 ms the voltage vector is scaled back to that length, its direction kept, and the integrators wait.
+At 3000 rpm the step also asks for more than the inverter's 461.9 V peak. For 0.4 ms the voltage vector is scaled back to that length, its direction kept, and the integrators wait.
 
 ## The speed loop, the limit and the start
 
@@ -89,17 +89,17 @@ Also, at 3000 rpm the step asks for more than the inverter's 461.9 V peak per ph
 
 *Figure 6. The start: the speed reference steps from standstill to 3000 rpm.*
 
-With the inertia $$J$$ (kg m²) and the load torque $$T_L$$ (N m), the shaft obeys $$J\,d\omega_m/dt = K_t\,i_q - T_L$$. As in the DC drive, the crossover $$f_{c\omega}$$ (Hz) gives the gain:
+With the inertia $$J$$ (kg m²) and the load torque $$T_L$$ (N m), the shaft obeys $$J\,d\omega_\mathrm{m}/dt = K_t\,i_q - T_L$$. As in the DC drive, the crossover $$f_{c\omega}$$ (Hz) gives the gain:
 
 $$
 K_{p\omega} = \frac{2\pi f_{c\omega}\,J}{K_t}
 $$
 
-For 50.25 Hz it is 1.26 A s/rad, with the zero at a fifth of the crossover, 10.05 Hz. The q-axis loop lags by 5.8° there; 77.6° of margin remain.
+For 50.25 Hz it is 1.26 A s/rad, with the zero at a fifth of the crossover, 10.05 Hz. On the inertia alone that zero leaves 78.7° of the 90°. At the real crossover the fan's damping raises this to 83.45°, the closed q-axis loop lags by 5.82°, and 77.6° remain.
 
 The output, the reference of $$i_q$$, is limited to the inverter's ±22.7 A: a torque limit of 34.0 N m. Clamping, from [Cascaded loops, limits and anti-windup](../../power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md), holds the integrator meanwhile.
 
-The fan's torque grows with the square of the speed to 80 % of the rated torque at 3000 rpm, with no friction torque in the design. The reference leaves the limit after 0.072 s; the equation of motion at the limit current gives 0.071 s. At the first instant the q-axis controller asks for 720 V and gets 461.9 V.
+The fan's torque grows with the square of the speed to 80 % of the rated torque at 3000 rpm, with no friction torque in the design. The reference leaves the limit after 0.072 s; the equation of motion gives 0.071 s. At first the q-axis controller asks for 720 V and gets 461.9 V.
 
 The speed arrives without overshoot, at 16.0 A and 379.8 V; 82.1 V are left.
 
@@ -108,8 +108,8 @@ The speed arrives without overshoot, at 16.0 A and 379.8 V; 82.1 V are left.
 The permanent-magnet machine of the course drive; every value is assumed; currents and voltages are phase peaks.
 
 1. Current loops at 502.5 Hz: $$K_{p,d} = 2\pi f_{ci} L_d$$ = 18.9 Ω and $$K_{p,q} = 2\pi f_{ci} L_q$$ = 31.6 Ω. Phase margin: 62.8°.
-2. Speed loop at 50.25 Hz: $$K_{p\omega} = 2\pi f_{c\omega} J/K_t$$ = 1.26 A s/rad. Phase margin: 77.6°.
-3. Start to 3000 rpm under the limit of 22.7 A: the limit is left after 0.072 s; the equation of motion gives 0.071 s.
+2. Speed loop at 50.25 Hz: $$K_{p\omega} = 2\pi f_{c\omega} J/K_t$$ = 1.26 A s/rad. Phase margin: 77.6° (78.7° from PI and inertia alone).
+3. Start to 3000 rpm at the limit of 22.7 A: it is left after 0.072 s; the equation of motion gives 0.071 s.
 4. At the end: 16.0 A and 379.8 V, inside the inverter's 461.9 V.
 
 Loop gains and a simulation of an averaged model, not a measurement: no ripple, and an angle measured without error.
@@ -124,7 +124,7 @@ python labs/machines-and-drives/md_foc_pmsm.py --torque-step 0.1
 
 The script needs only Python; `--traces` prints the curves too.
 
-Predict first: at 1500 rpm, what becomes of the voltage coupled into the d axis, the largest $$i_d$$ without decoupling, and the time at the voltage limit?
+Predict first: at 1500 rpm, what becomes of the coupled voltage, the largest $$i_d$$ without decoupling, and the time at the voltage limit?
 
 ## Check yourself
 
@@ -139,7 +139,7 @@ Predict first: at 1500 rpm, what becomes of the voltage coupled into the d axis,
 1. $$K_{p,d}$$ = 2π × 800 Hz × 0.002 H = 10.1 Ω, $$K_{p,q}$$ = 2π × 800 Hz × 0.005 H = 25.1 Ω, and $$K_i$$ = 2π × 800 Hz × 0.2 Ω = 1005 Ω/s for both.
 2. $$\omega$$ = 3 × 2000 rpm × π/30 = 628.3 rad/s. To the d axis: $$-\omega L_q i_q$$ = −628.3 rad/s × 0.005 H × 30 A = −94.2 V. To the q axis: $$\omega\psi$$ = 628.3 rad/s × 0.1 Wb = 62.8 V; the term with $$i_d$$ is zero.
 3. $$K_t = 1.5\,p\,\psi$$ = 1.5 × 3 × 0.1 Wb = 0.45 N m/A. $$K_{p\omega}$$ = 2π × 40 Hz × 0.002 kg m² / 0.45 N m/A = 1.12 A s/rad. The limit allows 0.45 N m/A × 40 A = 18 N m.
-4. $$d\omega_m/dt$$ = 18 N m / 0.002 kg m² = 9000 rad/s². The speed is 2000 rpm × π/30 = 209.4 rad/s, so the start takes 209.4 rad/s / 9000 rad/s² = 0.023 s.
+4. $$d\omega_\mathrm{m}/dt$$ = 18 N m / 0.002 kg m² = 9000 rad/s². The speed is 2000 rpm × π/30 = 209.4 rad/s, so the start takes 209.4 rad/s / 9000 rad/s² = 0.023 s.
 5. The error decays with $$L_d/R$$ = 0.002 H / 0.2 Ω = 10 ms. After one time constant $$e^{-1}$$ is left: 37 %.
 
 </details>

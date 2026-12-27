@@ -94,6 +94,22 @@ class SpaceVectorsAndMachineDqEquations(LessonChecks, unittest.TestCase):
             i_d, i_q = inverter_dq.abc_to_dq((v(row["i_a"]), v(row["i_b"]), v(row["i_c"])), theta)
             for got, want in ((v_d, v(r["v_d"])), (v_q, v(r["v_q"])), (i_d, 0.0), (i_q, v(r["i_q"])), (v(row["v_d"]), v(r["v_d"])), (v(row["v_q"]), v(r["v_q"]))):
                 self.assertAlmostEqual(got, want, delta=1e-9)
+            # The transform as the lesson prints it, two thirds of the three phase quantities against cosines and
+            # (with a minus sign) sines of the rotor angle, a third of a turn apart: the same values, sign included.
+            third = 2.0 * math.pi / 3.0
+            for abc, d_axis, q_axis in (((v(row["i_a"]), v(row["i_b"]), v(row["i_c"])), v(row["i_d"]), v(row["i_q"])),
+                                        ((v(row["v_a"]), v(row["v_b"]), v(row["v_c"])), v(row["v_d"]), v(row["v_q"]))):
+                x_d = 2.0 / 3.0 * (abc[0] * math.cos(theta) + abc[1] * math.cos(theta - third) + abc[2] * math.cos(theta + third))
+                x_q = -2.0 / 3.0 * (abc[0] * math.sin(theta) + abc[1] * math.sin(theta - third) + abc[2] * math.sin(theta + third))
+                self.assertAlmostEqual(x_d, d_axis, delta=1e-9)
+                self.assertAlmostEqual(x_q, q_axis, delta=1e-9)
+                self.assertAlmostEqual(x_d, inverter_dq.abc_to_dq(abc, theta)[0], delta=1e-9)
+                self.assertAlmostEqual(x_q, inverter_dq.abc_to_dq(abc, theta)[1], delta=1e-9)
+        printed = (r"x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr], \qquad" "\n"
+                   r"x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]")
+        for language in ("en", "zh-CN"):
+            self.assertIn(printed, self.text(language=language))
+            self.assertIn(r"\omega = p\,\omega_\mathrm{m}", self.text(language=language))      # the mechanical speed, written as in the next lesson
         self.assertLess(v(w["largest_change_of_a_dq_voltage"]), 1e-9)
         self.assertLess(v(w["largest_change_of_a_dq_current"]), 1e-9)
         # "At 3000 rpm the phase quantities alternate at 200 Hz"; the peaks of the phases are the lengths of the dq vectors.

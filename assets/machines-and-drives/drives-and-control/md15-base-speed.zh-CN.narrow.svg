@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 481.81" width="290" height="317.56" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">一对电流所需的电压随转速上升，直到逆变器再也给不出</title>
-<desc id="figure-desc">三条近似直线的电压—转速曲线，转速从 0 到 5000 rpm，另有一条水平虚线表示电压极限 461.9 V。最陡的一条是 q 轴上的 20.00 A，即额定转矩，它在 3386 rpm 达到极限。电流极限下 MTPA 电流对的那条线在 3582 rpm 达到极限。最平的一条是电机不通电流时的反电动势，它在 4411 rpm 达到极限。圆点标出三个交点。</desc>
+<desc id="figure-desc">三条近似直线的电压—转速曲线，转速从 0 到 5000 rpm，另有一条水平虚线表示电压极限 461.9 V。最陡的一条是 q 轴上的 20.00 A，即额定转矩，它在 3386 rpm 达到极限。电流极限下 MTPA 电流组合的那条线在 3582 rpm 达到极限。最平的一条是电机不通电流时的反电动势，它在 4411 rpm 达到极限。圆点标出三个交点。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">一对电流所需的电压随转速上升，直到逆变器再</text>
 <text x="6" y="51.28" class="t">也给不出</text>
@@ -43,9 +43,9 @@
 <line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
 <text x="48.48" y="40.89" class="s">20.00 A，在 q 轴上</text>
 <line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s4 thick"/>
-<text x="48.48" y="66.76" class="s">MTPA 电流对，22.68 A</text>
-<line x1="241.4" y1="61.42" x2="274.78" y2="61.42" class="sec thick"/>
-<text x="283.88" y="66.76" class="s">无电流</text>
+<text x="48.48" y="66.76" class="s">MTPA 电流组合，22.68 A</text>
+<line x1="258.09" y1="61.42" x2="291.46" y2="61.42" class="sec thick"/>
+<text x="300.57" y="66.76" class="s">无电流</text>
 <text x="6" y="97.63" class="s secf">达到电压极限的转速依次为 3386 rpm、3582 rpm 和</text>
 <text x="6" y="121.83" class="s secf">4411 rpm。</text>
 </g>

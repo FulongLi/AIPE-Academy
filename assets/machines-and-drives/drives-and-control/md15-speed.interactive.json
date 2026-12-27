@@ -24,13 +24,13 @@
       },
       "alt": {
         "en": "At 2500 rpm the largest torque is 36.0 N m, a power of 9.4 kW, with a d-axis current of −6.77 A and a q-axis current of 21.65 A. The voltage limit passes outside the point, which is the MTPA pair of the current limit.",
-        "zh-CN": "2500 rpm 时，最大转矩为 36.0 N m，功率为 9.4 kW，d 轴电流为 −6.77 A，q 轴电流为 21.65 A。电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流对。"
+        "zh-CN": "2500 rpm 时，可达最大转矩为 36.0 N m，功率为 9.4 kW，d 轴电流为 −6.77 A，q 轴电流为 21.65 A。电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流组合。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "36.0 N m",
@@ -68,13 +68,13 @@
       },
       "alt": {
         "en": "At 3000 rpm the largest torque is 36.0 N m, a power of 11.3 kW, with a d-axis current of −6.77 A and a q-axis current of 21.65 A. The voltage limit passes outside the point, which is the MTPA pair of the current limit.",
-        "zh-CN": "3000 rpm 时，最大转矩为 36.0 N m，功率为 11.3 kW，d 轴电流为 −6.77 A，q 轴电流为 21.65 A。电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流对。"
+        "zh-CN": "3000 rpm 时，可达最大转矩为 36.0 N m，功率为 11.3 kW，d 轴电流为 −6.77 A，q 轴电流为 21.65 A。电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流组合。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "36.0 N m",
@@ -112,13 +112,13 @@
       },
       "alt": {
         "en": "At 3500 rpm the largest torque is 36.0 N m, a power of 13.2 kW, with a d-axis current of −6.77 A and a q-axis current of 21.65 A. The voltage limit passes outside the point, which is the MTPA pair of the current limit.",
-        "zh-CN": "3500 rpm 时，最大转矩为 36.0 N m，功率为 13.2 kW，d 轴电流为 −6.77 A，q 轴电流为 21.65 A。电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流对。"
+        "zh-CN": "3500 rpm 时，可达最大转矩为 36.0 N m，功率为 13.2 kW，d 轴电流为 −6.77 A，q 轴电流为 21.65 A。电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流组合。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "36.0 N m",
@@ -155,14 +155,14 @@
         "zh-CN": "4000 rpm"
       },
       "alt": {
-        "en": "At 4000 rpm the largest torque is 34.9 N m, a power of 14.6 kW, with a d-axis current of −11.17 A and a q-axis current of 19.74 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "4000 rpm 时，最大转矩为 34.9 N m，功率为 14.6 kW，d 轴电流为 −11.17 A，q 轴电流为 19.74 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "en": "At 4000 rpm the largest torque is 34.9 N m, a power of 14.6 kW, with a d-axis current of −11.16 A and a q-axis current of 19.74 A. The voltage limit crosses the current circle and the point lies at the crossing.",
+        "zh-CN": "4000 rpm 时，可达最大转矩为 34.9 N m，功率为 14.6 kW，d 轴电流为 −11.16 A，q 轴电流为 19.74 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "34.9 N m",
@@ -185,8 +185,8 @@
             "zh-CN": "电流（d、q）"
           },
           "value": {
-            "en": "−11.17 A, 19.74 A",
-            "zh-CN": "−11.17 A, 19.74 A"
+            "en": "−11.16 A, 19.74 A",
+            "zh-CN": "−11.16 A, 19.74 A"
           }
         }
       ]
@@ -199,14 +199,14 @@
         "zh-CN": "4500 rpm"
       },
       "alt": {
-        "en": "At 4500 rpm the largest torque is 32.3 N m, a power of 15.2 kW, with a d-axis current of −14.47 A and a q-axis current of 17.46 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "4500 rpm 时，最大转矩为 32.3 N m，功率为 15.2 kW，d 轴电流为 −14.47 A，q 轴电流为 17.46 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "en": "At 4500 rpm the largest torque is 32.3 N m, a power of 15.2 kW, with a d-axis current of −14.47 A and a q-axis current of 17.47 A. The voltage limit crosses the current circle and the point lies at the crossing.",
+        "zh-CN": "4500 rpm 时，可达最大转矩为 32.3 N m，功率为 15.2 kW，d 轴电流为 −14.47 A，q 轴电流为 17.47 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "32.3 N m",
@@ -229,8 +229,8 @@
             "zh-CN": "电流（d、q）"
           },
           "value": {
-            "en": "−14.47 A, 17.46 A",
-            "zh-CN": "−14.47 A, 17.46 A"
+            "en": "−14.47 A, 17.47 A",
+            "zh-CN": "−14.47 A, 17.47 A"
           }
         }
       ]
@@ -243,14 +243,14 @@
         "zh-CN": "5000 rpm"
       },
       "alt": {
-        "en": "At 5000 rpm the largest torque is 29.3 N m, a power of 15.3 kW, with a d-axis current of −16.65 A and a q-axis current of 15.40 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "5000 rpm 时，最大转矩为 29.3 N m，功率为 15.3 kW，d 轴电流为 −16.65 A，q 轴电流为 15.40 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "en": "At 5000 rpm the largest torque is 29.3 N m, a power of 15.3 kW, with a d-axis current of −16.64 A and a q-axis current of 15.41 A. The voltage limit crosses the current circle and the point lies at the crossing.",
+        "zh-CN": "5000 rpm 时，可达最大转矩为 29.3 N m，功率为 15.3 kW，d 轴电流为 −16.64 A，q 轴电流为 15.41 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "29.3 N m",
@@ -273,8 +273,8 @@
             "zh-CN": "电流（d、q）"
           },
           "value": {
-            "en": "−16.65 A, 15.40 A",
-            "zh-CN": "−16.65 A, 15.40 A"
+            "en": "−16.64 A, 15.41 A",
+            "zh-CN": "−16.64 A, 15.41 A"
           }
         }
       ]
@@ -287,14 +287,14 @@
         "zh-CN": "5500 rpm"
       },
       "alt": {
-        "en": "At 5500 rpm the largest torque is 26.3 N m, a power of 15.1 kW, with a d-axis current of −18.18 A and a q-axis current of 13.56 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "5500 rpm 时，最大转矩为 26.3 N m，功率为 15.1 kW，d 轴电流为 −18.18 A，q 轴电流为 13.56 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "en": "At 5500 rpm the largest torque is 26.3 N m, a power of 15.1 kW, with a d-axis current of −18.18 A and a q-axis current of 13.57 A. The voltage limit crosses the current circle and the point lies at the crossing.",
+        "zh-CN": "5500 rpm 时，可达最大转矩为 26.3 N m，功率为 15.1 kW，d 轴电流为 −18.18 A，q 轴电流为 13.57 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "26.3 N m",
@@ -317,8 +317,8 @@
             "zh-CN": "电流（d、q）"
           },
           "value": {
-            "en": "−18.18 A, 13.56 A",
-            "zh-CN": "−18.18 A, 13.56 A"
+            "en": "−18.18 A, 13.57 A",
+            "zh-CN": "−18.18 A, 13.57 A"
           }
         }
       ]
@@ -332,13 +332,13 @@
       },
       "alt": {
         "en": "At 6000 rpm the largest torque is 23.4 N m, a power of 14.7 kW, with a d-axis current of −19.30 A and a q-axis current of 11.91 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "6000 rpm 时，最大转矩为 23.4 N m，功率为 14.7 kW，d 轴电流为 −19.30 A，q 轴电流为 11.91 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "zh-CN": "6000 rpm 时，可达最大转矩为 23.4 N m，功率为 14.7 kW，d 轴电流为 −19.30 A，q 轴电流为 11.91 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "23.4 N m",
@@ -376,13 +376,13 @@
       },
       "alt": {
         "en": "At 6500 rpm the largest torque is 20.6 N m, a power of 14.1 kW, with a d-axis current of −20.15 A and a q-axis current of 10.41 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "6500 rpm 时，最大转矩为 20.6 N m，功率为 14.1 kW，d 轴电流为 −20.15 A，q 轴电流为 10.41 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "zh-CN": "6500 rpm 时，可达最大转矩为 20.6 N m，功率为 14.1 kW，d 轴电流为 −20.15 A，q 轴电流为 10.41 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "20.6 N m",
@@ -420,13 +420,13 @@
       },
       "alt": {
         "en": "At 7000 rpm the largest torque is 18.0 N m, a power of 13.2 kW, with a d-axis current of −20.81 A and a q-axis current of 9.01 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "7000 rpm 时，最大转矩为 18.0 N m，功率为 13.2 kW，d 轴电流为 −20.81 A，q 轴电流为 9.01 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "zh-CN": "7000 rpm 时，可达最大转矩为 18.0 N m，功率为 13.2 kW，d 轴电流为 −20.81 A，q 轴电流为 9.01 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "18.0 N m",
@@ -463,14 +463,14 @@
         "zh-CN": "7500 rpm"
       },
       "alt": {
-        "en": "At 7500 rpm the largest torque is 15.4 N m, a power of 12.1 kW, with a d-axis current of −21.33 A and a q-axis current of 7.68 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "7500 rpm 时，最大转矩为 15.4 N m，功率为 12.1 kW，d 轴电流为 −21.33 A，q 轴电流为 7.68 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "en": "At 7500 rpm the largest torque is 15.4 N m, a power of 12.1 kW, with a d-axis current of −21.34 A and a q-axis current of 7.68 A. The voltage limit crosses the current circle and the point lies at the crossing.",
+        "zh-CN": "7500 rpm 时，可达最大转矩为 15.4 N m，功率为 12.1 kW，d 轴电流为 −21.34 A，q 轴电流为 7.68 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "15.4 N m",
@@ -493,8 +493,8 @@
             "zh-CN": "电流（d、q）"
           },
           "value": {
-            "en": "−21.33 A, 7.68 A",
-            "zh-CN": "−21.33 A, 7.68 A"
+            "en": "−21.34 A, 7.68 A",
+            "zh-CN": "−21.34 A, 7.68 A"
           }
         }
       ]
@@ -508,13 +508,13 @@
       },
       "alt": {
         "en": "At 8000 rpm the largest torque is 12.9 N m, a power of 10.8 kW, with a d-axis current of −21.76 A and a q-axis current of 6.39 A. The voltage limit crosses the current circle and the point lies at the crossing.",
-        "zh-CN": "8000 rpm 时，最大转矩为 12.9 N m，功率为 10.8 kW，d 轴电流为 −21.76 A，q 轴电流为 6.39 A。电压极限与电流极限圆相交，最大转矩点位于交点。"
+        "zh-CN": "8000 rpm 时，可达最大转矩为 12.9 N m，功率为 10.8 kW，d 轴电流为 −21.76 A，q 轴电流为 6.39 A。电压极限与电流极限圆相交，可达最大转矩点位于交点。"
       },
       "readouts": [
         {
           "label": {
             "en": "Largest torque",
-            "zh-CN": "最大转矩"
+            "zh-CN": "可达最大转矩"
           },
           "value": {
             "en": "12.9 N m",

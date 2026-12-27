@@ -263,7 +263,7 @@ def fig_base_speed() -> Figure:
                    f"{rpm(v(base['at_torque_q_axis_alone']))}. The line of the MTPA pair of the current limit reaches it at {rpm(v(base['at_current_limit_mtpa']))}. "
                    f"The flattest line is the machine without current, its back-EMF alone; it reaches the limit at {rpm(idle)}. Dots mark the three crossings.",
                    f"三条近似直线的电压—转速曲线，转速从 0 到 5000 rpm，另有一条水平虚线表示电压极限 {volt(limit_v)}。最陡的一条是 q 轴上的 "
-                   f"{amp(v(at['current_q_axis_alone']))}，即额定转矩，它在 {rpm(v(base['at_torque_q_axis_alone']))} 达到极限。电流极限下 MTPA 电流对的那条线在 "
+                   f"{amp(v(at['current_q_axis_alone']))}，即额定转矩，它在 {rpm(v(base['at_torque_q_axis_alone']))} 达到极限。电流极限下 MTPA 电流组合的那条线在 "
                    f"{rpm(v(base['at_current_limit_mtpa']))} 达到极限。最平的一条是电机不通电流时的反电动势，它在 {rpm(idle)} 达到极限。圆点标出三个交点。"))
     plot = Plot(fig, 46, 12, 372, 185.0 if narrow() else 150.0, (0.0, 5000.0), (0.0, 800.0))
     plot.grid([0.0, 200.0, 400.0, 600.0, 800.0], ["0", "200", "400", "600", unit("800", "V")])
@@ -285,7 +285,7 @@ def fig_base_speed() -> Figure:
         plot.marker(speed, limit_v, cls + "f")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", amp(v(at["current_q_axis_alone"])) + T(" on the q axis", "，在 q 轴上")),
-                ("line", "s4", T("MTPA pair of ", "MTPA 电流对，") + amp(v(top["current"]))),
+                ("line", "s4", T("MTPA pair of ", "MTPA 电流组合，") + amp(v(top["current"]))),
                 ("line", "sec", T("no current", "无电流"))])
     fig.note(T(f"The limit is reached at {rpm(v(base['at_torque_q_axis_alone']))}, at {rpm(v(base['at_current_limit_mtpa']))} and at {rpm(idle)}.",
                f"达到电压极限的转速依次为 {rpm(v(base['at_torque_q_axis_alone']))}、{rpm(v(base['at_current_limit_mtpa']))} 和 {rpm(idle)}。"))
@@ -310,20 +310,20 @@ def fig_speed(speed: float = lab.DEFAULT_SPEED) -> Figure:
     width = 428.0 - (58.0 if narrow() else 40.0)
     tall = width * (PLANE[1][1] - PLANE[1][0]) / (PLANE[0][1] - PLANE[0][0])
     fig = Figure(y0 + tall + size("small") * 2.0,
-                 T("Above the base speed the point of largest torque slides along the current limit",
-                   "高于基速时，最大转矩点沿电流极限滑动"),
+                 T("As the speed rises, the voltage limit closes in and cuts into the current limit",
+                   "转速升高，电压极限向内收缩，切入电流极限圆"),
                  T("Plane of the two currents at one speed, peak values in A: the current limit, the voltage limit of that speed and the pair with the largest torque",
-                   "某一转速下的电流平面，峰值，单位 A：电流极限、该转速下的电压极限和转矩最大的电流对"),
+                   "某一转速下的电流平面，峰值，单位 A：电流极限、该转速下的电压极限和转矩最大的电流组合"),
                  T(f"Drawn for {rpm(speed)}. Lines of text give the largest torque, {nm(v(row['torque']))}, the power, {kw(v(row['power']))}, and the two currents, "
                    f"{currents(row)}. In the plane a half circle of radius {amp(limit)} is the current limit and a curve round {amp(centre, 1)} on the d axis is the "
                    f"voltage limit of this speed. A dashed curve from the origin to the circle is the MTPA curve. A dot on the circle marks the pair with the "
                    f"largest torque: " + ("it lies where the voltage limit crosses the circle, to the left of the end of the MTPA curve."
                                           if weak else "it is the end of the MTPA curve, and the voltage limit passes outside it."),
-                   f"图中转速为 {rpm(speed)}。几行文字给出最大转矩 {nm(v(row['torque']))}、功率 {kw(v(row['power']))} 和两个电流 {currents(row)}。"
+                   f"图中转速为 {rpm(speed)}。几行文字给出可达最大转矩 {nm(v(row['torque']))}、功率 {kw(v(row['power']))} 和两个电流 {currents(row)}。"
                    f"平面中半径 {amp(limit)} 的半圆是电流极限，围绕 d 轴上 {amp(centre, 1)} 的曲线是该转速下的电压极限。从原点到圆的虚线是 MTPA 曲线。"
-                   f"圆上的圆点标出转矩最大的电流对：" + ("它位于电压极限与圆的交点，在 MTPA 曲线终点的左侧。" if weak else "它就是 MTPA 曲线的终点，电压极限从它外侧经过。")),
+                   f"圆上的圆点标出转矩最大的电流组合：" + ("它位于电压极限与圆的交点，在 MTPA 曲线终点的左侧。" if weak else "它就是 MTPA 曲线的终点，电压极限从它外侧经过。")),
                  fixed=True)
-    rows = [T("Speed: ", "转速：") + rpm(speed), T("Largest torque: ", "最大转矩：") + nm(v(row["torque"])),
+    rows = [T("Speed: ", "转速：") + rpm(speed), T("Largest torque: ", "可达最大转矩：") + nm(v(row["torque"])),
             T("Power: ", "功率：") + kw(v(row["power"])), T("Currents (d, q): ", "电流（d、q）：") + currents(row)]
     for k, text in enumerate(rows):
         if narrow():
@@ -338,7 +338,7 @@ def fig_speed(speed: float = lab.DEFAULT_SPEED) -> Figure:
     plot.marker(v(row["i_d"]), v(row["i_q"]), "inkf")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("current limit", "电流极限")), ("line", "s2", T("voltage limit", "电压极限")), ("dash", "s4", "MTPA"),
-                ("dot", "inkf", T("largest torque", "最大转矩"))])
+                ("dot", "inkf", T("largest torque", "可达最大转矩"))])
     return fig
 
 
@@ -352,10 +352,10 @@ def speed_step(speed: float) -> dict:
             f"At {rpm(speed)} the largest torque is {nm(v(row['torque']))}, a power of {kw(v(row['power']))}, with a d-axis current of {amp(v(row['i_d']))} and "
             f"a q-axis current of {amp(v(row['i_q']))}. " + ("The voltage limit crosses the current circle and the point lies at the crossing."
                                                              if weak else "The voltage limit passes outside the point, which is the MTPA pair of the current limit."),
-            f"{rpm(speed)} 时，最大转矩为 {nm(v(row['torque']))}，功率为 {kw(v(row['power']))}，d 轴电流为 {amp(v(row['i_d']))}，q 轴电流为 {amp(v(row['i_q']))}。"
-            + ("电压极限与电流极限圆相交，最大转矩点位于交点。" if weak else "电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流对。"))),
+            f"{rpm(speed)} 时，可达最大转矩为 {nm(v(row['torque']))}，功率为 {kw(v(row['power']))}，d 轴电流为 {amp(v(row['i_d']))}，q 轴电流为 {amp(v(row['i_q']))}。"
+            + ("电压极限与电流极限圆相交，可达最大转矩点位于交点。" if weak else "电压极限从该点外侧经过，该点就是电流极限下的 MTPA 电流组合。"))),
         "readouts": [
-            {"label": both(lambda: T("Largest torque", "最大转矩")), "value": both(lambda: nm(v(row["torque"])))},
+            {"label": both(lambda: T("Largest torque", "可达最大转矩")), "value": both(lambda: nm(v(row["torque"])))},
             {"label": both(lambda: T("Power", "功率")), "value": both(lambda: kw(v(row["power"])))},
             {"label": both(lambda: T("Currents (d, q)", "电流（d、q）")), "value": both(lambda: currents(row))},
         ],
@@ -393,13 +393,13 @@ def fig_capability() -> Figure:
                                     "高于基速后转矩下降，功率在一段转速内基本持平"),
                  T(f"Largest torque in N m (above) and its power in kW (below) against the speed in rpm, within the current and the voltage of the inverter; "
                    f"dashed: the base speed at the current limit (above) and the {kw(inverter)} of the inverter's operating point (below)",
-                   f"在逆变器的电流和电压范围内，最大转矩（N m，上）及其功率（kW，下）随转速（rpm）的变化；虚线：电流极限下的基速（上）和逆变器工作点的 {kw(inverter)}（下）"),
+                   f"在逆变器的电流和电压范围内，可达最大转矩（N m，上）及其功率（kW，下）随转速（rpm）的变化；虚线：电流极限下的基速（上）和逆变器工作点的 {kw(inverter)}（下）"),
                  T(f"Two plots over the speed from 0 to 10000 rpm. Above, the largest torque: level at {nm(best)} up to the base speed of {rpm(base)}, then "
                    f"falling, through {nm(v(marked[0]['torque']))} at {rpm(v(marked[0]['speed']))} and {nm(v(marked[1]['torque']))} at "
                    f"{rpm(v(marked[1]['speed']))}, to zero at about {rpm(top)}. Below, the power: rising in a straight line up to the base speed, then bending "
                    f"over into a broad top with {kw(v(marked[0]['power']))} at {rpm(v(marked[0]['speed']))} and {kw(v(marked[1]['power']))} at "
                    f"{rpm(v(marked[1]['speed']))}, and falling to zero at the same largest speed. A dashed level line in the lower plot marks {kw(inverter)}.",
-                   f"两幅转速从 0 到 10000 rpm 的曲线图。上图是最大转矩：在基速 {rpm(base)} 以下保持 {nm(best)}，之后下降，经过 {rpm(v(marked[0]['speed']))} 时的 "
+                   f"两幅转速从 0 到 10000 rpm 的曲线图。上图是可达最大转矩：在基速 {rpm(base)} 以下保持 {nm(best)}，之后下降，经过 {rpm(v(marked[0]['speed']))} 时的 "
                    f"{nm(v(marked[0]['torque']))} 和 {rpm(v(marked[1]['speed']))} 时的 {nm(v(marked[1]['torque']))}，在约 {rpm(top)} 处降到零。下图是功率："
                    f"在基速以下沿直线上升，之后弯成一个宽阔的顶部，{rpm(v(marked[0]['speed']))} 时为 {kw(v(marked[0]['power']))}，{rpm(v(marked[1]['speed']))} 时为 "
                    f"{kw(v(marked[1]['power']))}，并在同一最高转速处降到零。下图中的水平虚线标出 {kw(inverter)}。"))
@@ -422,7 +422,7 @@ def fig_capability() -> Figure:
     lower.label(v(marked[0]["speed"]), v(marked[0]["power"]) / 1e3, kw(v(marked[0]["power"])), "end", units(8), -size("small") * 0.8)
     lower.label(v(marked[1]["speed"]), v(marked[1]["power"]) / 1e3, kw(v(marked[1]["power"])), "start", units(5), -size("small") * 0.8)
     fig.cursor = size("small") * 0.9
-    fig.legend([("line", "s1", T("largest torque", "最大转矩")), ("line", "s2", T("its power", "对应的功率"))])
+    fig.legend([("line", "s1", T("largest torque", "可达最大转矩")), ("line", "s2", T("its power", "对应的功率"))])
     fig.note(T(f"Base speed at the current limit: {rpm(base)}. Largest speed: about {rpm(top)}.",
                f"电流极限下的基速：{rpm(base)}。最高转速：约 {rpm(top)}。"))
     return fig

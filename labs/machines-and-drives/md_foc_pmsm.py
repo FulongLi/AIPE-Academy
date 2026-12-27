@@ -42,7 +42,12 @@ Model (dq quantities are peak values, amplitude-invariant; d axis on the rotor f
 
 Outputs (JSON)
     current_loops  gains, crossover and phase margin of the two axes
-    speed_loop     gains, crossover, phase margin, and what the lag of the q-axis current loop takes off it
+    speed_loop     gains, crossover and phase margin, and the parts of that margin by name:
+                   `margin_of_pi_and_inertia` (the PI on the ideal plant K_t/(J s), at the crossover asked for: the
+                   arctangent of the zero ratio, so the zero takes the rest of the 90 degrees),
+                   `margin_with_fan_damping` (the sampled PI on K_t/(J s + B) at the actual crossover) and
+                   `lag_of_current_loop_at_crossover` (the lag of the closed q-axis current loop there); the margin
+                   is the second less the third
     start          from standstill to the rated speed: run-up time against the equation of motion at the limit
                    current, the voltage used, the end values
     torque_step    the step at the chosen speed with decoupling, `torque_step_without_decoupling` the same without;
@@ -60,7 +65,7 @@ Limits
     A calculation on a model with assumed parameters, not a measurement. The inverter is an averaged source: no
     ripple, no dead time, no loss. The command is applied one period late in the rotor frame, as if the angle of
     the inverse transform were advanced by what the rotor turns in the meantime. Angle and speed are measured
-    without error, delay or noise; the decoupling knows the inductances exactly. Constant inductances and flux
+    without error, delay or noise; the decoupling knows the inductances and the flux linkage exactly. Constant inductances and flux
     linkage: no saturation, no iron loss.
 
 Reproduce
@@ -263,7 +268,8 @@ def torque_step(speed_rpm: float, share: float = TORQUE_STEP, decoupling: bool =
             "coupling_voltage": q(we * LQ * step, "V"), "i_d_deviation": q(d_peak + 0.0, "A"), "i_d_deviation_estimate": q(estimate, "A"),
             "time_of_i_d_deviation": q(run["time"][run["i_d"].index(d_peak)], "s"),
             "i_q_overshoot": q(max(max(run["i_q"]) - after, 0.0), "A"), "rise_time_to_90_percent": q(run["time"][reached], "s"),
-            "i_q_sag": q(max(after - min(run["i_q"][top:]), 0.0), "A"), "i_d_at_end_of_window": q(run["i_d"][TRACE_PERIODS] + 0.0, "A"),
+            "i_q_sag": q(max(after - min(run["i_q"][top:]), 0.0), "A"),     # the largest dip of i_q below its reference after its first peak
+            "i_d_at_end_of_window": q(run["i_d"][TRACE_PERIODS] + 0.0, "A"),
             "torque_lost_to_i_d": q(max(max(drive.pm_torque(0.0, q_) - drive.pm_torque(d, q_) for d, q_ in zip(run["i_d"], run["i_q"])), 0.0), "N m"),
             "peak_voltage": q(max(run["voltage"]), "V"), "voltage_wanted": q(max(run["wanted"]), "V"),
             "time_at_voltage_limit": q(sum(run["scaled"]) * TS, "s"), "end_voltage": q(run["voltage"][-1], "V"),
@@ -346,6 +352,9 @@ def everything(speed: float, share: float) -> dict:
                       "gain_margin": q(found["gain_margin_db"], "dB")}
     k_p, k_i = speed_gains()
     crossover, phase_margin = margin(speed_loop_gain)
+    s = 2j * math.pi * drive.SPEED_LOOP_CROSSOVER     # the rule's own picture: a continuous PI on K_t/(J s), read where the rule puts the crossover
+    ideal = 180.0 + phase((k_p + k_i / s) * KT / (J * s))
+    core.check(abs(ideal - math.degrees(math.atan(cascade.ZERO_RATIO))) < 1e-9, "the PI on the inertia alone leaves the arctangent of the zero ratio")
     alone = 180.0 + phase(speed_loop_gain(crossover, inner=False))
     lag = -math.degrees(cmath.phase(closed_q_loop(crossover)))
     core.check(abs(phase_margin - (alone - lag)) < 1e-6, "the margin of the speed loop is that of controller and mechanics less the lag of the current loop")
@@ -379,8 +388,9 @@ def everything(speed: float, share: float) -> dict:
                           "d_term_at_rated_point": q(rated["omega_electrical"] * LQ * rated["current_peak"], "V"),
                           "note": "Decoupling adds -w L_q i_q to the d-axis command and +w L_d i_d to the q-axis command; the feed-forward adds the back-EMF w psi to the q axis."},
         "speed_loop": {"proportional_gain": q(k_p, "A s/rad"), "integral_gain": q(k_i, "A/rad"), "zero": q(drive.SPEED_LOOP_CROSSOVER / cascade.ZERO_RATIO, "Hz"),
-                       "crossover": q(crossover, "Hz"), "phase_margin": q(phase_margin, "deg"), "margin_without_current_loop": q(alone, "deg"),
-                       "lag_of_current_loop": q(lag, "deg"), "damping_of_fan": q(DAMPING, "N m s/rad"),
+                       "crossover": q(crossover, "Hz"), "phase_margin": q(phase_margin, "deg"), "margin_of_pi_and_inertia": q(ideal, "deg"),
+                       "margin_with_fan_damping": q(alone, "deg"), "lag_of_current_loop_at_crossover": q(lag, "deg"),
+                       "damping_of_fan": q(DAMPING, "N m s/rad"),
                        "separation": q(drive.CURRENT_LOOP_CROSSOVER / drive.SPEED_LOOP_CROSSOVER, "1")},
         "start": start(),
         "torque_step": chosen,
@@ -400,7 +410,7 @@ def everything(speed: float, share: float) -> dict:
                         "Without decoupling the two terms with a current are dropped and the feed-forward of the back-EMF is kept.",
                         "The speed reference of the start is a step from standstill to the rated speed; the design holds no ramp."],
         "limitations": core.LIMITATIONS + ["The inverter has no ripple, no dead time and no loss; the turn of the rotor during the delay of the inverter is taken as compensated.",
-                                           "The decoupling knows the inductances exactly; the machine has constant parameters, no saturation and no iron loss."],
+                                           "The decoupling knows the inductances and the flux linkage exactly; the machine has constant parameters, no saturation and no iron loss."],
     }
 
 

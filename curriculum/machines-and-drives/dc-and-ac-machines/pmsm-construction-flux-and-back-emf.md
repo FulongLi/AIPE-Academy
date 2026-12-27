@@ -24,11 +24,11 @@ Currents and voltages are peak values per phase here, unless RMS or line-to-line
 
 ![Two sketches of a round rotor with eight magnets, alternately north and south, seen along the shaft. On the first the magnets are curved pieces on the surface of the iron, on the second flat pieces buried inside it. On each, a solid arrow through the middle of a north magnet is the d axis and a dashed arrow between two magnets is the q axis](../../../assets/machines-and-drives/dc-and-ac-machines/md12-rotors.svg)
 
-*Figure 2. Two rotors with eight poles: surface magnets, and the buried magnets of the course machine.*
+*Figure 2. Two rotors with eight poles: surface magnets, and the buried magnets of the course machine. The d axis is drawn upwards here; wherever it is drawn, the q axis lies a quarter of an electrical period ahead of it.*
 
 The d axis runs through the middle of a north pole, along the flux of the magnets. The q axis lies a quarter of an electrical period ahead of it, which is 22.5° round a rotor with four pole pairs. This is the frame of [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md), except that there the d axis lay on the source voltage, here it lies on the rotor flux.
 
-To the field of the stator a magnet is like air. With magnets on the surface that field crosses the same gap on both axes, a magnet or the air between two, so the inductances $$L_\mathrm{d}$$ and $$L_\mathrm{q}$$ (H) are about equal. With buried magnets a magnet lies across the d axis while the q axis runs through iron, so $$L_\mathrm{d}$$ is the smaller one: 6 mH against 10 mH in the course machine.
+To the field of the stator a magnet is like air. With magnets on the surface that field crosses the same gap on both axes, a magnet or the air between two, so the inductances $$L_d$$ and $$L_q$$ (H) are about equal. With buried magnets a magnet lies across the d axis while the q axis runs through iron, so $$L_d$$ is the smaller one: 6 mH against 10 mH in the course machine.
 
 ## The flux linkage of a phase swings as the rotor turns
 
@@ -42,7 +42,7 @@ $$
 e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta, \qquad \omega = p\,\omega_\mathrm{m}
 $$
 
-Its peak is $$e = \omega\,\psi$$: 314 V per phase at 3000 rpm. A back-EMF is quoted in three ways: ask which. The RMS value per phase is the peak over $$\sqrt{2}$$, 222 V, and the line-to-line RMS value is $$\sqrt{3}$$ times that, 385 V.
+Its peak is $$E = \omega\,\psi$$: 314 V per phase at 3000 rpm. A back-EMF is quoted in three ways: ask which. The RMS value per phase is the peak over $$\sqrt{2}$$, 222 V, and the line-to-line RMS value is $$\sqrt{3}$$ times that, 385 V.
 
 ## Torque: the q axis, and what the d axis adds
 
@@ -50,15 +50,15 @@ Its peak is $$e = \omega\,\psi$$: 314 V per phase at 3000 rpm. A back-EMF is quo
 
 *Figure 4. The torque of 20 A in three directions: on the q axis, and turned 15° towards the negative and the positive d axis.*
 
-With the currents $$i_\mathrm{d}$$ and $$i_\mathrm{q}$$ (A) on the two axes the torque $$T$$ (N m) is
+With the currents $$i_d$$ and $$i_q$$ (A) on the two axes the torque $$T$$ (N m) is
 
 $$
-T = 1.5\,p\,\bigl(\psi\,i_\mathrm{q} + (L_\mathrm{d} - L_\mathrm{q})\,i_\mathrm{d}\,i_\mathrm{q}\bigr)
+T = 1.5\,p\,\bigl(\psi\,i_q + (L_d - L_q)\,i_d\,i_q\bigr)
 $$
 
-The first part is the torque of the magnets: 1.5 N m/A of q-axis current, which is 2.12 N m/A when the current is counted in RMS. The back-EMF constant $$p\,\psi$$ is 1.0 V s/rad. Three phases carry the power $$1.5\,e\,i_\mathrm{q}$$, which equals $$T\,\omega_\mathrm{m}$$: with that factor counted, the two constants are one number again.
+The first part is the torque of the magnets: 1.5 N m/A of q-axis current, which is 2.12 N m/A when the current is counted in RMS. The back-EMF constant $$p\,\psi$$ is 1.0 V s/rad. Three phases carry the power $$1.5\,E\,i_q$$, which equals $$T\,\omega_\mathrm{m}$$: so 1.5 times the 1.0 V s/rad is the 1.5 N m/A.
 
-The second part is the reluctance torque: with $$L_\mathrm{d}$$ below $$L_\mathrm{q}$$ a negative $$i_\mathrm{d}$$ adds to the torque. The same 20 A turned 15° towards the negative d axis gives 29.0 N m from the magnets and 2.4 N m more; turned the other way it gives 26.6 N m. With surface magnets this part is almost nothing.
+The second part is the reluctance torque: with $$L_d$$ below $$L_q$$ a negative $$i_d$$ adds to the torque. The same 20 A turned 15° towards the negative d axis gives 29.0 N m from the magnets and 2.4 N m more; turned the other way it gives 26.6 N m. With surface magnets this part is almost nothing.
 
 ## The ratings against the DC link
 
@@ -68,7 +68,7 @@ The second part is the reluctance torque: with $$L_\mathrm{d}$$ below $$L_\mathr
 
 From its DC link of 800 V the inverter can give a phase voltage of at most $$V_\mathrm{dc}/\sqrt{3}$$ = 461.9 V in its linear range ([More from the same DC bus](../../power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md)). At the rated 3000 rpm the back-EMF is 68.0 % of that. With the rated current the machine needs 410.2 V, the back-EMF together with the drops across its resistance and its inductances: 88.8 % of the limit.
 
-The back-EMF alone reaches the limit at 4411 rpm. Above that speed the inverter cannot push current into the machine unless a current on the d axis weakens the flux. And if the inverter stops switching there, the line-to-line peak of the back-EMF is above the DC-link voltage, so the machine feeds the DC link through the diodes.
+The back-EMF alone reaches the limit at 4411 rpm. Above that speed the inverter cannot push current into the machine unless a current on the d axis weakens the flux. And if the inverter stops switching above that speed, the line-to-line peak of the back-EMF is above the DC-link voltage, so the machine feeds the DC link through the diodes.
 
 ## Worked example
 
@@ -76,8 +76,8 @@ The permanent-magnet machine of the course drive; every value is assumed.
 
 1. Torque constant: $$1.5\,p\,\psi$$ with 0.25 Wb and four pole pairs is 1.5 N m/A.
 2. The rated torque of 30 N m takes 20 A on the q axis, which is 14.1 A RMS.
-3. Back-EMF at 3000 rpm: $$e = \omega\,\psi$$ = 314 V per phase.
-4. Power across the air gap: $$1.5\,e\,i_\mathrm{q}$$ = 9.42 kW, and $$T\,\omega_\mathrm{m}$$ gives the same.
+3. Back-EMF at 3000 rpm: $$E = \omega\,\psi$$ = 314 V per phase.
+4. Power across the air gap: $$1.5\,E\,i_q$$ = 9.42 kW, and $$T\,\omega_\mathrm{m}$$ gives the same.
 5. Against the inverter: the limit is 461.9 V, the rated point needs 410.2 V, and the back-EMF alone reaches the limit at 4411 rpm.
 6. The same current turned 15° towards the negative d axis: 2.4 N m of reluctance torque, 31.4 N m in all.
 

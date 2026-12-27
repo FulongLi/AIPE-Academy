@@ -18,7 +18,7 @@ An induction machine has no magnet that shows where its flux is, so the controll
 
 The machine is the induction machine of the course drive (`labs/machines-and-drives/drive_design.py`): 7.5 kW, 400 V, 50 Hz. All its parameters are representative and assumed; they describe no product.
 
-The d axis lies on the rotor flux linkage $$\psi_r$$, the q axis a right angle ahead of it. The current of the stator winding then has a part $$i_d$$ along the flux, the flux current, and a part $$i_q$$ across it, the torque current. Currents and flux linkage here are peak values; torques are air-gap torques.
+The d axis lies on the rotor flux linkage $$\psi_r$$, the q axis a right angle ahead of it. The current of the stator winding then has a part $$i_d$$ along the flux, the flux current, and a part $$i_q$$ across it, the torque current; $$i_d$$ differs slightly from the current of the magnetising branch of the equivalent circuit, which builds the air-gap flux. Currents and flux linkage here are peak values; torques are air-gap torques.
 
 ## The flux has to be computed
 
@@ -28,7 +28,7 @@ The d axis lies on the rotor flux linkage $$\psi_r$$, the q axis a right angle a
 
 In the permanent-magnet machine the magnet sits on the rotor, so the position sensor gives the d axis. Here the rotor flux is induced. It turns at the stator frequency, 50 Hz, while the rotor turns at 48.58 Hz in electrical terms ([The induction machine: slip and the equivalent circuit](../dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md)).
 
-The difference is the slip frequency, 1.42 Hz at the rated point: the flux gains a whole electrical turn on the rotor every 0.70 s. A sensor on the shaft cannot see that turn, so the controller must add it.
+The difference is the slip frequency, 1.42 Hz: the flux gains a whole electrical turn on the rotor every 0.70 s. A sensor on the shaft cannot see that turn, so the controller must add it.
 
 ## Two currents, two jobs
 
@@ -44,7 +44,7 @@ $$
 
 The flux current alone sets the flux. With the flux held, the torque is proportional to the torque current, here 2.78 N m/A, as in a DC machine.
 
-The rotor carries this torque current only if the flux passes it at the slip angular frequency $$\omega_\text{sl}$$, electrical, which the rotor time constant $$\tau_r$$ sets:
+The rotor carries the current that balances it only if the flux passes the rotor at the slip angular frequency $$\omega_\text{sl}$$, electrical, which the rotor time constant $$\tau_r$$ sets:
 
 $$
 \omega_\text{sl} = \frac{i_q}{\tau_r\,i_d}, \qquad \tau_r = \frac{L_r}{R_r'}
@@ -52,9 +52,9 @@ $$
 
 ## Indirect orientation: the slip added to the rotor angle
 
-![A block diagram on one line: a summing junction, the speed controller, a highlighted slip calculator, an integrator, a second summing junction, the current controllers, the inverter and the machine. The rotor angle returns through a sensor to the second junction, the speed to the first](../../../assets/machines-and-drives/drives-and-control/md16-loop.svg)
+![Two block diagrams. Above, on two lines: the flux reference gives the flux current reference and the speed controller gives the torque current reference; both enter the current control, which is followed by the inverter and the machine, and the speed returns to the speed controller. Below, on one line: the same two references enter a highlighted slip calculator, an integrator follows, and a summing junction adds the rotor angle from above to give the flux angle](../../../assets/machines-and-drives/drives-and-control/md16-loop.svg)
 
-*Figure 4. The drive of the induction machine with indirect field orientation.*
+*Figure 4. The drive of the induction machine with indirect field orientation. Above: the two current references on their way to the current control. Below: the flux angle, computed from the same two references and the rotor angle.*
 
 The speed loop and the two current loops are those of the permanent-magnet drive; the current loops see the transient inductance of the stator. Three things differ. The flux reference sets $$i_d^*$$, a slip calculator turns the two current references into a slip frequency, and its integral is added to the measured rotor angle $$\theta_r$$:
 
@@ -80,7 +80,7 @@ $$
 
 With $$\tau_r$$ = 0.224 s it takes 0.67 s to reach 95 %. So the drive builds the flux first and then holds it. The torque then follows $$i_q$$ as fast as the current loop, 0.95 ms to 95 % if that loop is taken as a first-order lag at its crossover frequency.
 
-Volts-per-hertz control reaches the same steady point with the same currents and slip: field orientation changes nothing in steady state. But it runs open loop. The speed falls by the slip under load, and a change of load is answered slowly and with oscillation, because nothing holds the flux.
+Volts-per-hertz control reaches the same steady point: field orientation changes nothing in steady state. But it runs open loop. The speed falls by the slip under load, and a change of load is answered slowly and with oscillation, because nothing holds the flux.
 
 ## A wrong rotor time constant
 

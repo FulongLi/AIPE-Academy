@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215.54" width="720" height="352.7" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226.66" width="720" height="370.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电动势是定子绕组感受到的转子磁场；电抗是定子自己的磁场</title>
-<desc id="figure-desc">一个单回路电路。左边是两个端子，端子之间是电压 V，箭头表示流入电机的电流 I。接着依次串联绕组电阻、代表定子漏磁场的电抗、代表定子穿过气隙的磁场的电抗，右边是电源，即电动势 E。下方的文字说明：E 等于角频率乘以转子的磁链，200 Hz 时为 314 V；两个电抗之和，这台电机在 d 轴上是 7.5 Ω，在 q 轴上是 12.6 Ω。</desc>
+<desc id="figure-desc">一个单回路电路。左边是两个端子，端子之间是电压 V，箭头表示流入电机的电流 I。接着依次串联绕组电阻、代表定子漏磁场的电抗、代表定子穿过气隙的磁场的电抗，右边是电源，即电动势 E。下方的文字说明：E 等于角频率乘以转子的磁链，200 Hz 时为 314 V；两个电抗之和是隐极转子的那一个电抗；两条轴线不同的转子，每条轴线各有一个这样的关系：这台电机在 d 轴上是 7.5 Ω，在 q 轴上是 12.6 Ω。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">电动势是定子绕组感受到的转子磁场；电抗是定子自己的磁场</text>
-<text x="6" y="22.55" class="s secf">星形等效的一相，按电动机惯例：各量为峰值，电流以流入电机为正</text>
+<text x="6" y="22.55" class="s secf">隐极电机星形等效的一相，按电动机惯例：各量为峰值，电流以流入电机为正</text>
 <g transform="translate(0 2.31)">
 <polyline points="75.31,56 111.45,56" class="ink"/>
 <polyline points="163.45,56 189.45,56" class="ink"/>
@@ -47,10 +47,11 @@
 <text x="6" y="158.63" class="" text-anchor="start">转子磁场转过绕组时感应的电压</text>
 <text x="6" y="169.75" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan>：定子穿过气隙的磁场</text>
 <text x="6" y="180.87" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">l</tspan><tspan dy="-0.21em">&#8203;</tspan>：定子的漏磁场，不经过转子</text>
-<text x="6" y="191.99" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">l</tspan><tspan dy="-0.21em">&#8203;</tspan>：7.5 Ω（d 轴），</text>
-<text x="6" y="203.12" class="" text-anchor="start">12.6 Ω（q 轴）</text>
+<text x="6" y="191.99" class="" text-anchor="start">隐极转子只有一个电抗 <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">l</tspan><tspan dy="-0.21em">&#8203;</tspan>；</text>
+<text x="6" y="203.12" class="" text-anchor="start">两条轴线不同时，每条轴线各有一个这样的关系：</text>
+<text x="6" y="214.24" class="" text-anchor="start">7.5 Ω（d 轴），12.6 Ω（q 轴，本课电机）</text>
 </g>
-<g transform="translate(0 211.88)">
+<g transform="translate(0 223)">
 
 </g>
 </svg>

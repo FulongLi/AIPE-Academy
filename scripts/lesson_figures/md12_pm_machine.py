@@ -94,9 +94,9 @@ def fig_machine() -> Figure:
     y = fig.bottom + line(1.7)
     rows = [(T("Torque: ", "转矩：") + sym("T") + " = 1.5" + sym("p") + PSI + I_Q,
              f" = {num(v(c['torque_constant']), 1, 'N m/A')} × {amps(v(c['current_peak']))} = {nm(v(c['torque']), 0)}"),
-            (T("Back-EMF: ", "反电动势：") + sym("e") + " = " + sym("p") + PSI + sym("ω", "m"),
+            (T("Back-EMF: ", "反电动势：") + sym("E") + " = " + sym("p") + PSI + sym("ω", "m"),
              f" = {num(v(c['back_emf_constant']), 1, 'V s/rad')} × {num(v(e['mechanical_omega']), 1, 'rad/s')} = {volts(v(e['peak']))}"),
-            (T("Air-gap power: ", "气隙功率：") + "1.5" + sym("e") + I_Q + " = " + sym("T") + sym("ω", "m"), f" = {kw(v(c['electrical_power']))}")]
+            (T("Air-gap power: ", "气隙功率：") + "1.5" + sym("E") + I_Q + " = " + sym("T") + sym("ω", "m"), f" = {kw(v(c['electrical_power']))}")]
     for head, tail in rows:
         if narrow():
             fig.text(6, y, head, "", raw=True)
@@ -210,9 +210,10 @@ def fig_linkage() -> Figure:
                    f"此时 d 轴与 a 相轴线重合。下图是 {rpm(speed)} 时的反电动势，峰值 {volts(peak)}：每一相的反电动势在该相磁链最大处为零，"
                    f"在磁链过零处最大。图下的说明给出反电动势：每相峰值 {volts(peak)}，每相有效值 {volts(v(e['rms']))}，线电压有效值 {volts(v(e['line_rms']))}。"))
     ticks = [0.0, 90.0, 180.0, 270.0, 360.0]
-    top = Plot(fig, 46, 10, 372, 96, (0.0, 360.0), (-1.3 * psi, 1.3 * psi))
+    across = 336.0 if narrow() else 372.0      # the narrow edition leaves room for the last tick label, clear of the edge
+    top = Plot(fig, 46, 10, across, 96, (0.0, 360.0), (-1.3 * psi, 1.3 * psi))
     top.grid([-psi, 0.0, psi], [num(-psi, 2), "0", unit(num(psi, 2), "Wb")])
-    low = Plot(fig, 46, 142 if narrow() else 132, 372, 96, (0.0, 360.0), (-1.3 * peak, 1.3 * peak))
+    low = Plot(fig, 46, 142 if narrow() else 132, across, 96, (0.0, 360.0), (-1.3 * peak, 1.3 * peak))
     low.grid([-peak, 0.0, peak], [num(-peak, 0), "0", unit(num(peak, 0), "V")])
     for plot in (top, low):
         for x in ticks:
@@ -303,24 +304,24 @@ def fig_speed(speed: float = drive.PM_SPEED) -> Figure:
     span = 1.12 * v(speed_row(top_speed)["back_emf_peak"])
     wide = not narrow()
     text_y = 14.0
-    wave_x, wave_y, wave_w, wave_h = (250.0, 14.0, 168.0, 78.0) if wide else (46.0, text_y + 6 * line() + size("small") * 1.2, 372.0, 84.0)
+    wave_x, wave_y, wave_w, wave_h = (250.0, 14.0, 168.0, 78.0) if wide else (66.0, text_y + 6 * line() + size("small") * 1.2, 316.0, 84.0)
     low_y = (wave_y + wave_h + size("small") * 4.2) if wide else (wave_y + wave_h + size("small") * 3.4)
     low_h = 112.0
     fig = Figure(low_y + low_h + size("small") * 2.2,
                  T("The back-EMF grows in step with the speed and meets the voltage the inverter can give",
                    "反电动势随转速成正比增大，直到碰上逆变器能给出的电压"),
-                 T(f"Back-EMF of the course machine, peak per phase in V. First plot: phase a over {WINDOW:.0f} ms. Second plot: against the speed in rpm. "
+                 T(f"Back-EMF of the course machine, peak per phase in V. First plot: phase a over {WINDOW:.0f} ms, from the instant the d axis lies on its axis. Second plot: against the speed in rpm. "
                    f"Dashed: the largest phase voltage of the inverter",
-                   f"课程电机的反电动势，每相峰值（V）。第一幅：a 相在 {WINDOW:.0f} ms 内的波形。第二幅：随转速（rpm）的变化。虚线：逆变器能给出的最大相电压"),
+                   f"课程电机的反电动势，每相峰值（V）。第一幅：a 相在 {WINDOW:.0f} ms 内的波形，从 d 轴与 a 相轴线重合的时刻画起。第二幅：随转速（rpm）的变化。虚线：逆变器能给出的最大相电压"),
                  T(f"Drawn at {rpm(speed)}, which is {num(v(row['frequency']), 0, 'Hz')}. Lines of text give the back-EMF as {volts(peak)} peak per phase, "
                    f"{pct(v(row['share_of_limit']))} of the limit of the inverter, and {volts(v(row['back_emf_line_rms']))} RMS line to line. A first plot shows the "
-                   f"back-EMF of phase a over {WINDOW:.0f} milliseconds as a sine between two dashed lines at plus and minus {volts(limit, 1)}. A second plot shows "
+                   f"back-EMF of phase a over {WINDOW:.0f} milliseconds as a sine that starts at zero, where the d axis lies on the axis of the phase, and goes negative first, between two dashed lines at plus and minus {volts(limit, 1)}. A second plot shows "
                    f"the peak of the back-EMF as a straight line from zero against the speed up to {rpm(top_speed)}, a dashed level line at {volts(limit, 1)}, "
                    f"which the straight line crosses at {rpm(crossing)}, and a shaded region beyond that speed. A dot on the straight line marks this speed; "
                    f"another dot at {rpm(rated_speed)} marks the {volts(needed, 1)} the machine needs at its rated torque. "
                    f"{'The back-EMF is below the limit.' if row['within_the_limit'] else 'The back-EMF is above the limit.'}",
                    f"图为 {rpm(speed)}（{num(v(row['frequency']), 0, 'Hz')}）的情形。文字给出反电动势：每相峰值 {volts(peak)}，为逆变器极限的 {pct(v(row['share_of_limit']))}，"
-                   f"线电压有效值 {volts(v(row['back_emf_line_rms']))}。第一幅图是 a 相反电动势在 {WINDOW:.0f} ms 内的正弦波形，上下两条虚线位于 ±{volts(limit, 1)}。"
+                   f"线电压有效值 {volts(v(row['back_emf_line_rms']))}。第一幅图是 a 相反电动势在 {WINDOW:.0f} ms 内的正弦波形，从 d 轴与 a 相轴线重合的零点画起，先向负方向变化，上下两条虚线位于 ±{volts(limit, 1)}。"
                    f"第二幅图中，反电动势峰值随转速变化是一条从零出发的直线，一直画到 {rpm(top_speed)}；水平虚线位于 {volts(limit, 1)}，"
                    f"直线在 {rpm(crossing)} 处与它相交，超过这个转速的区域涂有底色。直线上的圆点标出当前转速；"
                    f"{rpm(rated_speed)} 处的另一个圆点标出电机在额定转矩下需要的 {volts(needed, 1)}。"
@@ -336,7 +337,8 @@ def fig_speed(speed: float = drive.PM_SPEED) -> Figure:
         fig.text(6, y, text, cls)
         y += line()
 
-    # The back-EMF of phase a over a fixed stretch of time, from a zero crossing.
+    # The back-EMF of phase a over a fixed stretch of time, with the sign and the starting angle of the lesson's equation:
+    # e_a = -omega psi sin(theta), from theta = 0, where the d axis lies on the axis of phase a.
     wave = Plot(fig, wave_x, wave_y, wave_w, wave_h, (0.0, WINDOW), (-span, span))
     wave.grid([0.0], ["0"])
     for value in (-limit, limit):
@@ -344,16 +346,17 @@ def fig_speed(speed: float = drive.PM_SPEED) -> Figure:
     wave.xticks([0.0, WINDOW / 2.0, WINDOW], ["0", f"{WINDOW / 2.0:.0f}", f"{WINDOW:.0f} ms"])
     omega = drive.pm_omega(speed)
     samples = 400
-    wave.curve([(WINDOW * s / samples, peak * math.sin(omega * WINDOW * 1e-3 * s / samples)) for s in range(samples + 1)], "s1 thick")
+    wave.curve([(WINDOW * s / samples, -peak * math.sin(omega * WINDOW * 1e-3 * s / samples)) for s in range(samples + 1)], "s1 thick")
 
     # The peak of the back-EMF against the speed.
-    low = Plot(fig, 46, low_y, 372, low_h, (0.0, top_speed), (0.0, span))
+    # The narrow edition leaves room at the left for the unit of the voltage and at the right for the last tick label with its unit.
+    low = Plot(fig, 46.0 if wide else 66.0, low_y, 372.0 if wide else 316.0, low_h, (0.0, top_speed), (0.0, span))
     low.band(crossing, top_speed, "t2")
-    low.grid([0.0, 200.0, 400.0, 600.0], ["0", "200", "400", unit("600", "V")])
+    low.grid([0.0, 200.0, 400.0, 600.0], ["0", "200", "400", "600 V"])
     ticks = [0.0, 1500.0, 3000.0, 4500.0, 6000.0]
     for x in ticks:
         fig.line(low.px(x), low.y, low.px(x), low.y + low.h, "grid thin")
-    low.xticks(ticks, ["0", "1500", "3000", "4500", unit(f"{top_speed:.0f}", "rpm")])
+    low.xticks(ticks, ["0", "1500", "3000", "4500", f"{top_speed:.0f} rpm"])
     low.reference(limit, T("limit ", "极限 ") + volts(limit, 1))
     low.curve([(0.0, 0.0), (top_speed, v(speed_row(top_speed)["back_emf_peak"]))], "s1 thick")
     fig.line(low.px(crossing), low.y, low.px(crossing), low.y + low.h, "sec thin")

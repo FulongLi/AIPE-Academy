@@ -26,12 +26,17 @@ Each circuit holds a resistance, an inductance and a speed-dependent source; the
 
 *Figure 2. The axes of the stator and of the rotor at a rotor angle of 50°.*
 
-[The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turned three phase quantities into two, $$x_d$$ and $$x_q$$, with an angle $$\theta$$. That transform is used here unchanged, with its amplitude-invariant scaling: dq values are peak values.
+[The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turned three phase quantities $$x_a$$, $$x_b$$, $$x_c$$ into two with an angle $$\theta$$. That transform is used here unchanged; it is amplitude-invariant, so dq values are peak values:
+
+$$
+x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr], \qquad
+x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
+$$
 
 Only the angle is new: the electrical angle of the rotor instead of the angle of the source voltage. The d axis lies on the magnets' flux, the q axis a quarter of an electrical turn ahead. With $$p$$ pole pairs, an electrical angle or speed is $$p$$ times the mechanical one:
 
 $$
-\theta = p\,\theta_\text{m}, \qquad \omega = p\,\omega_\text{m}
+\theta = p\,\theta_\mathrm{m}, \qquad \omega = p\,\omega_\mathrm{m}
 $$
 
 The space vector of the stator currents says where their field points ([Windings and the rotating field](../machine-fundamentals/windings-mmf-and-the-rotating-field.md)). In Figure 2 it points along q, at right angles to that flux.
@@ -69,7 +74,7 @@ In Figure 4 the speed voltages grow with the speed while the resistive drop stay
 
 *Figure 5. The torque and its two parts against the d-axis current, with 20 A on q.*
 
-The electrical power is $$\tfrac32\,(v_d i_d + v_q i_q)$$. In steady state the resistive drops take the copper loss and the speed voltages take the power that crosses the air gap. That power, divided by the mechanical speed $$\omega/p$$, is the torque:
+The electrical power is $$\tfrac32\,(v_d i_d + v_q i_q)$$. In steady state the resistive drops take the copper loss and the speed voltages take the power that crosses the air gap. That power, divided by the mechanical speed $$\omega_\mathrm{m} = \omega/p$$, is the torque:
 
 $$
 T = \tfrac32\,p\,\bigl(\psi\,i_q + (L_d - L_q)\,i_d\,i_q\bigr)

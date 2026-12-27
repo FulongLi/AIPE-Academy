@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 371.55" width="290" height="244.89" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">轴上的位置传感器告诉控制器永磁体的磁链指向哪里</title>
-<desc id="figure-desc">一幅示意图。左上方的逆变器方框用一条代表三相的线接到画成圆的电机。电机的转轴（双线）向左通到位置传感器方框，向右通到风机方框。下方是控制器方框。三个箭头表示信号：相电流从连线向下进入控制器，转子角度从位置传感器向下进入控制器，开关信号从控制器向上进入逆变器。一行说明指出：电角度等于转轴角度的 4 倍。</desc>
+<desc id="figure-desc">一幅示意图。左上方的逆变器方框用一条代表三相的线接到画成圆的电机。电机的转轴（双线）向左通到位置传感器方框，向右通到风机方框。下方是控制器方框，里面写明它包含的内容：三相到 dq 的变换、PI 控制器和反变换。三个箭头表示信号：相电流从连线向下进入控制器，转子角度从位置传感器向下进入控制器，开关信号从控制器向上进入逆变器。一行说明指出：电角度等于转轴角度的 4 倍。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">轴上的位置传感器告诉控制器永磁体的磁链指向</text>
 <text x="6" y="51.28" class="t">哪里</text>
@@ -15,7 +15,8 @@
 <rect x="351.25" y="65" width="60" height="30" rx="6.07" class="neutral f"/>
 <text x="381.25" y="85.84" class="s" text-anchor="middle">风机</text>
 <rect x="28.75" y="155" width="232.5" height="45" rx="6.07" class="neutral f"/>
-<text x="145" y="183.34" class="s" text-anchor="middle">控制器</text>
+<text x="145" y="172.91" class="s" text-anchor="middle">控制器</text>
+<text x="145" y="193.77" class="s secf" text-anchor="middle">abc → dq, PI, dq → abc</text>
 <polyline points="133.75,50 306.25,50" class="ink"/>
 <line x1="261.25" y1="77.75" x2="280" y2="77.75" class="ink"/>
 <line x1="261.25" y1="82.25" x2="280" y2="82.25" class="ink"/>

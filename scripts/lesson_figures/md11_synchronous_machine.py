@@ -139,7 +139,7 @@ def fig_fields() -> Figure:
                    "转子有自己的磁场，并与定子电流的磁场同步旋转"),
                  T("The permanent-magnet machine of the course drive at its rated point, seen along the shaft and drawn with one pair of poles; "
                    "the arrows are the flux linkages with a stator winding, to one scale",
-                   "课程传动系统的永磁电机在额定点，沿转轴方向看，按一对极画出；箭头是各磁场与定子绕组交链的磁链，比例相同"),
+                   "课程传动系统的永磁同步电机在额定点，沿转轴方向看，按一对极画出；箭头是各磁场与定子绕组交链的磁链，比例相同"),
                  T(f"A sketch seen along the shaft: a ring for the stator and inside it a round rotor with two magnets buried in it. Three arrows "
                    f"start at the centre. One lies along the axis of the magnets: the field of the rotor, {num(v(rated['flux_linkage_rotor']), 2, 'Wb')}. "
                    f"One stands {ahead:.0f} degrees ahead of it: the field of the stator currents, {num(v(rated['flux_linkage_stator_current']), 2, 'Wb')}. "
@@ -221,16 +221,17 @@ def fig_circuit() -> Figure:
     fig = Figure(330.0 if not narrow() else 420.0,
                  T("The EMF is the rotor's field seen from the stator winding; the reactance is the stator's own field",
                    "电动势是定子绕组感受到的转子磁场；电抗是定子自己的磁场"),
-                 T("One phase of the star equivalent as a motor: peak values, the current counted into the machine",
-                   "星形等效的一相，按电动机惯例：各量为峰值，电流以流入电机为正"),
+                 T("One phase of the star equivalent of a round-rotor machine, as a motor: peak values, the current counted into the machine",
+                   "隐极电机星形等效的一相，按电动机惯例：各量为峰值，电流以流入电机为正"),
                  T(f"A circuit of one loop. At the left the two terminals with the voltage V between them and an arrow for the current I into the "
                    f"machine. Then in series the resistance of the winding, a reactance for the leakage field of the stator, a reactance for the "
                    f"field of the stator across the air gap, and at the right a source, the EMF E. Lines of text below say that E is the angular "
-                   f"frequency times the flux linkage of the rotor, {volt(emf)} at {frequency}, and that the two reactances together are "
-                   f"{ohm(v(x['x_d']))} on the d axis and {ohm(v(x['x_q']))} on the q axis of this machine.",
+                   f"frequency times the flux linkage of the rotor, {volt(emf)} at {frequency}, that the two reactances together are the one reactance of a "
+                   f"round rotor, and that a rotor with two different axes has one such relation per axis: {ohm(v(x['x_d']))} on the d axis and "
+                   f"{ohm(v(x['x_q']))} on the q axis of this machine.",
                    f"一个单回路电路。左边是两个端子，端子之间是电压 V，箭头表示流入电机的电流 I。接着依次串联绕组电阻、代表定子漏磁场的电抗、"
                    f"代表定子穿过气隙的磁场的电抗，右边是电源，即电动势 E。下方的文字说明：E 等于角频率乘以转子的磁链，{frequency} 时为 {volt(emf)}；"
-                   f"两个电抗之和，这台电机在 d 轴上是 {ohm(v(x['x_d']))}，在 q 轴上是 {ohm(v(x['x_q']))}。"))
+                   f"两个电抗之和是隐极转子的那一个电抗；两条轴线不同的转子，每条轴线各有一个这样的关系：这台电机在 d 轴上是 {ohm(v(x['x_d']))}，在 q 轴上是 {ohm(v(x['x_q']))}。"))
     sch = Schematic(fig, y=30.0)
     rs = sch.part("resistor", (8, 2), "left", label=sym("R", "s"))
     xl = sch.part("inductor", (14, 2), "left", label=sym("X", "l"))
@@ -252,8 +253,9 @@ def fig_circuit() -> Figure:
         T("the rotor's field turning past the winding", "转子磁场转过绕组时感应的电压"),
         sym("X", "m") + T(": the stator's field across the air gap", "：定子穿过气隙的磁场"),
         sym("X", "l") + T(": its leakage field, which misses the rotor", "：定子的漏磁场，不经过转子"),
-        sym("X", "m") + " + " + sym("X", "l") + T(": ", "：") + ohm(v(x["x_d"])) + T(" on the d axis,", "（d 轴），"),
-        ohm(v(x["x_q"])) + T(" on the q axis of this machine", "（q 轴）"),
+        T("One reactance ", "隐极转子只有一个电抗 ") + sym("X", "m") + " + " + sym("X", "l") + T(" for a round rotor;", "；"),
+        T("with two different axes there is one such", "两条轴线不同时，每条轴线各有一个这样的关系："),
+        T("relation per axis: ", "") + ohm(v(x["x_d"])) + T(" on d, ", "（d 轴），") + ohm(v(x["x_q"])) + T(" on q", "（q 轴，本课电机）"),
     ]:
         fig.text(6, y, row, "", raw=True)
         y += line(1.4)
@@ -266,7 +268,7 @@ def fig_rotors() -> Figure:
     kinds = (
         ("round", T("Round rotor, field winding", "隐极转子，励磁绕组"), T("The air gap is the same all round", "气隙处处相同"), x_d() + " = " + x_q()),
         ("salient", T("Salient poles, field winding", "凸极转子，励磁绕组"), T("A wide gap between the poles", "两极之间气隙很大"), x_d() + " &gt; " + x_q()),
-        ("magnets", T("Buried magnets", "内置永磁体"), T("The magnets lie in the path of d", "永磁体挡在 d 轴磁路上"),
+        ("magnets", T("Buried magnets", "内置式永磁体"), T("The magnets lie in the path of d", "永磁体挡在 d 轴磁路上"),
          x_d() + " &lt; " + x_q() + f": {ohm(v(x['x_d']))}, {ohm(v(x['x_q']))}"),
     )
     fig = Figure(250.0 if not narrow() else 1240.0,
@@ -310,11 +312,12 @@ def fig_load_angle(angle: float = lab.DEFAULT_ANGLE) -> Figure:
     peak, allowed = d["peak"], d["within_current_limit"]
     limit = amp(v(d["inputs"]["current_limit_peak"]))
     x, y = (186.0, 30.0) if not narrow() else (8.0, 262.0)
-    top = 150.0 if not narrow() else y + 5 * line() + size("small") * 0.6
+    top = 150.0 if not narrow() else y + 6 * line() + size("small") * 0.6
+    beyond = angle > v(peak["load_angle"])
     tall = 128.0 if not narrow() else 200.0
     fig = Figure(top + tall + line(1.0) + size("small") * 2.2,
                  T("The reluctance torque of buried magnets takes away below 90° and adds beyond: the sum peaks past 90°",
-                   "内置永磁体的磁阻转矩在 90° 以下起减小作用，90° 以上起增大作用：合成转矩的峰值出现在 90° 之后"),
+                   "内置式永磁体的磁阻转矩在 90° 以下起减小作用，90° 以上起增大作用：合成转矩的峰值出现在 90° 之后"),
                  T(f"Air-gap torque in N m against the load angle in electrical degrees, at {volt(voltage, 1)} peak per phase and "
                    f"{num(v(d['inputs']['frequency']), 0, 'Hz')}, without the resistance of the winding",
                    f"气隙转矩（N m）随功角（电角度）的变化，相电压峰值 {volt(voltage, 1)}，{num(v(d['inputs']['frequency']), 0, 'Hz')}，不计绕组电阻"),
@@ -322,34 +325,43 @@ def fig_load_angle(angle: float = lab.DEFAULT_ANGLE) -> Figure:
                    f"magnets is the field of the rotor, a second arrow {deg(angle)} ahead of it is the sum of the fields of rotor and stator. Lines "
                    f"of text give the torque of the excitation, {nm(v(row['excitation_torque']))}, the reluctance torque, "
                    f"{nm(v(row['reluctance_torque']))}, their sum, {nm(v(row['torque']))}, and the current this point takes, "
-                   f"{amp(v(row['current_peak']))} peak, beside the {limit} the drive allows. Below, three curves from 0 to 180 degrees: the torque "
+                   f"{amp(v(row['current_peak']))} peak, beside the {limit} the drive allows, and whether a machine on a supply of fixed voltage and "
+                   f"frequency could stay at this point: {'no, it lies beyond the peak of the sum' if beyond else 'yes, it lies before the peak of the sum'}. Below, three curves from 0 to 180 degrees: the torque "
                    f"of the excitation, a half sine wave with its peak of {nm(v(d['torque_terms']['excitation_peak']))} at 90 degrees; the reluctance "
                    f"torque, a full sine wave of twice the angle that is negative below 90 degrees and positive beyond; and their sum, which peaks "
                    f"at {nm(v(peak['torque']))} at {deg(v(peak['load_angle']), 1)}. A dashed line and three dots mark the load angle. A shaded band "
                    f"from 0 to {deg(v(allowed['load_angle']), 1)} marks where the current stays within the limit of the drive.",
                    f"图中功角为 {deg(angle)}。上方是埋有永磁体的转子示意图：沿永磁体轴线的箭头是转子磁场，超前它 {deg(angle)} 的第二个箭头是转子磁场与定子磁场之和。"
                    f"几行文字给出励磁转矩 {nm(v(row['excitation_torque']))}、磁阻转矩 {nm(v(row['reluctance_torque']))}、两者之和 {nm(v(row['torque']))}，"
-                   f"以及这一点所需的电流峰值 {amp(v(row['current_peak']))}，传动系统允许的是 {limit}。下方是 0° 到 180° 的三条曲线：励磁转矩是半个正弦波，"
+                   f"以及这一点所需的电流峰值 {amp(v(row['current_peak']))}，驱动器允许的是 {limit}；还说明接在电压和频率固定的电源上时电机能否停留在这一点："
+                   f"{'不能，它在合成转矩峰值之后' if beyond else '能，它在合成转矩峰值之前'}。下方是 0° 到 180° 的三条曲线：励磁转矩是半个正弦波，"
                    f"峰值 {nm(v(d['torque_terms']['excitation_peak']))} 在 90°；磁阻转矩是二倍角的一个完整正弦波，90° 以下为负，90° 以上为正；"
                    f"两者之和在 {deg(v(peak['load_angle']), 1)} 达到峰值 {nm(v(peak['torque']))}。虚线和三个圆点标出当前功角。"
-                   f"0° 到 {deg(v(allowed['load_angle']), 1)} 的浅色带表示电流不超过传动系统限值的范围。"),
+                   f"0° 到 {deg(v(allowed['load_angle']), 1)} 的浅色带表示电流不超过驱动器限值的范围。"),
                  fixed=True)
     cx, cy, radius = (84.0, 76.0, 60.0) if not narrow() else (220.0, 124.0, 104.0)
     stator_ring(fig, cx, cy, radius)
     rotor(fig, cx, cy, radius, "magnets")
     fig.line(cx, cy, cx + radius * 1.1, cy, "sec thin dash")
     if angle >= 15.0:
-        arc(fig, cx, cy, radius * 0.36, 0.0, angle)
-        # Beside a small angle its name stands beyond the long arrow, clear of both arrows.
-        ax, ay = at(cx, cy, radius * 0.36 + size("small") * 0.8, angle / 2.0) if angle >= 45.0 else at(cx, cy, radius * 0.52, angle + 24.0)
+        # The arc passes outside the magnets, and the name of the angle stands beyond the long arrow, clear of the magnets and of both arrows.
+        arc(fig, cx, cy, radius * 0.6, 0.0, angle)
+        ax, ay = at(cx, cy, radius * 0.66, angle + 16.0)
         fig.text(ax, ay + size("small") * 0.35, DELTA, "s", "middle", raw=True)
-    field_arrow(fig, cx, cy, radius * 0.74, angle, "s4")
-    field_arrow(fig, cx, cy, radius * 0.5, 0.0, "s2")
+        field_arrow(fig, cx, cy, radius * 0.74, angle, "s4")
+        field_arrow(fig, cx, cy, radius * 0.5, 0.0, "s2")
+    else:
+        # At no load the two arrows have one direction: they are drawn side by side, the sum above the field of the rotor.
+        apart = units(5)
+        field_arrow(fig, cx, cy - apart, radius * 0.74, angle, "s4")
+        field_arrow(fig, cx, cy + apart, radius * 0.5, 0.0, "s2")
     fig.text(x, y, T("Load angle: ", "功角：") + DELTA + f" = {deg(angle)}", raw=True)
     fig.text(x, y + line(), T("Torque of the excitation: ", "励磁转矩：") + nm(v(row["excitation_torque"])))
     fig.text(x, y + 2 * line(), T("Reluctance torque: ", "磁阻转矩：") + nm(v(row["reluctance_torque"])))
     fig.text(x, y + 3 * line(), T("Sum: ", "合成转矩：") + nm(v(row["torque"])))
     fig.text(x, y + 4 * line(), T("Current: ", "电流：") + amp(v(row["current_peak"])) + T(f" peak (limit {limit})", f"（峰值；限值 {limit}）"), "s secf")
+    fig.text(x, y + 5 * line(), T("Not a stable point on a fixed supply" if beyond else "A stable point on a fixed supply",
+                                  "接固定电源时不是稳定工作点" if beyond else "接固定电源时是稳定工作点"), "s secf")
     plot = Plot(fig, 46, top + line(1.0), 372, tall, (0.0, 180.0), TORQUE_AXIS)
     plot.band(0.0, v(allowed["load_angle"]), "t1")
     plot.grid([-25.0, 0.0, 25.0, 50.0, 75.0, 100.0], [num(-25.0, 0), "0", "25", "50", "75", unit("100", "N m")])
@@ -369,22 +381,26 @@ def fig_load_angle(angle: float = lab.DEFAULT_ANGLE) -> Figure:
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s2", T("excitation", "励磁转矩")), ("line", "s3", T("reluctance", "磁阻转矩")), ("line", "s4", T("sum", "合成转矩")),
                 ("box", "t1", T("current within the limit", "电流不超过限值"))])
-    fig.note(T(f"The sum is largest at {deg(v(peak['load_angle']), 1)}: {nm(v(peak['torque']))}. In the sketch the short arrow is the field of the "
-               f"rotor, the long one the sum of the fields of rotor and stator.",
-               f"合成转矩在 {deg(v(peak['load_angle']), 1)} 最大：{nm(v(peak['torque']))}。示意图中短箭头是转子磁场，长箭头是转子磁场与定子磁场之和。"))
+    fig.note(T(f"The sum is largest at {deg(v(peak['load_angle']), 1)}: {nm(v(peak['torque']))}. Beyond that angle a machine on a supply of fixed voltage and "
+               f"frequency falls out of step. In the sketch the short arrow is the field of the rotor, the long one the sum of the fields of rotor and stator.",
+               f"合成转矩在 {deg(v(peak['load_angle']), 1)} 最大：{nm(v(peak['torque']))}。超过这个角度，接在电压和频率固定的电源上的电机就会失步。"
+               f"示意图中短箭头是转子磁场，长箭头是转子磁场与定子磁场之和。"))
     return fig
 
 
 def angle_step(angle: float) -> dict:
     row = angle_row(angle)
+    beyond = angle > v(R()["peak"]["load_angle"])
     return {
         "number": angle,
         "value": both(lambda: deg(angle)),
         "alt": both(lambda: T(
             f"At a load angle of {deg(angle)} the torque of the excitation is {nm(v(row['excitation_torque']))} and the reluctance torque "
-            f"{nm(v(row['reluctance_torque']))}: {nm(v(row['torque']))} in all. The point takes {amp(v(row['current_peak']))} peak.",
+            f"{nm(v(row['reluctance_torque']))}: {nm(v(row['torque']))} in all. The point takes {amp(v(row['current_peak']))} peak."
+            + (" Beyond the peak: not a stable point on a fixed supply." if beyond else ""),
             f"功角为 {deg(angle)} 时，励磁转矩为 {nm(v(row['excitation_torque']))}，磁阻转矩为 {nm(v(row['reluctance_torque']))}，"
-            f"合计 {nm(v(row['torque']))}。这一点所需的电流峰值为 {amp(v(row['current_peak']))}。")),
+            f"合计 {nm(v(row['torque']))}。这一点所需的电流峰值为 {amp(v(row['current_peak']))}。"
+            + ("在峰值之后：接固定电源时不是稳定工作点。" if beyond else ""))),
         "readouts": [
             {"label": both(lambda: T("Torque of the excitation", "励磁转矩")), "value": both(lambda: nm(v(row["excitation_torque"])))},
             {"label": both(lambda: T("Reluctance torque", "磁阻转矩")), "value": both(lambda: nm(v(row["reluctance_torque"])))},

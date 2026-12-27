@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 401.44" width="720" height="656.91" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 412.08" width="720" height="674.31" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The reluctance torque of buried magnets takes away below 90° and adds beyond: the sum peaks past 90°</title>
-<desc id="figure-desc">Drawn for a load angle of 90°. Above, a sketch of the rotor with its buried magnets: one arrow along the axis of the magnets is the field of the rotor, a second arrow 90° ahead of it is the sum of the fields of rotor and stator. Lines of text give the torque of the excitation, 81.6 N m, the reluctance torque, 0.0 N m, their sum, 81.6 N m, and the current this point takes, 52.9 A peak, beside the 22.7 A the drive allows. Below, three curves from 0 to 180 degrees: the torque of the excitation, a half sine wave with its peak of 81.6 N m at 90 degrees; the reluctance torque, a full sine wave of twice the angle that is negative below 90 degrees and positive beyond; and their sum, which peaks at 90.5 N m at 112.0°. A dashed line and three dots mark the load angle. A shaded band from 0 to 43.7° marks where the current stays within the limit of the drive.</desc>
+<desc id="figure-desc">Drawn for a load angle of 90°. Above, a sketch of the rotor with its buried magnets: one arrow along the axis of the magnets is the field of the rotor, a second arrow 90° ahead of it is the sum of the fields of rotor and stator. Lines of text give the torque of the excitation, 81.6 N m, the reluctance torque, 0.0 N m, their sum, 81.6 N m, and the current this point takes, 52.9 A peak, beside the 22.7 A the drive allows, and whether a machine on a supply of fixed voltage and frequency could stay at this point: yes, it lies before the peak of the sum. Below, three curves from 0 to 180 degrees: the torque of the excitation, a half sine wave with its peak of 81.6 N m at 90 degrees; the reluctance torque, a full sine wave of twice the angle that is negative below 90 degrees and positive beyond; and their sum, which peaks at 90.5 N m at 112.0°. A dashed line and three dots mark the load angle. A shaded band from 0 to 43.7° marks where the current stays within the limit of the drive.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">The reluctance torque of buried magnets takes away below 90° and adds beyond: the</text>
 <text x="6" y="23.83" class="t">sum peaks past 90°</text>
@@ -16,8 +16,8 @@
 <polygon points="104.4,97.6 111.6,97.6 111.6,54.4 104.4,54.4" class="t2"/>
 <polyline points="104.4,97.6 111.6,97.6 111.6,54.4 104.4,54.4 104.4,97.6" class="s2 thin"/>
 <line x1="84" y1="76" x2="150" y2="76" class="sec thin dash"/>
-<polyline points="105.6,76 105.54,74.46 105.38,72.93 105.11,71.41 104.73,69.91 104.24,68.45 103.65,67.03 102.96,65.65 102.17,64.32 101.29,63.06 100.32,61.86 99.27,60.73 98.14,59.68 96.94,58.71 95.68,57.83 94.35,57.04 92.97,56.35 91.55,55.76 90.09,55.27 88.59,54.89 87.07,54.62 85.54,54.46 84,54.4" class="sec thin"/>
-<text x="103.42" y="59.14" class="s" text-anchor="middle"><tspan font-style="italic">δ</tspan></text>
+<polyline points="120,76 119.91,73.43 119.63,70.88 119.18,68.35 118.54,65.86 117.73,63.42 116.75,61.05 115.6,58.75 114.29,56.54 112.82,54.43 111.21,52.43 109.46,50.54 107.57,48.79 105.57,47.18 103.46,45.71 101.25,44.4 98.95,43.25 96.58,42.27 94.14,41.46 91.65,40.82 89.12,40.37 86.57,40.09 84,40" class="sec thin"/>
+<text x="73.08" y="40.5" class="s" text-anchor="middle"><tspan font-style="italic">δ</tspan></text>
 <line x1="84" y1="76" x2="84" y2="35.88" class="s4 thick"/>
 <polygon points="84,31.6 82.2,35.88 85.8,35.88" class="s4f" style="stroke:none"/>
 <line x1="84" y1="76" x2="109.72" y2="76" class="s2 thick"/>
@@ -27,6 +27,7 @@
 <text x="186" y="53.83" class="" text-anchor="start">Reluctance torque: 0.0 N m</text>
 <text x="186" y="65.75" class="" text-anchor="start">Sum: 81.6 N m</text>
 <text x="186" y="77.67" class="s secf" text-anchor="start">Current: 52.9 A peak (limit 22.7 A)</text>
+<text x="186" y="89.58" class="s secf" text-anchor="start">A stable point on a fixed supply</text>
 <rect x="46" y="157.94" width="90.35" height="128" class="t1" style="stroke:none"/>
 <line x1="46" y1="281.02" x2="418" y2="281.02" class="grid thin"/>
 <text x="42.33" y="283.59" class="s secf num" text-anchor="end">−25</text>
@@ -68,7 +69,8 @@
 <text x="167.47" y="17.97" class="s">sum</text>
 <rect x="193.79" y="12.32" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
 <text x="204.05" y="17.97" class="s">current within the limit</text>
-<text x="6" y="31.53" class="s secf">The sum is largest at 112.0°: 90.5 N m. In the sketch the short arrow is the field of the rotor, the</text>
-<text x="6" y="42.17" class="s secf">long one the sum of the fields of rotor and stator.</text>
+<text x="6" y="31.53" class="s secf">The sum is largest at 112.0°: 90.5 N m. Beyond that angle a machine on a supply of fixed voltage and</text>
+<text x="6" y="42.17" class="s secf">frequency falls out of step. In the sketch the short arrow is the field of the rotor, the long one the</text>
+<text x="6" y="52.8" class="s secf">sum of the fields of rotor and stator.</text>
 </g>
 </svg>
