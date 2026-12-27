@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 8 | 0 | 4 | 16 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
-| **All** | 71 | 5 | 155 | 8 | 34 | 47 |
+| Renewable Energy | 11 | 1 | 6 | 0 | 0 | 12 |
+| **All** | 71 | 5 | 161 | 8 | 34 | 44 |
 
 ## 1. Foundations
 
@@ -874,43 +874,35 @@ Why this order: Energy, power and efficiency first, because every later lesson c
 
 Requires: `f.quantities`, `f.calculus`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Energy, power and efficiency: counting what a source delivers: Compare sources by energy, capacity factor and conversion efficiency.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Energy, power and efficiency: counting what a source delivers (`/academy/renewable-energy/energy-power-and-conversion-efficiency/`, en) | lesson | draft | Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source | `quantities-units-and-estimation`, `rates-areas-and-first-order-equations` |
+| 能量、功率与效率：衡量一个电源能提供多少 (`/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/`, zh-CN) | lesson | draft | 由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数 | `quantities-units-and-estimation-zh`, `rates-areas-and-first-order-equations-zh` |
 
 ### 5.2 Solar PV fundamentals (`re.pv`)
 
 Requires: `f.electronics`, `f.dc-circuits`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Solar PV fundamentals: from photons to the maximum power point (`/academy/renewable-energy/solar-pv-fundamentals/`, en) | lesson | available | Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell | `dc-circuit-fundamentals`, `buck-converter-fundamentals` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Modules, strings and shade: Predict the I-V curve of a string, also with a shaded module and bypass diodes.
-
-</details>
+| Modules, strings and shade (`/academy/renewable-energy/pv-modules-strings-and-partial-shading/`, en) | lesson | draft | Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot | `solar-pv-fundamentals`, `diodes-and-transistors-as-switches` |
+| 组件、组串与遮挡 (`/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/`, zh-CN) | lesson | draft | 由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较 | `solar-pv-fundamentals`, `diodes-and-transistors-as-switches-zh` |
 
 ### 5.3 Maximum power point tracking (`re.mppt`)
 
 Requires: `re.pv`, `pe.buck`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Maximum power point tracking: how the converter finds the point and stays on it: Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Maximum power point tracking: how the converter finds the point and stays on it (`/academy/renewable-energy/maximum-power-point-tracking/`, en) | lesson | draft | Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage | `pv-modules-strings-and-partial-shading`, `boost-converter-fundamentals` |
+| 最大功率点跟踪：变换器如何找到并守住最大功率点 (`/academy/renewable-energy/maximum-power-point-tracking-zh/`, zh-CN) | lesson | draft | 解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压 | `pv-modules-strings-and-partial-shading-zh`, `boost-converter-fundamentals-zh` |
 
 ### 5.4 PV systems, inverters and grid interfaces (`re.pv-systems`)
 

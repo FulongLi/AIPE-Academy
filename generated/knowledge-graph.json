@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 168,
+  "lesson_count": 174,
   "modules": [
     {
       "academic_references": [],
@@ -2977,6 +2977,8 @@
       "id": "re.pv",
       "legacy": {},
       "lessons": [
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
         "solar-pv-fundamentals"
       ],
       "related": [
@@ -3008,6 +3010,8 @@
       "id": "re.mppt",
       "legacy": {},
       "lessons": [
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
         "solar-pv-fundamentals"
       ],
       "parent": "re.pv",
@@ -3223,7 +3227,10 @@
       "domain": "renewable-energy",
       "id": "re.conversion",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
       "related": [
         "re.pv",
         "re.wind",
@@ -3233,7 +3240,7 @@
         "f.quantities",
         "f.calculus"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Energy, power and efficiency across physical conversion processes; the resources and limits of renewable energy.",
         "zh": "各类物理转换过程中的能量、功率与效率；可再生能源的资源与极限。"

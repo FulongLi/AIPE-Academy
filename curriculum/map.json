@@ -583,20 +583,23 @@
         {
           "id": "re.conversion",
           "lessons": [
-            "energy-power-and-conversion-efficiency"
+            "energy-power-and-conversion-efficiency",
+            "energy-power-and-conversion-efficiency-zh"
           ]
         },
         {
           "id": "re.pv",
           "lessons": [
             "solar-pv-fundamentals",
-            "pv-modules-strings-and-partial-shading"
+            "pv-modules-strings-and-partial-shading",
+            "pv-modules-strings-and-partial-shading-zh"
           ]
         },
         {
           "id": "re.mppt",
           "lessons": [
-            "maximum-power-point-tracking"
+            "maximum-power-point-tracking",
+            "maximum-power-point-tracking-zh"
           ]
         },
         {
@@ -1531,42 +1534,6 @@
       "estimated_time": 10,
       "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "energy-power-and-conversion-efficiency",
-      "kind": "planned",
-      "title": "Energy, power and efficiency: counting what a source delivers",
-      "module": "re.conversion",
-      "language": "en",
-      "learning_objective": "Compare sources by energy, capacity factor and conversion efficiency.",
-      "prerequisites": [
-        "quantities-units-and-estimation",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "pv-modules-strings-and-partial-shading",
-      "kind": "planned",
-      "title": "Modules, strings and shade",
-      "module": "re.pv",
-      "language": "en",
-      "learning_objective": "Predict the I-V curve of a string, also with a shaded module and bypass diodes.",
-      "prerequisites": [
-        "solar-pv-fundamentals",
-        "diodes-and-transistors-as-switches"
-      ]
-    },
-    {
-      "slug": "maximum-power-point-tracking",
-      "kind": "planned",
-      "title": "Maximum power point tracking: how the converter finds the point and stays on it",
-      "module": "re.mppt",
-      "language": "en",
-      "learning_objective": "Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "boost-converter-fundamentals"
-      ]
     },
     {
       "slug": "solar-resource-and-array-yield",

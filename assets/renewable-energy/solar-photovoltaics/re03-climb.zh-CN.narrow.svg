@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 319.67" width="290" height="210.69" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">扰动观察法：走一步，比一比，保持方向或掉头</title>
+<desc id="figure-desc">一条电压随时间变化的阶梯线。它从 675 伏开始等步下降，1.80 秒后到达最大功率点电压（533 伏处的虚线）。此后它在 531、535、539 伏三个电压之间上下走动。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">扰动观察法：走一步，比一比，保持方向或掉头</text>
+<text x="6" y="49.84" class="s secf">从开路出发的阵列电压随时间的变化，每 50 ms 走 4 V</text>
+<g transform="translate(0 64.86)">
+<line x1="58" y1="164" x2="420" y2="164" class="grid thin"/>
+<text x="48.9" y="169.84" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="126.5" x2="420" y2="126.5" class="grid thin"/>
+<text x="48.9" y="132.34" class="s secf num" text-anchor="end">550</text>
+<line x1="58" y1="89" x2="420" y2="89" class="grid thin"/>
+<text x="48.9" y="94.84" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="51.5" x2="420" y2="51.5" class="grid thin"/>
+<text x="48.9" y="57.34" class="s secf num" text-anchor="end">650</text>
+<line x1="58" y1="14" x2="420" y2="14" class="grid thin"/>
+<text x="48.9" y="19.84" class="s secf num" text-anchor="end">700</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="138.97" x2="420" y2="138.97" class="sec dash"/>
+<text x="64.07" y="157.33" class="s secf" text-anchor="start">最大功率点</text>
+<polyline points="58,32.75 64.03,32.75 64.03,35.75 70.07,35.75 70.07,38.75 76.1,38.75 76.1,41.75 82.13,41.75 82.13,44.75 88.17,44.75 88.17,47.75 94.2,47.75 94.2,50.75 100.23,50.75 100.23,53.75 106.27,53.75 106.27,56.75 112.3,56.75 112.3,59.75 118.33,59.75 118.33,62.75 124.37,62.75 124.37,65.75 130.4,65.75 130.4,68.75 136.43,68.75 136.43,71.75 142.47,71.75 142.47,74.75 148.5,74.75 148.5,77.75 154.53,77.75 154.53,80.75 160.57,80.75 160.57,83.75 166.6,83.75 166.6,86.75 172.63,86.75 172.63,89.75 178.67,89.75 178.67,92.75 184.7,92.75 184.7,95.75 190.73,95.75 190.73,98.75 196.77,98.75 196.77,101.75 202.8,101.75 202.8,104.75 208.83,104.75 208.83,107.75 214.87,107.75 214.87,110.75 220.9,110.75 220.9,113.75 226.93,113.75 226.93,116.75 232.97,116.75 232.97,119.75 239,119.75 239,122.75 245.03,122.75 245.03,125.75 251.07,125.75 251.07,128.75 257.1,128.75 257.1,131.75 263.13,131.75 263.13,134.75 269.17,134.75 269.17,137.75 275.2,137.75 275.2,140.75 281.23,140.75 281.23,137.75 287.27,137.75 287.27,134.75 293.3,134.75 293.3,137.75 299.33,137.75 299.33,140.75 305.37,140.75 305.37,137.75 311.4,137.75 311.4,134.75 317.43,134.75 317.43,137.75 323.47,137.75 323.47,140.75 329.5,140.75 329.5,137.75 335.53,137.75 335.53,134.75 341.57,134.75 341.57,137.75 347.6,137.75 347.6,140.75 353.63,140.75 353.63,137.75 359.67,137.75 359.67,134.75 365.7,134.75 365.7,137.75 371.73,137.75 371.73,140.75 377.77,140.75 377.77,137.75 383.8,137.75 383.8,134.75 389.83,134.75 389.83,137.75 395.87,137.75 395.87,140.75 401.9,140.75 401.9,137.75 407.93,137.75 407.93,134.75 413.97,134.75 413.97,137.75 420,137.75 420,140.75 420,140.75" class="s2 thick"/>
+<circle cx="275.2" cy="140.75" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="279.2" y="154.75" class="s" text-anchor="start">1.80 s</text>
+<text x="58" y="184.86" class="s secf num" text-anchor="middle">0</text>
+<text x="178.67" y="184.86" class="s secf num" text-anchor="middle">1</text>
+<text x="299.33" y="184.86" class="s secf num" text-anchor="middle">2</text>
+<text x="420" y="184.86" class="s secf num" text-anchor="middle">3 s</text>
+</g>
+<g transform="translate(0 264.67)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s2 thick"/>
+<text x="48.48" y="39.22" class="s">阵列电压</text>
+<line x1="129.24" y1="33.88" x2="162.62" y2="33.88" class="sec dash thick"/>
+<text x="171.72" y="39.22" class="s">最大功率点，533 V</text>
+</g>
+</svg>

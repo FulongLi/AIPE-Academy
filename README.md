@@ -15,9 +15,12 @@ reproducible calculations and simulations.
   Power Electronics, Power Systems, Electric Machines and Drives, Renewable Energy, with cross-domain
   prerequisites and learning paths, including the seven-stage power-electronics path with G1/G2/G3 gates
 - A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
-  places the technical articles of the AIPE website in the learning path and lists what is planned next:
-  the courses in Power Systems, Electric Machines and Drives and Renewable Energy, 51 lessons that are not
-  written yet, each with its plan in [docs/course-plans/](docs/course-plans/README.md)
+  places the technical articles of the AIPE website in the learning path and says of every lesson whether it
+  is written or planned
+- Courses in Power Systems, Electric Machines and Drives and Renewable Energy that are being written batch
+  by batch, as picture-first lessons in English and Chinese (draft), from the plans in
+  [docs/course-plans/](docs/course-plans/README.md): 51 lessons in all, each around one running design; the
+  map marks the ones that are still planned
 - A course in power electronics of 73 picture-first lessons, each in English and Chinese (draft; the
   Chinese editions are machine translations, and the sources are not yet verified online): 18 Foundations
   lessons from quantities and DC circuits to feedback and magnetic circuits, and 55 Power Electronics
@@ -68,8 +71,8 @@ the labs with you and keeps progress in a local, never-committed `learning/` fol
 
 - Version: 0.2.0 (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`)
 - Status: Prototype (`aipe.yaml`: `active` / `prototype`); the Foundations and Power Electronics lessons
-  are drafts awaiting review, three reference lessons are available, and Power Systems, Electric Machines
-  and Drives and Renewable Energy are planned, lesson by lesson, beyond their reference lessons
+  are drafts awaiting review, three reference lessons are available, and the courses in Power Systems,
+  Electric Machines and Drives and Renewable Energy are being written (drafts; the map marks what is planned)
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: CC BY 4.0 ([LICENSE.md](LICENSE.md)) for the content, code and metadata here. External academic

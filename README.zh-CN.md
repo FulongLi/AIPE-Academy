@@ -28,7 +28,7 @@ v0.2 新增了四领域知识体系、经核实的 [MIT OpenCourseWare 学术基
 | **电力系统** | 交流电力网络、变压器与电机、潮流/故障/保护、稳定性与电网控制、变换器主导的现代电网 | [Three-phase system fundamentals](curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md) | `labs/power-systems/three_phase.py` |
 | **可再生能源** | 光伏、风能、储能、能量转换、并网与能源系统 | [Solar PV fundamentals](curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) | `labs/renewable-energy/pv_model.py` |
 
-每节完整课程遵循同一套十三段式格式（[模板](templates/lesson-template.md)）：学习目标、先修、物理直觉、基本原理、数学推导、例题、数值或仿真实验、参数探索、常见误区、AI 导师练习、知识检测、学术参考、延伸学习。十三段式的完整示范课现有三节：Buck 变换器、三相系统和光伏。电力电子这门课另有 73 节图解课（基础 18 节、电力电子 55 节），每节都有中英文两个版本，均为草稿；中文版是机器翻译，尚未经人工审核，资料来源也尚未在线核对，目录会如实标注（[generated/lessons.json](generated/lessons.json)、[generated/knowledge-graph.json](generated/knowledge-graph.json)）。教学顺序见[课程地图](generated/curriculum-map.md)。电力系统、电机与可再生能源在各自的示范课之外，仍是大纲或规划中。
+每节完整课程遵循同一套十三段式格式（[模板](templates/lesson-template.md)）：学习目标、先修、物理直觉、基本原理、数学推导、例题、数值或仿真实验、参数探索、常见误区、AI 导师练习、知识检测、学术参考、延伸学习。十三段式的完整示范课现有三节：Buck 变换器、三相系统和光伏。电力电子这门课另有 73 节图解课（基础 18 节、电力电子 55 节），每节都有中英文两个版本，均为草稿；中文版是机器翻译，尚未经人工审核，资料来源也尚未在线核对，目录会如实标注（[generated/lessons.json](generated/lessons.json)、[generated/knowledge-graph.json](generated/knowledge-graph.json)）。教学顺序见[课程地图](generated/curriculum-map.md)。电力系统、电机与驱动、可再生能源三门课正在按[课程计划](docs/course-plans/README.md)分批编写（图解课，中英文对照，草稿）；哪些已写成、哪些仍在规划中，以课程地图为准。
 
 ## 可复现的实验
 
