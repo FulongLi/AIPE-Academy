@@ -6,19 +6,19 @@ A machine, a converter and a load become a drive when something decides the volt
 
 ## What you will be able to do
 
-- Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one.
-- Tune the current controller on the armature circuit and the speed controller a decade below it on the inertia, and read both phase margins.
+- Draw the drive and its two loops, and say why the current loop is the inner one.
+- Tune the current controller and, a decade below it, the speed controller, and read both phase margins.
 - Set the current limit with anti-windup, and follow a start and a load step.
 
 ## The key picture
 
-![Block diagram: the speed reference enters a summing junction, then a speed PI controller and a limiter give the current reference; a second junction, a current PI controller and the chopper give the armature voltage, from which the back-EMF is taken off; the armature turns the rest into current and the inertia turns the current into speed; the current returns to the second junction and the speed to the first](../../../assets/machines-and-drives/drives-and-control/md07-loops.svg)
+![Block diagram: the speed reference enters a summing junction, then a speed PI controller and a limiter give the current reference; a second junction, a current PI controller and the chopper give the armature voltage, from which the back-EMF, the constant times the speed, is taken off; the armature turns the rest into current and the constant turns the current into torque; a fourth junction takes off the load torque and the inertia turns the rest into speed; the current returns to the second junction and the speed to the first](../../../assets/machines-and-drives/drives-and-control/md07-loops.svg)
 
-*Figure 1. The two loops of the DC drive: the output of the speed controller, limited to ±16 A, is the reference of the current loop.*
+*Figure 1. The two loops of the DC drive: the output of the speed controller, limited to ±16 A, is the reference of the current loop. The back-EMF $$e = k\,\omega$$ follows the speed; only the load torque $$T_\mathrm{L}$$ comes from outside.*
 
-The machine is the DC machine of the course drive (`labs/machines-and-drives/drive_design.py`). All its parameters are representative and assumed; they describe no product.
+The machine is that of the course drive (`labs/machines-and-drives/drive_design.py`). All its parameters are representative and assumed; they describe no product.
 
-The structure is the cascade of [Cascaded loops, limits and anti-windup](../../power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md), tuned here on a machine. The current loop is the inner one because the torque is $$k\,i$$: the current is what the speed controller needs and what must be limited. The armature is also the fast part of the plant.
+The structure is the cascade of [Cascaded loops, limits and anti-windup](../../power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md). The current loop is the inner one because the torque is $$k\,i$$: the current is what the speed controller needs and what must be limited, and the armature is the fast part of the plant.
 
 ## The chopper: two legs of the inverter
 
@@ -32,7 +32,7 @@ $$
 v = M\,V_{dc}
 $$
 
-The rated 400 V needs $$M$$ = 0.50. Voltage and current can each have either sign, so the drive works in all four quadrants of [The mechanical side: load, inertia and four quadrants](mechanical-load-and-four-quadrant-operation.md).
+The rated 400 V needs $$M$$ = 0.50. Voltage and current can each have either sign, so the drive works in all four quadrants.
 
 ## The current loop: the armature is the plant
 
@@ -52,58 +52,60 @@ $$
 K_{pi} = 2\pi f_{ci}\,L, \qquad K_{ii} = 2\pi f_{ci}\,R
 $$
 
-For 502.5 Hz they are 63.1 Ω and 4736 Ω/s. The loop gain is a plain integrator, which alone would leave 90° of phase margin. The delay of sampling and PWM takes its share: 62.8° remain.
+For 502.5 Hz they are 63.1 Ω and 4736 Ω/s; an ohm is a volt per ampere, the V/A of that lesson. The loop gain is a plain integrator, which alone would leave 90°. The lab models sampling and PWM as that lesson does, as a delay of one and a half switching periods at 10.05 kHz: 62.8° remain.
 
-To the current loop the back-EMF $$k\,\omega$$ is a slow disturbance, and the integrator removes it.
+The back-EMF $$k\,\omega$$ is a slow disturbance, which the integrator removes.
 
 ## The speed loop: the inertia is the plant
 
-![Two plots against time after a load step, with four lines of text above them: the speed rises by about 0.2 rad/s and returns to the rated speed within about 50 ms; the armature current falls from 12.8 A to 9.6 A](../../../assets/machines-and-drives/drives-and-control/md07-speed.svg)
+![Three plots against time after a load step, with five lines of text above them: the speed rises by about 0.2 rad/s and returns to the rated speed within about 50 ms; the armature current falls from 12.8 A to 9.6 A; the third plot enlarges the first 100 ms of the speed](../../../assets/machines-and-drives/drives-and-control/md07-speed.svg)
 
 *Figure 4. A load torque of 7.68 N m taken off the shaft at rated speed, with the speed loop crossing at 50.25 Hz. On the AIPE website the crossover of the speed loop can be changed.*
 
-With the inertia $$J$$ (kg m²) and the load torque $$T_L$$ (N m), the equation of motion is
+With the inertia $$J$$ (kg m²) and the load torque $$T_\mathrm{L}$$ (N m), the equation of motion is
 
 $$
-J\,\frac{d\omega}{dt} = k\,i - T_L
+J\,\frac{d\omega}{dt} = k\,i - T_\mathrm{L}
 $$
 
-Well below its crossover the closed current loop passes its reference on unchanged, so the speed controller sees $$k/(Js)$$. Its proportional gain $$K_{p\omega}$$ follows from its crossover $$f_{c\omega}$$ (Hz):
+Well below its crossover the closed current loop passes its reference on, so the speed controller sees $$k/(Js)$$. Its proportional gain $$K_{p\omega}$$ follows from its crossover $$f_{c\omega}$$ (Hz):
 
 $$
 K_{p\omega} = \frac{2\pi f_{c\omega}\,J}{k}
 $$
 
-Its unit is A s/rad: the controller turns a speed error into a current reference. For 50.25 Hz it is 13.2 A s/rad. The zero lies at a fifth of the crossover, as in the cascade lesson: 10.05 Hz.
+For 50.25 Hz it is 13.2 A s/rad. The zero lies at a fifth of the crossover, as in the cascade lesson: 10.05 Hz, an integral gain of 831 A/rad.
 
-Controller and inertia alone would leave 79.6°. The closed current loop lags by 5.8° at the crossover, and 73.8° remain.
+The PI on $$k/(Js)$$ alone leaves the arctangent of five, 78.7°. The margins are read where the loops really cross, 51.3 Hz and 506.5 Hz: the rules ignore the integral part and the sampling. There the fan's damping, the slope of $$T_\mathrm{L}$$ at rated speed, raises the margin to 79.6°; the closed current loop lags by 5.8°, and 73.8° remain.
 
-The load step of Figure 4 is the margin between the rated torque and the fan load, 20 % of the rated torque. The speed rises by 0.19 rad/s at most, and the current falls from 12.8 A to 9.6 A.
+The load step of Figure 4 takes 20 % of the rated torque, the margin above the fan load, off the shaft; added instead, it would put the drive on its current limit. The speed rises by 0.19 rad/s at most, and the current falls from 12.8 A to 9.6 A.
 
-A loop at 5 Hz lets the speed move by 1.72 rad/s. One at 150 Hz holds it to 0.07 rad/s and keeps 61.8°. The decade between the loops is a reserve for what the model omits, such as the delay and the filter of a speed measurement.
+A loop at 5 Hz lets the speed move by 1.72 rad/s. One at 150 Hz holds it to 0.07 rad/s and keeps 61.8°. The decade between the loops is a reserve for what the model omits: the delay and the filter of a speed measurement.
 
 ## The limit, and the start
 
-![Three plots against time for a start from standstill: the speed climbs to its reference in about two thirds of a second without overshoot; the armature current sits at 16 A during the run-up and then falls to 12.8 A; the armature voltage climbs with the speed to about 400 V](../../../assets/machines-and-drives/drives-and-control/md07-start.svg)
+![Three plots against time for a start from standstill, over three and a half seconds: the speed climbs to its reference in about two thirds of a second without overshoot; the armature current sits at 16 A during the run-up and then falls to 12.8 A; the armature voltage climbs with the speed to about 400 V; green curves show the start without anti-windup, whose speed runs on to about 176 rad/s and stays above the reference for over two seconds while the voltage climbs to about 446 V](../../../assets/machines-and-drives/drives-and-control/md07-start.svg)
 
-*Figure 5. The start: the speed reference steps from standstill to 156.7 rad/s.*
+*Figure 5. The start: the speed reference steps from standstill to 156.7 rad/s. Green: the same start without anti-windup.*
 
-At the step the speed controller asks for far more current than the machine may carry, and the limit holds the reference at 16 A. The drive is then a current source, and the speed climbs as the equation of motion allows. The limit is left after 0.665 s; the equation of motion at a constant 16 A gives 0.656 s.
+At the step the speed controller asks for more current than the machine may carry: the limit holds the reference at 16 A. The drive is then a current source. The reference leaves the limit after 0.665 s, at 155.5 rad/s, where the proportional part lets go.
 
-The back-EMF is now a ramp, so the current stays 0.12 A behind its reference. At the first instant the current controller asks for 1010 V, and the bridge gives its 800 V.
+A constant 16 A would reach that speed in 0.656 s, and rated speed in the 0.67 s of [The mechanical side: load, inertia and four quadrants](mechanical-load-and-four-quadrant-operation.md). The back-EMF is a ramp, which keeps the current 0.12 A behind its reference. At first the current controller asks for 1010 V; the bridge gives 800 V.
 
-Clamping, as taught in the cascade lesson, stops the integrator of the speed controller while the limit acts. The speed arrives without overshoot, at 12.8 A and 395.2 V. Without anti-windup the integrator winds up: the speed runs on to 175.7 rad/s and stays above its reference for 2.40 s.
+Clamping stops the speed controller's integrator while the limit acts. The speed arrives without overshoot, at 12.8 A and 395.2 V.
+
+Without anti-windup the integrator winds up, and the drive stays at its limit until it has unwound. The speed runs on to 175.7 rad/s, where 16 A balances the fan load, and stays above its reference for 2.40 s. This needs 446 V: the bridge can supply it, the machine's rated 400 V would not allow it.
 
 ## Worked example
 
-The DC machine of the course drive on the full bridge; every value is assumed.
+The course drive on the full bridge; every value is assumed.
 
 1. Chopper: on the 800 V link the rated 400 V needs $$M$$ = 0.50.
 2. Current loop at 502.5 Hz with $$L$$ = 20 mH: $$K_{pi} = 2\pi f_{ci} L$$ = 63.1 Ω. Phase margin: 62.8°.
 3. Speed loop at 50.25 Hz with $$J$$ = 0.10 kg m² and $$k$$ = 2.4 N m/A: $$K_{p\omega} = 2\pi f_{c\omega} J/k$$ = 13.2 A s/rad. Phase margin: 73.8°.
-4. Start under the limit of 16 A: the reference leaves the limit after 0.665 s; the equation of motion gives 0.656 s.
+4. Start under the limit of 16 A: the reference leaves the limit after 0.665 s; a constant 16 A would reach rated speed in 0.67 s.
 
-Loop gains and a simulation of an averaged model, not a measurement: the bridge has no ripple and the speed is measured without delay.
+Loop gains and an averaged simulation, not a measurement: no ripple, a current loop with the delay of sampling and PWM, and a speed measured without delay or filter.
 
 ## Try it
 
@@ -113,9 +115,9 @@ python labs/machines-and-drives/md_dc_drive.py --speed-crossover 150
 python labs/machines-and-drives/md_dc_drive.py --load-step -0.8
 ```
 
-The script needs only Python; `--traces` prints the curves too.
+`--traces` prints the curves too.
 
-Predict first: with the speed loop at 150 Hz, what happens to its gain, to the largest deviation after the load step, and to the time the start spends at the limit?
+Predict first: at 150 Hz, what happens to the gain, to the largest deviation after the load step, and to the time at the limit?
 
 ## Check yourself
 
@@ -137,7 +139,7 @@ Predict first: with the speed loop at 150 Hz, what happens to its gain, to the l
 
 ## Where AIPE uses this
 
-The crossovers of this lesson, 502.5 Hz and 50.25 Hz, are those of the course drive. AC drives keep the structure and replace the inner loop by the [dq current loop of the inverter](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md). No AIPE tool is needed for this lesson.
+AC drives keep this structure and replace the inner loop by the [dq current loop of the inverter](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md). No AIPE tool is needed for this lesson.
 
 ## Sources
 

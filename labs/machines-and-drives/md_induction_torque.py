@@ -23,14 +23,22 @@ Model
     torque       T = 3 V_th^2 (R_r'/s) / (w_s ((R_th + R_r'/s)^2 + (X_th + X_lr')^2)): the air-gap torque, with
                  w_s the synchronous speed in rad/s. Negative slip: a generator. Slip above 1: a brake.
     breakdown    largest where R_r'/s = sqrt(R_th^2 + (X_th + X_lr')^2); the torque there holds no R_r'
-    start        slip 1. Current and torque at another voltage: the circuit is linear, so the current follows the
-                 voltage and the torque its square.
+    start        slip 1: R_r'/s has shrunk from its value at the rated slip to R_r' itself, and the loop
+                 R_th + R_r' + j(X_th + X_lr') is mainly leakage reactance. Current and torque at another voltage: the
+                 circuit is linear, so the current follows the voltage and the torque its square. The machine of the
+                 course is star-connected: the reduced voltage is one a starting autotransformer would give, and the
+                 current falls by 1 / sqrt(3). Only a machine built for delta and started in star sees a third of
+                 the line current, because in delta the line current is sqrt(3) times the winding current.
     no-load      rated voltage, the shaft uncoupled: the slip at which the air-gap power covers friction and windage
     locked       slip 1 at the voltage that drives the rated current
     recovery     locked rotor: R = P / (3 I^2), X = sqrt((V / (sqrt(3) I))^2 - R^2); R_r' = R - R_s with R_s from a
                  measurement with direct current; X split equally between stator and rotor (an assumption of the
-                 method). No load: X_0 = sqrt((V / (sqrt(3) I))^2 - (P / (3 I^2))^2) = X_ls + X_m; P less the copper
-                 loss of the stator is the core loss with friction and windage.
+                 method). No load: the rotor branch is treated as open; X_0 = sqrt((V / (sqrt(3) I))^2 -
+                 (P / (3 I^2))^2) = X_ls + X_m, and X_m = X_0 less the stator leakage the other test gave. P less the
+                 copper loss of the stator is the core loss with friction and windage. The friction and windage are
+                 taken as known (the value of the design): separating them from the core loss needs a second
+                 measurement, such as the no-load test repeated at several voltages, which this script does not do.
+                 The core loss that is left gives R_c = V^2 / P_core.
 
 Outputs (JSON)
     thevenin, rated, breakdown, starting, reduced_voltage_start, regions
@@ -131,12 +139,14 @@ def from_locked_rotor(voltage: float, current: float, power: float, stator_resis
     return {"resistance": resistance, "reactance": reactance, "rotor_resistance": resistance - stator_resistance, "leakage_reactance": reactance / 2.0}
 
 
-def from_no_load(voltage: float, current: float, power: float, stator_resistance: float, stator_leakage_reactance: float) -> dict:
-    """X_m and the loss that does not depend on the load, from the three readings and what the other test gave."""
+def from_no_load(voltage: float, current: float, power: float, stator_resistance: float, stator_leakage_reactance: float, friction_loss: float) -> dict:
+    """X_m, the loss that does not depend on the load and, with the friction and windage taken as known, R_c: from
+    the three readings and what the other test gave. The rotor branch is treated as open."""
     resistance = power / (3.0 * current ** 2)
     reactance = math.sqrt((voltage / (math.sqrt(3.0) * current)) ** 2 - resistance ** 2)
+    constant = power - 3.0 * current ** 2 * stator_resistance
     return {"reactance": reactance, "magnetising_reactance": reactance - stator_leakage_reactance,
-            "constant_loss": power - 3.0 * current ** 2 * stator_resistance}
+            "constant_loss": constant, "core_loss": constant - friction_loss, "core_resistance": voltage ** 2 / (constant - friction_loss)}
 
 
 def readings(at: dict, voltage: float) -> dict:
@@ -188,7 +198,7 @@ def analyse(rotor_resistance: float = drive.IM_RR, voltage: float = drive.IM_VOL
         core.check(abs(row["breakdown_torque"]["value"] - top["torque"]) < 1e-9 * top["torque"], "the breakdown torque does not depend on the rotor resistance")
         core.check(abs(row["breakdown_slip"]["value"] / row["rotor_resistance"]["value"] - 1.0 / top["reach"]) < 1e-12, "its slip is proportional to it")
 
-    # A start at the voltage of a star connection of a machine built for delta: 1 / sqrt(3) of the voltage.
+    # A start at 1 / sqrt(3) of the line-to-line voltage, as an autotransformer would give (the machine is star-connected).
     here, third = start(rotor_resistance, voltage, rated), start(rotor_resistance, voltage / math.sqrt(3.0), rated)
     core.check(abs(third["current"]["value"] * 3.0 - here["current"]["value"] * math.sqrt(3.0)) < 1e-9 * here["current"]["value"], "the current follows the voltage")
     core.check(abs(third["torque"]["value"] * 3.0 - here["torque"]["value"]) < 1e-9 * here["torque"]["value"], "the torque follows the square of the voltage")
@@ -202,7 +212,7 @@ def analyse(rotor_resistance: float = drive.IM_RR, voltage: float = drive.IM_VOL
     no_load, locked_rotor = readings(idle, drive.IM_VOLTAGE), readings(locked, locked_voltage)
     # ... and backwards, with the usual approximations.
     short = from_locked_rotor(locked_voltage, locked["stator_current"], locked["input_power"], drive.IM_RS)
-    empty = from_no_load(drive.IM_VOLTAGE, idle["stator_current"], idle["input_power"], drive.IM_RS, short["leakage_reactance"])
+    empty = from_no_load(drive.IM_VOLTAGE, idle["stator_current"], idle["input_power"], drive.IM_RS, short["leakage_reactance"], drive.IM_FRICTION_LOSS)
     x_m, x_lr = w * drive.IM_LM, w * drive.IM_LLR
     refined = short["rotor_resistance"] * ((x_lr + x_m) / x_m) ** 2      # the magnetising branch carries part of the current
     constant = rated["core_loss"] + drive.IM_FRICTION_LOSS
@@ -228,8 +238,14 @@ def analyse(rotor_resistance: float = drive.IM_RR, voltage: float = drive.IM_VOL
                       "torque_over_rated": q(top["torque"] / rated["torque"], "1"),
                       "current": q(point(top["slip"], rotor_resistance, voltage)["stator_current"], "A"),
                       "rotor_resistance_for_breakdown_at_standstill": q(top["reach"], "Ohm")},
-        "starting": here,
-        "reduced_voltage_start": dict(third, note="at 1 / sqrt(3) of the voltage, as in the star connection of a machine built for delta",
+        "starting": dict(here, loop_impedance=q(abs(complex(z_th.real + rotor_resistance, z_th.imag + x_lr)), "Ohm"),
+                         loop_reactance=q(z_th.imag + x_lr, "Ohm"), loop_resistance=q(z_th.real + rotor_resistance, "Ohm"),
+                         rotor_branch_resistance=q(rotor_resistance, "Ohm"),
+                         rotor_branch_resistance_at_rated_slip=q(drive.IM_RR / rated["slip"], "Ohm"),
+                         note="the loop is the Thevenin impedance with the rotor branch at a slip of 1; the rated slip is that of the design"),
+        "reduced_voltage_start": dict(third, note="at 1 / sqrt(3) of the line-to-line voltage, as a starting autotransformer would give: the machine of the "
+                                                  "course is star-connected and cannot be started star-delta. line_current_share_star_delta is what the line "
+                                                  "of a machine built for delta sees when it starts in star",
                                       current_share=q(third["current"]["value"] / here["current"]["value"], "1"),
                                       line_current_share_star_delta=q(third["current"]["value"] / here["current"]["value"] / math.sqrt(3.0), "1"),
                                       torque_share=q(third["torque"]["value"] / here["torque"]["value"], "1")),
@@ -243,10 +259,14 @@ def analyse(rotor_resistance: float = drive.IM_RR, voltage: float = drive.IM_VOL
         },
         "against_rotor_resistance": rows,
         "no_load_test": {"readings": no_load, "speed": q(rpm_of(slip_0), "rpm"), "current_over_rated": q(idle["stator_current"] / rated["stator_current"], "1"),
-                         "stator_copper_loss": q(3.0 * idle["stator_current"] ** 2 * drive.IM_RS, "W")},
+                         "stator_copper_loss": q(3.0 * idle["stator_current"] ** 2 * drive.IM_RS, "W"),
+                         "core_loss": q(rated["core_loss"], "W"), "friction_loss": q(drive.IM_FRICTION_LOSS, "W"),
+                         "voltage_squared_over_power": q(drive.IM_VOLTAGE ** 2 / idle["input_power"], "Ohm")},
         "locked_rotor_test": {"readings": locked_rotor, "voltage_share": q(locked_voltage / drive.IM_VOLTAGE, "1")},
         "recovered": {
-            "note": "R_s is taken as measured with direct current; the leakage reactance is split equally between stator and rotor, an assumption of the method",
+            "note": "R_s is taken as measured with direct current; the leakage reactance is split equally between stator and rotor, an assumption of the "
+                    "method; at no load the rotor branch is treated as open; the friction and windage are taken as known, because separating them from "
+                    "the core loss needs a second measurement (the no-load test at several voltages) that is not made here",
             "locked_rotor_resistance": q(short["resistance"], "Ohm"), "locked_rotor_reactance": q(short["reactance"], "Ohm"),
             "rotor_resistance": found(short["rotor_resistance"], drive.IM_RR, "Ohm"),
             "rotor_resistance_corrected": found(refined, drive.IM_RR, "Ohm"),
@@ -256,12 +276,16 @@ def analyse(rotor_resistance: float = drive.IM_RR, voltage: float = drive.IM_VOL
             "magnetising_reactance": found(empty["magnetising_reactance"], x_m, "Ohm"),
             "magnetising_inductance": found(empty["magnetising_reactance"] / w, drive.IM_LM, "H"),
             "constant_loss": found(empty["constant_loss"], constant, "W"),
+            "friction_loss_taken_as_known": q(drive.IM_FRICTION_LOSS, "W"),
+            "core_loss": found(empty["core_loss"], rated["core_loss"], "W"),
+            "core_resistance": found(empty["core_resistance"], drive.IM_CORE_RESISTANCE, "Ohm"),
         },
         "assumptions": [core.ASSUMED,
                         "One phase of the star equivalent with constant parameters; the core loss is a resistance across the terminals and has no part in the torque.",
                         "Torques are air-gap torques; currents are RMS line currents and include the current of the core-loss resistance.",
                         "The no-load test runs the uncoupled machine at rated voltage; the locked-rotor test holds the rotor at the voltage that drives the rated current, at rated frequency.",
-                        "The recovery takes the stator resistance as measured with direct current and splits the leakage reactance equally between stator and rotor."],
+                        "The recovery takes the stator resistance as measured with direct current and splits the leakage reactance equally between stator and rotor.",
+                        "The recovery treats the rotor branch as open at no load and takes the friction and windage as known; a real test separates them from the core loss with a second measurement."],
         "limitations": core.LIMITATIONS + ["A linear circuit in steady state: no saturation of the leakage paths at the starting current and no skin effect in the rotor bars."],
     }
 

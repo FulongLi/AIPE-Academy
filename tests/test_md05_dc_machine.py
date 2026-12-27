@@ -44,6 +44,11 @@ class DcMachineModelAndTorqueSpeedCurve(LessonChecks, unittest.TestCase):
             f(v(weak["point"]["speed_rpm"]), 0, "rpm"), f(v(weak["point"]["current"]), 1, "A"),
             f(1e3 * v(m["electrical_time_constant"]), 1, "ms"), f(1e3 * v(m["mechanical_time_constant"]), 1, "ms"),
             f(v(s["peak_current"]), 0, "A"), f(1e3 * v(s["peak_time"]), 0, "ms"), f(v(s["peak_multiple_of_rated_current"]), 1),
+            f(v(r["speed_drop_from_no_load_rpm"]), 0, "rpm"), f(100.0 * v(r["speed_drop_share_of_no_load_speed"]), 0, "%"),
+            f(v(load["friction"]), 1, "N m"), f(v(p["speed_rpm_with_iron_loss_in_the_balance"]), 0, "rpm"),
+            f(v(p["current_with_iron_loss_in_the_balance"]), 1, "A"), f(v(s["emf_at_peak_current"]), 0, "V"),
+            f(v(m["ratio_of_time_constants"]), 2), f(v(s["largest_speed_rpm"]), 0, "rpm"), f(100.0 * v(s["overshoot"]), 1, "%"),
+            f(v(m["damping_without_load"]), 2),
         ]
 
     def test_the_numbers_are_those_of_the_course_drive_and_of_its_plan(self):
@@ -88,6 +93,17 @@ class DcMachineModelAndTorqueSpeedCurve(LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(p["shaft_power"]), v(p["air_gap_power"]) - v(p["friction_loss"]) - v(p["iron_loss"]))
         self.assertAlmostEqual(v(p["iron_loss"]), drive.DC_IRON_LOSS * (v(p["speed"]) / drive.dc_rated()["omega"]) ** 2)
         self.assertLess(v(d["load"]["iron_loss_as_a_torque_at_rated_speed"]), 0.03 * v(r["torque"]))
+        # With the iron loss in the balance the point would move a little: slower, with more current. The lesson says
+        # "1511 rpm and 13.5 A instead of 1513 rpm and 13.1 A" and keeps the point without it.
+        self.assertEqual((f(v(p["speed_rpm_with_iron_loss_in_the_balance"]), 0), f(v(p["current_with_iron_loss_in_the_balance"]), 1),
+                          f(v(p["speed_rpm"]), 0), f(v(p["current"]), 1)), ("1511", "13.5", "1513", "13.1"))
+        other = lab.point_with_iron_loss(v(r["voltage"]), k)
+        iron_torque = drive.DC_IRON_LOSS * other["omega"] / drive.dc_rated()["omega"] ** 2
+        self.assertAlmostEqual(k * other["current"], lab.load_torque(other["omega"]) + iron_torque)
+        self.assertAlmostEqual(v(r["voltage"]), resistance * other["current"] + k * other["omega"])
+        # The speed drop from no load to the rated current, in rpm and as a share: R i / v.
+        self.assertAlmostEqual(v(r["speed_drop_from_no_load_rpm"]), drive.rpm(v(r["speed_drop_from_no_load"])))
+        self.assertAlmostEqual(v(r["speed_drop_share_of_no_load_speed"]), resistance * v(r["current"]) / v(r["voltage"]))
         # "A lower voltage moves the line to the left and does not turn it": the same speed drop for a torque at every voltage.
         rows = d["against_voltage"]
         self.assertEqual([v(row["voltage"]) for row in rows], [0.0, 50.0, 100.0, 150.0, 200.0, 250.0, 300.0, 350.0, 400.0])
@@ -120,6 +136,22 @@ class DcMachineModelAndTorqueSpeedCurve(LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(s["peak_multiple_of_rated_current"]), v(s["peak_current"]) / drive.DC_CURRENT)
         self.assertGreater(v(s["largest_speed"]), v(p["speed"]))        # "passes slightly above its final value"
         self.assertLess(v(s["overshoot"]), 0.1)
+        self.assertAlmostEqual(v(s["overshoot"]), v(s["largest_speed"]) / v(p["speed"]) - 1.0, delta=1e-4)
+        # "When tau_m is less than four times tau_e, current and speed swing past their final values": the ratio, the
+        # damping of the idealised system without load torque (tau_m tau_e s^2 + tau_m s + 1), and the swing itself.
+        ratio = v(m["mechanical_time_constant"]) / v(m["electrical_time_constant"])
+        self.assertAlmostEqual(v(m["ratio_of_time_constants"]), ratio)
+        self.assertLess(ratio, 4.0)
+        self.assertTrue(m["overshoots_without_load"])
+        natural = 1.0 / math.sqrt(v(m["mechanical_time_constant"]) * v(m["electrical_time_constant"]))
+        self.assertAlmostEqual(v(m["damping_without_load"]), 0.5 * v(m["mechanical_time_constant"]) * natural)
+        self.assertAlmostEqual(v(m["damping_without_load"]), 0.5 * math.sqrt(ratio))
+        self.assertLess(v(m["damping_without_load"]), 1.0)
+        after = [v(row["current"]) for row in s["trace"] if v(row["time"]) > v(s["peak_time"])]
+        self.assertLess(min(after), v(p["current"]))                    # the current swings below its final value
+        # At the peak of the current the back-EMF is what keeps it below the standstill current.
+        self.assertAlmostEqual(v(s["emf_at_peak_current"]), v(r["voltage"]) - resistance * v(s["peak_current"]), delta=0.5)
+        self.assertEqual(f(v(s["emf_at_peak_current"]), 0), "143")
         self.assertLess(v(s["largest_speed"]), v(ends["no_load_speed"]))
         self.assertAlmostEqual(v(s["duration"]), lab.START_SPAN * v(m["mechanical_time_constant"]), delta=1e-4)
         # What "Try it" asks to predict: at half the voltage the no-load speed and the standstill current halve, and the
@@ -158,12 +190,13 @@ class DcMachineModelAndTorqueSpeedCurve(LessonChecks, unittest.TestCase):
 
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.",
-                                          "friction included", "leaves it out")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "含摩擦", "没有计入"))):
+                                          "friction included", "leaves it out", "bearings and brushes", "less than four times")),
+                                  ("zh-CN", ("假设值", "不对应任何产品", "含摩擦", "没有计入", "轴承和电刷", "堵转", "驱动器"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
         self.assertTrue(any("assumed" in line for line in self.d["assumptions"]))
         self.assertTrue(any("iron loss" in line for line in self.d["assumptions"]))
+        self.assertNotIn("调速系统", self.text(language="zh-CN"))
 
     def test_every_frame_of_the_voltage_shows_what_the_lab_computes(self):
         rows = self.d["against_voltage"]

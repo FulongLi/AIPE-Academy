@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 562.14" width="290" height="370.5" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">在静止状态下直接合闸，反电动势尚未建立，电枢电流达到额定值的 10.7 倍</title>
-<desc id="figure-desc">313 ms 内的两条曲线。上面是电枢电流：迅速上升，21 ms 后达到峰值 171 A，随后回落到 13.1 A。虚线分别标出它没有达到的堵转电流 267 A 和额定电流 16 A。下面是转速：上升到 1584 rpm，略高于最终的 1513 rpm，然后稳定下来。图注给出电气时间常数 13.3 ms 和机械时间常数 26.0 ms。</desc>
+<title id="figure-title">从静止直接合闸，反电动势还很小，电枢电流达到额定值的 10.7 倍</title>
+<desc id="figure-desc">313 ms 内的两条曲线。上面是电枢电流：迅速上升，21 ms 后达到峰值 171 A（此时反电动势为 143 V），随后回落到 13.1 A。虚线分别标出它没有达到的堵转电流 267 A 和额定电流 16 A。下面是转速：上升到 1584 rpm，略高于最终的 1513 rpm，然后稳定下来。图注给出电气时间常数 13.3 ms 和机械时间常数 26.0 ms。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">在静止状态下直接合闸，反电动势尚未建立，电</text>
-<text x="6" y="51.28" class="t">枢电流达到额定值的 10.7 倍</text>
+<text x="6" y="25.64" class="t">从静止直接合闸，反电动势还很小，电枢电流达</text>
+<text x="6" y="51.28" class="t">到额定值的 10.7 倍</text>
 <text x="6" y="75.48" class="s secf">带风机负载、电枢电压 400 V 的直接起动仿真。上：电</text>
 <text x="6" y="99.68" class="s secf">枢电流（A）。下：转速（rpm）。横轴为时间（ms）</text>
 <g transform="translate(0 114.7)">
@@ -24,7 +24,7 @@
 <circle cx="81.99" cy="64.32" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="411.93" y="46.67" class="s secf" text-anchor="end">堵转电流</text>
 <text x="411.93" y="117.33" class="s secf" text-anchor="end">额定 16 A</text>
-<text x="100.2" y="70.16" class="s" text-anchor="start">峰值 171 A</text>
+<text x="77.44" y="48.47" class="s" text-anchor="start">峰值 171 A</text>
 <line x1="58" y1="284" x2="418" y2="284" class="grid thin"/>
 <text x="48.9" y="289.84" class="s secf num" text-anchor="end">0</text>
 <line x1="58" y1="185.95" x2="418" y2="185.95" class="grid thin"/>
@@ -48,7 +48,7 @@
 <line x1="129.24" y1="35.55" x2="162.62" y2="35.55" class="s3 thick"/>
 <text x="171.72" y="40.89" class="s">转速</text>
 <text x="6" y="71.77" class="s secf">电气时间常数 L/R = 13.3 ms；机械时间常数 JR/k² =</text>
-<text x="6" y="95.97" class="s secf">26.0 ms。假设电源为理想电源；这是仿真，不是测量</text>
-<text x="6" y="120.17" class="s secf">值。</text>
+<text x="6" y="95.97" class="s secf">26.0 ms。电流达到峰值时，反电动势已有 143 V。假设</text>
+<text x="6" y="120.17" class="s secf">电源为理想电源；这是仿真，不是测量值。</text>
 </g>
 </svg>

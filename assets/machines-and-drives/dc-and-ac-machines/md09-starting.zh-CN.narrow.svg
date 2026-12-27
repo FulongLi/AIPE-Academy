@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 455.94" width="290" height="300.51" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">转速接近最大转矩点之前，电流一直接近起动电流</title>
-<desc id="figure-desc">两条定子电流随转速变化的曲线，从静止到同步转速。400 V 时，静止时电流为 85.8 A，起初缓慢下降，接近同步转速时陡降。231 V 时曲线形状相同，起点为 49.5 A。水平虚线标出额定电流 14.29 A；两条曲线都只在接近同步转速时才降到它以下。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 506.01" width="290" height="333.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电流起初下降很慢：到最大转矩对应的转速时还有 58.5 A</title>
+<desc id="figure-desc">两条定子电流随转速变化的曲线，从静止到同步转速。400 V 时，静止时电流为 85.8 A，到最大转矩对应的 1205 rpm 时还有 58.5 A（圆点标出），接近同步转速时陡降。两个电压都是线电压。231 V 是自耦变压器之类给出的降低的电压，这时曲线形状相同，起点为 49.5 A。水平虚线标出额定电流 14.29 A；两条曲线都只在接近同步转速时才降到它以下。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">转速接近最大转矩点之前，电流一直接近起动电</text>
-<text x="6" y="51.28" class="t">流</text>
+<text x="6" y="25.64" class="t">电流起初下降很慢：到最大转矩对应的转速时还</text>
+<text x="6" y="51.28" class="t">有 58.5 A</text>
 <text x="6" y="75.48" class="s secf">起动过程中定子电流（A，有效值）随转速（rpm）的变</text>
-<text x="6" y="99.68" class="s secf">化，电压分别为 400 V 和 231 V；虚线：额定电流</text>
+<text x="6" y="99.68" class="s secf">化，线电压分别为 400 V 和 231 V；虚线：额定电流</text>
 <g transform="translate(0 114.7)">
 <line x1="58" y1="197" x2="418" y2="197" class="grid thin"/>
 <text x="48.9" y="202.84" class="s secf num" text-anchor="end">0</text>
@@ -33,15 +33,18 @@
 <circle cx="58" cy="105.35" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="70.14" y="26.58" class="s" text-anchor="start">85.8 A</text>
 <text x="70.14" y="93.67" class="s" text-anchor="start">49.5 A</text>
+<circle cx="347.13" cy="88.71" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="356.23" y="80.37" class="s" text-anchor="start">58.5 A</text>
 </g>
 <g transform="translate(0 346.7)">
 <line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
-<text x="48.48" y="40.89" class="s">400 V</text>
-<line x1="109.21" y1="35.55" x2="142.59" y2="35.55" class="s2 thick"/>
-<text x="151.7" y="40.89" class="s">231 V</text>
-<line x1="212.43" y1="35.55" x2="245.81" y2="35.55" class="sec dash thick"/>
-<text x="254.91" y="40.89" class="s">额定电流 14.29 A</text>
-<text x="6" y="71.77" class="s secf">起动转矩：400 V 时为 65.2 N m，231 V 时为</text>
-<text x="6" y="95.97" class="s secf">21.7 N m。</text>
+<text x="48.48" y="40.89" class="s">线电压 400 V</text>
+<line x1="168.63" y1="35.55" x2="202.01" y2="35.55" class="s2 thick"/>
+<text x="211.11" y="40.89" class="s">线电压 231 V</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="sec dash thick"/>
+<text x="48.48" y="66.76" class="s">额定电流 14.29 A</text>
+<text x="6" y="97.63" class="s secf">起动转矩：400 V 时为 65.2 N m，231 V 时为</text>
+<text x="6" y="121.83" class="s secf">21.7 N m。电机为星形联结；降低的电压相当于由自耦变</text>
+<text x="6" y="146.03" class="s secf">压器供给。</text>
 </g>
 </svg>

@@ -44,6 +44,9 @@ class InductionMachineTorqueSpeedAndStarting(LessonChecks, unittest.TestCase):
             f(v(found["rotor_resistance"]["found"]), 2, OMEGA), f(v(found["leakage_reactance"]["found"]), 2, OMEGA),
             f(v(found["leakage_reactance"]["design"]), 2, OMEGA), f(v(found["magnetising_reactance"]["found"]), 1, OMEGA),
             f(v(found["magnetising_reactance"]["design"]), 1, OMEGA),
+            f(v(start["rotor_branch_resistance_at_rated_slip"]), 1, OMEGA), f(v(start["loop_reactance"]), 2, OMEGA), f(v(start["loop_impedance"]), 2, OMEGA),
+            f(v(d["no_load_test"]["core_loss"]), 0, "W"), f(v(d["no_load_test"]["friction_loss"]), 0, "W"), f(v(d["no_load_test"]["stator_copper_loss"]), 0, "W"),
+            f(v(found["core_resistance"]["found"]), 0, OMEGA), f(v(found["core_resistance"]["design"]), 0, OMEGA),
         ]
 
     def test_the_numbers_are_those_of_the_course_drive_and_of_the_plan(self):
@@ -134,16 +137,41 @@ class InductionMachineTorqueSpeedAndStarting(LessonChecks, unittest.TestCase):
         # The start: slip 1; the rated point lies on the steep part beyond the breakdown.
         self.assertGreater(v(rated["speed"]), v(top["speed"]))
         self.assertGreater(v(start["torque"]), v(rated["torque"]))
-        # At 1 / sqrt(3) of the voltage: a third of the torque, and the current in proportion to the voltage;
-        # a third of the line current where the machine runs in delta.
+        # At 1 / sqrt(3) of the line-to-line voltage (an autotransformer; the machine is star-connected): a third of
+        # the torque, and the current in proportion to the voltage; a third of the line current only where a machine
+        # built for delta starts in star.
         self.assertAlmostEqual(v(low["voltage"]), drive.IM_VOLTAGE / math.sqrt(3.0))
         self.assertAlmostEqual(v(low["torque_share"]), 1.0 / 3.0)
         self.assertAlmostEqual(v(low["current_share"]), 1.0 / math.sqrt(3.0))
         self.assertAlmostEqual(v(low["line_current_share_star_delta"]), 1.0 / 3.0)
         self.assertAlmostEqual(v(lab.analyse(voltage=v(low["voltage"]))["starting"]["torque"]), v(low["torque"]))
-        # "The current stays near its starting value until the speed is close to breakdown."
-        self.assertGreater(lab.point(v(top["slip"]))["stator_current"], 0.6 * v(start["current"]))
+        # The title of the figure of the start: the current falls slowly at first, 58.5 A are left at the speed of the
+        # breakdown torque (about two thirds of the starting current, as the alternative text says).
         self.assertAlmostEqual(v(top["current"]), lab.point(v(top["slip"]))["stator_current"])
+        self.assertEqual(f(v(top["current"]), 1, "A"), "58.5 A")
+        self.assertAlmostEqual(v(top["current"]) / v(start["current"]), 2.0 / 3.0, delta=0.02)
+        for language in ("en", "zh-CN"):
+            for edition in ("", ".narrow"):
+                name = "md09-starting" + ("" if language == "en" else ".zh-CN") + edition + ".svg"
+                drawn = (lesson_checks.ROOT / md09_induction_torque.OUT / name).read_text(encoding="utf-8")
+                self.assertIn("58.5 A", drawn, name)
+                self.assertIn("line-to-line" if language == "en" else "\u7ebf\u7535\u538b", drawn, name)
+        # "At standstill R_r'/s has shrunk from its value at the rated slip to R_r' itself, and mainly leakage reactance
+        # limits the current": the loop of the Thevenin equivalent at a slip of 1.
+        w = 2.0 * math.pi * drive.IM_FREQUENCY
+        _, z_th = lab.thevenin()
+        loop = complex(z_th.real + drive.IM_RR, z_th.imag + w * drive.IM_LLR)
+        self.assertAlmostEqual(v(start["loop_impedance"]), abs(loop))
+        self.assertAlmostEqual(v(start["loop_reactance"]), loop.imag)
+        self.assertAlmostEqual(v(start["loop_reactance"]), v(d["thevenin"]["reactance_with_rotor_leakage"]))
+        self.assertGreater(v(start["loop_reactance"]), 0.9 * v(start["loop_impedance"]))
+        self.assertAlmostEqual(v(start["rotor_branch_resistance_at_rated_slip"]), drive.IM_RR / drive.im_rated()["slip"])
+        self.assertEqual(v(start["rotor_branch_resistance"]), drive.IM_RR)
+        # The generator's peak is deeper than the motor's: R_th adds to the root for a motor and subtracts for a generator.
+        scale = 3.0 * v(d["thevenin"]["voltage"]) ** 2 / (2.0 * drive.im_synchronous_speed())
+        reach = v(top["rotor_resistance_for_breakdown_at_standstill"])
+        self.assertAlmostEqual(v(top["torque"]), scale / (reach + z_th.real))
+        self.assertAlmostEqual(v(gen["breakdown_torque"]), -scale / (reach - z_th.real))
         # What "Try it" asks to predict: twice the rotor resistance leaves the breakdown torque, doubles its slip,
         # raises the starting torque and lowers the starting current.
         twice = lab.analyse(rotor_resistance=2.0 * drive.IM_RR)
@@ -191,6 +219,19 @@ class InductionMachineTorqueSpeedAndStarting(LessonChecks, unittest.TestCase):
         # The no-load power less the stator copper loss is the core loss with friction and windage.
         self.assertLess(abs(v(found["constant_loss"]["error"])), 0.01)
         self.assertAlmostEqual(v(found["constant_loss"]["design"]), drive.im_rated()["core_loss"] + drive.IM_FRICTION_LOSS)
+        # What the no-load power holds, and the core-loss resistance: only with the stator copper loss and the
+        # friction (taken as known: the design's) off the power does V^2 / P give it; V^2 / P_0 is about half.
+        self.assertEqual((v(idle["core_loss"]), v(idle["friction_loss"])), (drive.im_rated()["core_loss"], drive.IM_FRICTION_LOSS))
+        self.assertAlmostEqual(v(idle["stator_copper_loss"]), 3.0 * I ** 2 * drive.IM_RS)
+        self.assertAlmostEqual(v(idle["core_loss"]) + v(idle["friction_loss"]) + v(idle["stator_copper_loss"]), P, delta=0.005 * P)
+        self.assertEqual(v(found["friction_loss_taken_as_known"]), drive.IM_FRICTION_LOSS)
+        self.assertAlmostEqual(v(found["core_resistance"]["found"]), V ** 2 / (P - 3.0 * I ** 2 * drive.IM_RS - drive.IM_FRICTION_LOSS))
+        self.assertEqual(v(found["core_resistance"]["design"]), drive.IM_CORE_RESISTANCE)
+        self.assertLess(abs(v(found["core_resistance"]["error"])), 0.01)
+        self.assertLess(v(idle["voltage_squared_over_power"]), 0.6 * drive.IM_CORE_RESISTANCE)
+        self.assertIn("taken as known", found["note"])
+        # "A leakage reactance per side of 1.23 Ohm, half the measured total."
+        self.assertAlmostEqual(v(found["leakage_reactance"]["found"]), v(found["locked_rotor_reactance"]) / 2.0)
 
     def test_the_lab_runs_and_refuses(self):
         result = lesson_checks.lab_runs_and_refuses(self, SCRIPT, ["--rotor-resistance", "0"])
@@ -220,9 +261,9 @@ class InductionMachineTorqueSpeedAndStarting(LessonChecks, unittest.TestCase):
 
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.", "air-gap torques",
-                                          "that is an assumption", "circuit-analysis-methods.md", "transformer-tests-losses-and-regulation.md",
+                                          "is an assumption", "line-to-line", "wound rotor", "cage rotor", "slip rings", "autotransformer", "taken off", "circuit-analysis-methods.md", "transformer-tests-losses-and-regulation.md",
                                           "induction-machine-slip-and-equivalent-circuit.md")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "空载试验", "堵转试验", "最大转矩", "临界转差率", "机械特性", "气隙转矩",
+                                  ("zh-CN", ("假设值", "不对应任何产品", "空载试验", "堵转试验", "最大转矩", "临界转差率", "机械特性", "气隙转矩", "线电压", "绕线转子", "滑环", "自耦变压器", "反接制动", "漏电抗",
                                              "circuit-analysis-methods.zh-CN.md", "transformer-tests-losses-and-regulation.zh-CN.md"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))

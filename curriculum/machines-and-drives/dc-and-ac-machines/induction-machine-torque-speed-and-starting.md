@@ -6,9 +6,9 @@ The equivalent circuit of an induction machine holds its whole torque-speed curv
 
 ## What you will be able to do
 
-- Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake.
-- Compute the starting current and torque and compare the ways of starting.
-- Say how the no-load test and the locked-rotor test give the parameters, as the two tests of the transformer do.
+- Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve.
+- Compute the starting current and torque and compare ways of starting.
+- Say how two tests give the parameters, and with which approximations.
 
 ## The key picture
 
@@ -16,9 +16,9 @@ The equivalent circuit of an induction machine holds its whole torque-speed curv
 
 *Figure 1. Torque of the induction machine of the course drive against its speed, at 400 V and 50 Hz.*
 
-The machine is the induction machine of the course drive: 7.5 kW, 400 V, 50 Hz, four poles, with a synchronous speed of 1500 rpm. All its parameters are representative and assumed; they describe no product. Torques in this lesson are air-gap torques and currents are RMS.
+The machine is the induction machine of the course drive: 7.5 kW, 400 V, 50 Hz, four poles, with a synchronous speed of 1500 rpm. All its parameters are representative and assumed; they describe no product. Torques are air-gap torques and currents are RMS.
 
-[The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md) gave the circuit and the slip $$s$$. The machine works on the steep part near synchronous speed; the rest of the curve decides how it starts and how much overload it survives.
+[The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md) gave the circuit and the slip $$s$$.
 
 ## Seen from the rotor: one source, one impedance
 
@@ -26,7 +26,7 @@ The machine is the induction machine of the course drive: 7.5 kW, 400 V, 50 Hz, 
 
 *Figure 2. Thévenin equivalent of supply, stator and magnetising branch, with the rotor branch connected.*
 
-The torque is the air-gap power, which is the power in $$R_r'/s$$, divided by the synchronous speed $$\omega_s$$. So only the rotor current is needed. Replace everything left of the rotor branch by its Thévenin equivalent ([Node, mesh and equivalent-circuit methods](../../foundations/circuits/circuit-analysis-methods.md)), with $$V_\varphi$$ the phase voltage:
+The torque is the air-gap power, the power in $$R_r'/s$$, divided by the synchronous speed $$\omega_s$$, so only the rotor current is needed. Replace everything left of the rotor branch by its Thévenin equivalent ([Node, mesh and equivalent-circuit methods](../../foundations/circuits/circuit-analysis-methods.md)), with $$V_\varphi$$ the phase voltage:
 
 $$
 V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}, \qquad R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
@@ -40,17 +40,17 @@ $$
 
 ## Breakdown: the torque stays, its slip moves
 
-![Lines of text with the rotor resistance, the slip at breakdown, the starting torque and the starting current, above a torque-speed curve whose peak touches a dashed level line; a dashed curve shows the machine with the rotor resistance of the design](../../../assets/machines-and-drives/dc-and-ac-machines/md09-rotor-resistance.svg)
+![Lines of text with the rotor resistance, the slip at breakdown, the starting torque and the starting current, above a torque-speed curve whose peak touches a dotted level line at the breakdown torque; the curve shown is that of the design](../../../assets/machines-and-drives/dc-and-ac-machines/md09-rotor-resistance.svg)
 
-*Figure 3. The torque-speed curve for one rotor resistance, here the 0.50 Ω of the design. On the AIPE website the rotor resistance can be changed.*
+*Figure 3. The torque-speed curve of the course machine's circuit for one rotor resistance, here the 0.50 Ω of the design. The course machine has a cage rotor, whose resistance is fixed; another value is what a wound-rotor machine with the same circuit would have. On the AIPE website the rotor resistance can be changed.*
 
-The power in $$R_r'/s$$ is largest when that resistance equals the magnitude of the impedance in front of it. That gives the slip at breakdown and the breakdown torque:
+The power in $$R_r'/s$$ is largest when that resistance equals the magnitude of the impedance in front of it. That gives the breakdown slip and torque:
 
 $$
 s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}, \qquad T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
 $$
 
-The breakdown torque holds no $$R_r'$$; its slip is proportional to $$R_r'$$. The course machine reaches 153 N m at a slip of 19.7 %, which is 1205 rpm. With 1.00 Ω in the rotor the peak is the same and lies at 39.4 %.
+The breakdown torque holds no $$R_r'$$; its slip is proportional to $$R_r'$$. The course machine reaches 153 N m at a slip of 19.7 %, which is 1205 rpm. With 1.00 Ω the same peak lies at 39.4 %.
 
 ## Brake, motor, generator
 
@@ -58,22 +58,22 @@ The breakdown torque holds no $$R_r'$$; its slip is proportional to $$R_r'$$. Th
 
 *Figure 4. The same curve from a slip of 2 to a slip of −1.*
 
-The formula holds for every slip. From standstill to synchronous speed the machine is a motor. Driven above synchronous speed the slip is negative, $$R_r'/s$$ is negative and so is the torque: the machine is a generator, with a breakdown of −239 N m at 1795 rpm.
+The formula holds for every slip; from standstill to synchronous speed the machine is a motor. Above synchronous speed the slip and the torque are negative: a generator, with a breakdown of −239 N m at 1795 rpm. That peak exceeds the motor's because $$R_\text{th}$$, added to the root in $$T_\text{max}$$ for a motor, is subtracted for a generator.
 
-Turned against the field, the slip is above 1. The torque still acts with the field, so it brakes the rotor. At a slip of 2 the course machine brakes with 34.8 N m and draws 88.7 A.
+Turned against the field, at a slip above 1, the torque still acts with the field and brakes the rotor: 34.8 N m at 88.7 A at a slip of 2.
 
 ## Starting: much current, little torque
 
-![Two curves of stator current against speed, one at full and one at reduced voltage: each stays near its starting value over most of the speed range and falls steeply near synchronous speed, where it crosses a dashed line at the rated current](../../../assets/machines-and-drives/dc-and-ac-machines/md09-starting.svg)
+![Two curves of stator current against speed, one at full and one at reduced voltage: each falls slowly at first, is still about two thirds of its starting value at the speed of the breakdown torque, and falls steeply near synchronous speed, where it crosses a dashed line at the rated current](../../../assets/machines-and-drives/dc-and-ac-machines/md09-starting.svg)
 
-*Figure 5. Stator current during a start at 400 V and at 231 V.*
+*Figure 5. Stator current during a start at 400 V and at 231 V, both line-to-line.*
 
-At standstill the slip is 1 and only the small $$R_r'$$ limits the rotor current. Connected directly, the course machine draws 85.8 A for 65.2 N m. The circuit is linear, so a lower voltage lowers the current in proportion and the torque with the square.
+At standstill $$R_r'/s$$ has shrunk from 17.6 Ω at the rated slip to 0.50 Ω, and mainly leakage reactance limits the current: 2.48 Ω of the loop's 2.69 Ω. Connected directly, the machine draws 85.8 A for 65.2 N m. A lower voltage lowers the current in proportion and the torque with the square.
 
-- **Star-delta:** a machine built for delta starts in star, with $$1/\sqrt{3}$$ of the voltage on each winding. Torque and line current both fall to a third. The course machine is star-connected; at 231 V it gives 21.7 N m.
-- **Soft starter:** it raises the voltage gradually, with the same trade of torque for current.
-- **Rotor resistance:** resistors in a wound rotor raise the starting torque and lower the current (Figure 3): 110.5 N m at 79.0 A with 1.00 Ω.
-- **Inverter:** it starts at a low frequency, so the slip stays small and the starting current never flows.
+- **Star-delta:** a machine built for delta starts in star, with $$1/\sqrt{3}$$ of the voltage on each winding. Torque and line current fall to a third: in delta the line current is $$\sqrt{3}$$ times the winding current.
+- **Reduced voltage:** the star-connected course machine cannot start star-delta. At 231 V line-to-line, as from an autotransformer, it gives a third of the torque, 21.7 N m, but $$1/\sqrt{3}$$ of the current, 49.5 A. A soft starter makes the same trade gradually.
+- **Rotor resistance:** a wound rotor brings its winding out through slip rings, so resistance can be added; the circuit is the same. With 1.00 Ω: 110.5 N m at 79.0 A (Figure 3).
+- **Inverter:** it starts at a low frequency, so the slip stays small.
 
 ## Two tests give the parameters
 
@@ -81,25 +81,29 @@ At standstill the slip is 1 and only the small $$R_r'$$ limits the rotor current
 
 *Figure 6. The no-load test and the locked-rotor test on the circuit of the course machine.*
 
-The tests mirror the open-circuit and short-circuit tests of [The power transformer: tests, losses and regulation](../machine-fundamentals/transformer-tests-losses-and-regulation.md). At no load the slip is almost zero and the rotor branch is nearly open: the meters see $$X_{ls} + X_m$$. With the rotor locked, a reduced voltage drives the rated current: the meters see the series branch. From the voltage $$V$$, current $$I$$ and power $$P$$ of each test (subscript $$k$$ locked, 0 no load), and $$R_s$$ measured with direct current:
+The tests mirror the two tests of [The power transformer: tests, losses and regulation](../machine-fundamentals/transformer-tests-losses-and-regulation.md). At no load the rotor branch is treated as open: the meters see $$X_{ls} + X_m$$. With the rotor locked, a reduced voltage drives the rated current through the series branch.
+
+From line-to-line voltage $$V$$, current $$I$$ and power $$P$$ (subscript $$k$$ locked, 0 no load), and $$R_s$$ measured with direct current:
 
 $$
 R_r' \approx \frac{P_k}{3 I_k^2} - R_s, \qquad X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}, \qquad X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
 $$
 
-The method splits the leakage reactance equally between stator and rotor; that is an assumption, not a result. On the course machine the readings are 400 V, 6.57 A, 313 W and 66.6 V, 14.29 A, 655 W. They give 33.8 Ω for the design's 33.9 Ω, 1.23 Ω for 1.26 Ω, and 0.47 Ω for 0.50 Ω: the rotor resistance comes out 6 % low, because part of the locked-rotor current flows through $$X_m$$.
+Splitting the leakage reactance equally between stator and rotor is an assumption. The readings are 400 V, 6.57 A, 313 W and 66.6 V, 14.29 A, 655 W. They give a magnetising reactance of 33.8 Ω (design 33.9 Ω), a leakage reactance per side of 1.23 Ω, half the measured total (1.26 Ω), and a rotor resistance of 0.47 Ω (0.50 Ω): 6 % low, because part of the locked-rotor current flows through $$X_m$$.
+
+The no-load power holds 160 W of core loss, 75 W of friction and windage and about 78 W of stator copper loss. With the last two taken off, $$V_0^2$$ over the rest gives the core-loss resistance: 1002 Ω against 1000 Ω. The lab takes the friction as known; a real test separates it from the core loss by repeating the no-load test at several voltages.
 
 ## Worked example
 
-The induction machine of the course drive; every value is assumed.
+The course machine; every value is assumed.
 
 1. Thévenin equivalent at 400 V: $$\lvert V_\text{th} \rvert$$ = 222.7 V, and $$\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}$$ = 2.54 Ω.
 2. Breakdown: the slip is 0.50 Ω / 2.54 Ω = 19.7 %, and the torque is 153 N m.
 3. Direct start, $$s$$ = 1: 85.8 A, six times the rated 14.29 A, for 65.2 N m.
-4. Start at 231 V: 49.5 A, and a third of the torque, 21.7 N m.
-5. Locked-rotor test: the readings give a rotor resistance of 0.47 Ω.
+4. At 231 V line-to-line: a third of the torque, 21.7 N m, at 49.5 A.
+5. Locked-rotor test: the readings give $$R_r'$$ = 0.47 Ω.
 
-A calculation on a linear circuit with assumed parameters, not a measurement: in a real machine saturation and uneven current in the rotor bars change the start.
+A calculation on a linear circuit with assumed parameters, not a measurement: saturation and uneven current in the rotor bars change a real start.
 
 ## Try it
 
@@ -111,7 +115,7 @@ python labs/machines-and-drives/md_induction_torque.py --voltage 200
 
 The script needs only Python. The values of this lesson are in `thevenin`, `breakdown`, `starting`, `regions` and `recovered`.
 
-Predict first: with twice the rotor resistance, what happens to the breakdown torque, to its slip, to the starting torque and to the starting current?
+Predict first: with twice the rotor resistance, what happens to the breakdown torque, its slip, the starting torque and the starting current?
 
 ## Check yourself
 
@@ -133,7 +137,7 @@ Predict first: with twice the rotor resistance, what happens to the breakdown to
 
 ## Where AIPE uses this
 
-The breakdown torque limits the overload of a drive, and the starting current is what an inverter avoids by starting at a low frequency ([From DC to three-phase AC: the two-level bridge](../../power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md)). The parameters the two tests give are the ones a control scheme of the machine is tuned with. No AIPE tool is needed for this lesson.
+The breakdown torque limits the overload of a drive, and an inverter avoids the starting current ([From DC to three-phase AC: the two-level bridge](../../power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md)). The two tests give the parameters a control scheme is tuned with. No AIPE tool is needed for this lesson.
 
 ## Sources
 

@@ -19,17 +19,17 @@
 <text x="155.41" y="171.17" class="s secf num" text-anchor="middle">500</text>
 <text x="264.82" y="171.17" class="s secf num" text-anchor="middle">1000</text>
 <text x="377.17" y="171.17" class="s secf num" text-anchor="middle">1513 rpm</text>
-<polyline points="46,159.5 62.37,159.31 78.74,158.76 95.11,157.83 111.47,156.53 127.84,154.86 144.21,152.81 160.58,150.4 176.95,147.61 193.32,144.45 209.69,140.93 226.05,137.02 242.42,132.75 258.79,128.11 275.16,123.09 291.53,117.71 307.9,111.95 324.27,105.82 340.64,99.32 357,92.44 373.37,85.2 377.17,83.46" class="s1 thick"/>
-<polyline points="361.62,12 394.27,162" class="s2 thick"/>
+<polyline points="46,159.5 62.37,159.31 78.74,158.76 95.11,157.83 111.47,156.53 127.84,154.86 144.21,152.81 160.58,150.4 176.95,147.61 193.32,144.45 209.69,140.93 226.05,137.02 242.42,132.75 258.79,128.11 275.16,123.09 291.53,117.71 307.9,111.95 324.27,105.82 340.64,99.32 357,92.44 373.37,85.2 377.17,83.46" class="s2 thick"/>
+<polyline points="361.62,12 394.27,162" class="s1 thick"/>
 <line x1="377.17" y1="83.46" x2="377.17" y2="162" class="sec dash thin"/>
 <circle cx="377.17" cy="83.46" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
 <text x="371.06" y="78.58" class="s num" text-anchor="end">31.4 N m</text>
 </g>
 <g transform="translate(0 213.71)">
 <line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
-<text x="23.11" y="17.97" class="s">fan load</text>
-<line x1="69.96" y1="15.62" x2="83.41" y2="15.62" class="s2 thick"/>
-<text x="87.08" y="17.97" class="s">machine at 400 V</text>
+<text x="23.11" y="17.97" class="s">machine at 400 V</text>
+<line x1="102.82" y1="15.62" x2="116.26" y2="15.62" class="s2 thick"/>
+<text x="119.93" y="17.97" class="s">fan load</text>
 <text x="6" y="31.53" class="s secf">At the crossing the machine loses 3.84 N m for each rad/s and the load gains 0.38 N m: a speed that is</text>
 <text x="6" y="42.17" class="s secf">too high is pulled back.</text>
 </g>

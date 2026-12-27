@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 336.84" width="720" height="551.19" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">每项试验都使电路中的一条支路几乎没有电流</title>
-<desc id="figure-desc">电机的等效电路画了两次：电源，跨接在电源上的铁耗电阻，串联的定子电阻和漏电抗，跨接的励磁电抗，然后是转子漏电抗和除以转差率的转子电阻。上面是空载试验，转子支路画成虚线：转差率几乎为零。仪表读数为 400 V, 6.57 A, 313 W，由此得到励磁电抗 33.8 Ω。下面是堵转试验，铁耗电阻和励磁电抗画成虚线。仪表读数为 66.6 V, 14.29 A, 655 W，由此得到转子电阻 0.47 Ω，定子、转子的漏电抗各为 1.23 Ω。</desc>
+<desc id="figure-desc">电机一相的等效电路画了两次：电压为相电压的电源，跨接在电源上的铁耗电阻，串联的定子电阻和漏电抗，跨接的励磁电抗，然后是转子漏电抗和除以转差率的转子电阻。上面是空载试验，转子支路画成虚线：转差率几乎为零。仪表读数为 线电压 400 V, 6.57 A, 313 W，由此得到励磁电抗 33.8 Ω；从功率中扣除定子铜耗和摩擦损耗后，得到铁耗电阻 1002 Ω。下面是堵转试验，铁耗电阻和励磁电抗画成虚线。仪表读数为 线电压 66.6 V, 14.29 A, 655 W，由此得到转子电阻 0.47 Ω，定子、转子的漏电抗各为 1.23 Ω。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">每项试验都使电路中的一条支路几乎没有电流</text>
-<text x="6" y="22.55" class="s secf">上：额定电压下的空载试验。下：额定电流下的堵转试验。一相；虚线：试验中几乎没有电流的部分</text>
+<text x="6" y="22.55" class="s secf">上：额定电压下的空载试验。下：额定电流下的堵转试验。一相，电源为相电压；虚线：试验中几乎没有电流的部分</text>
 <g transform="translate(0 0.27)">
 <polyline points="29.38,67.5 29.38,55 129.38,55" class="ink"/>
 <polyline points="179.38,55 204.38,55" class="ink"/>
@@ -59,11 +59,11 @@
 <text x="154.38" y="39.26" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="229.38" y="40.51" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="304.38" y="95.48" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="366.88" y="40.51" class="" text-anchor="middle"><tspan font-style="italic">X′</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="415.62" y="95.48" class="" text-anchor="end"><tspan font-style="italic">R′</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
-<text x="16.88" y="60.51" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
-<text x="6" y="143.51" class="" text-anchor="start">空载：400 V, 6.57 A, 313 W</text>
-<text x="6" y="155.42" class="" text-anchor="start">由此得到：<tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 33.8 Ω</text>
+<text x="366.88" y="40.51" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="415.62" y="95.48" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="16.88" y="60.51" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="143.51" class="" text-anchor="start">空载：线电压 400 V, 6.57 A, 313 W</text>
+<text x="6" y="155.42" class="" text-anchor="start">由此得到：<tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 33.8 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1002 Ω</text>
 <polyline points="29.38,226.06 29.38,213.56 129.38,213.56" class="ink"/>
 <polyline points="179.38,213.56 204.38,213.56" class="ink"/>
 <polyline points="254.38,213.56 291.88,213.56" class="ink"/>
@@ -118,13 +118,13 @@
 <text x="154.38" y="197.82" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="229.38" y="199.07" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 <text x="304.38" y="254.04" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="366.88" y="199.07" class="" text-anchor="middle"><tspan font-style="italic">X′</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="415.62" y="254.04" class="" text-anchor="end"><tspan font-style="italic">R′</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
-<text x="16.88" y="219.07" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
-<text x="6" y="302.06" class="" text-anchor="start">堵转：66.6 V, 14.29 A, 655 W</text>
-<text x="6" y="313.98" class="" text-anchor="start">由此得到：<tspan font-style="italic">R′</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.47 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X′</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1.23 Ω</text>
+<text x="366.88" y="199.07" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="415.62" y="254.04" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="16.88" y="219.07" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="302.06" class="" text-anchor="start">堵转：线电压 66.6 V, 14.29 A, 655 W</text>
+<text x="6" y="313.98" class="" text-anchor="start">由此得到：<tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.47 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan> = 1.23 Ω</text>
 </g>
 <g transform="translate(0 320.7)">
-<text x="6" y="10.63" class="s secf">设计值为 33.9 Ω、0.50 Ω 和 1.26 Ω。</text>
+<text x="6" y="10.63" class="s secf">设计值为 33.9 Ω、1000 Ω、0.50 Ω 和 1.26 Ω。仪表测得的是线电压、线电流和三相总功率。</text>
 </g>
 </svg>

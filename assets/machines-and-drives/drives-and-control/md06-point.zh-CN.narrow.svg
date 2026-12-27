@@ -21,17 +21,17 @@
 <text x="163.88" y="222.86" class="s secf num" text-anchor="middle">500</text>
 <text x="269.76" y="222.86" class="s secf num" text-anchor="middle">1000</text>
 <text x="378.49" y="222.86" class="s secf num" text-anchor="middle">1513 rpm</text>
-<polyline points="58,198.83 73.84,198.6 89.68,197.89 105.52,196.72 121.36,195.07 137.2,192.95 153.04,190.36 168.88,187.3 184.72,183.78 200.57,179.78 216.41,175.31 232.25,170.36 248.09,164.95 263.93,159.07 279.77,152.72 295.61,145.89 311.45,138.6 327.29,130.84 343.13,122.6 358.97,113.9 374.81,104.72 378.49,102.52" class="s1 thick"/>
-<polyline points="363.44,12 395.03,202" class="s2 thick"/>
+<polyline points="58,198.83 73.84,198.6 89.68,197.89 105.52,196.72 121.36,195.07 137.2,192.95 153.04,190.36 168.88,187.3 184.72,183.78 200.57,179.78 216.41,175.31 232.25,170.36 248.09,164.95 263.93,159.07 279.77,152.72 295.61,145.89 311.45,138.6 327.29,130.84 343.13,122.6 358.97,113.9 374.81,104.72 378.49,102.52" class="s2 thick"/>
+<polyline points="363.44,12 395.03,202" class="s1 thick"/>
 <line x1="378.49" y1="102.52" x2="378.49" y2="202" class="sec dash thin"/>
 <circle cx="378.49" cy="102.52" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="363.32" y="90.38" class="s num" text-anchor="end">31.4 N m</text>
 </g>
 <g transform="translate(0 378.15)">
 <line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
-<text x="48.48" y="40.89" class="s">风机负载</text>
-<line x1="129.24" y1="35.55" x2="162.62" y2="35.55" class="s2 thick"/>
-<text x="171.72" y="40.89" class="s">电机，400 V</text>
+<text x="48.48" y="40.89" class="s">电机，400 V</text>
+<line x1="159.28" y1="35.55" x2="192.66" y2="35.55" class="s2 thick"/>
+<text x="201.77" y="40.89" class="s">风机负载</text>
 <text x="6" y="71.77" class="s secf">在交点处，转速每增加 1 rad/s，电机转矩就减少</text>
 <text x="6" y="95.97" class="s secf">3.84 N m，而负载转矩增加 0.38 N m：偏高的转速会被</text>
 <text x="6" y="120.17" class="s secf">拉回来。</text>

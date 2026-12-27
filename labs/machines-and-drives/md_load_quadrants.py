@@ -36,7 +36,10 @@ Outputs (JSON)
     steps        one row per step of the interactive figure: the limits 10 A to 16 A
     operating_point   where the line of the machine at rated voltage meets the load, the two slopes, stable or not
     quadrants    the four quadrants: signs of speed and torque, direction of the power
-    stop         the stop by braking at --limit and by coasting, and where the kinetic energy goes
+    stop         the stop by braking at --limit and by coasting, and where the kinetic energy goes: what the load
+                 takes, what enters the machine through the air gap, what its armature resistance turns into heat
+                 and what reaches its terminals; the speed below which the supply still feeds power in while the
+                 machine brakes; the iron-loss torque that the stop leaves out
     gear         the factors of a gear of --ratio, and the load of the design seen through such a gear
 
 Validation performed by the script
@@ -47,7 +50,8 @@ Validation performed by the script
 Limits
     A calculation on a model with assumed parameters, not a measurement. The current is at its limit at once (the
     armature inductance is left out), the shaft is stiff, the friction torque is constant down to standstill, and
-    the supply takes back whatever the machine returns.
+    the supply takes back whatever reaches the terminals of the machine. The iron loss is left out of the stop: with
+    the field on it brakes as well, so the coasting time is an upper figure.
 
 Reproduce
     python labs/machines-and-drives/md_load_quadrants.py
@@ -190,10 +194,13 @@ def stop(torque: float, inertia: float, every: int = 100) -> dict:
     core.check(abs(to_machine + to_load - kinetic) < 1e-6 * kinetic, "the energies of the stop add up to the kinetic energy")
     current = torque / drive.DC_CONSTANT
     copper = drive.DC_RESISTANCE * current ** 2 * time
+    feeds = drive.DC_RESISTANCE * current / drive.DC_CONSTANT      # k w < R i: the back-EMF is smaller than the resistive drop
     return {"braking_torque": q(torque, "N m"), "current": q(-current + 0.0, "A"), "time": q(time, "s"),
             "energy_into_the_machine": q(to_machine, "J"), "energy_into_the_load": q(to_load, "J"),
             "share_into_the_machine": q(to_machine / kinetic, "1"),
             "armature_copper": q(copper, "J"), "energy_at_the_terminals": q(to_machine - copper, "J"),
+            "speed_below_which_the_supply_still_feeds_in": q(feeds, "rad/s"),
+            "speed_below_which_the_supply_still_feeds_in_rpm": q(drive.rpm(feeds), "rpm"),
             "power_into_the_machine_at_the_start": q(torque * rated["omega"], "W"),
             "power_into_the_load_at_the_start": q(load_torque(rated["omega"]) * rated["omega"], "W"),
             "samples": {"time": series((t for t, _ in samples), "s"), "speed_rpm": series((drive.rpm(w) for _, w in samples), "rpm"),
@@ -249,12 +256,13 @@ def analyse(limit: float = drive.DC_CURRENT, inertia: float = drive.DC_INERTIA, 
             "power_at_rated_torque_and_speed": q(power, "W"),
             "list": [
                 {"name": "motoring forwards", "speed": "+", "torque": "+", "power": q(power, "W"), "direction": "from the supply to the load"},
-                {"name": "braking forwards", "speed": "+", "torque": "-", "power": q(-power, "W"), "direction": "from the load to the supply: the machine generates"},
+                {"name": "braking forwards", "speed": "+", "torque": "-", "power": q(-power, "W"), "direction": "from the load into the machine through the air gap: the machine generates, except at very low speed"},
                 {"name": "motoring backwards", "speed": "-", "torque": "-", "power": q(power, "W"), "direction": "from the supply to the load"},
-                {"name": "braking backwards", "speed": "-", "torque": "+", "power": q(-power, "W"), "direction": "from the load to the supply: the machine generates"},
+                {"name": "braking backwards", "speed": "-", "torque": "+", "power": q(-power, "W"), "direction": "from the load into the machine through the air gap: the machine generates, except at very low speed"},
             ],
         },
         "stop": {"kinetic_energy": q(kinetic, "J"), "braking": stop(torque, inertia), "coasting": stop(0.0, inertia, every=1000),
+                 "iron_loss_torque_at_rated_speed_left_out": q(drive.DC_IRON_LOSS / rated["omega"], "N m"),
                  "where_the_energy_can_go": ["back into the supply, if the supply can take it", "into a capacitor of the DC link, whose voltage rises",
                                              "into a braking resistor", "into the losses of the machine and of the load"]},
         "gear": {"ratio": q(ratio, "1"), "inertia_factor": q(1.0 / ratio ** 2, "1"), "torque_factor": q(1.0 / ratio, "1"),
@@ -265,11 +273,14 @@ def analyse(limit: float = drive.DC_CURRENT, inertia: float = drive.DC_INERTIA, 
         "assumptions": [core.ASSUMED,
                         "The machine is a source of air-gap torque k i; the drive holds the current at its limit while the speed changes and holds the rated speed once it is reached.",
                         "The load torque is the fan load of the course drive: a constant friction torque plus a torque with the square of the speed. "
-                        "The iron loss of the machine is not counted as a load torque.",
+                        "The iron loss of the machine is not counted as a load torque. The friction torque is the machine's own (bearings and brushes); "
+                        "it is counted with the load because both oppose the air-gap torque.",
                         "The gear has no loss and no inertia of its own."],
         "limitations": core.LIMITATIONS + ["The current is at its limit at once: the armature inductance and the loops of the drive are left out.",
                                            "The course drive holds no DC-link capacitance and no braking resistor: where the energy of braking goes is said in words, "
-                                           "and the supply is taken to accept what the machine returns.",
+                                           "and the supply is taken to accept what reaches the terminals of the machine.",
+                                           "The stop and the coasting leave out the iron loss, which with the field on is a further braking torque "
+                                           "(its size at rated speed is printed): the coasting time is an upper figure.",
                                            "The friction torque is constant down to standstill and the shaft is stiff."],
     }
 

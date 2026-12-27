@@ -56,7 +56,8 @@ def ohm(value: float, digits: int) -> str:
 
 
 def rpm(value: float) -> str:
-    return num(value, 0, "rpm")
+    """A speed in whole rpm, a half rounded up (1492.5 is 1493, 1477.5 is 1478): Python's own rounding goes to the even digit."""
+    return num(math.floor(value + 0.5 + 1e-9), 0, "rpm")
 
 
 def supply() -> tuple[str, str]:
@@ -73,7 +74,8 @@ def lines_below(fig: Figure, rows: list[str], gap: float = 1.7) -> None:
 
 
 R_S, R_C, X_LS, X_M = sym("R", "s"), sym("R", "c"), sym("X", "ls"), sym("X", "m")
-R_R, X_LR = sym("R", "r", PRIME), sym("X", "lr", PRIME)
+R_R, X_LR = sym("R", "r", PRIME), sym("X", "lr", PRIME)      # referred to the stator: the subscript first, then the prime
+V_PHASE = sym("V", "\u03c6")                                 # the phase voltage; V alone is the line-to-line voltage
 R_R_OVER_S = sym("R", "r", PRIME + "/") + sym("s")
 R_MECH = sym("R", "r", PRIME + "(1 " + MINUS + " ") + sym("s") + ")/" + sym("s")
 
@@ -84,20 +86,20 @@ def fig_circuit() -> Figure:
     volts, phase, hertz = num(v(m["voltage"]), 0, "V"), num(v(m["phase_voltage"]), 1, "V"), num(v(m["frequency"]), 0, "Hz")
     branch, slip = ohm(v(r["rotor_branch_resistance"]), 1), pct(v(r["slip"]), 2)
     fig = Figure(206.0, T("An induction machine is a transformer whose secondary resistance depends on the slip",
-                          "感应电机是一台副边电阻随转差率变化的变压器"),
+                          "感应电机是一台二次侧电阻随转差率变化的变压器"),
                  T(f"The induction machine of the course drive, {volts}, {hertz}: one phase of the star equivalent, the rotor referred to the stator; all values assumed",
                    f"课程传动系统的感应电机，{volts}，{hertz}：星形等效的一相，转子折算到定子；全部为假设值"),
-                 T(f"A circuit. An AC source at the left, the phase voltage of {phase}, feeds two lines. A resistor across them is the core-loss "
+                 T(f"A circuit. An AC source at the left, the phase voltage of {phase}, which is the line-to-line voltage of {volts} over the square root of three, feeds two lines. A resistor across them is the core-loss "
                    f"resistance of {ohm(v(c['core_loss_resistance']), 0)}. In the upper line follow the stator resistance of "
                    f"{ohm(v(c['stator_resistance']), 2)} and the stator leakage reactance of {ohm(v(c['stator_leakage_reactance']), 2)}. Behind them "
                    f"the magnetising reactance of {ohm(v(c['magnetising_reactance']), 1)} lies across the lines. Beside it, the rotor branch: the "
                    f"rotor leakage reactance of {ohm(v(c['rotor_leakage_reactance']), 2)} in the upper line and, closing the circuit at the right, "
                    f"a highlighted resistor: the rotor resistance of {ohm(v(c['rotor_resistance']), 2)} divided by the slip, which is {branch} at "
                    f"the rated slip of {slip}.",
-                   f"一个电路。左侧的交流电源是 {phase} 的相电压，接在两条线之间。跨接在两线之间的电阻是 {ohm(v(c['core_loss_resistance']), 0)} 的铁耗电阻。"
-                   f"上面一条线里依次是 {ohm(v(c['stator_resistance']), 2)} 的定子电阻和 {ohm(v(c['stator_leakage_reactance']), 2)} 的定子漏抗。"
+                   f"一个电路。左侧的交流电源是 {phase} 的相电压，即 {volts} 的线电压除以根号三，接在两条线之间。跨接在两线之间的电阻是 {ohm(v(c['core_loss_resistance']), 0)} 的铁耗电阻。"
+                   f"上面一条线里依次是 {ohm(v(c['stator_resistance']), 2)} 的定子电阻和 {ohm(v(c['stator_leakage_reactance']), 2)} 的定子漏电抗。"
                    f"其后，{ohm(v(c['magnetising_reactance']), 1)} 的励磁电抗跨接在两线之间。与它并联的是转子支路：上面一条线里是 "
-                   f"{ohm(v(c['rotor_leakage_reactance']), 2)} 的转子漏抗，右端把电路闭合的是一只突出显示的电阻，即 {ohm(v(c['rotor_resistance']), 2)} "
+                   f"{ohm(v(c['rotor_leakage_reactance']), 2)} 的转子漏电抗，右端把电路闭合的是一只突出显示的电阻，即 {ohm(v(c['rotor_resistance']), 2)} "
                    f"的转子电阻除以转差率，在额定转差率 {slip} 下为 {branch}。"))
     sch = Schematic(fig, y=30.0)
     source = sch.part("source_ac", (2, 5))
@@ -117,15 +119,16 @@ def fig_circuit() -> Figure:
     sch.wire((23, 2), xm.pin("a"))
     sch.wire(xm.pin("b"), (23, 8))
     sch.arrow((3, 1), (6, 1), label=sym("I", "s"), side="above")
-    sch.measure(source.pin("n"), source.pin("p"), sym("V"), side="left", offset=(-2.0, 0.0))
+    sch.measure(source.pin("n"), source.pin("p"), V_PHASE, side="left", offset=(-2.0, 0.0))
     sch.draw()
     lines_below(fig, [
+        V_PHASE + " = " + sym("V") + "/\u221a3 = " + phase + T("; line-to-line ", "；线电压 ") + sym("V") + " = " + volts,
         R_S + f" = {ohm(v(c['stator_resistance']), 2)}, " + R_R + f" = {ohm(v(c['rotor_resistance']), 2)}, " + R_C + f" = {ohm(v(c['core_loss_resistance']), 0)}",
         X_LS + " = " + X_LR + f" = {ohm(v(c['stator_leakage_reactance']), 2)}, " + X_M + f" = {ohm(v(c['magnetising_reactance']), 1)}",
         T("At the rated slip ", "额定转差率 ") + sym("s") + f" = {slip}: " + R_R_OVER_S + f" = {branch}",
     ])
-    fig.note(T(f"Per phase, with {phase} across the source, at {hertz}. The prime marks a rotor quantity referred to the stator.",
-               f"每相的数值，电源电压为 {phase}，频率 {hertz}。带撇号的量是折算到定子的转子量。"))
+    fig.note(T(f"Per phase, with the phase voltage of {phase} across the source, at {hertz}. The prime marks a rotor quantity referred to the stator.",
+               f"每相的数值，电源电压为相电压 {phase}，频率 {hertz}。带撇号的量是折算到定子的转子量。"))
     return fig
 
 
@@ -144,11 +147,13 @@ def fig_slip() -> Figure:
                    f"near its surface. A thick arrow through the centre is the field of the stator; a curved arrow outside the stator shows "
                    f"that it turns anticlockwise, at {field}. A shorter curved arrow inside the rotor shows that the rotor turns the same way, "
                    f"at {rotor}. The bars in front of the field arrow carry current towards the viewer, the bars behind it carry current away, "
-                   f"and the two bars at right angles to it carry none. Lines of text say that the field passes the rotor at {passing}, which "
+                   f"and the two bars at right angles to it carry none. The conductors of the stator are drawn for the field only, the magnetising part of "
+                   f"the stator current; the part that balances the rotor currents at load is not drawn. Lines of text say that the field passes the rotor at {passing}, which "
                    f"is a slip of {slip} and a frequency of {bars} in the bars.",
                    f"沿转轴方向看的示意图：定子画成圆环，上面有三个绕组；里面是转子，靠近表面有八根导条。穿过圆心的粗箭头是定子的磁场；"
                    f"定子外侧的弯箭头表示它逆时针旋转，转速 {field}。转子内较短的弯箭头表示转子同向旋转，转速 {rotor}。"
                    f"磁场箭头所指一侧的导条中电流流向读者，另一侧的导条中电流流离读者，与箭头垂直的两根导条中没有电流。"
+                   f"定子导体只按产生磁场的电流画出，即定子电流中的励磁部分；带负载时与转子电流相平衡的那一部分没有画出。"
                    f"几行文字说明：磁场以 {passing} 扫过转子，即转差率 {slip}，导条中的频率为 {bars}。"))
     cx, cy, radius = (112.0, 108.0, 74.0) if not narrow() else (220.0, 152.0, 118.0)
     angle = math.radians(FIELD_ANGLE)
@@ -178,7 +183,9 @@ def fig_slip() -> Figure:
         y += line(1.3 if k % 2 == 0 else 2.0)
     fig.cursor = size("small") * 0.6
     fig.legend([("line", "s4", T("the field and the way it turns", "磁场及其转向")), ("line", "ink", T("the way the rotor turns", "转子的转向"))])
-    fig.note(T(f"Drawn with one pair of poles; the course machine has {R()['machine']['pole_pairs']}.",
+    fig.note(T(f"Stator conductors: drawn for the field only, the magnetising part of the stator current. Rotor bars: the induced currents. "
+               f"Drawn with one pair of poles; the course machine has {R()['machine']['pole_pairs']}.",
+               f"定子导体只按产生磁场的电流画出，即定子电流的励磁部分；转子导条画的是感应电流。"
                f"图中按一对极画出；课程电机有 {R()['machine']['pole_pairs']} 对极。"))
     return fig
 
@@ -188,15 +195,15 @@ def fig_split() -> Figure:
     c, r = R()["circuit"], R()["rated"]
     slip = pct(v(r["slip"]), 2)
     copper, mechanical, branch = ohm(v(c["rotor_resistance"]), 2), ohm(v(r["mechanical_resistance"]), 1), ohm(v(r["rotor_branch_resistance"]), 1)
-    fig = Figure(196.0, T("Of the resistance of the rotor branch, a small part is the copper of the rotor; the rest stands for the shaft",
-                          "转子支路的电阻中，一小部分是转子的铜，其余部分代表转轴"),
+    fig = Figure(196.0, T("Of the resistance of the rotor branch, a small part is the copper of the rotor; the rest stands for the mechanical power",
+                          "转子支路的电阻中，一小部分是转子绕组的电阻，其余部分代表转轴输出的机械功率"),
                  T(f"The rotor branch of the circuit at the rated slip of {slip}, per phase, referred to the stator; powers for the three phases together",
                    f"额定转差率 {slip} 下电路的转子支路，每相，折算到定子；功率为三相之和"),
                  T(f"A circuit. Two terminals at the left, where the power crosses the air gap, feed the rotor leakage reactance and a resistor "
                    f"of {copper} in series, the rotor resistance, in which {watts(v(r['rotor_copper_loss']))} become heat. A highlighted resistor "
                    f"of {mechanical} closes the circuit at the right: the power in it, {watts(v(r["mechanical_power"]))}, is the mechanical power. "
                    f"Together the two resistors are {branch} and take the air-gap power of {watts(v(r['air_gap_power']))}.",
-                   f"一个电路。左侧两个端子是功率穿过气隙的地方，其后串联着转子漏抗和 {copper} 的转子电阻，转子电阻上有 "
+                   f"一个电路。左侧两个端子是功率穿过气隙的地方，其后串联着转子漏电抗和 {copper} 的转子电阻，转子电阻上有 "
                    f"{watts(v(r['rotor_copper_loss']))} 变成热。右端一只突出显示的 {mechanical} 电阻把电路闭合：它上面的功率 "
                    f"{watts(v(r["mechanical_power"]))} 就是机械功率。两只电阻合计 {branch}，吸收 {watts(v(r['air_gap_power']))} 的气隙功率。"))
     sch = Schematic(fig, y=30.0)
@@ -247,13 +254,13 @@ def fig_flow(slip: float | None = None) -> Figure:
     losses = [(T("Core: ", "铁耗：") + watts(v(row["core_loss"])), v(row["core_loss"]), CORE),
               (T("Stator copper: ", "定子铜耗：") + watts(v(row["stator_copper_loss"])), v(row["stator_copper_loss"]), STATOR),
               (T("Rotor copper: ", "转子铜耗：") + watts(v(row["rotor_copper_loss"])), v(row["rotor_copper_loss"]), ROTOR),
-              (T("Friction and windage: ", "摩擦与风阻：") + watts(v(row["friction_loss"])), v(row["friction_loss"]), FRICTION)]
+              (T("Friction and windage: ", "摩擦与通风损耗：") + watts(v(row["friction_loss"])), v(row["friction_loss"]), FRICTION)]
     height = 6.0 + 2 * step + 2 * (step * 1.25) + 7 * (step + thick + gap) + 4.0
     fig = Figure(height,
                  T("More slip brings more power to the shaft, and leaves a growing share of it in the two windings",
                    "转差率越大，到达转轴的功率越多，留在两个绕组里的份额也越大"),
                  T(f"The induction machine of the course drive at {supply()[0]} and {supply()[1]}: the power at three places on its way, and the four losses; all values assumed",
-                   f"课程传动系统的感应电机，{supply()[0]}、{supply()[1]}：功率在途中三处的数值，以及四项损耗；全部为假设值"),
+                   f"课程传动系统的感应电机，{supply()[0]}、{supply()[1]}：功率在沿途三处的数值，以及四项损耗；全部为假设值"),
                  T(f"Drawn at a slip of {slip_text(slip)}, where the rotor turns at {rpm(v(row['speed']))}, the current is {amps(row)} and the "
                    f"efficiency {pct(v(row['efficiency']))}. Three bars on one scale of power show {kw(v(row['input_power']))} at the terminals, "
                    f"{kw(v(row['air_gap_power']))} across the air gap and {kw(v(row['shaft_power']))} at the shaft. Four bars on one scale of "
@@ -262,8 +269,8 @@ def fig_flow(slip: float | None = None) -> Figure:
                    f"of friction and windage. The scales are the same at every slip.",
                    f"图中转差率为 {slip_text(slip)}，此时转子转速 {rpm(v(row['speed']))}，电流 {amps(row)}，效率 {pct(v(row['efficiency']))}。"
                    f"同一功率标尺上的三条横条分别是端子处的 {kw(v(row['input_power']))}、穿过气隙的 {kw(v(row['air_gap_power']))} 和转轴处的 "
-                   f"{kw(v(row['shaft_power']))}。同一损耗标尺上的四条横条是途中分出的损耗：铁耗 {watts(v(row['core_loss']))}，定子铜耗 "
-                   f"{watts(v(row['stator_copper_loss']))}，转子铜耗 {watts(v(row['rotor_copper_loss']))}，摩擦与风阻 {watts(v(row['friction_loss']))}。"
+                   f"{kw(v(row['shaft_power']))}。同一损耗标尺上的四条横条是沿途分出的损耗：铁耗 {watts(v(row['core_loss']))}，定子铜耗 "
+                   f"{watts(v(row['stator_copper_loss']))}，转子铜耗 {watts(v(row['rotor_copper_loss']))}，摩擦与通风损耗 {watts(v(row['friction_loss']))}。"
                    f"各个转差率下标尺相同。"),
                  fixed=True)
     head = [T("Slip: ", "转差率：") + slip_text(slip), T("Speed: ", "转速：") + rpm(v(row["speed"])),
@@ -287,7 +294,7 @@ def fig_flow(slip: float | None = None) -> Figure:
         fig.fill_rect(left, y, max(full * share, 1.0), thick, cls, 2)
         y += thick + gap
 
-    group(T(f"Power on its way; a full bar is {num(top_power / 1e3, 0, 'kW')}", f"途中的功率；整条为 {num(top_power / 1e3, 0, 'kW')}"))
+    group(T(f"Power on its way; a full bar is {num(top_power / 1e3, 0, 'kW')}", f"沿途各处的功率；整条为 {num(top_power / 1e3, 0, 'kW')}"))
     for text, value in powers:
         bar(text, max(value, 0.0) / top_power, "secf")
     group(T(f"Losses; a full bar is {watts(top_loss)}", f"损耗；整条为 {watts(top_loss)}"))
@@ -310,7 +317,7 @@ def flow_step(slip: float) -> dict:
             f"friction and windage {watts(v(row['friction_loss']))}.",
             f"转差率为 {slip_text(slip)} 时，电机在 {amps(row)} 下吸收 {kw(v(row['input_power']))}；{kw(v(row['air_gap_power']))} 穿过气隙，"
             f"{kw(v(row['shaft_power']))} 到达转轴，效率 {pct(v(row['efficiency']))}。各项损耗：铁耗 {watts(v(row['core_loss']))}，定子铜耗 "
-            f"{watts(v(row['stator_copper_loss']))}，转子铜耗 {watts(v(row['rotor_copper_loss']))}，摩擦与风阻 {watts(v(row['friction_loss']))}。")),
+            f"{watts(v(row['stator_copper_loss']))}，转子铜耗 {watts(v(row['rotor_copper_loss']))}，摩擦与通风损耗 {watts(v(row['friction_loss']))}。")),
         "readouts": [
             {"label": both(lambda: T("Shaft power", "转轴功率")), "value": both(lambda: kw(v(row["shaft_power"])))},
             {"label": both(lambda: T("Efficiency", "效率")), "value": both(lambda: pct(v(row["efficiency"])))},

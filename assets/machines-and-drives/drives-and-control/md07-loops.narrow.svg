@@ -1,78 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 938.11" width="290" height="618.3" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1134.74" width="290" height="747.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The speed controller asks for a current, the current controller for a voltage: the limit sits between them</title>
-<desc id="figure-desc">A block diagram. On one line from left to right: the speed reference enters a summing junction, the error goes through the speed PI controller and a limiter, whose output is the current reference. A second summing junction compares it with the armature current; the current PI controller commands the armature voltage, which the chopper applies. A third junction takes off the back-EMF, which enters from above; the armature circuit turns the rest into current, the machine constant turns the current into torque, and the inertia turns the torque into speed. The current returns to the second junction, the speed, one level lower, to the first.</desc>
+<desc id="figure-desc">A block diagram. On one line from left to right: the speed reference enters a summing junction, the error goes through the speed PI controller and a limiter, whose output is the current reference. A second summing junction compares it with the armature current; the current PI controller sets the armature voltage, which the chopper applies. A third junction takes off the back-EMF, the constant k times the speed, which is drawn entering from outside the line although it comes from the speed at the end of the line; the armature circuit turns the rest into current and the constant k turns the current into torque. A fourth junction takes off the load torque, which enters from outside, and the inertia turns the torque that is left into speed. The current returns to the second junction, the speed, one level lower, to the first.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The speed controller asks for a</text>
 <text x="6" y="51.28" class="t">current, the current controller for a</text>
 <text x="6" y="76.92" class="t">voltage: the limit sits between them</text>
 <text x="6" y="101.12" class="s secf">Block diagram of the DC drive; the current</text>
-<text x="6" y="125.32" class="s secf">reference is held within ±16 A</text>
-<g transform="translate(0 108.05)">
-<line x1="204.78" y1="38.37" x2="204.78" y2="59.46" class="ink"/>
-<polygon points="204.78,70.08 209.24,59.46 200.32,59.46" class="inkf" style="stroke:none"/>
-<text x="215.4" y="57.56" class="s" text-anchor="start"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="204.78" cy="82.21" r="12.14" class="ink white"/>
-<text x="197.2" y="65.52" class="s secf" text-anchor="end">+</text>
-<text x="186.58" y="98.9" class="s secf" text-anchor="end">−</text>
-<line x1="204.78" y1="94.35" x2="204.78" y2="114.08" class="ink"/>
-<polygon points="204.78,124.7 209.24,114.08 200.32,114.08" class="inkf" style="stroke:none"/>
-<rect x="150.49" y="124.7" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
-<text x="204.78" y="150.41" class="" text-anchor="middle">PI</text>
-<text x="204.78" y="172.94" class="s secf" text-anchor="middle">speed</text>
-<line x1="204.78" y1="187.97" x2="204.78" y2="207.69" class="ink"/>
-<polygon points="204.78,218.31 209.24,207.69 200.32,207.69" class="inkf" style="stroke:none"/>
-<rect x="150.49" y="218.31" width="108.59" height="63.27" rx="7.59" class="accent f"/>
-<polyline points="185.06,245.28 195.68,245.28 213.89,227.07 224.51,227.07" class="ink"/>
-<text x="204.78" y="266.55" class="s secf" text-anchor="middle">limit</text>
-<line x1="204.78" y1="281.58" x2="204.78" y2="302.67" class="ink"/>
-<polygon points="204.78,313.29 209.24,302.67 200.32,302.67" class="inkf" style="stroke:none"/>
-<text x="215.4" y="300.77" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<circle cx="204.78" cy="325.43" r="12.14" class="ink white"/>
-<text x="197.2" y="308.74" class="s secf" text-anchor="end">+</text>
-<text x="186.58" y="342.12" class="s secf" text-anchor="end">−</text>
-<line x1="204.78" y1="337.57" x2="204.78" y2="357.29" class="ink"/>
-<polygon points="204.78,367.91 209.24,357.29 200.32,357.29" class="inkf" style="stroke:none"/>
-<rect x="150.49" y="367.91" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
-<text x="204.78" y="393.62" class="" text-anchor="middle">PI</text>
-<text x="204.78" y="416.15" class="s secf" text-anchor="middle">current</text>
-<line x1="204.78" y1="431.18" x2="204.78" y2="450.9" class="ink"/>
-<polygon points="204.78,461.52 209.24,450.9 200.32,450.9" class="inkf" style="stroke:none"/>
-<rect x="150.49" y="461.52" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
-<polyline points="185.06,488.49 198.71,470.28 198.71,488.49 212.37,470.28 212.37,488.49 224.51,472.25" class="ink"/>
-<text x="204.78" y="509.76" class="s secf" text-anchor="middle">chopper</text>
-<line x1="204.78" y1="524.79" x2="204.78" y2="545.88" class="ink"/>
-<polygon points="204.78,556.5 209.24,545.88 200.32,545.88" class="inkf" style="stroke:none"/>
-<text x="215.4" y="543.99" class="s" text-anchor="start"><tspan font-style="italic">v</tspan></text>
-<circle cx="204.78" cy="568.64" r="12.14" class="ink white"/>
-<text x="197.2" y="551.95" class="s secf" text-anchor="end">+</text>
-<text x="222.99" y="585.33" class="s secf" text-anchor="start">−</text>
-<line x1="204.78" y1="580.78" x2="204.78" y2="600.5" class="ink"/>
-<polygon points="204.78,611.12 209.24,600.5 200.32,600.5" class="inkf" style="stroke:none"/>
-<rect x="150.49" y="611.12" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
-<text x="204.78" y="636.83" class="" text-anchor="middle">1/(<tspan font-style="italic">R</tspan> + s<tspan font-style="italic">L</tspan>)</text>
-<text x="204.78" y="659.36" class="s secf" text-anchor="middle">armature</text>
-<line x1="204.78" y1="674.39" x2="204.78" y2="695.48" class="ink"/>
-<polygon points="204.78,706.1 209.24,695.48 200.32,695.48" class="inkf" style="stroke:none"/>
-<text x="215.4" y="693.59" class="s" text-anchor="start"><tspan font-style="italic">i</tspan></text>
-<rect x="150.49" y="706.1" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
-<text x="204.78" y="731.81" class="" text-anchor="middle"><tspan font-style="italic">k</tspan>/(<tspan font-style="italic">J</tspan>s)</text>
-<text x="204.78" y="754.34" class="s secf" text-anchor="middle">inertia</text>
-<line x1="204.78" y1="769.37" x2="204.78" y2="801.23" class="ink"/>
-<polygon points="204.78,811.86 209.24,801.23 200.32,801.23" class="inkf" style="stroke:none"/>
-<text x="215.4" y="799.96" class="s" text-anchor="start"><tspan font-style="italic">ω</tspan></text>
-<line x1="250.3" y1="568.64" x2="227.54" y2="568.64" class="ink"/>
-<polygon points="216.92,568.64 227.54,573.1 227.54,564.18" class="inkf" style="stroke:none"/>
-<text x="256.37" y="574.48" class="s" text-anchor="start"><tspan font-style="italic">e</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan></text>
-<circle cx="204.78" cy="690.25" r="3.94" class="inkf" style="stroke:none"/>
-<polyline points="204.78,690.25 41.93,690.25 41.93,325.43" class="ink"/>
-<line x1="41.93" y1="325.43" x2="182.02" y2="325.43" class="ink"/>
-<polygon points="192.64,325.43 182.02,320.97 182.02,329.89" class="inkf" style="stroke:none"/>
-<circle cx="204.78" cy="783.03" r="3.94" class="inkf" style="stroke:none"/>
-<polyline points="204.78,783.03 17.66,783.03 17.66,82.21" class="ink"/>
-<line x1="17.66" y1="82.21" x2="182.02" y2="82.21" class="ink"/>
-<polygon points="192.64,82.21 182.02,77.75 182.02,86.67" class="inkf" style="stroke:none"/>
+<text x="6" y="125.32" class="s secf">reference is held within ±16 A. The back-EMF</text>
+<text x="6" y="149.52" class="s secf">is not an outside signal: it follows the</text>
+<text x="6" y="173.72" class="s secf">speed</text>
+<g transform="translate(0 152.45)">
+<line x1="168.27" y1="42.37" x2="168.27" y2="63.46" class="ink"/>
+<polygon points="168.27,74.08 172.73,63.46 163.81,63.46" class="inkf" style="stroke:none"/>
+<text x="178.89" y="61.56" class="s" text-anchor="start"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="168.27" cy="86.21" r="12.14" class="ink white"/>
+<text x="160.69" y="69.52" class="s secf" text-anchor="end">+</text>
+<text x="150.07" y="102.9" class="s secf" text-anchor="end">−</text>
+<line x1="168.27" y1="98.35" x2="168.27" y2="118.08" class="ink"/>
+<polygon points="168.27,128.7 172.73,118.08 163.81,118.08" class="inkf" style="stroke:none"/>
+<rect x="113.98" y="128.7" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
+<text x="168.27" y="154.41" class="" text-anchor="middle">PI</text>
+<text x="168.27" y="176.94" class="s secf" text-anchor="middle">speed</text>
+<line x1="168.27" y1="191.97" x2="168.27" y2="211.69" class="ink"/>
+<polygon points="168.27,222.31 172.73,211.69 163.81,211.69" class="inkf" style="stroke:none"/>
+<rect x="113.98" y="222.31" width="108.59" height="63.27" rx="7.59" class="accent f"/>
+<polyline points="148.55,249.28 159.17,249.28 177.38,231.07 188,231.07" class="ink"/>
+<text x="168.27" y="270.55" class="s secf" text-anchor="middle">limit</text>
+<line x1="168.27" y1="285.58" x2="168.27" y2="306.67" class="ink"/>
+<polygon points="168.27,317.29 172.73,306.67 163.81,306.67" class="inkf" style="stroke:none"/>
+<text x="178.89" y="304.77" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="168.27" cy="329.43" r="12.14" class="ink white"/>
+<text x="160.69" y="312.74" class="s secf" text-anchor="end">+</text>
+<text x="150.07" y="346.12" class="s secf" text-anchor="end">−</text>
+<line x1="168.27" y1="341.57" x2="168.27" y2="361.29" class="ink"/>
+<polygon points="168.27,371.91 172.73,361.29 163.81,361.29" class="inkf" style="stroke:none"/>
+<rect x="113.98" y="371.91" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
+<text x="168.27" y="397.62" class="" text-anchor="middle">PI</text>
+<text x="168.27" y="420.15" class="s secf" text-anchor="middle">current</text>
+<line x1="168.27" y1="435.18" x2="168.27" y2="454.9" class="ink"/>
+<polygon points="168.27,465.52 172.73,454.9 163.81,454.9" class="inkf" style="stroke:none"/>
+<rect x="113.98" y="465.52" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
+<polyline points="148.55,492.49 162.2,474.28 162.2,492.49 175.86,474.28 175.86,492.49 188,476.25" class="ink"/>
+<text x="168.27" y="513.76" class="s secf" text-anchor="middle">chopper</text>
+<line x1="168.27" y1="528.79" x2="168.27" y2="549.88" class="ink"/>
+<polygon points="168.27,560.5 172.73,549.88 163.81,549.88" class="inkf" style="stroke:none"/>
+<text x="178.89" y="547.99" class="s" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<circle cx="168.27" cy="572.64" r="12.14" class="ink white"/>
+<text x="160.69" y="555.95" class="s secf" text-anchor="end">+</text>
+<text x="186.48" y="589.33" class="s secf" text-anchor="start">−</text>
+<line x1="168.27" y1="584.78" x2="168.27" y2="604.5" class="ink"/>
+<polygon points="168.27,615.12 172.73,604.5 163.81,604.5" class="inkf" style="stroke:none"/>
+<rect x="113.98" y="615.12" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
+<text x="168.27" y="640.83" class="" text-anchor="middle">1/(<tspan font-style="italic">R</tspan> + s<tspan font-style="italic">L</tspan>)</text>
+<text x="168.27" y="663.36" class="s secf" text-anchor="middle">armature</text>
+<line x1="168.27" y1="678.39" x2="168.27" y2="699.48" class="ink"/>
+<polygon points="168.27,710.1 172.73,699.48 163.81,699.48" class="inkf" style="stroke:none"/>
+<text x="178.89" y="697.59" class="s" text-anchor="start"><tspan font-style="italic">i</tspan></text>
+<rect x="113.98" y="710.1" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
+<text x="168.27" y="735.81" class="" text-anchor="middle"><tspan font-style="italic">k</tspan></text>
+<text x="168.27" y="758.34" class="s secf" text-anchor="middle">torque</text>
+<line x1="168.27" y1="773.37" x2="168.27" y2="793.1" class="ink"/>
+<polygon points="168.27,803.72 172.73,793.1 163.81,793.1" class="inkf" style="stroke:none"/>
+<circle cx="168.27" cy="815.86" r="12.14" class="ink white"/>
+<text x="160.69" y="799.17" class="s secf" text-anchor="end">+</text>
+<text x="186.48" y="832.54" class="s secf" text-anchor="start">−</text>
+<line x1="168.27" y1="827.99" x2="168.27" y2="847.72" class="ink"/>
+<polygon points="168.27,858.34 172.73,847.72 163.81,847.72" class="inkf" style="stroke:none"/>
+<rect x="113.98" y="858.34" width="108.59" height="63.27" rx="7.59" class="neutral f"/>
+<text x="168.27" y="884.05" class="" text-anchor="middle">1/(<tspan font-style="italic">J</tspan>s)</text>
+<text x="168.27" y="906.58" class="s secf" text-anchor="middle">inertia</text>
+<line x1="168.27" y1="921.61" x2="168.27" y2="953.47" class="ink"/>
+<polygon points="168.27,964.09 172.73,953.47 163.81,953.47" class="inkf" style="stroke:none"/>
+<text x="178.89" y="952.19" class="s" text-anchor="start"><tspan font-style="italic">ω</tspan></text>
+<line x1="213.79" y1="572.64" x2="191.03" y2="572.64" class="ink"/>
+<polygon points="180.41,572.64 191.03,577.1 191.03,568.18" class="inkf" style="stroke:none"/>
+<text x="219.86" y="578.48" class="s" text-anchor="start"><tspan font-style="italic">e</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan> (from the speed)</text>
+<line x1="213.79" y1="815.86" x2="191.03" y2="815.86" class="ink"/>
+<polygon points="180.41,815.86 191.03,820.32 191.03,811.39" class="inkf" style="stroke:none"/>
+<text x="219.86" y="821.7" class="s" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="168.27" cy="694.25" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="168.27,694.25 41.93,694.25 41.93,329.43" class="ink"/>
+<line x1="41.93" y1="329.43" x2="145.51" y2="329.43" class="ink"/>
+<polygon points="156.14,329.43 145.51,324.97 145.51,333.89" class="inkf" style="stroke:none"/>
+<circle cx="168.27" cy="935.26" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="168.27,935.26 17.66,935.26 17.66,86.21" class="ink"/>
+<line x1="17.66" y1="86.21" x2="145.51" y2="86.21" class="ink"/>
+<polygon points="156.14,86.21 145.51,81.75 145.51,90.67" class="inkf" style="stroke:none"/>
 </g>
-<g transform="translate(0 929.01)">
+<g transform="translate(0 1125.64)">
 
 </g>
 </svg>

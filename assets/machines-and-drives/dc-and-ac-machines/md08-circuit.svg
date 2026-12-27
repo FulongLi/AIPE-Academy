@@ -1,77 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 229.41" width="720" height="375.4" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 241.33" width="720" height="394.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">An induction machine is a transformer whose secondary resistance depends on the slip</title>
-<desc id="figure-desc">A circuit. An AC source at the left, the phase voltage of 230.9 V, feeds two lines. A resistor across them is the core-loss resistance of 1000 Ω. In the upper line follow the stator resistance of 0.60 Ω and the stator leakage reactance of 1.26 Ω. Behind them the magnetising reactance of 33.9 Ω lies across the lines. Beside it, the rotor branch: the rotor leakage reactance of 1.26 Ω in the upper line and, closing the circuit at the right, a highlighted resistor: the rotor resistance of 0.50 Ω divided by the slip, which is 17.6 Ω at the rated slip of 2.84 %.</desc>
+<desc id="figure-desc">A circuit. An AC source at the left, the phase voltage of 230.9 V, which is the line-to-line voltage of 400 V over the square root of three, feeds two lines. A resistor across them is the core-loss resistance of 1000 Ω. In the upper line follow the stator resistance of 0.60 Ω and the stator leakage reactance of 1.26 Ω. Behind them the magnetising reactance of 33.9 Ω lies across the lines. Beside it, the rotor branch: the rotor leakage reactance of 1.26 Ω in the upper line and, closing the circuit at the right, a highlighted resistor: the rotor resistance of 0.50 Ω divided by the slip, which is 17.6 Ω at the rated slip of 2.84 %.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">An induction machine is a transformer whose secondary resistance depends on the</text>
 <text x="6" y="23.83" class="t">slip</text>
 <text x="6" y="34.47" class="s secf">The induction machine of the course drive, 400 V, 50 Hz: one phase of the star equivalent, the rotor</text>
 <text x="6" y="45.1" class="s secf">referred to the stator; all values assumed</text>
 <g transform="translate(0 24.86)">
-<rect x="417.41" y="75.5" width="20.8" height="39" rx="2.44" class="accent f"/>
-<polyline points="37.81,69 37.81,56 154.81,56" class="ink"/>
-<polyline points="206.81,56 232.81,56" class="ink"/>
-<polyline points="284.81,56 349.81,56" class="ink"/>
-<polyline points="401.81,56 427.81,56 427.81,69" class="ink"/>
-<polyline points="427.81,121 427.81,134 37.81,134 37.81,121" class="ink"/>
-<polyline points="102.81,56 102.81,69" class="ink"/>
-<polyline points="102.81,121 102.81,134" class="ink"/>
-<polyline points="310.81,56 310.81,69" class="ink"/>
-<polyline points="310.81,121 310.81,134" class="ink"/>
-<path d="M 37.81 108 L 37.81 121" class="ink"/>
-<path d="M 50.81 95 C 50.81 102.18 44.99 108 37.81 108 C 30.64 108 24.81 102.18 24.81 95 C 24.81 87.82 30.64 82 37.81 82 C 44.99 82 50.81 87.82 50.81 95 Z" class="ink"/>
-<path d="M 37.81 69 L 37.81 82" class="ink"/>
-<path d="M 30.66 95 C 33 86.94 35.47 86.94 37.81 95 C 40.15 103.06 42.62 103.06 44.96 95" class="ink"/>
-<path d="M 102.81 121 L 102.81 108" class="ink"/>
-<path d="M 102.81 82 L 102.81 69" class="ink"/>
-<path d="M 96.31 95 L 96.31 82 L 109.31 82 L 109.31 108 L 96.31 108 L 96.31 95" class="ink"/>
-<path d="M 206.81 56 L 193.81 56" class="ink"/>
-<path d="M 167.81 56 L 154.81 56" class="ink"/>
-<path d="M 180.81 62.5 L 167.81 62.5 L 167.81 49.5 L 193.81 49.5 L 193.81 62.5 L 180.81 62.5" class="ink"/>
-<path d="M 269.21 56 C 269.21 54.62 269.76 53.3 270.73 52.32 C 271.71 51.35 273.03 50.8 274.41 50.8 C 275.79 50.8 277.12 51.35 278.09 52.32 C 279.07 53.3 279.61 54.62 279.61 56" class="ink"/>
-<path d="M 258.81 56 C 258.81 53.13 261.14 50.8 264.01 50.8 C 266.89 50.8 269.21 53.13 269.21 56" class="ink"/>
-<path d="M 248.41 56 C 248.41 53.13 250.74 50.8 253.61 50.8 C 256.49 50.8 258.81 53.13 258.81 56" class="ink"/>
-<path d="M 238.01 56 C 238.01 53.13 240.34 50.8 243.21 50.8 C 244.59 50.8 245.92 51.35 246.89 52.32 C 247.87 53.3 248.41 54.62 248.41 56" class="ink"/>
-<path d="M 284.81 56 L 279.61 56" class="ink"/>
-<path d="M 232.81 56 L 238.01 56" class="ink"/>
-<path d="M 310.81 105.4 C 312.19 105.4 313.52 105.95 314.49 106.92 C 315.47 107.9 316.01 109.22 316.01 110.6 C 316.01 111.98 315.47 113.3 314.49 114.28 C 313.52 115.25 312.19 115.8 310.81 115.8" class="ink"/>
-<path d="M 310.81 95 C 313.69 95 316.01 97.33 316.01 100.2 C 316.01 103.07 313.69 105.4 310.81 105.4" class="ink"/>
-<path d="M 310.81 84.6 C 313.69 84.6 316.01 86.93 316.01 89.8 C 316.01 92.67 313.69 95 310.81 95" class="ink"/>
-<path d="M 310.81 74.2 C 313.69 74.2 316.01 76.53 316.01 79.4 C 316.01 80.78 315.47 82.1 314.49 83.08 C 313.52 84.05 312.19 84.6 310.81 84.6" class="ink"/>
-<path d="M 310.81 121 L 310.81 115.8" class="ink"/>
-<path d="M 310.81 69 L 310.81 74.2" class="ink"/>
-<path d="M 386.21 56 C 386.21 54.62 386.76 53.3 387.73 52.32 C 388.71 51.35 390.03 50.8 391.41 50.8 C 392.79 50.8 394.12 51.35 395.09 52.32 C 396.07 53.3 396.61 54.62 396.61 56" class="ink"/>
-<path d="M 375.81 56 C 375.81 53.13 378.14 50.8 381.01 50.8 C 383.89 50.8 386.21 53.13 386.21 56" class="ink"/>
-<path d="M 365.41 56 C 365.41 53.13 367.74 50.8 370.61 50.8 C 373.49 50.8 375.81 53.13 375.81 56" class="ink"/>
-<path d="M 355.01 56 C 355.01 53.13 357.34 50.8 360.21 50.8 C 361.59 50.8 362.92 51.35 363.89 52.32 C 364.87 53.3 365.41 54.62 365.41 56" class="ink"/>
-<path d="M 401.81 56 L 396.61 56" class="ink"/>
-<path d="M 349.81 56 L 355.01 56" class="ink"/>
-<path d="M 427.81 121 L 427.81 108" class="ink"/>
-<path d="M 427.81 82 L 427.81 69" class="ink"/>
-<path d="M 421.31 95 L 421.31 82 L 434.31 82 L 434.31 108 L 421.31 108 L 421.31 95" class="ink"/>
-<line x1="50.81" y1="43" x2="85.53" y2="43" class="s2 thick"/>
-<polygon points="89.81,43 85.53,41.2 85.53,44.8" class="s2f" style="stroke:none"/>
-<line x1="11.81" y1="121" x2="11.81" y2="73.28" class="sec"/>
-<polygon points="11.81,69 10.02,73.28 13.61,73.28" class="secf" style="stroke:none"/>
-<line x1="37.81" y1="121" x2="11.81" y2="121" class="sec dot"/>
-<line x1="37.81" y1="69" x2="11.81" y2="69" class="sec dot"/>
-<circle cx="102.81" cy="56" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="102.81" cy="134" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="310.81" cy="56" r="2.21" class="inkf" style="stroke:none"/>
-<circle cx="310.81" cy="134" r="2.21" class="inkf" style="stroke:none"/>
-<text x="117.11" y="97.98" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="180.81" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="258.81" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="303.01" y="97.98" class="" text-anchor="end"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="375.81" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
-<text x="413.51" y="97.98" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
-<text x="70.31" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
-<text x="11.81" y="61.81" class="" text-anchor="middle"><tspan font-style="italic">V</tspan></text>
-<text x="6" y="147.51" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.60 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.50 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1000 Ω</text>
-<text x="6" y="159.42" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan> = 1.26 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 33.9 Ω</text>
-<text x="6" y="171.34" class="" text-anchor="start">At the rated slip <tspan font-style="italic">s</tspan> = 2.84 %: <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan> = 17.6 Ω</text>
+<rect x="414.35" y="75.5" width="20.8" height="39" rx="2.44" class="accent f"/>
+<polyline points="34.75,69 34.75,56 151.75,56" class="ink"/>
+<polyline points="203.75,56 229.75,56" class="ink"/>
+<polyline points="281.75,56 346.75,56" class="ink"/>
+<polyline points="398.75,56 424.75,56 424.75,69" class="ink"/>
+<polyline points="424.75,121 424.75,134 34.75,134 34.75,121" class="ink"/>
+<polyline points="99.75,56 99.75,69" class="ink"/>
+<polyline points="99.75,121 99.75,134" class="ink"/>
+<polyline points="307.75,56 307.75,69" class="ink"/>
+<polyline points="307.75,121 307.75,134" class="ink"/>
+<path d="M 34.75 108 L 34.75 121" class="ink"/>
+<path d="M 47.75 95 C 47.75 102.18 41.93 108 34.75 108 C 27.57 108 21.75 102.18 21.75 95 C 21.75 87.82 27.57 82 34.75 82 C 41.93 82 47.75 87.82 47.75 95 Z" class="ink"/>
+<path d="M 34.75 69 L 34.75 82" class="ink"/>
+<path d="M 27.6 95 C 29.94 86.94 32.41 86.94 34.75 95 C 37.09 103.06 39.56 103.06 41.9 95" class="ink"/>
+<path d="M 99.75 121 L 99.75 108" class="ink"/>
+<path d="M 99.75 82 L 99.75 69" class="ink"/>
+<path d="M 93.25 95 L 93.25 82 L 106.25 82 L 106.25 108 L 93.25 108 L 93.25 95" class="ink"/>
+<path d="M 203.75 56 L 190.75 56" class="ink"/>
+<path d="M 164.75 56 L 151.75 56" class="ink"/>
+<path d="M 177.75 62.5 L 164.75 62.5 L 164.75 49.5 L 190.75 49.5 L 190.75 62.5 L 177.75 62.5" class="ink"/>
+<path d="M 266.15 56 C 266.15 54.62 266.7 53.3 267.67 52.32 C 268.65 51.35 269.97 50.8 271.35 50.8 C 272.73 50.8 274.05 51.35 275.03 52.32 C 276 53.3 276.55 54.62 276.55 56" class="ink"/>
+<path d="M 255.75 56 C 255.75 53.13 258.08 50.8 260.95 50.8 C 263.82 50.8 266.15 53.13 266.15 56" class="ink"/>
+<path d="M 245.35 56 C 245.35 53.13 247.68 50.8 250.55 50.8 C 253.42 50.8 255.75 53.13 255.75 56" class="ink"/>
+<path d="M 234.95 56 C 234.95 53.13 237.28 50.8 240.15 50.8 C 241.53 50.8 242.85 51.35 243.83 52.32 C 244.8 53.3 245.35 54.62 245.35 56" class="ink"/>
+<path d="M 281.75 56 L 276.55 56" class="ink"/>
+<path d="M 229.75 56 L 234.95 56" class="ink"/>
+<path d="M 307.75 105.4 C 309.13 105.4 310.45 105.95 311.43 106.92 C 312.4 107.9 312.95 109.22 312.95 110.6 C 312.95 111.98 312.4 113.3 311.43 114.28 C 310.45 115.25 309.13 115.8 307.75 115.8" class="ink"/>
+<path d="M 307.75 95 C 310.62 95 312.95 97.33 312.95 100.2 C 312.95 103.07 310.62 105.4 307.75 105.4" class="ink"/>
+<path d="M 307.75 84.6 C 310.62 84.6 312.95 86.93 312.95 89.8 C 312.95 92.67 310.62 95 307.75 95" class="ink"/>
+<path d="M 307.75 74.2 C 310.62 74.2 312.95 76.53 312.95 79.4 C 312.95 80.78 312.4 82.1 311.43 83.08 C 310.45 84.05 309.13 84.6 307.75 84.6" class="ink"/>
+<path d="M 307.75 121 L 307.75 115.8" class="ink"/>
+<path d="M 307.75 69 L 307.75 74.2" class="ink"/>
+<path d="M 383.15 56 C 383.15 54.62 383.7 53.3 384.67 52.32 C 385.65 51.35 386.97 50.8 388.35 50.8 C 389.73 50.8 391.05 51.35 392.03 52.32 C 393 53.3 393.55 54.62 393.55 56" class="ink"/>
+<path d="M 372.75 56 C 372.75 53.13 375.08 50.8 377.95 50.8 C 380.82 50.8 383.15 53.13 383.15 56" class="ink"/>
+<path d="M 362.35 56 C 362.35 53.13 364.68 50.8 367.55 50.8 C 370.42 50.8 372.75 53.13 372.75 56" class="ink"/>
+<path d="M 351.95 56 C 351.95 53.13 354.28 50.8 357.15 50.8 C 358.53 50.8 359.85 51.35 360.83 52.32 C 361.8 53.3 362.35 54.62 362.35 56" class="ink"/>
+<path d="M 398.75 56 L 393.55 56" class="ink"/>
+<path d="M 346.75 56 L 351.95 56" class="ink"/>
+<path d="M 424.75 121 L 424.75 108" class="ink"/>
+<path d="M 424.75 82 L 424.75 69" class="ink"/>
+<path d="M 418.25 95 L 418.25 82 L 431.25 82 L 431.25 108 L 418.25 108 L 418.25 95" class="ink"/>
+<line x1="47.75" y1="43" x2="82.47" y2="43" class="s2 thick"/>
+<polygon points="86.75,43 82.47,41.2 82.47,44.8" class="s2f" style="stroke:none"/>
+<line x1="8.75" y1="121" x2="8.75" y2="73.28" class="sec"/>
+<polygon points="8.75,69 6.95,73.28 10.55,73.28" class="secf" style="stroke:none"/>
+<line x1="34.75" y1="121" x2="8.75" y2="121" class="sec dot"/>
+<line x1="34.75" y1="69" x2="8.75" y2="69" class="sec dot"/>
+<circle cx="99.75" cy="56" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="99.75" cy="134" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="307.75" cy="56" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="307.75" cy="134" r="2.21" class="inkf" style="stroke:none"/>
+<text x="114.05" y="97.98" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="177.75" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="255.75" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="299.95" y="97.98" class="" text-anchor="end"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="372.75" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="410.45" y="97.98" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="67.25" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="21.75" y="61.81" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="147.51" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">V</tspan>/√3 = 230.9 V; line-to-line <tspan font-style="italic">V</tspan> = 400 V</text>
+<text x="6" y="159.42" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.60 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.50 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1000 Ω</text>
+<text x="6" y="171.34" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan> = 1.26 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 33.9 Ω</text>
+<text x="6" y="183.26" class="" text-anchor="start">At the rated slip <tspan font-style="italic">s</tspan> = 2.84 %: <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan> = 17.6 Ω</text>
 </g>
-<g transform="translate(0 202.65)">
-<text x="6" y="10.63" class="s secf">Per phase, with 230.9 V across the source, at 50 Hz. The prime marks a rotor quantity referred to the</text>
-<text x="6" y="21.27" class="s secf">stator.</text>
+<g transform="translate(0 214.56)">
+<text x="6" y="10.63" class="s secf">Per phase, with the phase voltage of 230.9 V across the source, at 50 Hz. The prime marks a rotor</text>
+<text x="6" y="21.27" class="s secf">quantity referred to the stator.</text>
 </g>
 </svg>

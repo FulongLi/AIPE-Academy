@@ -40,6 +40,9 @@ class MechanicalLoadAndFourQuadrants(LessonChecks, unittest.TestCase):
             f(v(d["quadrants"]["power_at_rated_torque_and_speed"]) / 1e3, 2, "kW"),
             f(v(stop["kinetic_energy"]) / 1e3, 2, "kJ"), f(v(stop["braking"]["time"]), 2, "s"),
             f(v(stop["braking"]["energy_into_the_machine"]) / 1e3, 2, "kJ"), f(v(stop["braking"]["energy_into_the_load"]) / 1e3, 2, "kJ"),
+            f(v(stop["braking"]["energy_at_the_terminals"]) / 1e3, 2, "kJ"),
+            f(v(stop["braking"]["speed_below_which_the_supply_still_feeds_in"]), 0, "rad/s"),
+            f(v(stop["iron_loss_torque_at_rated_speed_left_out"]), 2, "N m"),
             f(v(stop["coasting"]["time"]), 1, "s"), f(v(d["gear"]["ratio"]), 0),
         ]
 
@@ -136,6 +139,27 @@ class MechanicalLoadAndFourQuadrants(LessonChecks, unittest.TestCase):
         self.assertGreater(v(c["time"]), 10.0 * v(b["time"]))
         self.assertAlmostEqual(v(b["energy_at_the_terminals"]) + v(b["armature_copper"]), v(b["energy_into_the_machine"]))
         self.assertAlmostEqual(v(b["power_into_the_machine_at_the_start"]), power)
+        # What enters the machine through the air gap is not what comes back: the armature resistance takes its
+        # part at the current of the stop, and what reaches the terminals is less. Below the speed where the
+        # back-EMF equals the resistive drop the terminals take power in although the machine brakes.
+        current = -v(b["current"])
+        self.assertEqual(current, drive.DC_CURRENT)
+        self.assertAlmostEqual(v(b["armature_copper"]), drive.DC_RESISTANCE * current ** 2 * v(b["time"]))
+        self.assertLess(v(b["energy_at_the_terminals"]), v(b["energy_into_the_machine"]))
+        self.assertGreater(v(b["energy_at_the_terminals"]), 0.0)
+        low = v(b["speed_below_which_the_supply_still_feeds_in"])
+        self.assertAlmostEqual(drive.DC_CONSTANT * low, drive.DC_RESISTANCE * current)
+        self.assertAlmostEqual(v(b["speed_below_which_the_supply_still_feeds_in_rpm"]), drive.rpm(low))
+        for speed, sign in ((0.5 * low, 1.0), (2.0 * low, -1.0)):          # terminal power v i with i = -current
+            self.assertGreater(sign * (drive.DC_RESISTANCE * current - drive.DC_CONSTANT * speed) * current, 0.0)
+        self.assertLess(low, 0.1 * omega)                                   # "at very low speed"
+        # The iron loss the stop leaves out would brake as well: the coasting time is an upper figure.
+        iron = v(stop["iron_loss_torque_at_rated_speed_left_out"])
+        self.assertAlmostEqual(iron, drive.DC_IRON_LOSS / omega)
+        self.assertGreater(iron, 0.0)
+        self.assertEqual(v(c["speed_below_which_the_supply_still_feeds_in"]), 0.0)
+        # The friction is the machine's own loss, the one the design subtracts from the air-gap power.
+        self.assertAlmostEqual(rated["friction_loss"], v(load["friction"]) * omega)
         self.assertEqual(b["samples"]["speed_rpm"]["values"][-1], 0.0)
         # As the worked example prints them, the two energies add up to the kinetic energy.
         self.assertEqual(f(v(b["energy_into_the_machine"]) / 1e3 + v(b["energy_into_the_load"]) / 1e3, 2), f(v(stop["kinetic_energy"]) / 1e3, 2))
@@ -174,14 +198,22 @@ class MechanicalLoadAndFourQuadrants(LessonChecks, unittest.TestCase):
 
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.",
-                                          "air-gap torque", "the iron loss is not counted as a load", "specifies neither")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "气隙转矩", "铁耗不算作负载", "两者都没有给出"))):
+                                          "air-gap torque", "the iron loss is not counted as a load", "specifies neither",
+                                          "the machine's own, in bearings and brushes", "through the air gap", "reach the terminals",
+                                          "upper figure", "reverses the sense of rotation", "motor's own inertia")),
+                                  ("zh-CN", ("假设值", "不对应任何产品", "气隙转矩", "铁耗不算作负载", "两者都没有给出",
+                                             "电机自身的（轴承和电刷）", "经气隙进入电机", "到达端子", "上限", "转向相反", "电机自身的转动惯量",
+                                             "驱动系统，第 1 课", "提升机", "黏性摩擦"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
         result = lab.analyse()
         self.assertTrue(any("assumed" in line for line in result["assumptions"]))
         self.assertTrue(any("iron loss" in line for line in result["assumptions"]))
         self.assertTrue(any("no DC-link capacitance and no braking resistor" in line for line in result["limitations"]))
+        self.assertTrue(any("upper figure" in line for line in result["limitations"]))
+        for language in ("en", "zh-CN"):                 # no edition calls what enters the machine energy "taken back"
+            for phrase in ("takes 0.89 kJ back", "由电机回收", "起重机", "粘性"):
+                self.assertNotIn(phrase, self.text(language=language))
 
     def test_every_frame_of_the_start_shows_what_the_lab_computes(self):
         d = lab.analyse()

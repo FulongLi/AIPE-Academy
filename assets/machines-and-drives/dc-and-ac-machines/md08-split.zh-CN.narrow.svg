@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 354.37" width="290" height="233.56" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">转子支路的电阻中，一小部分是转子的铜，其余部分代表转轴</title>
-<desc id="figure-desc">一个电路。左侧两个端子是功率穿过气隙的地方，其后串联着转子漏抗和 0.50 Ω 的转子电阻，转子电阻上有 222 W 变成热。右端一只突出显示的 17.1 Ω 电阻把电路闭合：它上面的功率 7575 W 就是机械功率。两只电阻合计 17.6 Ω，吸收 7797 W 的气隙功率。</desc>
+<title id="figure-title">转子支路的电阻中，一小部分是转子绕组的电阻，其余部分代表转轴输出的机械功率</title>
+<desc id="figure-desc">一个电路。左侧两个端子是功率穿过气隙的地方，其后串联着转子漏电抗和 0.50 Ω 的转子电阻，转子电阻上有 222 W 变成热。右端一只突出显示的 17.1 Ω 电阻把电路闭合：它上面的功率 7575 W 就是机械功率。两只电阻合计 17.6 Ω，吸收 7797 W 的气隙功率。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">转子支路的电阻中，一小部分是转子的铜，其余</text>
-<text x="6" y="51.28" class="t">部分代表转轴</text>
+<text x="6" y="25.64" class="t">转子支路的电阻中，一小部分是转子绕组的电</text>
+<text x="6" y="51.28" class="t">阻，其余部分代表转轴输出的机械功率</text>
 <text x="6" y="75.48" class="s secf">额定转差率 2.84 % 下电路的转子支路，每相，折算到定</text>
 <text x="6" y="99.68" class="s secf">子；功率为三相之和</text>
 <g transform="translate(0 101.88)">

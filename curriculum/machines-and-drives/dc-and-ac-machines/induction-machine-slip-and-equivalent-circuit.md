@@ -2,7 +2,7 @@
 
 > Module: `md.induction-machines` · Induction machines, lesson 1 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/machines-and-drives/md_induction_circuit.py`
 
-Nothing is connected to the rotor of an induction machine: the turning field of the stator induces its currents. This lesson shows why that needs a small difference in speed, the slip, and reads current, torque and efficiency from a circuit in which one element depends on it.
+Nothing is connected to the rotor of an induction machine: the turning field of the stator induces its currents. This lesson shows why that needs a small difference in speed, the slip, and reads current, torque and efficiency from a circuit with one element that depends on it.
 
 ## What you will be able to do
 
@@ -16,21 +16,21 @@ Nothing is connected to the rotor of an induction machine: the turning field of 
 
 *Figure 1. The per-phase equivalent circuit of the induction machine of the course drive.*
 
-The machine is the induction machine of the course drive (`labs/machines-and-drives/drive_design.py`): 7.5 kW, 400 V, 50 Hz, 4 poles, in star. All its parameters are representative and assumed; they describe no product.
+The machine is that of the course drive (`labs/machines-and-drives/drive_design.py`): 7.5 kW, 400 V, 50 Hz, 4 poles, in star. All its parameters are representative and assumed; they describe no product.
 
-The circuit shows one phase, with 230.9 V across it. It is that of [The power transformer: tests, losses and regulation](../machine-fundamentals/transformer-tests-losses-and-regulation.md): the stator is the primary and the rotor the secondary, referred to the stator. Here the core-loss resistance $$R_c$$ lies across the terminals.
+The circuit shows one phase of the star equivalent: with the line-to-line voltage $$V$$, the source is $$V_\varphi = V/\sqrt{3}$$, 230.9 V. It follows [The power transformer: tests, losses and regulation](../machine-fundamentals/transformer-tests-losses-and-regulation.md): the stator is the primary and the rotor the secondary, referred to the stator. Unlike there, the course design places the core-loss resistance $$R_c$$ at the terminals and the magnetising reactance behind the stator branch: a simplification that makes the core loss the same 160 W at every slip.
 
-Two things differ: the air gap makes the magnetising reactance small, 33.9 Ω, so the magnetising current is large, and the rotor resistance stands divided by the slip $$s$$.
+Two things differ: the air gap makes the magnetising reactance small, 33.9 Ω, so its current is large, and the rotor resistance is divided by the slip $$s$$.
 
 ## Torque needs slip
 
 ![A stator ring with three windings seen along the shaft, and inside it a rotor with eight bars. A thick arrow through the centre is the field; a long curved arrow outside shows it turning, a shorter one inside shows the rotor turning the same way. Bars in front of the field arrow carry a dot, bars behind it a cross](../../../assets/machines-and-drives/dc-and-ac-machines/md08-slip.svg)
 
-*Figure 2. Stator and rotor of the course machine at its rated point, seen along the shaft.*
+*Figure 2. Stator and rotor of the course machine at its rated point, seen along the shaft. The stator conductors are drawn for the field only, the magnetising part of the stator current; the rotor bars show the induced currents.*
 
-The stator makes a field that turns at the synchronous speed $$n_s = 60\,f/p$$, here 1500 rpm ([Windings and the rotating field](../machine-fundamentals/windings-mmf-and-the-rotating-field.md)). The rotor is a cage of bars, short-circuited at both ends. A field that passes a bar induces a voltage in it, the voltage drives a current, and the force on that current drags the rotor after the field.
+The stator makes a field that turns at the synchronous speed $$n_s = 60\,f/p$$, here 1500 rpm ([Windings and the rotating field](../machine-fundamentals/windings-mmf-and-the-rotating-field.md)). The rotor is a cage of bars, short-circuited at both ends. A field that passes a bar induces a voltage, the voltage drives a current, and the force on it drags the rotor after the field.
 
-If the rotor turned as fast as the field, nothing would pass its bars: no voltage, no current, no torque. So it runs a little slower, at the speed $$n$$. The slip is that difference as a share of the synchronous speed, and it sets the frequency $$f_r$$ of the rotor currents:
+If the rotor turned as fast as the field, nothing would pass its bars: no voltage, no current, no torque. So it runs a little slower, at the speed $$n$$. The slip is that difference as a share of the synchronous speed; it sets the frequency $$f_r$$ of the rotor currents:
 
 $$
 s = \frac{n_s - n}{n_s}, \qquad f_r = s\,f
@@ -50,7 +50,7 @@ $$
 I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'} = \frac{E}{R_r'/s + j\,X_{lr}'}
 $$
 
-The second form is a circuit at the stator frequency in which only the resistance depends on the slip.
+The second form is a circuit at the stator frequency; only its resistance depends on the slip.
 
 Split it: $$R_r'/s = R_r' + R_r'\,(1-s)/s$$. The first part, 0.50 Ω, is the copper of the rotor. The power in the second, 17.1 Ω at the rated slip, is no heat: it leaves through the shaft.
 
@@ -66,7 +66,7 @@ $$
 P_\text{Cu,r} = s\,P_\text{ag}, \qquad P_\text{mech} = (1 - s)\,P_\text{ag}, \qquad T = \frac{P_\text{ag}}{\omega_s}
 $$
 
-The slip is the share of the air-gap power that heats the rotor, so a machine is built to run at a small slip. Friction and windage take a last part of $$P_\text{mech}$$. The torque $$T$$ is the air-gap power over the synchronous angular speed $$\omega_s = 2\pi n_s/60$$.
+The slip is the share of the air-gap power that heats the rotor, so machines are built for a small slip. Friction and windage take a last part of $$P_\text{mech}$$. The air-gap torque $$T$$ is the air-gap power over the synchronous angular speed $$\omega_s = 2\pi n_s/60$$.
 
 ## Current, power factor and efficiency at a slip
 
@@ -74,9 +74,9 @@ The slip is the share of the air-gap power that heats the rotor, so a machine is
 
 *Figure 5. Stator current, power factor and efficiency of the course machine against the slip.*
 
-Solving the circuit at a slip gives the stator current $$I_s$$, its angle $$\varphi$$ behind the voltage, and the input $$P_\text{in} = \sqrt{3}\,V I_s \cos\varphi$$ with the line-to-line voltage $$V$$. At a slip of 1 % the machine draws 8.1 A at a power factor of only 0.569: most of that current magnetises the air gap. Up to the rated slip the torque grows nearly with the slip: 18.5 N m at 1 %, 35.9 N m at 2 %.
+Solving the circuit at a slip gives the stator current $$I_s$$, its angle $$\varphi$$ behind the voltage, and the input $$P_\text{in} = \sqrt{3}\,V I_s \cos\varphi$$. At a slip of 1 % the machine draws 8.1 A at a power factor of only 0.569: most of it magnetises the air gap. Up to the rated slip the air-gap torque grows nearly with the slip: 18.5 N m at 1 %, 35.9 N m at 2 %.
 
-Beyond the rated slip the copper losses grow fast: at 5 % the machine draws 22.3 A, and the efficiency has fallen to 87.2 % from its best, 90.6 %.
+Beyond the rated slip the copper losses grow fast: at 5 % the machine draws 22.3 A and the efficiency falls from its best, 90.6 %, to 87.2 %.
 
 ## Reading a nameplate against the circuit
 
@@ -84,7 +84,7 @@ Beyond the rated slip the copper losses grow fast: at 5 % the machine draws 22.3
 
 *Figure 6. The speed of the assumed nameplate among the synchronous speeds of a 50 Hz supply.*
 
-For this machine a nameplate would carry the lines below: the rated point of the circuit, rounded. They are assumed and describe no product.
+A nameplate of this machine would carry the rated point of the circuit, rounded. The lines are assumed.
 
 | Line | Assumed value |
 | --- | --- |
@@ -104,10 +104,10 @@ The course machine at its rated point; every value is assumed.
 2. Input: 14.3 A at a power factor of 0.840: 8314 W.
 3. Stator: 160 W in the core and 357 W in the copper stay; 7797 W cross the air gap.
 4. Rotor: the copper loss is $$s\,P_\text{ag}$$ = 222 W; friction and windage take 75 W.
-5. Shaft: 7500 W and 49.1 N m.
+5. Torque: 49.6 N m in the air gap, 49.1 N m at the shaft, with 7500 W.
 6. Efficiency: 7500 W of 8314 W, 90.2 %.
 
-A calculation with assumed, constant parameters, not a measurement; the lab carries more digits than are printed.
+A calculation with assumed, constant parameters, not a measurement; the lab carries more digits.
 
 ## Try it
 
@@ -116,7 +116,7 @@ python labs/machines-and-drives/md_induction_circuit.py
 python labs/machines-and-drives/md_induction_circuit.py --slip 0.05
 ```
 
-The script needs only Python; `rated`, `operation`, `nameplate` and `against_slip` hold the values of this lesson.
+The script needs only Python; `rated`, `operation` and `nameplate` hold this lesson's values.
 
 Predict first: at a slip of 5 %, which share of the air-gap power heats the rotor, and is the efficiency above or below the rated one?
 
@@ -140,7 +140,7 @@ Predict first: at a slip of 5 %, which share of the air-gap power heats the roto
 
 ## Where AIPE uses this
 
-[The torque-speed curve, starting and the two tests](induction-machine-torque-speed-and-starting.md) takes this circuit over the whole range of the slip and finds its elements by measurement. No AIPE tool is needed for this lesson.
+[The torque-speed curve, starting and the two tests](induction-machine-torque-speed-and-starting.md) takes this circuit over the whole range of slip and measures its elements. No AIPE tool is needed for this lesson.
 
 ## Sources
 

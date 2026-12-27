@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 600.64" width="290" height="395.88" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 649.04" width="290" height="427.78" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The armature voltage moves the line sideways without turning it; the operating point follows along the load</title>
-<desc id="figure-desc">Drawn at an armature voltage of 250 V. Nine steep parallel lines, one for each voltage from 0 V to 400 V in steps of 50 V, each falling to zero torque at its no-load speed; the line of 250 V is drawn thick and reaches zero at 995 rpm. The fan load rises with the square of the speed from its friction torque. A dot marks where the thick line meets the load: 962 rpm, 5.5 A and 13.3 N m. A dashed line marks the rated torque of 38.4 N m.</desc>
+<desc id="figure-desc">Drawn at an armature voltage of 250 V. Eight steep parallel lines, one for each voltage from 50 V to 400 V in steps of 50 V, each falling to zero torque at its no-load speed. The fan load rises with the square of the speed from its friction torque. The line of 250 V is drawn thick and reaches zero at 995 rpm. A dot marks where it meets the load: 962 rpm, 5.5 A and 13.3 N m. A dashed line marks the rated torque of 38.4 N m.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The armature voltage moves the line</text>
 <text x="6" y="51.28" class="t">sideways without turning it; the</text>
 <text x="6" y="76.92" class="t">operating point follows along the load</text>
 <text x="6" y="101.12" class="s secf">Air-gap torque in N m against the speed in</text>
-<text x="6" y="125.32" class="s secf">rpm: the line of the machine at nine armature</text>
-<text x="6" y="149.52" class="s secf">voltages, and the fan load with its friction</text>
-<g transform="translate(0 164.54)">
+<text x="6" y="125.32" class="s secf">rpm: the line of the machine at eight</text>
+<text x="6" y="149.52" class="s secf">armature voltages from 50 V to 400 V, and the</text>
+<text x="6" y="173.72" class="s secf">fan load with its friction; at 0 V the</text>
+<text x="6" y="197.92" class="s secf">machine is at rest</text>
+<g transform="translate(0 212.94)">
 <text x="8" y="25.03" class="" text-anchor="start">Armature voltage: 250 V</text>
 <text x="8" y="50.07" class="" text-anchor="start">Speed: 962 rpm</text>
 <text x="8" y="75.1" class="" text-anchor="start">Current: 5.5 A</text>
@@ -40,7 +42,7 @@
 <polyline points="242.04,126.84 271.43,316.84" class="s1 thick"/>
 <circle cx="261.3" cy="251.33" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 </g>
-<g transform="translate(0 518.1)">
+<g transform="translate(0 566.5)">
 <line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
 <text x="48.48" y="40.89" class="s">machine at this voltage</text>
 <line x1="277.45" y1="35.55" x2="310.82" y2="35.55" class="s2 thick"/>

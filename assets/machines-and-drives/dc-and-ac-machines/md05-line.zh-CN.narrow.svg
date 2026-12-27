@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 453.94" width="290" height="299.19" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电压不变时，转矩随转速沿一条直线下降；额定电流只用到它最下面的一小段</title>
-<desc id="figure-desc">一条直线：从静止时的 640 N m（此时电流为 267 A）下降到空载转速 1592 rpm 处的零。靠近下端的圆点是额定点：1496 rpm、38.4 N m、16 A。额定转矩处的虚线表明，直线上只有很小一段在它下面。</desc>
+<desc id="figure-desc">一条直线：从堵转时的 640 N m（此时电流为 267 A）下降到空载转速 1592 rpm 处的零，两端各有一个圆点；空载点的名称标在转速轴上。靠近下端的第三个圆点是额定点，名称标在直线上方：1496 rpm、38.4 N m、16 A。额定转矩处的虚线表明，直线上只有很小一段在它下面。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">电压不变时，转矩随转速沿一条直线下降；额定</text>
 <text x="6" y="51.28" class="t">电流只用到它最下面的一小段</text>
@@ -20,22 +20,23 @@
 <line x1="385.27" y1="14" x2="385.27" y2="204" class="grid thin"/>
 <text x="58" y="224.86" class="s secf num" text-anchor="middle">0</text>
 <text x="160.82" y="224.86" class="s secf num" text-anchor="middle">500</text>
-<text x="263.63" y="224.86" class="s secf num" text-anchor="middle">1000</text>
-<text x="385.27" y="224.86" class="s secf num" text-anchor="middle">1592 rpm</text>
+<text x="263.63" y="224.86" class="s secf num" text-anchor="middle"></text>
+<text x="395.29" y="224.86" class="s secf num" text-anchor="end">空载：1592 rpm</text>
 <line x1="58" y1="193.82" x2="418" y2="193.82" class="sec dash"/>
 <polyline points="58,34.36 385.27,204" class="s1 thick"/>
 <circle cx="58" cy="34.36" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="385.27" cy="204" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <circle cx="365.64" cy="193.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="76.21" y="40.2" class="s" text-anchor="start">静止：267 A</text>
-<text x="382.24" y="167.28" class="s" text-anchor="end">空载</text>
+<text x="76.21" y="40.2" class="s" text-anchor="start">堵转：267 A</text>
+<text x="418" y="109.87" class="s" text-anchor="end">额定：1496 rpm，16 A</text>
+<line x1="369.43" y1="187.75" x2="379.29" y2="117.38" class="sec thin"/>
 </g>
 <g transform="translate(0 344.7)">
 <line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
 <text x="48.48" y="40.89" class="s">电机的转矩</text>
 <line x1="145.93" y1="35.55" x2="179.31" y2="35.55" class="sec dash thick"/>
 <text x="188.41" y="40.89" class="s">额定：16 A 时 38.4 N m</text>
-<text x="6" y="71.77" class="s secf">从空载到额定电流，转速下降 10 rad/s，从 1592 rpm</text>
-<text x="6" y="95.97" class="s secf">降到 1496 rpm。</text>
+<text x="6" y="71.77" class="s secf">从空载到额定电流，转速下降 95 rpm，即 6 %，合</text>
+<text x="6" y="95.97" class="s secf">10 rad/s，从 1592 rpm 降到 1496 rpm。</text>
 </g>
 </svg>

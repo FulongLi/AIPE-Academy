@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 484.61" width="290" height="319.4" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 507.98" width="290" height="334.8" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">经过传动比为 3 的齿轮，负载转速是电机转速的 1/3：折算到电机轴，转矩乘 1/3，转动惯量乘 1/9</title>
-<desc id="figure-desc">两个相切的圆：电机轴上的小齿轮，以及负载轴上半径为其 3 倍的大齿轮，两者转向相反。旁边有四行文字：负载轴的转速是电机转速除以 n；负载转矩折算到电机轴要除以 n；负载的转动惯量要除以 n 的平方；这里 n 为 3。</desc>
+<desc id="figure-desc">两个相切的圆：电机轴上的小齿轮，以及负载轴上半径为其 3 倍的大齿轮，两者转向相反。旁边有五行文字：负载轴的转速是电机转速除以 n；负载转矩折算到电机轴要除以 n；负载的转动惯量要除以 n 的平方；电机要加速的是自身的转动惯量加上这一项；这里 n 为 3。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">经过传动比为 3 的齿轮，负载转速是电机转速的</text>
 <text x="6" y="51.28" class="t">1/3：折算到电机轴，转矩乘 1/3，转动惯量乘</text>
@@ -23,9 +23,10 @@
 <text x="6" y="256.06" class="" text-anchor="start">负载轴：转速 <tspan font-style="italic">ω</tspan> / <tspan font-style="italic">n</tspan></text>
 <text x="6" y="279.42" class="" text-anchor="start">负载转矩折算到电机轴：<tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan> / <tspan font-style="italic">n</tspan></text>
 <text x="6" y="302.79" class="" text-anchor="start">负载转动惯量折算到电机轴：<tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan> / <tspan font-style="italic">n</tspan>²</text>
-<text x="6" y="326.15" class="" text-anchor="start">这里 <tspan font-style="italic">n</tspan> = 3</text>
+<text x="6" y="326.15" class="" text-anchor="start">电机要加速的转动惯量：<tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="76%">M</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan> / <tspan font-style="italic">n</tspan>²</text>
+<text x="6" y="349.52" class="" text-anchor="start">这里 <tspan font-style="italic">n</tspan> = 3</text>
 </g>
-<g transform="translate(0 475.51)">
+<g transform="translate(0 498.88)">
 
 </g>
 </svg>

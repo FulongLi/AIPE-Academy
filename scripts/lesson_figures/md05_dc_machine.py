@@ -1,8 +1,8 @@
 """Figures of the lesson dc-machine-model-and-torque-speed-curve (md05-*), drawn from labs/machines-and-drives/md_dc_machine.py.
 
 One circuit (the armature circuit of the DC machine of the course drive with its fan) and plots with one orientation,
-torque against speed: the whole torque-speed line with its two ends, the line against the fan load at nine armature
-voltages (md05-voltage, which can be stepped through on the website), the line at three fields, and current and
+torque against speed: the whole torque-speed line with its two ends, the line against the fan load at the armature
+voltages of nine steps (md05-voltage, which can be stepped through on the website), the line at three fields, and current and
 speed against time when the full voltage is switched on at standstill. Original drawings: nothing here is traced or
 redrawn from a book, paper, datasheet or website. Every number is computed by the lab.
 """
@@ -13,6 +13,7 @@ import math
 
 import md_dc_machine as lab
 from figure_tools import MINUS, OMEGA, Figure, Plot, Schematic, T, both, narrow, num, size, sym, unit, units, v
+from figure_style import text_width
 
 OUT = "assets/machines-and-drives/dc-and-ac-machines"
 PREFIX = "md05-"
@@ -136,25 +137,35 @@ def fig_line() -> Figure:
                  T(f"Air-gap torque in N m against the speed in rpm at {v(r['voltage']):.0f} V and rated field",
                    f"电枢电压 {v(r['voltage']):.0f} V、额定励磁下，气隙转矩（N m）随转速（rpm）的变化"),
                  T(f"A straight line that falls from {newton_metres(stall, 0)} at standstill, where the current is {amps(stall_current, 0)}, to zero at the "
-                   f"no-load speed of {rpm(no_load)}. A dot near its lower end marks the rated point: {newton_metres(rated_torque)} at {rpm(rated_speed)} "
+                   f"no-load speed of {rpm(no_load)}, each end marked by a dot; the no-load dot is named on the speed axis. A third dot near the "
+                   f"lower end, named by a label above the line, marks the rated point: {newton_metres(rated_torque)} at {rpm(rated_speed)} "
                    f"and {amps(v(r['current']), 0)}. A dashed line at the rated torque shows how little of the line lies below it.",
-                   f"一条直线：从静止时的 {newton_metres(stall, 0)}（此时电流为 {amps(stall_current, 0)}）下降到空载转速 {rpm(no_load)} 处的零。"
-                   f"靠近下端的圆点是额定点：{rpm(rated_speed)}、{newton_metres(rated_torque)}、{amps(v(r['current']), 0)}。"
+                   f"一条直线：从堵转时的 {newton_metres(stall, 0)}（此时电流为 {amps(stall_current, 0)}）下降到空载转速 {rpm(no_load)} 处的零，"
+                   f"两端各有一个圆点；空载点的名称标在转速轴上。靠近下端的第三个圆点是额定点，名称标在直线上方："
+                   f"{rpm(rated_speed)}、{newton_metres(rated_torque)}、{amps(v(r['current']), 0)}。"
                    f"额定转矩处的虚线表明，直线上只有很小一段在它下面。"))
     plot = Plot(fig, 46, 14, 372, tall(), (0.0, no_load * 1.1), (0.0, stall * 1.12))
     plot.grid([0.0, stall / 2.0, stall], ["0", num(stall / 2.0, 0), unit(num(stall, 0), "N m")])
-    speed_ticks(plot, [0.0, 500.0, 1000.0, no_load], ["0", "500", "1000", rpm(no_load)])
+    speed_ticks(plot, [0.0, 500.0, 1000.0, no_load], ["0", "500", "" if narrow() else "1000", T("no load: ", "空载：") + rpm(no_load)])
     plot.reference(rated_torque)
     plot.curve([(0.0, stall), (no_load, 0.0)], "s1 thick")
     plot.marker(0.0, stall, "s1f")
     plot.marker(no_load, 0.0, "s1f")
     plot.marker(rated_speed, rated_torque, "s1f")
-    plot.label(0.0, stall, T("standstill: ", "静止：") + amps(stall_current, 0), "start", units(12), size("small") * 0.35)
-    plot.label(no_load, 0.0, T("no load", "空载"), "end", -units(2), -size("small") * 2.2)
+    plot.label(0.0, stall, T("standstill: ", "堵转：") + amps(stall_current, 0), "start", units(12), size("small") * 0.35)
+    # The rated point is named above the line, at the right edge, and joined to its dot by a leader.
+    name = T("rated: ", "额定：") + rpm(rated_speed) + T(", ", "，") + amps(v(r["current"]), 0)
+    right = plot.x + plot.w
+    left = right - text_width(name, "small")
+    on_line = plot.py(stall * (1.0 - (left - plot.x) / (plot.px(no_load) - plot.x)))
+    base = on_line - size("small") * 1.1
+    fig.text(right, base, name, "s", "end", raw=True)
+    fig.line(plot.px(rated_speed) + units(2.5), plot.py(rated_torque) - units(4), plot.px(rated_speed) + units(9), base + size("small") * 0.45, "sec thin")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("torque of the machine", "电机的转矩")), ("dash", "sec", T(f"rated: {newton_metres(rated_torque)} at {amps(v(r['current']), 0)}", f"额定：{amps(v(r['current']), 0)} 时 {newton_metres(rated_torque)}"))])
-    fig.note(T(f"From no load to the rated current the speed falls by {v(r['speed_drop_from_no_load']):.0f} rad/s, from {rpm(no_load)} to {rpm(rated_speed)}.",
-               f"从空载到额定电流，转速下降 {v(r['speed_drop_from_no_load']):.0f} rad/s，从 {rpm(no_load)} 降到 {rpm(rated_speed)}。"))
+    drop, share, slow = rpm(v(r["speed_drop_from_no_load_rpm"])), percent(v(r["speed_drop_share_of_no_load_speed"])), f"{v(r['speed_drop_from_no_load']):.0f} rad/s"
+    fig.note(T(f"From no load to the rated current the speed falls by {drop}, {share} ({slow}), from {rpm(no_load)} to {rpm(rated_speed)}.",
+               f"从空载到额定电流，转速下降 {drop}，即 {share}，合 {slow}，从 {rpm(no_load)} 降到 {rpm(rated_speed)}。"))
     return fig
 
 
@@ -173,19 +184,26 @@ def fig_voltage(voltage: float = DEFAULT_VOLTAGE) -> Figure:
     top_speed = v(d["against_voltage"][-1]["no_load_speed_rpm"])
     speed, current, torque = v(row["speed_rpm"]), v(row["current"]), v(row["torque"])
     plot_top = 4 * line() + size("small") * 1.6
+    lowest, highest = volts(v(d["against_voltage"][1]["voltage"])), volts(v(d["against_voltage"][-1]["voltage"]))
     fig = Figure(plot_top + tall() + size("small") * 2.2,
                  T("The armature voltage moves the line sideways without turning it; the operating point follows along the load",
                    "电枢电压使直线左右平移而不改变斜率；工作点沿着负载曲线移动"),
-                 T("Air-gap torque in N m against the speed in rpm: the line of the machine at nine armature voltages, and the fan load with its friction",
-                   "气隙转矩（N m）随转速（rpm）的变化：九个电枢电压下电机的直线，以及含摩擦的风机负载"),
-                 T(f"Drawn at an armature voltage of {volts(voltage)}. Nine steep parallel lines, one for each voltage from 0 V to 400 V in steps of 50 V, "
-                   f"each falling to zero torque at its no-load speed; the line of {volts(voltage)} is drawn thick and reaches zero at "
-                   f"{rpm(v(row['no_load_speed_rpm']))}. The fan load rises with the square of the speed from its friction torque. A dot marks where "
-                   f"the thick line meets the load: {rpm(speed)}, {amps(current)} and {newton_metres(torque)}. A dashed line marks the rated torque of "
-                   f"{newton_metres(rated_torque)}.",
-                   f"图中电枢电压为 {volts(voltage)}。九条陡峭的平行直线分别对应 0 V 到 400 V、每 50 V 一档的电压，各自在其空载转速处降到零转矩；"
-                   f"{volts(voltage)} 的直线加粗，在 {rpm(v(row['no_load_speed_rpm']))} 处为零。风机负载从摩擦转矩起随转速的平方上升。"
-                   f"圆点标出粗线与负载曲线的交点：{rpm(speed)}、{amps(current)}、{newton_metres(torque)}。虚线标出额定转矩 {newton_metres(rated_torque)}。"),
+                 T(f"Air-gap torque in N m against the speed in rpm: the line of the machine at eight armature voltages from {lowest} to {highest}, and the fan load with its friction; at 0 V the machine is at rest",
+                   f"气隙转矩（N m）随转速（rpm）的变化：{lowest} 到 {highest} 八个电枢电压下电机的直线，以及含摩擦的风机负载；0 V 时电机静止"),
+                 T(f"Drawn at an armature voltage of {volts(voltage)}. Eight steep parallel lines, one for each voltage from {lowest} to {highest} in steps of "
+                   f"{lowest}, each falling to zero torque at its no-load speed. The fan load rises with the square of the speed from its friction torque. "
+                   + (f"The line of {volts(voltage)} is drawn thick and reaches zero at {rpm(v(row['no_load_speed_rpm']))}. A dot marks where it meets "
+                      f"the load: {rpm(speed)}, {amps(current)} and {newton_metres(torque)}."
+                      if voltage > 0.0 else
+                      f"None of the eight is drawn thick: at 0 V the machine has no torque at rest, so its line is only a short thick stub that falls "
+                      f"from the origin, and a dot at the origin marks the machine at rest: {rpm(speed)}, {amps(current)} and {newton_metres(torque)}.")
+                   + f" A dashed line marks the rated torque of {newton_metres(rated_torque)}.",
+                   f"图中电枢电压为 {volts(voltage)}。八条陡峭的平行直线分别对应 {lowest} 到 {highest}、每 {lowest} 一档的电压，各自在其空载转速处降到零转矩。"
+                   f"风机负载从摩擦转矩起随转速的平方上升。"
+                   + (f"{volts(voltage)} 的直线加粗，在 {rpm(v(row['no_load_speed_rpm']))} 处为零。圆点标出它与负载曲线的交点：{rpm(speed)}、{amps(current)}、{newton_metres(torque)}。"
+                      if voltage > 0.0 else
+                      f"八条直线都没有加粗：0 V 时电机静止时没有转矩，它的直线只是从原点向下的一小段粗线，原点处的圆点表示电机静止：{rpm(speed)}、{amps(current)}、{newton_metres(torque)}。")
+                   + f"虚线标出额定转矩 {newton_metres(rated_torque)}。"),
                  fixed=True)
     x, y = 8.0, line()
     fig.text(x, y, T("Armature voltage: ", "电枢电压：") + volts(voltage))
@@ -280,16 +298,16 @@ def fig_start() -> Figure:
     height = 118.0 if narrow() else 100.0
     gap = 34.0 if narrow() else 26.0
     fig = Figure(14.0 + 2 * height + gap + 30.0,
-                 T(f"Switched on at standstill, the armature draws {peak / v(r['current']):.1f} times its rated current before the back-EMF has built up",
-                   f"在静止状态下直接合闸，反电动势尚未建立，电枢电流达到额定值的 {peak / v(r['current']):.1f} 倍"),
+                 T(f"Switched on at rest, the armature draws {peak / v(r['current']):.1f} times its rated current while the back-EMF is still small",
+                   f"从静止直接合闸，反电动势还很小，电枢电流达到额定值的 {peak / v(r['current']):.1f} 倍"),
                  T(f"Simulated start at {v(s['voltage']):.0f} V on the fan load. Above: armature current in A. Below: speed in rpm. Both against time in ms",
                    f"带风机负载、电枢电压 {v(s['voltage']):.0f} V 的直接起动仿真。上：电枢电流（A）。下：转速（rpm）。横轴为时间（ms）"),
                  T(f"Two curves over {span:.0f} ms. Above, the armature current: it rises steeply, peaks at {amps(peak, 0)} after {1e3 * v(s['peak_time']):.0f} ms "
-                   f"and falls back to {amps(v(s['final_current']))}. Dashed lines mark the standstill current of {amps(stall, 0)}, which it does not "
+                   f"where the back-EMF is {volts(v(s['emf_at_peak_current']))}, and falls back to {amps(v(s['final_current']))}. Dashed lines mark the standstill current of {amps(stall, 0)}, which it does not "
                    f"reach, and the rated current of {amps(v(r['current']), 0)}. Below, the speed: it rises to {rpm(fastest)}, slightly above the final "
                    f"{rpm(final)}, and settles there. A note gives the electrical time constant of {1e3 * v(m['electrical_time_constant']):.1f} ms and "
                    f"the mechanical time constant of {1e3 * v(m['mechanical_time_constant']):.1f} ms.",
-                   f"{span:.0f} ms 内的两条曲线。上面是电枢电流：迅速上升，{1e3 * v(s['peak_time']):.0f} ms 后达到峰值 {amps(peak, 0)}，随后回落到 {amps(v(s['final_current']))}。"
+                   f"{span:.0f} ms 内的两条曲线。上面是电枢电流：迅速上升，{1e3 * v(s['peak_time']):.0f} ms 后达到峰值 {amps(peak, 0)}（此时反电动势为 {volts(v(s['emf_at_peak_current']))}），随后回落到 {amps(v(s['final_current']))}。"
                    f"虚线分别标出它没有达到的堵转电流 {amps(stall, 0)} 和额定电流 {amps(v(r['current']), 0)}。下面是转速：上升到 {rpm(fastest)}，"
                    f"略高于最终的 {rpm(final)}，然后稳定下来。图注给出电气时间常数 {1e3 * v(m['electrical_time_constant']):.1f} ms 和"
                    f"机械时间常数 {1e3 * v(m['mechanical_time_constant']):.1f} ms。"))
@@ -304,7 +322,7 @@ def fig_start() -> Figure:
     top.marker(1e3 * v(s["peak_time"]), peak, "s1f")
     top.label(span, stall, T("standstill current", "堵转电流"), "end", -units(4), size("small") * 1.2, "s secf")
     top.label(span, v(r["current"]), T(f"rated {amps(v(r['current']), 0)}", f"额定 {amps(v(r['current']), 0)}"), "end", -units(4), -size("small") * 0.5, "s secf")
-    top.label(1e3 * v(s["peak_time"]), peak, T("peak ", "峰值 ") + amps(peak, 0), "start", units(12), size("small") * 0.35)
+    top.label(1e3 * v(s["peak_time"]), peak, T("peak ", "峰值 ") + amps(peak, 0), "start", -units(3), -size("small") * 0.95)
     low = Plot(fig, 46, 14 + height + gap, 372, height, (0.0, span), (0.0, fastest * 1.15))
     low.grid([0.0, final], ["0", unit(num(final, 0), "rpm")])
     speed_ticks(low, ticks, ["0", "100", "200", "300 ms"])
@@ -314,9 +332,11 @@ def fig_start() -> Figure:
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("armature current", "电枢电流")), ("line", "s3", T("speed", "转速"))])
     fig.note(T(f"Electrical time constant {"L"}/{"R"} = {1e3 * v(m['electrical_time_constant']):.1f} ms; mechanical time constant {"J"}{"R"}/{"k"}\u00b2 = "
-               f"{1e3 * v(m['mechanical_time_constant']):.1f} ms. An ideal source is assumed; a simulation, not a measurement.",
+               f"{1e3 * v(m['mechanical_time_constant']):.1f} ms. At the peak of the current the back-EMF is already {volts(v(s['emf_at_peak_current']))}. "
+               f"An ideal source is assumed; a simulation, not a measurement.",
                f"电气时间常数 {"L"}/{"R"} = {1e3 * v(m['electrical_time_constant']):.1f} ms；机械时间常数 {"J"}{"R"}/{"k"}\u00b2 = "
-               f"{1e3 * v(m['mechanical_time_constant']):.1f} ms。假设电源为理想电源；这是仿真，不是测量值。"))
+               f"{1e3 * v(m['mechanical_time_constant']):.1f} ms。电流达到峰值时，反电动势已有 {volts(v(s['emf_at_peak_current']))}。"
+               f"假设电源为理想电源；这是仿真，不是测量值。"))
     return fig
 
 

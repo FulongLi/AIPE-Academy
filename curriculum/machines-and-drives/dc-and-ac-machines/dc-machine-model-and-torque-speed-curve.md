@@ -26,7 +26,7 @@ The machine is the DC machine of the course drive (`labs/machines-and-drives/dri
 
 ## In steady state the torque falls in a straight line
 
-![A straight line of torque against speed that falls from its largest value at standstill to zero at the no-load speed. A dot near the lower end marks the rated point, and a dashed line the rated torque](../../../assets/machines-and-drives/dc-and-ac-machines/md05-line.svg)
+![A straight line of torque against speed that falls from its largest value at standstill to zero at the no-load speed, with a dot at each end. A third dot near the lower end, named by a label, marks the rated point, and a dashed line the rated torque](../../../assets/machines-and-drives/dc-and-ac-machines/md05-line.svg)
 
 *Figure 2. The torque-speed line at 400 V and rated field.*
 
@@ -36,19 +36,19 @@ $$
 T = \frac{k}{R}\,(v - k\,\omega)
 $$
 
-The line has two ends. At the no-load speed $$v/k$$, here 1592 rpm, the back-EMF equals the voltage and no current flows. At standstill there is no back-EMF, and only the resistance limits the current: $$v/R$$ = 267 A, which is 640 N m.
+At the no-load speed $$v/k$$, here 1592 rpm, the back-EMF equals the voltage and no current flows. At standstill there is no back-EMF, and only the resistance limits the current: $$v/R$$ = 267 A, which is 640 N m.
 
-The rated current of 16 A uses the lowest part of the line. From no load to the rated current the speed falls by only 10 rad/s: the machine nearly holds its speed under load.
+The rated current of 16 A uses the lowest part of the line. From no load to the rated current the speed falls by only 95 rpm, 6 % (10 rad/s): the machine nearly holds its speed under load.
 
 ## The load picks the point, the armature voltage moves the line
 
-![Nine steep parallel lines of torque against speed, one for each armature voltage, and the curve of a fan load that rises with the square of the speed. The line of the chosen voltage is drawn thick, and a dot marks where it meets the load. Lines of text give the voltage, the speed, the current and the torque](../../../assets/machines-and-drives/dc-and-ac-machines/md05-voltage.svg)
+![Eight steep parallel lines of torque against speed, one for each armature voltage above zero, and the curve of a fan load that rises with the square of the speed. The line of the chosen voltage is drawn thick, and a dot marks where it meets the load; at 0 V the dot lies at the origin, the machine at rest. Lines of text give the voltage, the speed, the current and the torque](../../../assets/machines-and-drives/dc-and-ac-machines/md05-voltage.svg)
 
-*Figure 3. The line at nine armature voltages, and the fan load. On the AIPE website the armature voltage can be changed.*
+*Figure 3. The line at the eight armature voltages above zero, and the fan load; at 0 V the machine stays at rest. On the AIPE website the armature voltage can be changed.*
 
-The load of the course drive is a fan: a friction torque plus a torque that grows with the square of the speed, 80 % of the rated torque at rated speed. The machine settles where its air-gap torque equals this load torque, friction included. At 400 V that is 1513 rpm and 13.1 A.
+The load of the course drive is a fan: a friction torque plus a torque that grows with the square of the speed, 80 % of the rated torque at rated speed. The 1.0 N m of friction is the machine's own (bearings and brushes, the friction loss of [Losses, efficiency and ratings](../machine-fundamentals/losses-efficiency-and-ratings-of-machines.md)); it is counted with the load because both oppose the air-gap torque. The machine settles where its air-gap torque equals this load torque, friction included: at 400 V that is 1513 rpm and 13.1 A.
 
-The design holds the iron loss as a power, 150 W at rated speed. This balance leaves it out, since as a torque it would be only 0.96 N m there; the lab takes it off the power at the shaft.
+The design holds the iron loss as a power, 150 W at rated speed. This balance leaves it out, since as a torque it would be only 0.96 N m there; with it the point would be 1511 rpm and 13.5 A. The lab takes it off the power at the shaft.
 
 A lower voltage moves the line to the left and does not turn it: the no-load speed is $$v/k$$, and the slope $$k^2/R$$ holds no voltage. At 200 V the point lies at 774 rpm. A drive sets the speed with the armature voltage.
 
@@ -62,7 +62,7 @@ The constant $$k$$ follows the field. A weaker field raises the no-load speed $$
 
 Every newton metre now costs more current. On this fan the machine would run at 1815 rpm and draw 23.3 A, above its rated 16 A. A weaker field is for speeds above the rated speed at loads light enough for the current.
 
-## The start: two time constants
+## The start: two time constants that swing together
 
 ![Two curves against time after the full voltage is switched on at standstill. The armature current rises steeply to a peak well above the rated current and below the standstill current, then falls to its steady value. The speed rises, passes slightly above its final value and settles](../../../assets/machines-and-drives/dc-and-ac-machines/md05-start.svg)
 
@@ -76,7 +76,9 @@ $$
 
 At a fixed speed the current settles with $$\tau_e$$ = 13.3 ms, the transient of [Capacitors, inductors and RC/RL transients](../../foundations/circuits/capacitors-inductors-and-rc-rl-transients.md). $$\tau_m$$ = 26.0 ms is the time the standstill torque would need to bring the inertia to the no-load speed.
 
-At switch-on there is no back-EMF yet, so the current heads for the standstill current. The speed follows almost as fast, and the current peaks at 171 A after 21 ms, 10.7 times the rated current.
+At switch-on there is no back-EMF yet, so the current heads for the standstill current. The speed follows almost as fast: when the current peaks at 171 A after 21 ms, 10.7 times the rated current, the back-EMF is already 143 V.
+
+The two stores exchange energy. When $$\tau_m$$ is less than four times $$\tau_e$$, as here with a ratio of 1.95, current and speed swing past their final values: the speed peaks at 1584 rpm, 4.6 % above its final value. Without load torque this is a second-order system with damping $$\tfrac{1}{2}\sqrt{\tau_m/\tau_e}$$ = 0.70, below one.
 
 Commutator, brushes and shaft are not built for that. The armature voltage is therefore raised with the speed, and the drive limits the current to 16 A.
 
@@ -124,7 +126,7 @@ Predict first: at half the armature voltage, what happens to the no-load speed, 
 
 ## Where AIPE uses this
 
-The armature circuit and the fan load of this lesson are the plant of every lesson of this course that drives the DC machine. [Losses, efficiency and ratings: what a nameplate promises](../machine-fundamentals/losses-efficiency-and-ratings-of-machines.md) follows the power of the same machine from its terminals to its shaft. No AIPE tool is needed for this lesson.
+The armature circuit and the fan load of this lesson are the plant of every lesson of this course that drives the DC machine. No AIPE tool is needed for this lesson.
 
 ## Sources
 

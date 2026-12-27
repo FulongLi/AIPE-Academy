@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 463.57" width="290" height="305.53" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">一条曲线，三个区域：制动、电动机和发电机</title>
-<desc id="figure-desc">转矩随转速变化的曲线，从 −1500 rpm 到 3000 rpm，分为三个区域。静止点左侧是制动区：转子逆着旋转磁场转动，转差率大于 1，转矩仍为正，左端为 34.8 N m。静止与同步转速 1500 rpm 之间是电动机区，最大转矩为 153 N m。同步转速右侧是发电机区：转差率为负，转矩也为负，在 1795 rpm 处低至 −239 N m。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 489.21" width="290" height="322.43" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一条曲线，三个区域：反接制动、电动机和发电机</title>
+<desc id="figure-desc">转矩随转速变化的曲线，从 −1500 rpm 到 3000 rpm，分为三个区域。静止点左侧是反接制动区：转子逆着旋转磁场转动，转差率大于 1，转矩仍为正，左端为 34.8 N m。静止与同步转速 1500 rpm 之间是电动机区，最大转矩为 153 N m。同步转速右侧是发电机区：转差率为负，转矩也为负，在 1795 rpm 处低至 −239 N m。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
-<text x="6" y="25.64" class="t">一条曲线，三个区域：制动、电动机和发电机</text>
-<text x="6" y="49.84" class="s secf">气隙转矩（N m）随转速（rpm）的变化，左端转差率为</text>
-<text x="6" y="74.04" class="s secf">2，右端为 −1；正转矩与旋转磁场同方向</text>
-<g transform="translate(0 89.06)">
+<text x="6" y="25.64" class="t">一条曲线，三个区域：反接制动、电动机和发电</text>
+<text x="6" y="51.28" class="t">机</text>
+<text x="6" y="75.48" class="s secf">气隙转矩（N m）随转速（rpm）的变化，左端转差率为</text>
+<text x="6" y="99.68" class="s secf">2，右端为 −1；正转矩与旋转磁场同方向</text>
+<g transform="translate(0 114.7)">
 <rect x="58" y="12" width="120" height="250" class="t2" style="stroke:none"/>
 <rect x="298" y="12" width="120" height="250" class="t1" style="stroke:none"/>
 <line x1="58" y1="212" x2="418" y2="212" class="grid thin"/>
@@ -32,14 +33,14 @@
 <circle cx="321.62" cy="231.42" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
 <text x="333.76" y="237.26" class="s" text-anchor="start">−239 N m</text>
 <text x="271.34" y="22.23" class="s" text-anchor="end">153 N m</text>
-<text x="118" y="232" class="s" text-anchor="middle">制动</text>
+<text x="118" y="232" class="s" text-anchor="middle">反接制动</text>
 <text x="118" y="255.37" class="s secf" text-anchor="middle"><tspan font-style="italic">s</tspan> &gt; 1</text>
 <text x="238" y="232" class="s" text-anchor="middle">电动机</text>
 <text x="238" y="255.37" class="s secf" text-anchor="middle">0 &lt; <tspan font-style="italic">s</tspan> &lt; 1</text>
 <text x="358" y="24.5" class="s" text-anchor="middle">发电机</text>
 <text x="358" y="47.87" class="s secf" text-anchor="middle"><tspan font-style="italic">s</tspan> &lt; 0</text>
 </g>
-<g transform="translate(0 386.87)">
+<g transform="translate(0 412.51)">
 <text x="6" y="39.22" class="s secf">转差率为 2 时，电机以 34.8 N m 制动，电流为</text>
 <text x="6" y="63.42" class="s secf">88.7 A。</text>
 </g>

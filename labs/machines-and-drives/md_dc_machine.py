@@ -19,19 +19,27 @@ Model
     motion       J dw/dt = T - T_load; a machine at rest stays at rest while its torque is below the friction
     line         steady state: T = k (v - k w) / R, from k v / R at standstill to zero at the no-load speed v / k
     point        the speed at which the line meets the load: the positive root of c w^2 + (k^2 / R) w + friction = k v / R
+    friction     the constant friction torque is the machine's own (bearings and brushes). It is counted with the load
+                 because both oppose the air-gap torque.
     iron loss    the design holds it as a power: 150 W at rated speed and rated field, growing with the square of the
                  speed. The balance of torques leaves it out. The script takes it off the power at the shaft, as the
-                 design does at the rated point, and prints the torque it would be at rated speed beside it.
+                 design does at the rated point, and prints the torque it would be at rated speed beside it. It also
+                 prints the point the machine would settle at if the balance held the iron loss as a torque in
+                 proportion to the speed: the point of the lesson stays the one without it.
+    damping      without any load torque (no friction, no fan) armature and inertia are a second-order system,
+                 tau_m tau_e s^2 + tau_m s + 1, with the damping 0.5 sqrt(tau_m / tau_e): below 1, and so with an
+                 overshoot, when the mechanical time constant is less than four times the electrical one. The simulated
+                 start holds the load; the damping printed is that of the idealised system.
     start        the two differential equations stepped from rest with the classical fourth-order Runge-Kutta rule
 
 Outputs (JSON)
-    machine      constant, resistance, inductance, inertia and the two time constants
+    machine      constant, resistance, inductance, inertia, the two time constants, their ratio and the damping
     rated        back-EMF, speed and torque at the rated voltage and the rated current
     line         the two ends of the line at --voltage and its slope
     load         friction, the coefficient of the fan and the torque it asks for at rated speed
-    point        speed, current, torque and powers where the line meets the load
+    point        speed, current, torque and powers where the line meets the load, and the point with the iron loss
     against_voltage, against_field    one row per armature voltage and per field share
-    start        the peak of the current, the largest speed and the end of the simulated start, with a trace
+    start        the peak of the current and the back-EMF at it, the largest speed and the end of the start, with a trace
 
 Validation performed by the script
     The operating point satisfies the armature circuit and the balance of torques. At the rated voltage and current
@@ -99,6 +107,21 @@ def operating_point(voltage: float, k: float) -> dict:
             "runs": omega > 0.0}
 
 
+def point_with_iron_loss(voltage: float, k: float) -> dict:
+    """The point if the balance of torques held the iron loss too: a power with the square of the speed is a torque
+    in proportion to the speed. Rated field only, as the design gives the loss."""
+    resistance, rated = drive.DC_RESISTANCE, drive.dc_rated()
+    stall = k * voltage / resistance
+    if stall <= drive.DC_FRICTION:
+        return {"omega": 0.0, "current": voltage / resistance}
+    c, b = fan(), k ** 2 / resistance + drive.DC_IRON_LOSS / rated["omega"] ** 2
+    omega = (-b + math.sqrt(b ** 2 + 4.0 * c * (stall - drive.DC_FRICTION))) / (2.0 * c)
+    current = (voltage - k * omega) / resistance
+    iron = drive.DC_IRON_LOSS * omega / rated["omega"] ** 2
+    core.check(abs(k * current - load_torque(omega) - iron) < 1e-9 * stall, "with the iron loss the torques balance too")
+    return {"omega": omega, "current": current}
+
+
 def point_row(voltage: float, share: float) -> dict:
     k = share * drive.DC_CONSTANT
     p = operating_point(voltage, k)
@@ -128,7 +151,7 @@ def simulate(voltage: float, k: float, steps_per_constant: int = START_STEPS) ->
     count = int(math.ceil(START_SPAN * tau_m / h))
     keep = max(count // TRACE_POINTS, 1)
     current = omega = 0.0
-    peak, peak_time, fastest, fastest_time = 0.0, 0.0, 0.0, 0.0
+    peak, peak_time, peak_omega, fastest, fastest_time = 0.0, 0.0, 0.0, 0.0, 0.0
     trace = [(0.0, 0.0, 0.0)]
     for step in range(1, count + 1):
         a1, b1 = derivatives(current, omega, voltage, k)
@@ -138,12 +161,12 @@ def simulate(voltage: float, k: float, steps_per_constant: int = START_STEPS) ->
         current += h * (a1 + 2.0 * a2 + 2.0 * a3 + a4) / 6.0
         omega = max(omega + h * (b1 + 2.0 * b2 + 2.0 * b3 + b4) / 6.0, 0.0)
         if current > peak:
-            peak, peak_time = current, step * h
+            peak, peak_time, peak_omega = current, step * h, omega
         if omega > fastest:
             fastest, fastest_time = omega, step * h
         if step % keep == 0 or step == count:
             trace.append((step * h, current, omega))
-    return {"peak": peak, "peak_time": peak_time, "fastest": fastest, "fastest_time": fastest_time,
+    return {"peak": peak, "peak_time": peak_time, "peak_omega": peak_omega, "fastest": fastest, "fastest_time": fastest_time,
             "current": current, "omega": omega, "duration": count * h, "trace": trace}
 
 
@@ -174,6 +197,10 @@ def analyse(voltage: float = drive.DC_VOLTAGE, field: float = 1.0) -> dict:
     if field == 1.0:
         iron = drive.DC_IRON_LOSS * (p["omega"] / rated["omega"]) ** 2
         point.update({"iron_loss": q(iron, "W"), "shaft_power": q(air_gap - friction - iron + 0.0, "W")})
+        other = point_with_iron_loss(voltage, k)
+        core.check(other["omega"] <= p["omega"] and other["current"] >= p["current"], "the iron loss slows the machine and asks for current")
+        point.update({"speed_rpm_with_iron_loss_in_the_balance": q(drive.rpm(other["omega"]), "rpm"),
+                      "current_with_iron_loss_in_the_balance": q(other["current"], "A")})
     # ---- the start
     tau_e = rated["electrical_time_constant"]
     tau_m = drive.DC_INERTIA * resistance / k ** 2
@@ -191,7 +218,7 @@ def analyse(voltage: float = drive.DC_VOLTAGE, field: float = 1.0) -> dict:
             "peak_current": q(run["peak"], "A"), "peak_time": q(run["peak_time"], "s"),
             "peak_share_of_standstill_current": q(run["peak"] * resistance / voltage, "1"),
             "peak_multiple_of_rated_current": q(run["peak"] / drive.DC_CURRENT, "1"),
-            "peak_torque": q(k * run["peak"], "N m"),
+            "peak_torque": q(k * run["peak"], "N m"), "emf_at_peak_current": q(k * run["peak_omega"], "V"),
             "largest_speed": q(run["fastest"], "rad/s"), "largest_speed_rpm": q(drive.rpm(run["fastest"]), "rpm"),
             "largest_speed_time": q(run["fastest_time"], "s"), "overshoot": q(max(run["fastest"] / p["omega"] - 1.0, 0.0), "1"),
             "final_current": q(run["current"], "A"), "final_speed": q(run["omega"], "rad/s"), "final_speed_rpm": q(drive.rpm(run["omega"]), "rpm"),
@@ -207,11 +234,15 @@ def analyse(voltage: float = drive.DC_VOLTAGE, field: float = 1.0) -> dict:
             "inertia": q(drive.DC_INERTIA, "kg m2"),
             "electrical_time_constant": q(tau_e, "s"), "mechanical_time_constant": q(tau_m, "s"),
             "ratio_of_time_constants": q(tau_m / tau_e, "1"),
+            "damping_without_load": q(0.5 * math.sqrt(tau_m / tau_e), "1"),
+            "overshoots_without_load": tau_m < 4.0 * tau_e,
         },
         "rated": {
             "voltage": q(drive.DC_VOLTAGE, "V"), "current": q(drive.DC_CURRENT, "A"), "resistive_drop": q(resistance * drive.DC_CURRENT, "V"),
             "emf": q(emf, "V"), "speed": q(rated_omega, "rad/s"), "speed_rpm": q(drive.rpm(rated_omega), "rpm"), "torque": q(rated_torque, "N m"),
             "speed_drop_from_no_load": q(drive.DC_VOLTAGE / k - rated_omega, "rad/s"),
+            "speed_drop_from_no_load_rpm": q(drive.rpm(drive.DC_VOLTAGE / k - rated_omega), "rpm"),
+            "speed_drop_share_of_no_load_speed": q(1.0 - rated_omega * k / drive.DC_VOLTAGE, "1"),
             "current_limit_of_the_drive": q(drive.DC_CURRENT, "A"),
         },
         "line": {
@@ -226,8 +257,9 @@ def analyse(voltage: float = drive.DC_VOLTAGE, field: float = 1.0) -> dict:
             "share_of_rated_torque_at_rated_speed": q(drive.LOAD_SHARE, "1"),
             "iron_loss_at_rated_speed": q(drive.DC_IRON_LOSS, "W"),
             "iron_loss_as_a_torque_at_rated_speed": q(drive.DC_IRON_LOSS / rated["omega"], "N m"),
-            "note": "The balance of torques sets the air-gap torque against friction plus the fan. The iron loss is left out of it and "
-                    "taken off the power at the shaft, as the design does at the rated point.",
+            "note": "The balance of torques sets the air-gap torque against friction plus the fan. The friction is the machine's own, "
+                    "bearings and brushes, counted with the load because both oppose the air-gap torque. The iron loss is left out of "
+                    "the balance and taken off the power at the shaft, as the design does at the rated point.",
         },
         "point": point,
         "against_voltage": [point_row(value, field) for value in VOLTAGES],
@@ -237,7 +269,8 @@ def analyse(voltage: float = drive.DC_VOLTAGE, field: float = 1.0) -> dict:
                         "The load is the fan of the course drive: a constant friction torque plus a torque with the square of the speed, 80 % of the rated torque at rated speed.",
                         "The machine constant is in proportion to the field; resistance, inductance and constant do not change with current or temperature.",
                         "The balance of torques leaves the iron loss out; it is taken off the power at the shaft.",
-                        "The start is from rest on an ideal source that steps to the armature voltage."],
+                        "The start is from rest on an ideal source that steps to the armature voltage.",
+                        "The damping printed is that of armature and inertia without any load torque; the simulated start holds the load."],
         "limitations": core.LIMITATIONS + ["No saturation, no armature reaction, no brush voltage and no heating are modelled.",
                                             "A real supply and real brushes would not carry the current of the simulated start.",
                                             "The design gives the iron loss at the rated field only: for a weaker field it is not reported."],

@@ -11,17 +11,23 @@ Inputs (SI units; the defaults are the course drive, labs/machines-and-drives/dr
     --speed-crossover  crossover of the speed loop in Hz (default: the design's 50.25 Hz); below that of the
                        current loop
     --load-step        step of the load torque at rated speed as a share of the rated torque (default -0.2: the
-                       margin between the rated torque and the fan load is taken off the shaft). From -0.8 (the
-                       whole load) up to +0.2; a step that puts the current reference on its limit is refused
+                       margin between the rated torque and the fan load is taken off the shaft). Allowed: from -0.8
+                       (the whole load taken off) up to, but not including, +0.2, and not 0. At +0.2 the load would
+                       need the whole rated current, so the current reference would sit on its limit; a smaller
+                       added load is refused too if its transient reaches the limit (with the design's loop: above
+                       about +0.17). This lab follows only a load step that leaves both loops free
     --traces           print the curves of the figures too
 
 Model
     chopper      two legs of the inverter as a full bridge: an averaged voltage source that follows its command one
-                 switching period late and gives at most the DC-link voltage in either direction; no ripple
+                 switching period late and gives at most the DC-link voltage in either direction; no ripple. With
+                 the hold of the sampled controller that is the delay of one and a half switching periods of the
+                 inverter's dq current loop; it is the only delay of the model
     armature     L di/dt = v - R i - k w: the plant of the current loop is 1/(R + sL); the back-EMF k w moves with
                  the speed, slowly, and the integrator of the current controller removes it (no feed-forward)
     mechanics    J dw/dt = k i - T_load: the plant of the speed loop is k/(J s + B), with B the slope of the fan
-                 load at rated speed; T_load = friction + fan + the load step
+                 load at rated speed (the fan's damping); T_load = friction + fan + the load step. The gain rule of
+                 the speed controller uses k/(J s) alone
     current PI   K_p = 2 pi f_c L and K_i = 2 pi f_c R: its zero lies on the plant pole R/L, the rule of the
                  inverter's dq current loop (labs/power-electronics/inverter_dq_current_loop.py), whose sampled
                  loop gain with one period of delay and a zero-order hold is used here by import
@@ -34,25 +40,37 @@ Model
 Outputs (JSON)
     chopper       DC-link voltage, the modulation index and the duty ratios of the two legs for the rated voltage
     current_loop  gains, crossover, phase margin, the lag of the closed loop at the crossover of the speed loop
-    speed_loop    gains, crossover, phase margin, and what the lag of the current loop takes off it
-    start         the run from standstill to rated speed: run-up time against the equation of motion at constant
-                  current, the current during the run-up, the voltage limit, the end values, and the same start
-                  without anti-windup
-    load_step     the load step at the chosen crossover; `crossovers` holds one row per step of the interactive
-                  figure. The curves (`trace`, `response`) are left out unless --traces is given
+    speed_loop    gains, the crossover asked for and the actual one, and the phase margin in three steps:
+                  `margin_of_pi_and_inertia` (the PI on the ideal plant k/(J s), at the crossover asked for: the
+                  arctangent of the zero ratio), `margin_with_fan_damping` (the sampled PI on k/(J s + B) at the
+                  actual crossover, the current loop taken as ideal), and `phase_margin` (the same less
+                  `lag_of_current_loop_at_crossover`, the lag of the closed current loop at the actual crossover)
+    start         the run from standstill to rated speed: the time at the current limit and the speed at which the
+                  reference leaves it, against the equation of motion at a constant limit current (the time to that
+                  speed and the time to rated speed, which is the run-up time of the lab md_load_quadrants.py), the
+                  current during the run-up, the voltage limit, the end values
+    start_without_anti_windup
+                  the same start with a plain integrator: the speed and the armature voltage at which the limit
+                  current balances the fan load, and how long the speed stays above its reference
+    load_step     the load step at the chosen crossover, with the time the speed takes to come back to a tenth of
+                  its largest deviation; `crossovers` holds one row per step of the interactive figure. The curves
+                  (`trace`, `response`) are left out unless --traces is given
 
 Validation performed by the script
     The gain of the current controller puts the crossover of its loop where it was asked. The lag of the closed
     current loop read from a simulation with a sinusoidal reference equals that of the model. The phase margin of
-    the speed loop is the margin of its controller and the mechanics alone, less the lag of the current loop. After
+    the speed loop is the margin of its controller and the mechanics (with the fan's damping), less the lag of the
+    current loop; the PI on the inertia alone leaves the arctangent of the zero ratio. After
     the start and after the load step the current is the load torque divided by k, the voltage is R i + k w and the
     speed is its reference. The integral of the speed error after the load step is the change of the current
     divided by the integral gain. The run-up time agrees with the equation of motion at constant current.
 
 Limits
     A calculation on a model with assumed parameters, not a measurement. The chopper is an averaged source: no
-    ripple, no dead time, no losses, and a DC link that takes back the energy of braking. The speed is measured
-    without delay or noise. Constant machine parameters; no armature reaction, no brush drop.
+    ripple, no dead time, no losses, and a DC link that takes back the energy of braking. The current loop carries
+    the delay of sampling and PWM; the speed is measured without delay, filter or noise. Constant machine
+    parameters; no armature reaction, no brush drop. Without anti-windup the bridge supplies a voltage above the
+    rated voltage of the machine, which a real drive would not be allowed to do.
 
 Reproduce
     python labs/machines-and-drives/md_dc_drive.py
@@ -78,8 +96,10 @@ LOAD_STEP = -round(1.0 - drive.LOAD_SHARE, 12)    # share of the rated torque: t
 SCHEMES = ("clamping", "none")
 SUBSTEPS = 2                             # Runge-Kutta steps per switching period
 STEP_WINDOW = 0.8                        # s simulated after a load step
-TRACE_WINDOW = 0.12                      # s of a load step kept as a trace
-START_MARGIN = 0.4                       # s simulated after the current reference has left its limit
+TRACE_WINDOW = 0.6                       # s of a load step kept as a trace
+TRACE_DENSE = 0.1                        # s of that trace kept densely (the part a figure enlarges)
+RETURN_SHARE = 0.1                       # the speed "is back" when its deviation has fallen to this share of its peak
+START_MARGIN = 0.4                       # s simulated after the start without anti-windup is back at its reference
 
 TS = drive.INVERTER.t_sw
 R, L, K, J = drive.DC_RESISTANCE, drive.DC_INDUCTANCE, drive.DC_CONSTANT, drive.DC_INERTIA
@@ -232,10 +252,25 @@ def measured_lag(frequency: float, amplitude: float = 1.0, cycles: int = 12) -> 
     return -math.degrees(cmath.phase(wave("current") / wave("reference")))
 
 
-def thin(run: dict, names: tuple, first: int, every: int, until: float) -> dict:
-    """A trace for a figure: the first samples all, then one in `every`, up to a time."""
+def v_of(quantity: dict) -> float:
+    return quantity["value"]
+
+
+def thin(run: dict, names: tuple, first: int, every: int, until: float, dense: int = 1) -> dict:
+    """A trace for a figure: of the first samples one in `dense`, then one in `every`, up to a time."""
     count = sum(1 for t in run["time"] if t <= until)
-    keep = list(range(min(first, count))) + list(range(first, count, every))
+    keep = list(range(0, min(first, count), dense)) + list(range(first, count, every))
+    return {name: [round(run[name][n], 6) + 0.0 for n in keep] for name in names}
+
+
+def events(run: dict, names: tuple, every: int, steps: dict) -> dict:
+    """A long trace for a figure: one sample in `every`, and every sample at which a quantity has moved by its step
+    since the last one kept, so that a short swing is not lost."""
+    keep, last = [], None
+    for n in range(len(run["time"])):
+        if last is None or n - last >= every or n == len(run["time"]) - 1 or any(abs(run[name][n] - run[name][last]) >= step for name, step in steps.items()):
+            keep.append(n)
+            last = n
     return {name: [round(run[name][n], 6) + 0.0 for n in keep] for name in names}
 
 
@@ -247,6 +282,9 @@ def load_step(crossover: float, share: float = LOAD_STEP) -> dict:
     actual, phase_margin = margin(lambda f: speed_loop_gain(f, crossover))
     alone = 180.0 + phase(speed_loop_gain(actual, crossover, inner=False))
     core.check(abs(phase_margin - (alone - lag(actual))) < 1e-6, "the margin of the speed loop is that of controller and mechanics less the lag of the current loop")
+    s = 2j * math.pi * crossover         # the rule's own picture: a continuous PI on k/(J s), read where the rule puts the crossover
+    ideal = 180.0 + phase((k_p + k_i / s) * K / (J * s))
+    core.check(abs(ideal - math.degrees(math.atan(cascade.ZERO_RATIO))) < 1e-9, "the PI on the inertia alone leaves the arctangent of the zero ratio")
     omega, extra = RATED["omega"], share * RATED["torque"]
     before, after = steady_state(omega), steady_state(omega, extra)
     run = simulate(crossover, STEP_WINDOW, before, omega, extra)
@@ -261,17 +299,19 @@ def load_step(crossover: float, share: float = LOAD_STEP) -> dict:
     core.check(abs(area - (after[0] - before[0]) / k_i) < 0.02 * abs(after[0] - before[0]) / k_i,
                "the integral of the speed error is the change of the current over the integral gain")
     swing = max((-d if peak > 0.0 else d) for d in deviation[deviation.index(peak):])   # how far it swings past the reference on the way back
+    back = max(n for n, d in enumerate(deviation) if abs(d) > RETURN_SHARE * abs(peak)) + 1
+    core.check(back < len(deviation) - 1, "the speed is back within the simulated window")
+    dense = sum(1 for t in run["time"] if t <= TRACE_DENSE)
+    kept = thin({"time": run["time"], "deviation": deviation, "current": run["current"]}, ("time", "deviation", "current"), dense, 24, TRACE_WINDOW, 4)
     return {"crossover_asked": q(crossover, "Hz"), "proportional_gain": q(k_p, "A s/rad"), "integral_gain": q(k_i, "A/rad"),
             "zero": q(crossover / cascade.ZERO_RATIO, "Hz"), "crossover": q(actual, "Hz"), "phase_margin": q(phase_margin, "deg"),
-            "margin_without_current_loop": q(alone, "deg"), "lag_of_current_loop": q(lag(actual), "deg"),
+            "margin_of_pi_and_inertia": q(ideal, "deg"), "margin_with_fan_damping": q(alone, "deg"),
+            "lag_of_current_loop_at_crossover": q(lag(actual), "deg"),
             "torque_step": q(extra, "N m"), "current_before": q(before[0], "A"), "current_after": q(after[0], "A"),
             "current_extreme": q(min(run["current"]) if extra < 0.0 else max(run["current"]), "A"),
             "peak_deviation": q(peak, "rad/s"), "peak_deviation_rpm": q(drive.rpm(peak), "rpm"), "time_of_peak": q(at, "s"),
-            "swing_back": q(max(swing, 0.0), "rad/s"), "speed_error_integral": q(area, "rad"),
-            "trace": {key: value for key, value in zip(("time", "deviation", "current"), (
-                thin(run, ("time",), 0, 4, TRACE_WINDOW)["time"],
-                [round(d, 6) + 0.0 for d in deviation[:sum(1 for t in run["time"] if t <= TRACE_WINDOW):4]],
-                thin(run, ("current",), 0, 4, TRACE_WINDOW)["current"]))}}
+            "time_to_return": q(run["time"][back], "s"), "return_share": q(RETURN_SHARE, "1"),
+            "swing_back": q(max(swing, 0.0), "rad/s"), "speed_error_integral": q(area, "rad"), "trace": kept}
 
 
 @functools.lru_cache(maxsize=None)
@@ -281,23 +321,38 @@ def start(crossover: float, scheme: str = "clamping") -> dict:
     omega = RATED["omega"]
     leave = omega - I_LIMIT / k_p        # with the integrator held at zero the reference leaves the limit at this speed
     expected = run_up_time(I_LIMIT, leave)
+    to_rated = run_up_time(I_LIMIT, omega)   # the run-up of the lesson on the mechanical side (md_load_quadrants.py)
     if scheme == "clamping":
-        left = lambda out: len(out["time"]) > 2 and not out["limited"][-1] and out["time"][-1] > expected + START_MARGIN
-        run = simulate(crossover, 4.0 * expected + START_MARGIN, (0.0,) * 5, omega, stop=left)
+        run = simulate(crossover, v_of(start(crossover, "none")["trace_end"]), (0.0,) * 5, omega)   # as long as the start without anti-windup
     else:
-        back = lambda out: out["time"][-1] > expected and not out["limited"][-1] and abs(out["speed"][-1] - omega) < 1e-3 * omega
+        seen = []                        # the instant the speed is back at its reference; the run goes on for the margin
+
+        def back(out: dict) -> bool:
+            if not seen and out["time"][-1] > expected and not out["limited"][-1] and abs(out["speed"][-1] - omega) < 1e-3 * omega:
+                seen.append(out["time"][-1])
+            return bool(seen) and out["time"][-1] > seen[0] + START_MARGIN
+
         run = simulate(crossover, 40.0 * expected, (0.0,) * 5, omega, scheme="none", stop=back)
     first = next(n for n, limited in enumerate(run["limited"]) if limited)
     off = next(n for n in range(first, len(run["time"])) if not run["limited"][n])
     peak = max(run["speed"])
     result = {"scheme": scheme, "time_at_current_limit": q(run["time"][off], "s"), "peak_speed": q(peak, "rad/s"),
               "overshoot": q(peak - omega, "rad/s"), "overshoot_share": q((peak - omega) / omega, "1"),
-              "peak_current": q(max(run["current"]), "A"),
-              "trace": thin(run, ("time", "speed", "current", "reference", "voltage"), 40, 20, expected + START_MARGIN)}
+              "peak_current": q(max(run["current"]), "A"), "lowest_current": q(min(run["current"]) + 0.0, "A"),
+              "trace": events(run, ("time", "speed", "current", "reference", "voltage"), 100, {"current": 0.4, "voltage": 12.0, "speed": 2.0})}
     if scheme == "none":
         above = [t for t, w in zip(run["time"], run["speed"]) if w > omega * (1.0 + 1e-3)]
+        held = math.sqrt((K * I_LIMIT - drive.DC_FRICTION) / FAN)      # where the torque of the limit current is the fan's
+        needed = R * I_LIMIT + K * held
+        highest = max(run["voltage"][n] for n in range(first, off) if run["time"][n] > expected)   # while the reference is still on its limit
+        core.check(highest < (1.0 + 2e-3) * needed, "without anti-windup the voltage at the limit stays below R i + k w at the speed the limit current holds")
+        core.check(needed < V_LIMIT, "the bridge can supply the voltage the speed held by the limit needs")
         result["time_above_reference"] = q(above[-1] - above[0] if above else 0.0, "s")
-        result["speed_held_by_the_limit"] = q(math.sqrt((K * I_LIMIT - drive.DC_FRICTION) / FAN), "rad/s")
+        result["speed_held_by_the_limit"] = q(held, "rad/s")
+        result["voltage_held_by_the_limit"] = q(needed, "V")
+        result["voltage_above_rated"] = q(needed - drive.DC_VOLTAGE, "V")
+        result["highest_voltage_at_the_limit"] = q(highest, "V")       # what the run reaches of it before the integrator has unwound
+        result["trace_end"] = q(run["time"][-1], "s")
         return result
     middle = off // 2
     current, speed = run["current"][middle], run["speed"][middle]
@@ -305,6 +360,8 @@ def start(crossover: float, scheme: str = "clamping") -> dict:
     behind = I_LIMIT - current
     core.check(abs(behind - emf_slope / current_gains()[1]) < 0.05 * behind, "during the run-up the current lags its reference by the slope of the back-EMF over K_i")
     core.check(abs(run["time"][off] - expected) < 0.02 * expected, "the run-up time agrees with the equation of motion at constant current")
+    core.check(abs(run["speed"][off] - leave) < 2e-3 * omega, "the reference leaves the limit at the speed the proportional gain gives")
+    core.check(expected < run["time"][off], "the limit is left later than a constant limit current would take to that speed")
     end = steady_state(omega)
     core.check(abs(run["end"][0] - end[0]) < 2e-3 * I_LIMIT, "after the start the current is the load torque divided by k")
     core.check(abs(run["end"][1] - omega) < 1e-4 * omega, "after the start the speed is its reference")
@@ -312,7 +369,9 @@ def start(crossover: float, scheme: str = "clamping") -> dict:
     at_limit = [n for n, value in enumerate(run["voltage"]) if abs(value) >= V_LIMIT]
     result.update({
         "speed_reference": q(omega, "rad/s"), "speed_reference_rpm": q(drive.rpm(omega), "rpm"),
-        "speed_at_end_of_limit": q(leave, "rad/s"), "run_up_time": q(run["time"][off], "s"), "run_up_time_expected": q(expected, "s"),
+        "speed_at_end_of_limit": q(leave, "rad/s"), "speed_at_end_of_limit_simulated": q(run["speed"][off], "rad/s"),
+        "run_up_time": q(run["time"][off], "s"),
+        "time_to_that_speed_at_constant_limit": q(expected, "s"), "time_to_rated_speed_at_constant_limit": q(to_rated, "s"),
         "run_up_time_without_load": q(J * leave / (K * I_LIMIT), "s"),
         "current_during_run_up": q(current, "A"), "current_behind_reference": q(behind, "A"),
         "current_behind_reference_expected": q(emf_slope / current_gains()[1], "A"), "back_emf_slope": q(emf_slope, "V/s"),
@@ -339,6 +398,9 @@ def analyse(speed_crossover: float = drive.SPEED_LOOP_CROSSOVER, load_step_share
 def everything(speed_crossover: float, load_step_share: float) -> dict:
     core.positive("speed-crossover", speed_crossover)
     core.within("load-step", load_step_share, -drive.LOAD_SHARE - 1e-9, 1.0 - drive.LOAD_SHARE + 1e-9)
+    if load_step_share >= 1.0 - drive.LOAD_SHARE - 1e-9:
+        raise ValueError(f"load-step must stay below +{1.0 - drive.LOAD_SHARE:.1f}: with that much more load the drive needs its whole rated current "
+                         "and the current reference sits on its limit")
     if speed_crossover >= drive.CURRENT_LOOP_CROSSOVER:
         raise ValueError(f"speed-crossover must lie below the crossover of the current loop, {drive.CURRENT_LOOP_CROSSOVER:g} Hz")
     if load_step_share == 0.0:
@@ -377,7 +439,7 @@ def everything(speed_crossover: float, load_step_share: float) -> dict:
         "current_loop": {"plant_pole": q(R / (2.0 * math.pi * L), "Hz"), "electrical_time_constant": q(L / R, "s"),
                          "proportional_gain": q(k_p, "Ohm"), "integral_gain": q(k_i, "Ohm/s"),
                          "crossover": q(inner["gain_crossover_hz"], "Hz"), "phase_margin": q(inner["phase_margin_deg"], "deg"),
-                         "phase_margin_without_delay": q(90.0, "deg"), "delay": q(1.5 * TS, "s"),
+                         "phase_margin_without_delay": q(90.0, "deg"), "delay": q(1.5 * TS, "s"), "delay_in_switching_periods": q(1.5, "1"),
                          "gain_margin": q(inner["gain_margin_db"], "dB"), "bandwidth": q(math.sqrt(low * high), "Hz"),
                          "lag_at_speed_crossover": q(lag(chosen["crossover"]["value"]), "deg"),
                          "lag_at_design_crossover": q(lag(drive.SPEED_LOOP_CROSSOVER), "deg"),
@@ -387,7 +449,7 @@ def everything(speed_crossover: float, load_step_share: float) -> dict:
                                        "loop_phase": q(phase(current_loop_gain(f)), "deg")}
                                       for f in [10.0 ** (0.5 + 3.0 * n / 120.0) for n in range(121)]]},
         "speed_loop": {key: chosen[key] for key in ("crossover_asked", "proportional_gain", "integral_gain", "zero", "crossover", "phase_margin",
-                                                    "margin_without_current_loop", "lag_of_current_loop")}
+                                                    "margin_of_pi_and_inertia", "margin_with_fan_damping", "lag_of_current_loop_at_crossover")}
                       | {"damping_of_fan": q(DAMPING, "N m s/rad"), "mechanical_pole": q(DAMPING / (2.0 * math.pi * J), "Hz"),
                          "separation": q(drive.CURRENT_LOOP_CROSSOVER / speed_crossover, "1")},
         "start": run,
@@ -403,14 +465,16 @@ def everything(speed_crossover: float, load_step_share: float) -> dict:
                         "taken off the shaft at rated speed.",
                         "The speed reference of the start is a step from standstill to the rated speed; the design holds no ramp."],
         "limitations": core.LIMITATIONS + ["The chopper has no ripple, no dead time and no loss, and its DC link takes back the energy of braking.",
-                                           "The speed is measured without delay or noise; the machine has constant parameters."],
+                                           "The current loop carries the delay of sampling and PWM, one and a half switching periods; the speed is "
+                                           "measured without delay, filter or noise; the machine has constant parameters.",
+                                           "Without anti-windup the bridge supplies more than the rated voltage of the machine, which its rating would not allow."],
     }
 
 
 def main() -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--speed-crossover", type=float, default=drive.SPEED_LOOP_CROSSOVER, help="crossover of the speed loop in Hz (default: %(default)s)")
-    parser.add_argument("--load-step", type=float, default=LOAD_STEP, help="load step as a share of the rated torque (default: %(default).1f)")
+    parser.add_argument("--load-step", type=float, default=LOAD_STEP, help="load step as a share of the rated torque, from -0.8 up to, but not including, +0.2, and not 0 (default: %(default).1f)")
     parser.add_argument("--traces", action="store_true", help="print the curves of the figures too")
     args = parser.parse_args()
     return analyse(args.speed_crossover, args.load_step, args.traces)

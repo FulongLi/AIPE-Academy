@@ -54,7 +54,7 @@ class InductionMachineSlipAndEquivalentCircuit(LessonChecks, unittest.TestCase):
             f(v(r["stator_current"]), 1, "A"), f(v(r["power_factor"]), 3), f(v(r["input_power"]), 0, "W"), f(v(r["input_power"]) / 1e3, 2, "kW"),
             f(v(r["core_loss"]), 0, "W"), f(v(r["stator_copper_loss"]), 0, "W"), f(v(r["air_gap_power"]), 0, "W"),
             f(v(r["rotor_copper_loss"]), 0, "W"), f(v(r["friction_loss"]), 0, "W"), f(v(r["shaft_power"]), 0, "W"),
-            f(v(r["shaft_torque"]), 1, "N m"), f(100 * v(r["efficiency"]), 1, "%"),
+            f(v(r["torque"]), 1, "N m"), f(v(r["shaft_torque"]), 1, "N m"), f(100 * v(r["efficiency"]), 1, "%"),
             f(v(low["stator_current"]), 1, "A"), f(v(low["power_factor"]), 3), f(v(low["torque"]), 1, "N m"), f(v(mid["torque"]), 1, "N m"),
             f(v(high["stator_current"]), 1, "A"), f(100 * v(high["efficiency"]), 1, "%"), f(100 * v(d["best_efficiency"]["efficiency"]), 1, "%"),
             f(v(plate["lines"]["speed"]), 0, "rpm"), f(v(plate["lines"]["current"]), 1, "A"), f(v(plate["lines"]["power_factor"]), 3),
@@ -69,6 +69,9 @@ class InductionMachineSlipAndEquivalentCircuit(LessonChecks, unittest.TestCase):
         self.assertEqual((f(v(r["shaft_power"]) / 1e3, 1), f(100 * v(r["slip"]), 2), f(v(r["speed"]), 0), f(v(r["stator_current"]), 1),
                           f(v(r["power_factor"]), 3), f(v(r["shaft_torque"]), 1), f(100 * v(r["efficiency"]), 1)),
                          ("7.5", "2.84", "1457", "14.3", "0.840", "49.1", "90.2"))
+        # In the air gap the torque is larger by what friction and windage take: the "rated" point of the next lesson's curve.
+        self.assertEqual(f(v(r["torque"]), 1), "49.6")
+        self.assertGreater(v(r["torque"]), v(r["shaft_torque"]))
         # ... and they are the course drive's: the default of the lab is its rated point, the circuit its constants.
         design, rated = drive.design()["induction_machine"], drive.im_rated()
         self.assertEqual(v(d["inputs"]["slip"]), rated["slip"])
@@ -216,9 +219,10 @@ class InductionMachineSlipAndEquivalentCircuit(LessonChecks, unittest.TestCase):
 
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "Assumed value", "No AIPE tool is needed for this lesson.",
-                                          "one phase", "transformer-tests-losses-and-regulation.md", "windings-mmf-and-the-rotating-field.md",
+                                          "one phase of the star equivalent", "line-to-line voltage $$V$$", "$$V_\\varphi = V/\\sqrt{3}$$", "air-gap torque",
+                                          "49.6 N m in the air gap", "drawn for the field only", "course design places", "transformer-tests-losses-and-regulation.md", "windings-mmf-and-the-rotating-field.md",
                                           "induction-machine-torque-speed-and-starting.md")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "转差率", "等效电路", "铭牌", "气隙", "定子", "转子",
+                                  ("zh-CN", ("假设值", "不对应任何产品", "$$V_\\varphi = V/\\sqrt{3}$$", "气隙转矩", "漏电抗", "一次侧", "二次侧", "摩擦与通风损耗", "转差率", "等效电路", "铭牌", "气隙", "定子", "转子",
                                              "induction-machine-torque-speed-and-starting.zh-CN.md"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
@@ -226,6 +230,25 @@ class InductionMachineSlipAndEquivalentCircuit(LessonChecks, unittest.TestCase):
         for word in ("breakdown", "locked-rotor", "no-load test"):
             self.assertNotIn(word, self.text())
         self.assertTrue(any("assumed" in line for line in lab.analyse()["assumptions"]))
+        # Words the Chinese edition does not use: the windings are 一次/二次, the reactance 漏电抗, the loss 摩擦与通风损耗.
+        for word in ("原边", "副边", "风阻", "转子的铜", "途中"):
+            self.assertNotIn(word, self.text(language="zh-CN"))
+        self.assertNotRegex(self.text(language="zh-CN"), "漏抗")
+
+    def test_the_figures_name_the_phase_voltage_and_round_a_half_up(self):
+        rpm = md08_induction_circuit.rpm
+        # A speed is printed in whole rpm with a half rounded up, in every figure and in this test alike.
+        self.assertEqual([rpm(n) for n in (1492.5, 1477.5, 1485.0000000000002, 1457.3730424111116, 1350.0000000000002)],
+                         ["1493 rpm", "1478 rpm", "1485 rpm", "1457 rpm", "1350 rpm"])
+        for row in lab.analyse()["against_slip"]:
+            self.assertLessEqual(abs(float(rpm(v(row["speed"])).split()[0]) - v(row["speed"])), 0.5)
+        # The source of the circuit is the phase voltage, V with the subscript phi; V alone is line-to-line.
+        for suffix in ("", ".zh-CN", ".narrow", ".zh-CN.narrow"):
+            svg = (lesson_checks.ROOT / md08_induction_circuit.OUT / f"md08-circuit{suffix}.svg").read_text(encoding="utf-8")
+            self.assertIn(md08_induction_circuit.V_PHASE, svg)
+            self.assertIn("\u221a3", svg)
+            for word in ("漏抗", "副边", "原边"):
+                self.assertNotIn(word, svg)
 
     def test_every_frame_of_the_slip_shows_what_the_lab_computes(self):
         d = lab.analyse()
@@ -249,7 +272,7 @@ class InductionMachineSlipAndEquivalentCircuit(LessonChecks, unittest.TestCase):
             values.append(slip_text(v(row["slip"])))
             readouts = [f(v(row["shaft_power"]) / 1e3, 2, "kW"), f(100 * v(row["efficiency"]), 1, "%"), f(v(row["stator_current"]), 1, "A")]
             wanted.append({"readouts": {"en": readouts, "zh-CN": readouts},
-                           "drawn": readouts + [values[-1], f(v(row["speed"]), 0, "rpm"), f(v(row["input_power"]) / 1e3, 2, "kW"),
+                           "drawn": readouts + [values[-1], md08_induction_circuit.rpm(v(row["speed"])), f(v(row["input_power"]) / 1e3, 2, "kW"),
                                                 f(v(row["air_gap_power"]) / 1e3, 2, "kW"), f(v(row["core_loss"]), 0, "W"),
                                                 f(v(row["stator_copper_loss"]), 0, "W"), f(v(row["rotor_copper_loss"]), 0, "W"),
                                                 f(v(row["friction_loss"]), 0, "W"), f(top_power / 1e3, 0, "kW"), f(top_loss, 0, "W")]})

@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 461.75" width="290" height="304.34" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">在电流限值下制动，传动系统在 0.33 s 内停下；1.23 kJ 的动能中有 0.89 kJ 由电机回收</title>
-<desc id="figure-desc">两块面积叠加，横轴为停车所用的时间 0.33 s。下面一块是电机吸收的功率：从 6.02 kW 开始，与转速成正比地下降，面积为 0.89 kJ。上面一块是风机和摩擦吸收的功率：从 4.81 kW 开始，下降得更快，面积为 0.34 kJ。两块面积之和就是动能 1.23 kJ。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 535.79" width="290" height="353.14" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在电流限值下制动，传动系统在 0.33 s 内停下；1.23 kJ 的动能中有 0.89 kJ 进入电机，0.77 kJ 到达电机端子</title>
+<desc id="figure-desc">两块面积叠加，横轴为停车所用的时间 0.33 s。下面一块是电机吸收的功率：从 6.02 kW 开始，与转速成正比地下降，面积为 0.89 kJ。上面一块是风机和摩擦吸收的功率：从 4.81 kW 开始，下降得更快，面积为 0.34 kJ。两块面积之和就是动能 1.23 kJ。注释说明：经气隙进入电机的能量中有 0.77 kJ 到达电机端子，其余在 16 A 下被电枢电阻变成热；没有制动转矩时，停车最多需要 4.0 s。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">在电流限值下制动，传动系统在 0.33 s 内停</text>
-<text x="6" y="51.28" class="t">下；1.23 kJ 的动能中有 0.89 kJ 由电机回收</text>
-<text x="6" y="75.48" class="s secf">从额定转速制动停车时，从旋转质量中取出的功率（kW）</text>
-<text x="6" y="99.68" class="s secf">随时间（s）的变化；制动转矩 38.4 N m；面积就是能量</text>
-<g transform="translate(0 114.7)">
-<polygon points="58,202 58,30.54 67,43.95 76,56.12 85,67.2 94,77.33 103,86.6 112,95.11 121,102.95 130,110.18 139,116.87 148,123.08 157,128.85 166,134.24 175,139.27 184,143.99 193,148.42 202,152.6 211,156.54 220,160.28 229,163.84 238,167.22 247,170.46 256,173.57 265,176.55 274,179.44 283,182.23 292,184.94 301,187.59 310,190.18 319,192.72 328,195.23 337,197.71 346,200.18 352.67,202 352.67,202" class="s3f" style="stroke:none"/>
-<polygon points="58,202 58,106.75 67,110.87 76,114.85 85,118.69 94,122.41 103,126.01 112,129.5 121,132.9 130,136.2 139,139.41 148,142.55 157,145.61 166,148.61 175,151.54 184,154.42 193,157.24 202,160.01 211,162.73 220,165.41 229,168.06 238,170.66 247,173.24 256,175.79 265,178.31 274,180.8 283,183.28 292,185.73 301,188.17 310,190.6 319,193.02 328,195.42 337,197.83 346,200.22 352.67,202 352.67,202" class="s2f" style="stroke:none"/>
+<text x="6" y="51.28" class="t">下；1.23 kJ 的动能中有 0.89 kJ 进入电机，</text>
+<text x="6" y="76.92" class="t">0.77 kJ 到达电机端子</text>
+<text x="6" y="101.12" class="s secf">从额定转速制动停车时，从旋转质量中取出的功率（kW）</text>
+<text x="6" y="125.32" class="s secf">随时间（s）的变化；制动转矩 38.4 N m；面积就是能量</text>
+<g transform="translate(0 140.34)">
+<polygon points="58,202 58,30.54 67,43.95 76,56.12 85,67.2 94,77.33 103,86.6 112,95.11 121,102.95 130,110.18 139,116.87 148,123.08 157,128.85 166,134.24 175,139.27 184,143.99 193,148.42 202,152.6 211,156.54 220,160.28 229,163.84 238,167.22 247,170.46 256,173.57 265,176.55 274,179.44 283,182.23 292,184.94 301,187.59 310,190.18 319,192.72 328,195.23 337,197.71 346,200.18 352.67,202 352.67,202" class="s2f" style="stroke:none"/>
+<polygon points="58,202 58,106.75 67,110.87 76,114.85 85,118.69 94,122.41 103,126.01 112,129.5 121,132.9 130,136.2 139,139.41 148,142.55 157,145.61 166,148.61 175,151.54 184,154.42 193,157.24 202,160.01 211,162.73 220,165.41 229,168.06 238,170.66 247,173.24 256,175.79 265,178.31 274,180.8 283,183.28 292,185.73 301,188.17 310,190.6 319,193.02 328,195.42 337,197.83 346,200.22 352.67,202 352.67,202" class="s1f" style="stroke:none"/>
 <polyline points="58,30.54 67,43.95 76,56.12 85,67.2 94,77.33 103,86.6 112,95.11 121,102.95 130,110.18 139,116.87 148,123.08 157,128.85 166,134.24 175,139.27 184,143.99 193,148.42 202,152.6 211,156.54 220,160.28 229,163.84 238,167.22 247,170.46 256,173.57 265,176.55 274,179.44 283,182.23 292,184.94 301,187.59 310,190.18 319,192.72 328,195.23 337,197.71 346,200.18 352.67,202" class="ink"/>
 <line x1="58" y1="202" x2="418" y2="202" class="grid thin"/>
 <text x="48.9" y="207.84" class="s secf num" text-anchor="end">0</text>
@@ -25,12 +26,14 @@
 <text x="352.67" y="222.86" class="s secf num" text-anchor="middle">0.33 s</text>
 <circle cx="352.67" cy="202" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
 </g>
-<g transform="translate(0 352.51)">
-<rect x="6" y="28.04" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
-<text x="30.12" y="40.89" class="s">进入电机：0.89 kJ</text>
-<rect x="193" y="28.04" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
-<text x="217.12" y="40.89" class="s">风机和摩擦：0.34 kJ</text>
-<text x="6" y="71.77" class="s secf">没有制动转矩时，只靠风机和摩擦，传动系统要 4.0 s</text>
-<text x="6" y="95.97" class="s secf">才停下。</text>
+<g transform="translate(0 378.15)">
+<rect x="6" y="28.04" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="40.89" class="s">经气隙进入电机：0.89 kJ</text>
+<rect x="243.06" y="28.04" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="267.19" y="40.89" class="s">风机和摩擦：0.34 kJ</text>
+<text x="6" y="71.77" class="s secf">进入电机的 0.89 kJ 中，有 0.77 kJ 到达电机端子；</text>
+<text x="6" y="95.97" class="s secf">其余在 16 A 下被电枢电阻变成热。没有制动转矩时，只</text>
+<text x="6" y="120.17" class="s secf">靠风机和摩擦，传动系统最多要 4.0 s 才停下：这里没</text>
+<text x="6" y="144.37" class="s secf">有计入的铁耗也在制动。</text>
 </g>
 </svg>
