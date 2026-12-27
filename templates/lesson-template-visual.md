@@ -26,7 +26,7 @@ Two sentences: the engineering question this lesson answers and why it matters. 
      (docs/curriculum-guide.md, "Schematics and block diagrams"). One figure of the lesson should be interactive where
      a quantity is worth exploring; its caption then ends: "On the AIPE website the <quantity> can be changed." -->
 
-One idea, built around this one figure. Short paragraphs: three sentences at most. Define every symbol where it first appears. Display mathematics in kramdown/MathJax form, with `\lvert x \rvert` for an absolute value (a bare `|` inside mathematics is refused, because the website would read the line as a table row):
+One idea, built around this one figure. Short paragraphs: three sentences at most. Define every symbol where it first appears. Display mathematics in kramdown/MathJax form, with `\lvert x \rvert` for an absolute value (a bare `|` inside mathematics is refused, because the website would read the line as a table row). A formula is set on one line and is not broken, so keep it narrower than a phone's line: one formula to a display, not several side by side, and a long one broken at a relation or an operator into two displays, the second beginning with `{}` and that sign (`tests/test_formula_widths.py` measures every formula):
 
 $$
 d = \frac{1 + m}{2}

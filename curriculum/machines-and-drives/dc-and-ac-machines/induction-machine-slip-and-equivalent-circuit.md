@@ -47,7 +47,11 @@ At the rated point the rotor turns at 1457 rpm: the field passes it at 43 rpm, a
 At standstill the rotor is the short-circuited secondary of a transformer. At the slip $$s$$ the field passes it $$s$$ times as fast, so the induced voltage and the rotor leakage reactance both shrink by the factor $$s$$. With the standstill voltage $$E$$, the resistance $$R_r'$$ and the leakage reactance $$X_{lr}'$$, referred to the stator, the rotor current is
 
 $$
-I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'} = \frac{E}{R_r'/s + j\,X_{lr}'}
+I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'}
+$$
+
+$$
+{} = \frac{E}{R_r'/s + j\,X_{lr}'}
 $$
 
 The second form is a circuit at the stator frequency; only its resistance depends on the slip.
@@ -63,7 +67,15 @@ Split it: $$R_r'/s = R_r' + R_r'\,(1-s)/s$$. The first part, 0.50 Ω, is the cop
 The core loss and the stator copper loss stay in the stator. The rest crosses the air gap, $$P_\text{ag} = 3\,I_r'^2\,R_r'/s$$, and the split of the resistance divides it:
 
 $$
-P_\text{Cu,r} = s\,P_\text{ag}, \qquad P_\text{mech} = (1 - s)\,P_\text{ag}, \qquad T = \frac{P_\text{ag}}{\omega_s}
+P_\text{Cu,r} = s\,P_\text{ag}
+$$
+
+$$
+P_\text{mech} = (1 - s)\,P_\text{ag}
+$$
+
+$$
+T = \frac{P_\text{ag}}{\omega_s}
 $$
 
 The slip is the share of the air-gap power that heats the rotor, so machines are built for a small slip. Friction and windage take a last part of $$P_\text{mech}$$. The air-gap torque $$T$$ is the air-gap power over the synchronous angular speed $$\omega_s = 2\pi n_s/60$$.

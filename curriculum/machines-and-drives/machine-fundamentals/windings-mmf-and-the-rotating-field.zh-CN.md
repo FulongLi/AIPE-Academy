@@ -45,7 +45,15 @@ $$
 b、c 两个绕组沿圆周再转过 120° 和 240°，它们的电流在时间上滞后 120° 和 240°，见[Three-phase system fundamentals: balanced operation, power and the per-unit system](../../power-systems/ac-power-networks/three-phase-fundamentals.md)（英文）。把三个波相加：
 
 $$
-F(\theta, t) = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ) = \tfrac32 \cos(\theta - \omega t)
+F(\theta, t)
+$$
+
+$$
+{} = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ)
+$$
+
+$$
+{} = \tfrac32 \cos(\theta - \omega t)
 $$
 
 合成的是一个幅值恒为 1.50 的波，峰值位于 $$\theta = \omega t$$。在图示的时刻，三相电流分别是峰值的 +0.50、+0.50 和 −1.00，磁场的峰值在 60°。实验脚本在相隔 30° 的十二个时刻都得到同样的结果。
@@ -83,7 +91,11 @@ $$
 把每一相的贡献画成沿其绕组轴线的箭头，长度等于该相电流，再把箭头相加。电流为 +0.77、+0.17 和 −0.94 时，和是一个长度 1.50、位于 40° 的箭头：它指向磁场的峰值。[从直流到三相交流：两电平逆变桥](../../power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md)用同样的办法由三相的量构成空间矢量，只是乘了系数 2/3：
 
 $$
-x_\alpha = \frac{2x_a - x_b - x_c}{3}, \qquad x_\beta = \frac{x_b - x_c}{\sqrt 3}
+x_\alpha = \frac{2x_a - x_b - x_c}{3}
+$$
+
+$$
+x_\beta = \frac{x_b - x_c}{\sqrt 3}
 $$
 
 对这组电流，矢量的长度为 1.00，即相电流的峰值，角度为 40°。所以定子电流的空间矢量说明了它们的磁场指向哪里、有多强。

@@ -67,7 +67,11 @@ When $$V_2'$$ differs from $$V_1$$, the inductor sees a voltage even while both 
 A switch turns on softly if the voltage across it is already zero: zero-voltage switching, which the next lesson treats. The inductor current must first empty the output capacitance of that switch. Counted from bridge 1 to bridge 2, it must still be negative when the voltage of bridge 1 steps positive, and already positive when that of bridge 2 does: the two dots in Figure 2. In the direction that counts these two currents are
 
 $$
-I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}, \qquad I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
+I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}
+$$
+
+$$
+I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
 $$
 
 Both must be positive. With matched voltages they are, at any phase shift above zero; with unequal voltages one of them changes sign at light load. The direction is only a necessary condition: the inductor must also hold the energy that [Soft switching: ZVS and ZCS](soft-switching-zvs-and-zcs.md) asks for.

@@ -31,7 +31,15 @@ The load is the fan of the design: the machine's own friction and windage, a sma
 The flux $$\Phi$$ of the air gap induces the voltage $$E$$ across the magnetising branch of the circuit ([The induction machine: slip and the equivalent circuit](../dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md)), and $$E$$ is nearly the phase voltage, the terminal voltage $$V$$ over $$\sqrt{3}$$:
 
 $$
-E \propto f\,\Phi \qquad\Rightarrow\qquad \Phi \propto \frac{E}{f}, \qquad E \approx \frac{V}{\sqrt{3}}
+E \propto f\,\Phi
+$$
+
+$$
+\Rightarrow\quad \Phi \propto \frac{E}{f}
+$$
+
+$$
+E \approx \frac{V}{\sqrt{3}}
 $$
 
 Too much flux saturates the iron; too little gives away torque. So the control holds $$V/f$$ at its rated value, 400 V / 50 Hz = 8 V/Hz.
@@ -57,7 +65,11 @@ $$E$$ is the terminal voltage less the drops over $$R_s$$ and $$X_{ls}$$. The dr
 The boost adds the missing voltage. For the rated flux at rated torque, scale the part of the rated phase voltage that follows the frequency and keep the rest, with phasors of the rated point (subscript N; $$I_N$$ is the current in the stator winding):
 
 $$
-V_\varphi(f) = \left\lvert \frac{f}{f_N}\left(V_{\varphi N} - R_s I_N\right) + R_s I_N \right\rvert
+V_\varphi(f)
+$$
+
+$$
+{} = \left\lvert \frac{f}{f_N}\left(V_{\varphi N} - R_s I_N\right) + R_s I_N \right\rvert
 $$
 
 A good estimate of the added phase voltage is $$R_s I_N \cos\varphi\,(1 - f/f_N)$$. At 25 Hz the formula gives 206.2 V line-to-line in place of 200 V.

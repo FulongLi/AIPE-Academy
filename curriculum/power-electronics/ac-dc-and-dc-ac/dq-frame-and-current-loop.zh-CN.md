@@ -25,13 +25,21 @@
 逆变器模块的第一课用 $$x_\alpha = (2x_a - x_b - x_c)/3$$、$$x_\beta = (x_b - x_c)/\sqrt 3$$ 把和为零的三个量放到了平面上。峰值为 $$X$$ 的对称三相量，就是一个长度为 $$X$$、以 $$\omega$$ 旋转的矢量。现在换到跟它一起转的坐标轴（同步旋转坐标系，即 dq 坐标系）上去看，转角 $$\theta = \omega t$$：
 
 $$
-x_d = x_\alpha\cos\theta + x_\beta\sin\theta, \qquad x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
+x_d = x_\alpha\cos\theta + x_\beta\sin\theta
+$$
+
+$$
+x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
 $$
 
 让 d 轴落在电源电压矢量上，则 $$v_d = E$$（相电压峰值），$$v_q = 0$$。滞后 $$\varphi$$ 的电流变成 $$i_d = \hat I\cos\varphi$$、$$i_q = -\hat I\sin\varphi$$。功率为
 
 $$
-P = \tfrac32\,(v_d i_d + v_q i_q), \qquad Q = \tfrac32\,(v_q i_d - v_d i_q)
+P = \tfrac32\,(v_d i_d + v_q i_q)
+$$
+
+$$
+Q = \tfrac32\,(v_q i_d - v_d i_q)
 $$
 
 电流以流出逆变桥为正时，这两个量是送给电源的功率；电流滞后时 $$Q$$ 为正。所以 $$i_d$$ 决定有功，$$i_q$$ 决定无功。
@@ -47,7 +55,10 @@ $$
 每相电感满足 $$L\,di/dt = u - R\,i - v$$，其中 $$u$$ 是桥侧电压，$$v$$ 是电源电压。dq 轴在旋转，求导时会多出一项来自另一个轴的量：
 
 $$
-L\frac{di_d}{dt} = u_d - R\,i_d - v_d + \omega L\,i_q, \qquad
+L\frac{di_d}{dt} = u_d - R\,i_d - v_d + \omega L\,i_q
+$$
+
+$$
 L\frac{di_q}{dt} = u_q - R\,i_q - v_q - \omega L\,i_d
 $$
 

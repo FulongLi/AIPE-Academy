@@ -33,7 +33,11 @@ $$
 A source of that value in place of source and switches leaves no switch. With $$L$$ (H) and $$C$$ (F), the load $$R$$ (Ω), the inductor current $$i_L$$ (A), the voltage $$v_C$$ (V) inside the capacitor and the output voltage $$v_{out}$$ (V), the averages obey
 
 $$
-L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}, \qquad C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
+L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}
+$$
+
+$$
+C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
 $$
 
 The output is $$v_C$$ plus the drop of the capacitor current across its series resistance $$r_C$$ (Ω). With both derivatives at zero this is volt-second and charge balance: $$V_{out} = D\,V_{in}$$.
@@ -47,7 +51,11 @@ The output is $$v_C$$ plus the drop of the capacitor current across its series r
 Write each quantity as its steady value, in capitals, plus a small change with a hat: $$d = D + \hat{d}$$, $$v_{in} = V_{in} + \hat{v}_{in}$$. The averaged equations are linear except for one product:
 
 $$
-d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
+d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d}
+$$
+
+$$
+{} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
 $$
 
 The first term is the operating point; the next two are linear and kept; the last, a product of two small changes, is dropped. With 10 % on both, the kept terms sum to 2.4 V and the dropped one is 0.12 V.
@@ -63,11 +71,23 @@ With a constant input voltage nothing is dropped: the averaged buck converter is
 With the input voltage held still, the source of Figure 2 is $$V_{in}\,\hat{d}$$ and drives a divider: the inductor above, the capacitor branch in parallel with the load below. With the complex frequency $$s$$ (rad/s), the divider is
 
 $$
-G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}}
 $$
 
 $$
-\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}, \qquad \omega_z = \frac{1}{r_C\,C}
+{} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+$$
+
+$$
+\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}
+$$
+
+$$
+Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}
+$$
+
+$$
+\omega_z = \frac{1}{r_C\,C}
 $$
 
 Slow changes pass with the gain $$V_{in}$$, in volts per unit of duty cycle. In decibels (twenty times the logarithm of the magnitude), 0 dB is 1 V per unit of duty cycle.

@@ -35,7 +35,10 @@ While $$i_a < 0$$ it alternates between the lower switch S2 and the upper diode 
 Averaging $$d \cdot i_a$$, and $$d \cdot i_a^2$$ for the RMS value, over the half period with positive current gives the switch; the other half gives the diode:
 
 $$
-I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right), \qquad
+I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right)
+$$
+
+$$
 I_{S,rms} = \hat I\sqrt{\frac18 + \frac{M\cos\varphi}{3\pi}}
 $$
 
@@ -66,7 +69,11 @@ Everything else alternates at the switching frequency and above. The model lets 
 The RMS value of that alternating part is the current rating of the DC-link capacitor:
 
 $$
-I_{C,rms} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
+I_{C,rms}
+$$
+
+$$
+{} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
 $$
 
 with $$I_{rms}$$ the phase RMS current. It never exceeds about 0.65 $$I_{rms}$$. At unity displacement factor the maximum lies near $$M$$ = 0.6, not at full voltage; at lower displacement factor it moves to higher $$M$$.

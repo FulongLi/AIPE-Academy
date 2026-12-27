@@ -84,7 +84,9 @@ V_g - v & \text{switch on} \\
 -v & \text{switch off, diode conducting} \\
 0 & \text{switch off, diode blocking, } i_L = 0
 \end{cases}
-\qquad
+$$
+
+$$
 C\frac{\mathrm{d}v}{\mathrm{d}t} = i_L - \frac{v}{R} .
 $$
 
@@ -109,14 +111,28 @@ The analysis assumes an ideal switch (no resistance, instant transitions) at con
 In periodic steady state the inductor current ends the period where it started, so integrating $$v_L = L\,\mathrm{d}i_L/\mathrm{d}t$$ over one period gives
 
 $$
-\int_0^{T_s} v_L\,\mathrm{d}t = L\,[\,i_L(T_s) - i_L(0)\,] = 0 .
+\int_0^{T_s} v_L\,\mathrm{d}t
+$$
+
+$$
+{} = L\,[\,i_L(T_s) - i_L(0)\,] = 0 .
 $$
 
 The average inductor voltage is zero: inductor volt-second balance. In continuous conduction mode (CCM) the diode conducts for the whole off-interval, so $$v_L$$ is $$V_g - v$$ with the switch on and $$-v$$ with it off. Since $$\int_0^{T_s} v\,\mathrm{d}t = V\,T_s$$ by definition of the average,
 
 $$
-\int_0^{T_s} v_L\,\mathrm{d}t = V_g\,D\,T_s - \int_0^{T_s} v\,\mathrm{d}t = V_g\,D\,T_s - V\,T_s = 0
-\quad\Longrightarrow\quad
+\int_0^{T_s} v_L\,\mathrm{d}t = V_g\,D\,T_s - \int_0^{T_s} v\,\mathrm{d}t
+$$
+
+$$
+{} = V_g\,D\,T_s - V\,T_s = 0
+$$
+
+$$
+\Longrightarrow
+$$
+
+$$
 V = D\,V_g ,
 $$
 
@@ -145,8 +161,10 @@ where the second form uses $$V_g - V = V(1 - D)/D$$. The current is a triangle a
 The capacitor current is the triangular ripple $$i_L - I$$. It is positive for exactly half a period, from the middle of the on-interval to the middle of the off-interval, delivering the charge $$\Delta q$$ (C) under a triangle of base $$T_s/2$$ and height $$\Delta i/2$$:
 
 $$
-\Delta q = \frac{1}{2}\cdot\frac{T_s}{2}\cdot\frac{\Delta i}{2} = \frac{\Delta i\,T_s}{8},
-\qquad
+\Delta q = \frac{1}{2}\cdot\frac{T_s}{2}\cdot\frac{\Delta i}{2} = \frac{\Delta i\,T_s}{8}
+$$
+
+$$
 \Delta v = \frac{\Delta q}{C} = \frac{\Delta i}{8\,C f_s} .
 $$
 
@@ -163,7 +181,15 @@ $$
 Writing $$I = D V_g/R$$ and $$\Delta i = V_g D (1 - D)/(L f_s)$$ and cancelling $$D V_g$$, continuous conduction requires
 
 $$
-K > K_{\mathrm{crit}}, \qquad K = \frac{2L}{R\,T_s} = \frac{2 L f_s}{R}, \qquad K_{\mathrm{crit}} = 1 - D .
+K > K_{\mathrm{crit}}
+$$
+
+$$
+K = \frac{2L}{R\,T_s} = \frac{2 L f_s}{R}
+$$
+
+$$
+K_{\mathrm{crit}} = 1 - D .
 $$
 
 The dimensionless $$K$$ compares $$2 L f_s$$, in ohms, with the load resistance: a light load means a large $$R$$, a small $$K$$ and discontinuous conduction. The boundary load resistance is $$R_{\mathrm{crit}} = 2 L f_s/(1 - D)$$.
@@ -190,7 +216,7 @@ Both examples use the AIPE Academy synthetic design point: $$V_g = 24$$ V, $$V =
 
 ### Example 1: the CCM operating point with `labs/buck_open.py`
 
-$$D = 12/24 = 0.5$$; $$I = 30/12 = 2.5$$ A; $$R = 144/30 = 4.8$$ Ω; $$\Delta i = (24 - 12) \times 0.5 / (150 \times 10^{-6} \times 10^5) = 6/15 = 0.4$$ A; $$i_{L,\min} = 2.3$$ A and $$i_{L,\max} = 2.7$$ A; $$\Delta v = 0.4 / (8 \times 10^{-4} \times 10^5) = 5$$ mV, 0.04 % of the output, which justifies the small-ripple approximation. Sanity checks: the minimum current is positive, so CCM is consistent, and the input current $$D I = 1.25$$ A gives $$24 \times 1.25 = 30$$ W, matching the output power.
+$$D = 12/24 = 0.5$$; $$I = 30/12 = 2.5$$ A; $$R = 144/30 = 4.8$$ Ω; $$\Delta i = (24 - 12) \times 0.5$$ $${} / (150 \times 10^{-6} \times 10^5)$$ $${} = 6/15 = 0.4$$ A; $$i_{L,\min} = 2.3$$ A and $$i_{L,\max} = 2.7$$ A; $$\Delta v = 0.4 / (8 \times 10^{-4} \times 10^5) = 5$$ mV, 0.04 % of the output, which justifies the small-ripple approximation. Sanity checks: the minimum current is positive, so CCM is consistent, and the input current $$D I = 1.25$$ A gives $$24 \times 1.25 = 30$$ W, matching the output power.
 
 Run the analytical lab from the repository root:
 
@@ -202,9 +228,9 @@ It prints `duty_ratio` 0.5, `output_current` 2.5 A, `inductor_ripple_pp` 0.4 A, 
 
 ### Example 2: boundary and discontinuous conduction
 
-$$K_{\mathrm{crit}} = 1 - D = 0.5$$ and at full load $$K = 2 \times 150 \times 10^{-6} \times 10^5 / 4.8 = 30/4.8 = 6.25$$: deep in CCM. The boundary load is $$R_{\mathrm{crit}} = 30/0.5 = 60$$ Ω, that is 0.2 A or 2.4 W, 8 % of rated power.
+$$K_{\mathrm{crit}} = 1 - D = 0.5$$ and at full load $$K = 2 \times 150 \times 10^{-6} \times 10^5 / 4.8$$ $${} = 30/4.8 = 6.25$$: deep in CCM. The boundary load is $$R_{\mathrm{crit}} = 30/0.5 = 60$$ Ω, that is 0.2 A or 2.4 W, 8 % of rated power.
 
-At $$R = 120$$ Ω, $$K = 0.25 < 0.5$$, so the converter is discontinuous: $$4K/D^2 = 4$$, $$M = 2/(1 + \sqrt{5}) = 0.618$$ and $$V = 14.83$$ V instead of 12 V. Then $$I = 14.83/120 = 0.1236$$ A, $$i_{pk} = (24 - 14.83) \times 0.5 \times 10^{-5} / (150 \times 10^{-6}) = 0.3056$$ A, $$D_2 = 0.5 \times 9.17/14.83 = 0.309$$, and the current is zero for $$1 - 0.5 - 0.309 = 0.191$$ of each period. Check: $$\tfrac{1}{2} \times 0.3056 \times 0.809 = 0.1236$$ A, equal to $$V/R$$.
+At $$R = 120$$ Ω, $$K = 0.25 < 0.5$$, so the converter is discontinuous: $$4K/D^2 = 4$$, $$M = 2/(1 + \sqrt{5}) = 0.618$$ and $$V = 14.83$$ V instead of 12 V. Then $$I = 14.83/120 = 0.1236$$ A, $$i_{pk} = (24 - 14.83) \times 0.5 \times 10^{-5}$$ $${} / (150 \times 10^{-6}) = 0.3056$$ A, $$D_2 = 0.5 \times 9.17/14.83 = 0.309$$, and the current is zero for $$1 - 0.5 - 0.309 = 0.191$$ of each period. Check: $$\tfrac{1}{2} \times 0.3056 \times 0.809 = 0.1236$$ A, equal to $$V/R$$.
 
 ## Numerical or Simulation Lab
 
@@ -288,12 +314,12 @@ Questions 1, 3 and 5 must be solved independently, without the tutor showing the
 
 <details><summary>Answers</summary>
 
-1. $$D = 12/48 = 0.25$$; $$\Delta i = (48 - 12) \times 0.25 / (47 \times 10^{-6} \times 2 \times 10^5) = 9/9.4 = 0.957$$ A; the boundary load current is $$\Delta i/2 = 0.479$$ A, about 5.7 W at 12 V.
+1. $$D = 12/48 = 0.25$$; $$\Delta i = (48 - 12) \times 0.25$$ $${} / (47 \times 10^{-6} \times 2 \times 10^5)$$ $${} = 9/9.4 = 0.957$$ A; the boundary load current is $$\Delta i/2 = 0.479$$ A, about 5.7 W at 12 V.
 2. In CCM the inductor sees $$V_g - V$$ and $$-V$$ for fixed fractions of the period, so volt-second balance fixes $$V/V_g = D$$ however much current flows. In DCM the inductor voltage is zero while the diode blocks, and the fraction $$D_2$$ spent at $$-V$$ depends on the load current, so $$V$$ depends on $$R$$.
-3. $$K = 2 \times 150 \times 10^{-6} \times 10^5 / 240 = 0.125 < 0.5$$: DCM. $$4K/D^2 = 2$$, $$M = 2/(1 + \sqrt{3}) = 0.732$$, $$V = 17.6$$ V; the lab gives 17.570 V with `--load 240`.
-4. $$C = \Delta i/(8 f_s \Delta v) = 0.4 / (8 \times 10^5 \times 10^{-3}) = 500$$ µF. $$\zeta$$ falls from 0.128 to 0.057, so the open-loop start-up rings longer and overshoots more, about 84 % instead of 67 %.
+3. $$K = 2 \times 150 \times 10^{-6} \times 10^5$$ $${} / 240 = 0.125 < 0.5$$: DCM. $$4K/D^2 = 2$$, $$M = 2/(1 + \sqrt{3}) = 0.732$$, $$V = 17.6$$ V; the lab gives 17.570 V with `--load 240`.
+4. $$C = \Delta i/(8 f_s \Delta v)$$ $${} = 0.4 / (8 \times 10^5 \times 10^{-3})$$ $${} = 500$$ µF. $$\zeta$$ falls from 0.128 to 0.057, so the open-loop start-up rings longer and overshoots more, about 84 % instead of 67 %.
 5. No: a numerical error would shrink when the step is refined tenfold, and this one does not. The output is below its mean during the on-interval and above it during the off-interval, so both current slopes are slightly steeper than the small-ripple formula assumes.
-6. No soft start (the full duty ratio is applied from the first period) and no losses (nothing damps the LC filter). With $$\zeta = 0.128$$ the overshoot is $$\exp(-\pi \zeta / \sqrt{1 - \zeta^2}) = 0.667$$, so the peak is $$12 \times 1.667 = 20.0$$ V, as simulated.
+6. No soft start (the full duty ratio is applied from the first period) and no losses (nothing damps the LC filter). With $$\zeta = 0.128$$ the overshoot is $$\exp(-\pi \zeta / \sqrt{1 - \zeta^2})$$ $${} = 0.667$$, so the peak is $$12 \times 1.667 = 20.0$$ V, as simulated.
 
 </details>
 

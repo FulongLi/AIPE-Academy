@@ -37,7 +37,11 @@ The machines keep the generator set's data on their own rating: an inertia const
 Only the machines store kinetic energy, so the system's inertia constant on the whole rating, $$H_{sys}$$ in s, falls with their share. The frequency lesson gives the first rate of change of the frequency $$f$$, in Hz, after a step $$\Delta P$$, in W, at the nominal frequency $$f_0$$:
 
 $$
-H_{sys} = (1-s)\,H, \qquad \frac{df}{dt} = -\frac{\Delta P\,f_0}{2\,(1-s)\,H\,S}
+H_{sys} = (1-s)\,H
+$$
+
+$$
+\frac{df}{dt} = -\frac{\Delta P\,f_0}{2\,(1-s)\,H\,S}
 $$
 
 The rate grows as $$1/(1-s)$$: at 50 % it is −8.33 Hz/s. The fault current at bus 2, $$I_f$$ in A (RMS, symmetrical, first cycles), is what each kind gives for its share:

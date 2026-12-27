@@ -77,7 +77,11 @@ During the overload the voltage error $$e$$ (V) stays large and a plain integrat
 Clamping (conditional integration) stops integrating while the output is limited and the error pushes further into the limit: overshoot 0.15 V, back after 0.73 ms. Back-calculation feeds the difference between the limited output $$i_{ref}$$ and the unlimited one $$u$$ (A) into the integrator, with a tracking time $$T_t$$ (s):
 
 $$
-\frac{dx}{dt} = K_{iv}\,e + \frac{i_{ref} - u}{T_t}, \qquad u = K_{pv}\,e + x
+\frac{dx}{dt} = K_{iv}\,e + \frac{i_{ref} - u}{T_t}
+$$
+
+$$
+u = K_{pv}\,e + x
 $$
 
 $$K_{pv}$$ (A/V) and $$K_{iv}$$ (A/(V s)) are the gains of the voltage PI. With $$T_t$$ = 0.1 ms (assumed), below the PI's integral time of 0.40 ms, there is no overshoot and the output is back after 0.88 ms. With 4 ms the integrator is hardly held: 5.41 V of overshoot.

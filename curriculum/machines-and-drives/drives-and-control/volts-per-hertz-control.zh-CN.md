@@ -31,7 +31,15 @@
 气隙磁通 $$\Phi$$ 在等效电路的励磁支路上感应出电压 $$E$$（[感应电机：转差率与等效电路](../dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.zh-CN.md)），而 $$E$$ 与相电压（端电压 $$V$$ 除以 $$\sqrt{3}$$）相差不多：
 
 $$
-E \propto f\,\Phi \qquad\Rightarrow\qquad \Phi \propto \frac{E}{f}, \qquad E \approx \frac{V}{\sqrt{3}}
+E \propto f\,\Phi
+$$
+
+$$
+\Rightarrow\quad \Phi \propto \frac{E}{f}
+$$
+
+$$
+E \approx \frac{V}{\sqrt{3}}
 $$
 
 磁通太大，铁心饱和；磁通太小，白白损失转矩。所以控制把 $$V/f$$ 保持在额定值，400 V / 50 Hz = 8 V/Hz。
@@ -57,7 +65,11 @@ $$E$$ 等于端电压减去 $$R_s$$ 和 $$X_{ls}$$ 上的压降。电抗上的�
 补偿就是把缺少的电压加上去。要在额定转矩下保持额定磁通，就把额定相电压中随频率变化的部分按比例缩小，其余部分保留，用额定点的相量表示（下标 N；$$I_N$$ 是定子绕组中的电流）：
 
 $$
-V_\varphi(f) = \left\lvert \frac{f}{f_N}\left(V_{\varphi N} - R_s I_N\right) + R_s I_N \right\rvert
+V_\varphi(f)
+$$
+
+$$
+{} = \left\lvert \frac{f}{f_N}\left(V_{\varphi N} - R_s I_N\right) + R_s I_N \right\rvert
 $$
 
 增加的相电压可以用 $$R_s I_N \cos\varphi\,(1 - f/f_N)$$ 很好地估算。25 Hz 时公式给出线电压 206.2 V，而不是 200 V。

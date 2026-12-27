@@ -47,7 +47,11 @@ At 1.50 pu the angle is 73.7°, and the machine absorbs 19.3 kvar where it suppl
 The height of the tip of $$E$$ is $$E\sin\delta$$, and its distance along the axis is $$E\cos\delta$$. They give the active power $$P$$ and the reactive power $$Q$$ at the terminals:
 
 $$
-P = \frac{E V}{x_d}\sin\delta, \qquad Q = \frac{E V\cos\delta - V^2}{x_d}
+P = \frac{E V}{x_d}\sin\delta
+$$
+
+$$
+Q = \frac{E V\cos\delta - V^2}{x_d}
 $$
 
 The prime mover decides $$P$$: more torque pushes the rotor ahead, and $$\delta$$ grows until the electrical power balances it. The excitation decides $$E$$ and with it $$Q$$.

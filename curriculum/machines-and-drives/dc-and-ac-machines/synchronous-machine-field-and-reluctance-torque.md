@@ -67,7 +67,11 @@ The terminal voltage $$V$$ belongs to the sum of the two fields, the EMF to the 
 With $$p$$ pole pairs, a voltage of fixed size and no winding resistance, the torque is
 
 $$
-T = \frac{3p}{2\omega}\left[\frac{E V}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\right]
+T = \frac{3p}{2\omega}\Bigl[\frac{E V}{X_d}\sin\delta
+$$
+
+$$
+{} + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\Bigr]
 $$
 
 The first term is the torque of the excitation: the power-angle curve of the network model. The second needs no rotor field: it is the reluctance torque of [Force, torque and back-EMF: one coil in a field](../machine-fundamentals/force-torque-and-back-emf.md).

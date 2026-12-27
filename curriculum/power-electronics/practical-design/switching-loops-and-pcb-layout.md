@@ -49,7 +49,11 @@ Stray inductance in the load path only adds to the load inductor.
 Inductance is flux per ampere, and the flux passes between the forward and the return conductor. Take two conductors of width $$w$$ and length $$l$$, one above the other at a spacing $$h$$, all in m. By Ampère's law a current $$I$$ makes the field $$H = I/w$$ between them and almost none outside, so the flux is $$\mu_0 H h l$$ and
 
 $$
-L \approx \mu_0\,\frac{h\,l}{w}, \qquad \mu_0 = 4\pi \times 10^{-7}\ \mathrm{H/m}
+L \approx \mu_0\,\frac{h\,l}{w}
+$$
+
+$$
+\mu_0 = 4\pi \times 10^{-7}\ \mathrm{H/m}
 $$
 
 Short, wide and close together: that is the rule. The formula holds while the width is large against the spacing. The lab integrates the field energy of two flat sheets with evenly spread current, which also covers conductors side by side.

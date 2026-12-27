@@ -29,8 +29,19 @@
 [上一课](power-flow-problem-and-bus-admittance.zh-CN.md)建立了节点导纳矩阵，它的元素是 $$G_{km} + jB_{km}$$（单位 pu）。有了它，由一组猜测的电压就能算出母线 $$k$$ 注入的功率。$$V_k$$ 是电压幅值（单位 pu），$$\theta_{km}$$ 是母线 $$k$$ 的相角减去母线 $$m$$ 的相角（单位 rad）：
 
 $$
-P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right), \qquad
-Q_k = V_k \sum_m V_m \left( G_{km}\sin\theta_{km} - B_{km}\cos\theta_{km} \right)
+P_k = V_k \sum_m V_m \bigl( G_{km}\cos\theta_{km}
+$$
+
+$$
+{} + B_{km}\sin\theta_{km} \bigr)
+$$
+
+$$
+Q_k = V_k \sum_m V_m \bigl( G_{km}\sin\theta_{km}
+$$
+
+$$
+{} - B_{km}\cos\theta_{km} \bigr)
 $$
 
 不平衡量等于给定功率减去这样算出的功率：$$\Delta P_k$$ 和 $$\Delta Q_k$$（单位 pu）。雅可比矩阵 $$J$$ 由每个 $$P_k$$、$$Q_k$$ 对每个未知相角和幅值的偏导数组成，它说明电压稍有变化时功率怎样变化。每一步解一组线性方程，求出修正量 $$\Delta x$$，再把它加到未知量 $$x$$ 上：

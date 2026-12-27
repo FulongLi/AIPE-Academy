@@ -49,7 +49,11 @@ Past its resonance at 1.29 kHz the converter's phase falls towards −180°, and
 Every compensator here begins with an integrator, which removes the steady-state error and costs 90°. Zeros and poles add a boost $$\varphi_{boost}$$ to it, and the phase margin, the loop's distance from −180° at the crossover, is
 
 $$
-\varphi_m = 180^\circ - 90^\circ + \angle G_{vd}(j 2\pi f_c) + \varphi_{boost}
+\varphi_m = 180^\circ - 90^\circ
+$$
+
+$$
+{} + \angle G_{vd}(j 2\pi f_c) + \varphi_{boost}
 $$
 
 An integrator alone leaves −70.3°, and a margin of 60° needs a boost of 130.3°. One zero with a pole above it adds less than 90°: a type 2 has one such pair, a type 3 two.
@@ -61,7 +65,11 @@ An integrator alone leaves −70.3°, and a margin of 60° needs a boost of 130.
 *Figure 4. The loop gain with the type 3. On the AIPE website the compensator can be exchanged for the integrator and the type 2.*
 
 $$
-G_c(s) = \frac{\omega_i}{s}\,\frac{(1 + s/\omega_{zc})^2}{(1 + s/\omega_{p1})(1 + s/\omega_{p2})}
+G_c(s)
+$$
+
+$$
+{} = \frac{\omega_i}{s}\,\frac{(1 + s/\omega_{zc})^2}{(1 + s/\omega_{p1})(1 + s/\omega_{p2})}
 $$
 
 Both zeros $$\omega_{zc}$$ sit on the resonance, where they undo the phase fall of the converter's pole pair. The first pole sits on the zero of the capacitor branch and the second at half the switching frequency, against ripple. The gain $$\omega_i$$ (1/s) then sets the loop gain to one at the wanted crossover.

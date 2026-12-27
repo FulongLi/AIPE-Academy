@@ -59,7 +59,11 @@ $$
 漂移区中被抽空的部分叫耗尽层，它就是漏极和源极之间那只电容的介质。它的宽度 $$W_d$$ 随电压 $$v$$ 的平方根增大，所以单位面积电容随之下降：
 
 $$
-\frac{C}{A} = \frac{\varepsilon}{W_d(v)}, \qquad W_d(v) = W\sqrt{v/V_B}
+\frac{C}{A} = \frac{\varepsilon}{W_d(v)}
+$$
+
+$$
+W_d(v) = W\sqrt{v/V_B}
 $$
 
 这就是[数据手册一课](reading-a-power-device-datasheet.zh-CN.md)里那条下降的曲线。它也说明了为什么存储的电荷和能量必须按整条曲线来计算。

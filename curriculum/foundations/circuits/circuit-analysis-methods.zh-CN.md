@@ -27,7 +27,11 @@
 在这两个节点上分别列基尔霍夫电流定律，每个电流都按经电阻流出节点来计：
 
 $$
-\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0, \qquad \frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
+\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0
+$$
+
+$$
+\frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
 $$
 
 由第二式得 $$v_\mathrm{A} = 1.25\,v_\mathrm{B}$$；代入第一式，得到 $$v_\mathrm{B}$$ = 8 V，于是 $$v_\mathrm{A}$$ = 10 V。
@@ -43,7 +47,11 @@ $$
 沿每个网孔列基尔霍夫电压定律：
 
 $$
-R_1 i_1 + R_2 (i_1 - i_2) = V, \qquad R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
+R_1 i_1 + R_2 (i_1 - i_2) = V
+$$
+
+$$
+R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
 $$
 
 解得 $$i_1$$ = 5.83 A，$$i_2$$ = 1.67 A。所以流过 $$R_2$$ 的是 $$i_1 - i_2$$ = 4.17 A，方向向下，而 $$R_\mathrm{L} i_2$$ 正是 B 点同样的 8 V。
@@ -109,7 +117,7 @@ $$
 3. 检查：短路电流为 24 V/2.4 Ω = 10 A，而 12 V/10 A = 1.2 Ω。
 4. 负载电压：$$v$$ = 12 V × 4.8 Ω/(1.2 Ω + 4.8 Ω) = 9.6 V，下降了 2.4 V。
 5. 负载电流和功率：2 A 和 19.2 W。
-6. 用节点法：由 $$(v - V)/R_1 + v/R_2 + v/R_\mathrm{L} = 0$$ 得到同样的 9.6 V。
+6. 用节点法：由 $$(v - V)/R_1 + v/R_2$$ $${} + v/R_\mathrm{L} = 0$$ 得到同样的 9.6 V。
 7. 内部：按等效电路算，电阻上只有 4.8 W 变成热；真实的分压器里却是 124.8 W。等效电路只在端子上成立。
 
 以上是对理想元件的计算，不是测量值。

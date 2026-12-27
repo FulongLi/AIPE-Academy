@@ -29,13 +29,21 @@ The load draws the power $$p + jq$$ at the voltage $$V$$ of the bus, in per unit
 Put $$V$$ on the real axis. The load current is $$I = (p - jq)/V$$ and the source is $$E = V + zI$$, whose magnitude gives
 
 $$
-E^2 = \left(V + \frac{rp + xq}{V}\right)^2 + \left(\frac{xp - rq}{V}\right)^2
+E^2 = \left(V + \frac{rp + xq}{V}\right)^2
+$$
+
+$$
+{} + \left(\frac{xp - rq}{V}\right)^2
 $$
 
 Multiplied by $$V^2$$ this is a quadratic in the square of the voltage:
 
 $$
-V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2 + \lvert z \rvert^2\,(p^2 + q^2) = 0
+V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2
+$$
+
+$$
+{} + \lvert z \rvert^2\,(p^2 + q^2) = 0
 $$
 
 It has two solutions. For the load of the design, 40 kW at a power factor of 0.9 lagging, they are 0.949 pu and 0.052 pu: a high voltage with a small current, or the reverse. The upper one is below the 0.963 pu of [the cable lesson](../ac-power-networks/lines-and-cables.md), cable A alone: here the grid and T1 are in the path too.
@@ -51,7 +59,11 @@ As the power grows the two approach, and at 205.4 kW they meet at 0.502 pu, the 
 Let $$\theta$$ be the angle of $$z$$ and $$\varphi$$ the angle by which the load current lags, both in degrees. The short-circuit power is $$S_{sc} = E^2/\lvert z \rvert$$, and setting the two solutions equal gives the apparent power and the voltage at the nose:
 
 $$
-S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}, \qquad V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
+S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}
+$$
+
+$$
+V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
 $$
 
 The limit is a share of the short-circuit power, set by the angle between the two impedances. Behind a pure reactance, at unity power factor, that angle is 90° and the limit is half the short-circuit power; a leading load can take more. Here $$\theta$$ = 35.3° and $$\varphi$$ = 25.8° lie close together: 228.2 kVA, 25.2 % of it.

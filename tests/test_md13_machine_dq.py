@@ -105,10 +105,11 @@ class SpaceVectorsAndMachineDqEquations(LessonChecks, unittest.TestCase):
                 self.assertAlmostEqual(x_q, q_axis, delta=1e-9)
                 self.assertAlmostEqual(x_d, inverter_dq.abc_to_dq(abc, theta)[0], delta=1e-9)
                 self.assertAlmostEqual(x_q, inverter_dq.abc_to_dq(abc, theta)[1], delta=1e-9)
-        printed = (r"x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr], \qquad" "\n"
-                   r"x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]")
+        # Each transform is printed on three lines, broken before its second and its third term, so that it fits a phone's line.
+        printed = (r"x_d = \tfrac23\Bigl[x_a\cos\theta", r"{} + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)", r"{} + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]",
+                   r"x_q = -\tfrac23\Bigl[x_a\sin\theta", r"{} + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)", r"{} + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]")
         for language in ("en", "zh-CN"):
-            self.assertIn(printed, self.text(language=language))
+            self.assertIn("\n$$\n\n$$\n".join(printed), self.text(language=language))
             self.assertIn(r"\omega = p\,\omega_\mathrm{m}", self.text(language=language))      # the mechanical speed, written as in the next lesson
         self.assertLess(v(w["largest_change_of_a_dq_voltage"]), 1e-9)
         self.assertLess(v(w["largest_change_of_a_dq_current"]), 1e-9)

@@ -59,7 +59,15 @@ $$
 在最大功率点，功率曲线的斜率为零。由 $$P = V I$$：
 
 $$
-\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0 \quad\Longrightarrow\quad -\frac{dI}{dV} = \frac{I}{V}
+\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0
+$$
+
+$$
+\Longrightarrow
+$$
+
+$$
+-\frac{dI}{dV} = \frac{I}{V}
 $$
 
 在最大功率点左侧，电导增量 $$-dI/dV$$ 小于电导 $$I/V$$，电压应当升高；右侧则相反。这是同一个条件，用的也是同样的两个采样。步长固定时，两者就是同一种算法：用设计的步长，实验发现两种方法每一步的决定都相同，云经过时走偏的程度也一样。

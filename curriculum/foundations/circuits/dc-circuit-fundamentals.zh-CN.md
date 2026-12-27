@@ -75,7 +75,11 @@ $$
 串联的电阻流过同一个电流，电阻值相加。并联的电阻两端是同一个电压，电导 $$1/R$$ 相加，有多少只都一样。两只电阻时：
 
 $$
-R_\mathrm{series} = R_1 + R_2, \qquad R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
+R_\mathrm{series} = R_1 + R_2
+$$
+
+$$
+R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
 $$
 
 两只串联的电阻对电压 $$V$$ 分压：

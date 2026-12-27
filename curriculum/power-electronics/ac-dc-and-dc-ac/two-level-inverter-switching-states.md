@@ -69,7 +69,11 @@ The star point itself moves against O by $$v_{nO} = (v_{aO} + v_{bO} + v_{cO})/3
 If each switch simply turns on once per period, for 180°, the phase voltage is a six-step staircase. Its fundamental is the largest that any modulation can obtain from this DC link for a balanced three-phase output:
 
 $$
-\hat V_{an,1} = \frac{2}{\pi}\,V_{dc}, \qquad V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{(RMS)}
+\hat V_{an,1} = \frac{2}{\pi}\,V_{dc}
+$$
+
+$$
+V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{(RMS)}
 $$
 
 Note the mix: the first is a phase peak value, the second a line RMS value. The price is low-order harmonics: every order 6k ± 1 (5, 7, 11, 13, …) appears with 1/5, 1/7, 1/11, 1/13, … of the fundamental. Pulse-width modulation, the next lesson, gives up some voltage to move the harmonics far away from the fundamental.

@@ -29,13 +29,21 @@
 把 $$V$$ 放在实轴上。负载电流为 $$I = (p - jq)/V$$，电源为 $$E = V + zI$$，取它的模得到
 
 $$
-E^2 = \left(V + \frac{rp + xq}{V}\right)^2 + \left(\frac{xp - rq}{V}\right)^2
+E^2 = \left(V + \frac{rp + xq}{V}\right)^2
+$$
+
+$$
+{} + \left(\frac{xp - rq}{V}\right)^2
 $$
 
 两边乘以 $$V^2$$，就得到一个关于电压平方的二次方程：
 
 $$
-V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2 + \lvert z \rvert^2\,(p^2 + q^2) = 0
+V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2
+$$
+
+$$
+{} + \lvert z \rvert^2\,(p^2 + q^2) = 0
 $$
 
 它有两个解。对课程设计的负载（40 kW，功率因数 0.9 滞后），两个解是 0.949 pu 和 0.052 pu：电压高而电流小，或者反过来。高的那个解低于[电缆一课](../ac-power-networks/lines-and-cables.zh-CN.md)的 0.963 pu，那里只有电缆 A：这里路径上还有电网和 T1。
@@ -51,7 +59,11 @@ $$
 设 $$\theta$$ 为 $$z$$ 的阻抗角，$$\varphi$$ 为负载电流滞后的角度，单位都是度。短路容量为 $$S_{sc} = E^2/\lvert z \rvert$$；令两个解相等，就得到鼻点处的视在功率和电压：
 
 $$
-S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}, \qquad V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
+S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}
+$$
+
+$$
+V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
 $$
 
 极限是短路容量的一个份额，由两个阻抗之间的夹角决定。电源阻抗是纯电抗、功率因数为 1 时，这个夹角是 90°，极限是短路容量的一半；超前的负载还能更多。这里 $$\theta$$ = 35.3°、$$\varphi$$ = 25.8°，两者很接近：极限为 228.2 kVA，是短路容量的 25.2 %。

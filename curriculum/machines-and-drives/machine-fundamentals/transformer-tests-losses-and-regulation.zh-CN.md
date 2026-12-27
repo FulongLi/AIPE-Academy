@@ -31,7 +31,15 @@
 给一个绕组加额定电压，让另一个绕组开路。此时只有铁心需要的电流，为额定电流的 1.5 %，所以 $$R$$ 和 $$X$$ 中几乎没有电流，功率表读到的只是铁耗。由额定线电压 $$V_r$$、电流 $$I_0$$ 和功率 $$P_0$$ 得到：
 
 $$
-R_c = \frac{V_r^2}{P_0}, \qquad \lvert Y_0 \rvert = \frac{\sqrt{3}\,I_0}{V_r}, \qquad X_m = \frac{1}{\sqrt{\lvert Y_0 \rvert^2 - 1/R_c^2}}
+R_c = \frac{V_r^2}{P_0}
+$$
+
+$$
+\lvert Y_0 \rvert = \frac{\sqrt{3}\,I_0}{V_r}
+$$
+
+$$
+X_m = \frac{1}{\sqrt{\lvert Y_0 \rvert^2 - 1/R_c^2}}
 $$
 
 试验在低压绕组上进行，因为在那里更容易提供额定电压。
@@ -45,7 +53,15 @@ $$
 把一个绕组短接，升高另一个绕组上的电压，直到流过额定电流 $$I_r$$。所需的电压 $$V_k$$ 只有额定电压的 4 %，所以铁心几乎没有被磁化，功率表读到的只是绕组中的损耗：负载损耗 $$P_k$$。
 
 $$
-R = \frac{P_k}{3\,I_r^2}, \qquad \lvert Z \rvert = \frac{V_k}{\sqrt{3}\,I_r}, \qquad X = \sqrt{\lvert Z \rvert^2 - R^2}
+R = \frac{P_k}{3\,I_r^2}
+$$
+
+$$
+\lvert Z \rvert = \frac{V_k}{\sqrt{3}\,I_r}
+$$
+
+$$
+X = \sqrt{\lvert Z \rvert^2 - R^2}
 $$
 
 用欧姆表示时，试验给出 11 kV 绕组上的 $$R$$ = 12.1 Ω。除以变比 27.5 的平方，就是 400 V 绕组上的 16.0 mΩ，两者都是各自一侧基准阻抗的 1.0 %。
@@ -75,7 +91,11 @@ $$
 电压调整率是在一次电压不变的条件下，卸去负载后二次电压的升高量占额定电压的份额。取额定的二次电压为参考相量（[相量、阻抗与交流功率](../../foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md)），电流相量 $$I$$ 用标幺值表示，大小为 $$x$$，滞后于它 $$\varphi$$。$$R$$ 和 $$X$$ 也用标幺值，于是电压调整率 $$\varepsilon$$ 为
 
 $$
-\varepsilon = \lvert 1 + (R + jX)\,I \rvert - 1 \approx x\,(R\cos\varphi + X\sin\varphi)
+\varepsilon = \lvert 1 + (R + jX)\,I \rvert - 1
+$$
+
+$$
+{} \approx x\,(R\cos\varphi + X\sin\varphi)
 $$
 
 近似公式只保留压降中沿二次电压方向的部分。垂直于它的部分在这里是 3.05 %，它使一次电压转过一个角度，却几乎不使它变长。T1 的精确值是 2.63 %，近似公式给出 2.59 %。

@@ -37,7 +37,11 @@ A branch with the series impedance $$z$$ has the admittance $$y = 1/z$$, both in
 Write $$y_{k,m}$$ for the admittance of the branch between bus $$k$$ and bus $$m$$, zero where there is none. The branch carries the current $$y_{k,m}\,(V_k - V_m)$$ out of bus $$k$$ and into bus $$m$$. So it adds its admittance to the two diagonal entries and subtracts it from the two entries beside them:
 
 $$
-Y_{k,k} = \sum_{m \neq k} y_{k,m}, \qquad Y_{k,m} = -\,y_{k,m}
+Y_{k,k} = \sum_{m \neq k} y_{k,m}
+$$
+
+$$
+Y_{k,m} = -\,y_{k,m}
 $$
 
 ## What is given at each bus
@@ -63,7 +67,11 @@ In the base case three PQ buses leave six unknowns, and their given powers are s
 The power injected at bus $$k$$ is its voltage times the conjugate of its current, written with a star:
 
 $$
-S_k = P_k + jQ_k = V_k \left( \sum_m Y_{k,m}\,V_m \right)^{*}
+S_k = P_k + jQ_k
+$$
+
+$$
+{} = V_k \left( \sum_m Y_{k,m}\,V_m \right)^{*}
 $$
 
 This is the power balance of the bus. With given currents the lines would be linear. But power is given, and the current $$I_k = (S_k / V_k)^{*}$$ depends on the voltage that is sought.
@@ -92,7 +100,7 @@ The course network in the base case, bus 1 held at 1 pu; every value is assumed.
 
 1. Admittances, $$y = 1/z$$: the transformer $$y_T$$ = 6.25 − j24.21 pu, cable A $$y_A$$ = 11.76 − j2.94 pu, cable B $$y_B$$ = 23.53 − j5.88 pu.
 2. Row 2 of the matrix: −6.25 + j24.21 pu, the sum 41.54 − j33.03 pu on the diagonal, −11.76 + j2.94 pu and −23.53 + j5.88 pu. Row 3 holds only −11.76 + j2.94 pu and, on the diagonal, 11.76 − j2.94 pu.
-3. Bus 3 hangs on cable A alone, so its line reads $$V_3 = V_2 + z_A (S_3/V_3)^{*}$$, with $$S_3$$ the negative of the load. Bus 2 injects nothing, so its line is an admittance-weighted mean: $$V_2 = (y_T V_1 + y_A V_3 + y_B V_4)/(y_T + y_A + y_B)$$.
+3. Bus 3 hangs on cable A alone, so its line reads $$V_3 = V_2 + z_A (S_3/V_3)^{*}$$, with $$S_3$$ the negative of the load. Bus 2 injects nothing, so its line is an admittance-weighted mean: $$V_2 = (y_T V_1 + y_A V_3 + y_B V_4)$$ $${}/(y_T + y_A + y_B)$$.
 4. Round 1. Bus 2 stays at 1 pu. At bus 3 the load of 0.4 + j0.1937 pu draws 0.4 − j0.1937 pu of current; its drop across 0.08 + j0.02 pu is subtracted from $$V_2$$: $$V_3$$ = 0.9641 + j0.0075 pu.
 5. Bus 4 the same way, with 0.1 pu injected: $$V_4$$ = 1.0040 + j0.0010 pu.
 6. Round 2. Bus 2, from the three voltages around it: 0.9933 − j0.0007 pu.

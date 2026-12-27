@@ -33,7 +33,11 @@ $$
 用这样大小的一个电源代替原来的电源和开关，电路里就不再有开关。设电感为 $$L$$（H），电容为 $$C$$（F），负载为 $$R$$（Ω），电感电流为 $$i_L$$（A），电容内部的电压为 $$v_C$$（V），输出电压为 $$v_{out}$$（V），则各平均值满足
 
 $$
-L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}, \qquad C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
+L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}
+$$
+
+$$
+C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
 $$
 
 输出电压等于 $$v_C$$ 加上电容电流在其串联电阻 $$r_C$$（Ω）上的压降。令两个导数为零，得到的就是伏秒平衡和电荷平衡：$$V_{out} = D\,V_{in}$$。
@@ -47,7 +51,11 @@ $$
 把每个量写成稳态值（大写）加上一个带“^”的小扰动量：$$d = D + \hat{d}$$，$$v_{in} = V_{in} + \hat{v}_{in}$$。平均方程除了一个乘积之外都是线性的：
 
 $$
-d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
+d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d}
+$$
+
+$$
+{} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
 $$
 
 第一项是工作点；后面两项是线性的，予以保留；最后一项是两个小扰动量的乘积，予以丢弃。两者都变化 10 % 时，保留的两项之和为 2.4 V，丢弃的一项为 0.12 V。
@@ -63,11 +71,23 @@ $$
 输入电压保持不动时，图 2 中的电源就是 $$V_{in}\,\hat{d}$$，它驱动一个分压器：上面是电感，下面是电容支路与负载并联。用复频率 $$s$$（rad/s）表示，这个分压器写作
 
 $$
-G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}}
 $$
 
 $$
-\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}, \qquad Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}, \qquad \omega_z = \frac{1}{r_C\,C}
+{} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+$$
+
+$$
+\omega_0 = \frac{1}{\sqrt{L\,C\,(1 + r_C/R)}}
+$$
+
+$$
+Q = \frac{1}{\omega_0\,(L/R + r_C\,C)}
+$$
+
+$$
+\omega_z = \frac{1}{r_C\,C}
 $$
 
 慢变化以增益 $$V_{in}$$ 通过，单位是每单位占空比的伏数。用分贝（幅值对数的二十倍）表示时，0 dB 对应每单位占空比 1 V。

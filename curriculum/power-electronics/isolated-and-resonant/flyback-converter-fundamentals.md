@@ -45,7 +45,11 @@ $$
 as long as the current never rests at zero: continuous conduction. The turns ratio is a free choice that puts the duty cycle where the designer wants it. Seen in the primary winding, with the load current $$I_{out}$$ and the switching frequency $$f_{sw}$$, the magnetising current then has the average and the ripple
 
 $$
-I_m = \frac{I_{out}}{n\,(1-D)}, \qquad \Delta I_m = \frac{V_{in}\,D}{L_m\,f_{sw}}
+I_m = \frac{I_{out}}{n\,(1-D)}
+$$
+
+$$
+\Delta I_m = \frac{V_{in}\,D}{L_m\,f_{sw}}
 $$
 
 At a light load the current reaches zero before the period ends: discontinuous conduction. The output voltage then depends on the load as well, and the control must shorten the on-time.
@@ -59,7 +63,11 @@ At a light load the current reaches zero before the period ends: discontinuous c
 While the diode conducts, the primary winding carries the reflected output voltage, which adds to the input voltage across the switch. While the switch conducts, the secondary winding carries $$V_{in}/n$$, which adds to the output voltage across the diode:
 
 $$
-V_{sw} = V_{in} + n\,V_{out}, \qquad V_D = V_{out} + \frac{V_{in}}{n}
+V_{sw} = V_{in} + n\,V_{out}
+$$
+
+$$
+V_D = V_{out} + \frac{V_{in}}{n}
 $$
 
 A larger turns ratio shifts the burden from the diode to the switch.

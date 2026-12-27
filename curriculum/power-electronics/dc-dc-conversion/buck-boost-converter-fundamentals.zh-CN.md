@@ -29,7 +29,11 @@ Buck 变换器只能降压，Boost 变换器只能升压。把三个元件再换
 稳态且连续导通时，电感电压的平均值为零，这一点见[开关单元与两个平衡](switching-cells-and-steady-state-balance.zh-CN.md)。在占空比 $$D$$ 的时间里它是输入电压 $$V_{in}$$，其余时间是方向相反的输出电压，其幅值记作 $$V_{out}$$：
 
 $$
-V_{in}\,D = V_{out}\,(1-D) \quad\Rightarrow\quad V_{out} = V_{in}\,\frac{D}{1-D}
+V_{in}\,D = V_{out}\,(1-D)
+$$
+
+$$
+\Rightarrow\quad V_{out} = V_{in}\,\frac{D}{1-D}
 $$
 
 只有二极管导通时，电容才得到电感电流。设负载电流为 $$I_{out}$$，电感为 $$L$$，开关频率为 $$f_{sw}$$，由电容的电荷平衡得到电感电流平均值 $$I_L$$，由导通期间电感上的输入电压得到纹波峰峰值 $$\Delta I_L$$：

@@ -75,7 +75,11 @@ Round any closed loop, add the voltages: from minus to plus is a rise, counted p
 Resistors in series carry the same current, and their resistances add. Resistors in parallel share the same voltage, and their conductances $$1/R$$ add, for any number of them. For two resistors:
 
 $$
-R_\mathrm{series} = R_1 + R_2, \qquad R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
+R_\mathrm{series} = R_1 + R_2
+$$
+
+$$
+R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
 $$
 
 Two resistors in series divide a voltage $$V$$:

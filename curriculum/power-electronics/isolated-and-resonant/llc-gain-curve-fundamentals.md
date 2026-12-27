@@ -43,7 +43,11 @@ $$
 the capacitor and the series inductor cancel each other. The series branch then drops nothing, and the gain is one at any load. With the frequency $$f_n$$ counted in units of $$f_r$$, the ratio $$L_n = L_m/L_r$$ and the quality factor $$Q = \sqrt{L_r/C_r}/R_{ac}$$, the gain is
 
 $$
-M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}, \qquad V_{out} = M\,\frac{V_{in}}{2\,n}
+M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}
+$$
+
+$$
+V_{out} = M\,\frac{V_{in}}{2\,n}
 $$
 
 Below the series resonance the gain rises to a peak, because $$L_m$$ joins the resonance. A light load has a small $$Q$$ and a tall peak; a heavy load flattens it. With no load at all, $$C_r$$ resonates with $$L_r$$ and $$L_m$$ together, at a lower frequency, and the peak moves from there towards $$f_r$$ as the load grows.

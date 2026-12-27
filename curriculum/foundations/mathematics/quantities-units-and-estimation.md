@@ -35,7 +35,23 @@ Write 12 V and you have written a number and a unit. Three units of this course 
 - henry (H), inductance: webers per ampere
 
 $$
-\mathrm{W} = \mathrm{V\,A}, \qquad \mathrm{J} = \mathrm{W\,s}, \qquad \Omega = \frac{\mathrm{V}}{\mathrm{A}}, \qquad \mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}, \qquad \mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
+\mathrm{W} = \mathrm{V\,A}
+$$
+
+$$
+\mathrm{J} = \mathrm{W\,s}
+$$
+
+$$
+\Omega = \frac{\mathrm{V}}{\mathrm{A}}
+$$
+
+$$
+\mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}
+$$
+
+$$
+\mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
 $$
 
 ## Prefixes are powers of ten
@@ -75,7 +91,11 @@ Power is energy per time. One watt for one second is a joule; one watt for one h
 What a converter takes in, it delivers or loses, and the loss becomes heat. The efficiency $$\eta$$ is the output power $$P_\mathrm{out}$$ over the input power $$P_\mathrm{in}$$:
 
 $$
-\eta = \frac{P_\mathrm{out}}{P_\mathrm{in}}, \qquad P_\mathrm{loss} = P_\mathrm{in} - P_\mathrm{out}
+\eta = \frac{P_\mathrm{out}}{P_\mathrm{in}}
+$$
+
+$$
+P_\mathrm{loss} = P_\mathrm{in} - P_\mathrm{out}
 $$
 
 At 98 % the inverter takes in 10.20 kW and loses 204 W, 0.20 kWh of heat every hour. At 90 % it would lose 1111 W. The first is a matter for a heat sink, the second usually for a fan as well, which is why later lessons budget every loss.

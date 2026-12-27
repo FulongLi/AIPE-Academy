@@ -25,7 +25,11 @@ In a circuit driven by one sine, every voltage and every current is a sine of th
 Let an arrow of length $$\hat{X}$$ turn anticlockwise at a constant rate, once per period. The height of its tip, the vertical or imaginary part of the last lesson, traces a sine:
 
 $$
-x(t) = \hat{X}\,\sin(\omega t + \varphi), \qquad \omega = 2\pi f
+x(t) = \hat{X}\,\sin(\omega t + \varphi)
+$$
+
+$$
+\omega = 2\pi f
 $$
 
 All arrows of a circuit turn together, so their lengths and the angles between them stay fixed. A phasor is the arrow frozen at one instant: a length and an angle. By convention its length is then given as the RMS value, the peak divided by $$\sqrt 2$$.
@@ -39,7 +43,19 @@ All arrows of a circuit turn together, so their lengths and the angles between t
 For a resistor voltage and current are in step. For an inductor, $$v = L\,\mathrm{d}i/\mathrm{d}t$$ makes the voltage largest where the current changes fastest, a quarter period before the peak of the current. Both statements fit one law with a complex number $$Z$$, the impedance:
 
 $$
-\underline{V} = Z\,\underline{I}, \qquad Z_R = R, \quad Z_L = j\omega L, \quad Z_C = \frac{1}{j\omega C}
+\underline{V} = Z\,\underline{I}
+$$
+
+$$
+Z_R = R
+$$
+
+$$
+Z_L = j\omega L
+$$
+
+$$
+Z_C = \frac{1}{j\omega C}
 $$
 
 The factor $$j$$ turns an arrow a quarter turn forward, and dividing by $$j$$ turns it a quarter turn back: the voltage of a capacitor is behind its current. The magnitudes $$\omega L$$ and $$1/(\omega C)$$ are reactances, in ohms, and they depend on frequency.
@@ -75,7 +91,11 @@ This average is the active power, in watts. Where the product is negative, energ
 The part of the current that is in phase with the voltage carries the active power. The part a quarter turn away carries energy back and forth and averages to nothing; its size times the voltage is the reactive power, in var:
 
 $$
-Q = V\,I\sin\varphi, \qquad S = V\,I = \sqrt{P^2 + Q^2}
+Q = V\,I\sin\varphi
+$$
+
+$$
+S = V\,I = \sqrt{P^2 + Q^2}
 $$
 
 The apparent power $$S$$, in VA, is what the conductors and the source must be sized for. The power factor $$P/S$$ says how much of it does work. With $$\varphi$$ counted as a lag, an inductor takes reactive power, $$Q = \omega L\,I^2$$, and no active power; a capacitor supplies reactive power, and its $$Q$$ is negative.

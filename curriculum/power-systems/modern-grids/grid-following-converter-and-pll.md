@@ -31,7 +31,11 @@ All parameters are representative and assumed; every result is a model result, n
 The PLL transforms the measured voltage to dq with its own estimate $$\theta$$ of the angle, in rad. Let the grid voltage have the angle $$\theta_g$$ and the peak phase value $$V$$, in V. On the estimated axes it is
 
 $$
-v_d = V\cos(\theta_g - \theta), \qquad v_q = V\sin(\theta_g - \theta)
+v_d = V\cos(\theta_g - \theta)
+$$
+
+$$
+v_q = V\sin(\theta_g - \theta)
 $$
 
 With the estimate right, $$v_q$$ is zero and the d axis lies on the voltage. With the estimate behind, $$v_q$$ is positive; for a small error it is $$V$$ times the error.

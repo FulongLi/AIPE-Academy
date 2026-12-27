@@ -21,7 +21,11 @@ The lesson [Symmetrical components](symmetrical-components.md) drew three networ
 A fault is a condition on the phases. Phase a to earth means no voltage on phase a and no current in phases b and c. In sequence components, of phase a, the three currents $$I_0$$, $$I_1$$, $$I_2$$ are then equal and the three voltages add up to zero: the networks are in series.
 
 $$
-I_0 = I_1 = I_2 = \frac{E}{Z_1 + Z_2 + Z_0}, \qquad I_a = 3\,I_0
+I_0 = I_1 = I_2 = \frac{E}{Z_1 + Z_2 + Z_0}
+$$
+
+$$
+I_a = 3\,I_0
 $$
 
 Here the fault current $$I_a$$ is 0.76 kA, against 1.31 kA for the [three-phase fault](symmetrical-fault-currents.md); both are RMS values. All parameters are representative and assumed.
@@ -41,7 +45,11 @@ $$
 With $$Z_2 = Z_1$$ that is always 87 % of the three-phase current. When the two phases also touch earth, the zero network lies in parallel with the negative one:
 
 $$
-I_1 = \frac{E}{Z_1 + \dfrac{Z_2 Z_0}{Z_2 + Z_0}}, \qquad I_0 = -I_1\,\frac{Z_2}{Z_2 + Z_0}
+I_1 = \frac{E}{Z_1 + \dfrac{Z_2 Z_0}{Z_2 + Z_0}}
+$$
+
+$$
+I_0 = -I_1\,\frac{Z_2}{Z_2 + Z_0}
 $$
 
 Three times $$I_0$$ flows to earth.
@@ -55,13 +63,25 @@ Three times $$I_0$$ flows to earth.
 Each network gives its voltage at the fault: the source less the drop.
 
 $$
-V_1 = E - Z_1 I_1, \qquad V_2 = -Z_2 I_2, \qquad V_0 = -Z_0 I_0
+V_1 = E - Z_1 I_1
+$$
+
+$$
+V_2 = -Z_2 I_2
+$$
+
+$$
+V_0 = -Z_0 I_0
 $$
 
 The operator $$a$$, a third of a turn, puts them together:
 
 $$
-V_b = V_0 + a^2 V_1 + a V_2, \qquad V_c = V_0 + a V_1 + a^2 V_2
+V_b = V_0 + a^2 V_1 + a V_2
+$$
+
+$$
+V_c = V_0 + a V_1 + a^2 V_2
 $$
 
 For the earth fault, with $$I_0$$ = 1.59 − j0.77 pu, phase b stands at 1.20 pu and phase c at 1.33 pu of the phase voltage before the fault. Whatever is connected between such a phase and earth must bear that until the fault is cleared.

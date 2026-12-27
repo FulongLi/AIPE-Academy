@@ -35,7 +35,23 @@
 - 亨利（H），简称亨，电感：韦除以安
 
 $$
-\mathrm{W} = \mathrm{V\,A}, \qquad \mathrm{J} = \mathrm{W\,s}, \qquad \Omega = \frac{\mathrm{V}}{\mathrm{A}}, \qquad \mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}, \qquad \mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
+\mathrm{W} = \mathrm{V\,A}
+$$
+
+$$
+\mathrm{J} = \mathrm{W\,s}
+$$
+
+$$
+\Omega = \frac{\mathrm{V}}{\mathrm{A}}
+$$
+
+$$
+\mathrm{F} = \frac{\mathrm{C}}{\mathrm{V}}
+$$
+
+$$
+\mathrm{H} = \frac{\mathrm{V\,s}}{\mathrm{A}}
 $$
 
 ## 词头就是十的幂
@@ -75,7 +91,11 @@ $$
 变换器输入的功率，不是送到输出，就是损耗掉，而损耗全部变成热。效率 $$\eta$$ 是输出功率 $$P_\mathrm{out}$$ 与输入功率 $$P_\mathrm{in}$$ 之比：
 
 $$
-\eta = \frac{P_\mathrm{out}}{P_\mathrm{in}}, \qquad P_\mathrm{loss} = P_\mathrm{in} - P_\mathrm{out}
+\eta = \frac{P_\mathrm{out}}{P_\mathrm{in}}
+$$
+
+$$
+P_\mathrm{loss} = P_\mathrm{in} - P_\mathrm{out}
 $$
 
 效率为 98 % 时，逆变器输入 10.20 kW，损耗 204 W，每小时产生 0.20 kWh 的热量。效率为 90 % 时，损耗将是 1111 W。前者靠散热器就能解决，后者通常还要加风扇，所以后面的课程要为每一项损耗做预算。

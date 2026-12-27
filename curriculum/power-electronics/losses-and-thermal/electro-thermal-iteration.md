@@ -25,7 +25,11 @@ Loss heats the junction, and a hotter junction loses more. The loss calculation 
 The loss model needs the junction temperature, and the thermal network needs the loss:
 
 $$
-P = P_{loss}(T_j), \qquad T_j = T_a + R_{th}\,P
+P = P_{loss}(T_j)
+$$
+
+$$
+T_j = T_a + R_{th}\,P
 $$
 
 Here $$R_{th}$$ is the rise of the junction per watt in the device, with a shared heat sink counted for all devices on it. Neither equation can be evaluated first. The operating point is the pair that satisfies both, the crossing in Figure 1.

@@ -59,7 +59,15 @@ so the power given away grows roughly with the square of the step. A step half a
 At the maximum the slope of the power curve is zero. With $$P = V I$$:
 
 $$
-\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0 \quad\Longrightarrow\quad -\frac{dI}{dV} = \frac{I}{V}
+\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0
+$$
+
+$$
+\Longrightarrow
+$$
+
+$$
+-\frac{dI}{dV} = \frac{I}{V}
 $$
 
 Left of the maximum the incremental conductance $$-dI/dV$$ is smaller than the conductance $$I/V$$, and the voltage must rise; right of it the reverse. This is the same condition, read from the same two samples. With a fixed step the two are one algorithm: at the step of the design the lab finds them taking the same decisions, sample for sample, and straying as far under a passing cloud.

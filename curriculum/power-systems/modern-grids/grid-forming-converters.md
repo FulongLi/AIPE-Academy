@@ -55,7 +55,11 @@ $$
 A source that runs fast gains angle and delivers more. Let its frequency fall in proportion to its power, from the nominal $$f_0$$ at the set-point $$P_{set}$$:
 
 $$
-f = f_0 - \frac{P - P_{set}}{K}, \qquad K = \frac{P_r}{R\,f_0}
+f = f_0 - \frac{P - P_{set}}{K}
+$$
+
+$$
+K = \frac{P_r}{R\,f_0}
 $$
 
 A source that delivers too much then slows down, loses angle and delivers less. The loop comes to rest where all sources have one frequency: each carries its set-point plus $$K$$, in W/Hz, times the fall, so they share a change of load in proportion to their gains. $$K$$ holds the droop $$R$$ and the rated power $$P_r$$ of [Frequency control](../dynamics-and-stability/frequency-control-and-droop.md), and the loop needs no PLL.
@@ -71,13 +75,21 @@ The relation needs an inductive path between the source and its terminals, here 
 Droop alone makes the frequency jump with the load. The control can give it the equation of a rotor instead, with an inertia constant $$H$$, in s, on the rating $$S_r$$, in VA:
 
 $$
-\frac{2 H S_r}{f_0}\,\frac{df}{dt} = P_{set} - K\,(f - f_0) - P
+\frac{2 H S_r}{f_0}\,\frac{df}{dt}
+$$
+
+$$
+{} = P_{set} - K\,(f - f_0) - P
 $$
 
 Alone on the island, $$P$$ is the load, and $$P_{set}$$ is the 5 kW it carries before the step: the frequency is 50 Hz there, as in the frequency lesson. After a step $$\Delta P$$, in W, the frequency starts to fall at $$-\Delta P\,f_0/(2 H S_r)$$, with the time constant $$\tau$$, in s:
 
 $$
-\tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
+\tau = \frac{2 H S_r}{f_0 K}
+$$
+
+$$
+f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
 $$
 
 The fall is of first order, so the lowest point is the settled value. $$H$$ is varied here from 0 to 5 s; the design has 2 s.

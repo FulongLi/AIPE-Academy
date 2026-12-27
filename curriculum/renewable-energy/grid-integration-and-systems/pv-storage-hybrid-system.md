@@ -41,7 +41,11 @@ Coupled on the AC side, the battery has an inverter of its own. It can be added 
 With $$p_b$$ the power of the battery at the bus, positive on discharge, and $$\eta$$ the efficiency of the inverter, the bus and the AC side each have a balance:
 
 $$
-p_{pv} + p_w + p_b = p_{inv}, \qquad \eta\,p_{inv} + p_{imp} = p_{load} + p_{exp}
+p_{pv} + p_w + p_b = p_{inv}
+$$
+
+$$
+\eta\,p_{inv} + p_{imp} = p_{load} + p_{exp}
 $$
 
 The rule of this lesson is the simplest one. A surplus charges the battery and a deficit discharges it; only what the battery cannot take or give crosses to the network. The battery itself is the circuit of [The battery as a circuit: open-circuit voltage, resistance and state of charge](../energy-storage/battery-models-and-state-of-charge.md), whose state of charge moves with the charge that passes.
@@ -69,7 +73,15 @@ Two other limits never bind on this day. The inverter carries at most 7.90 kW of
 Two shares describe such a day. Self-sufficiency is the share of the load that the plant covers itself. Self-consumption is the share of the generation that stays on the site, with the export referred to the DC bus:
 
 $$
-\text{self-sufficiency} = 1 - \frac{E_{imp}}{E_{load}}, \qquad \text{self-consumption} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
+\text{self-sufficiency} = 1 - \frac{E_{imp}}{E_{load}}
+$$
+
+$$
+\text{self-consumption}
+$$
+
+$$
+{} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
 $$
 
 The first asks how much the site still needs the network, the second how much of its own harvest it uses. A plant much larger than its load scores high on the first and low on the second.

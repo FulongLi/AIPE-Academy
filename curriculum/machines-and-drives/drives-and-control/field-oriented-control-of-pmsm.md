@@ -47,14 +47,25 @@ The reference of $$i_d$$ is zero here; which $$i_d$$ serves the machine best is 
 With the resistance $$R$$ (Ω), the inductances $$L_d$$ and $$L_q$$ (H) and the electrical angular frequency $$\omega = p\,\omega_\mathrm{m}$$ (rad/s), with $$\omega_\mathrm{m}$$ that of the shaft, the voltages (V) are
 
 $$
-v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q, \qquad
+v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q
+$$
+
+$$
 v_q = R\,i_q + L_q\,\frac{di_q}{dt} + \omega\,(L_d\,i_d + \psi)
 $$
 
 Without the terms in $$\omega$$ each axis is the plant $$1/(R + sL)$$ of the dq lesson, whose rule gives the gains for a crossover $$f_{ci}$$ (Hz):
 
 $$
-K_{p,d} = 2\pi f_{ci}\,L_d, \qquad K_{p,q} = 2\pi f_{ci}\,L_q, \qquad K_i = 2\pi f_{ci}\,R
+K_{p,d} = 2\pi f_{ci}\,L_d
+$$
+
+$$
+K_{p,q} = 2\pi f_{ci}\,L_q
+$$
+
+$$
+K_i = 2\pi f_{ci}\,R
 $$
 
 For 502.5 Hz they are 18.9 Ω, 31.6 Ω and 1579 Ω/s. Of the 90° of an integrator the delay of sampling and PWM leaves 62.8° on both axes.

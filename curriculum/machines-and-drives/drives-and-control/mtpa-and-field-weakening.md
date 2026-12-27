@@ -23,7 +23,11 @@ The current of the inverter allows 22.68 A: a circle round the origin.
 Its DC link of 800 V allows 461.9 V per phase, the end of the linear range ([More from the same DC bus: third-harmonic injection and space-vector modulation](../../power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md)). In steady state and without resistance, the dq model turns that into
 
 $$
-(L_d\,i_d + \psi)^2 + (L_q\,i_q)^2 \le \left(\frac{V_\text{max}}{\omega}\right)^2
+(L_d\,i_d + \psi)^2 + (L_q\,i_q)^2
+$$
+
+$$
+{} \le \left(\frac{V_\text{max}}{\omega}\right)^2
 $$
 
 That is an ellipse round $$i_d = -\psi/L_d$$ = −41.7 A. Its half-axes, 36.8 A and 22.1 A at 5000 rpm, shrink in inverse proportion to the electrical frequency $$\omega$$. The lab adds the resistance, which shifts the curve slightly.
@@ -43,7 +47,11 @@ $$
 Because $$L_q > L_d$$, a negative $$i_d$$ adds torque. Put a current $$I$$ at an angle $$\beta$$ ahead of the q axis, $$i_d = -I\sin\beta$$ and $$i_q = I\cos\beta$$. Setting $$dT/d\beta = 0$$ gives the MTPA angle:
 
 $$
-\sin\beta = \frac{-\psi + \sqrt{\psi^2 + 8\,(L_q - L_d)^2 I^2}}{4\,(L_q - L_d)\,I}
+\sin\beta
+$$
+
+$$
+{} = \frac{-\psi + \sqrt{\psi^2 + 8\,(L_q - L_d)^2 I^2}}{4\,(L_q - L_d)\,I}
 $$
 
 At the limit current the angle is 17.4°. The pair −6.77 A, 21.65 A gives 36.0 N m, against 34.0 N m on the q axis alone: 32.5 N m from the magnets and 3.5 N m of reluctance torque.

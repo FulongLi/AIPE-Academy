@@ -39,7 +39,11 @@ d 轴穿过一个 N 极的中心，顺着永磁体磁通的方向。q 轴超前�
 永磁体与 a 相交链的磁链为 $$\lambda_\mathrm{a} = \psi\cos\theta$$，其中 $$\psi$$ = 0.25 Wb 是它的峰值，$$\theta$$ 是 d 轴相对该相轴线的电角度。转轴转一周是 $$p$$ 个电周期（见[绕组与旋转磁场](../machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md)），所以 $$\theta$$ 以 $$\omega = p\,\omega_\mathrm{m}$$ 增长。磁链的变化率就是反电动势，与[力、转矩与反电动势](../machine-fundamentals/force-torque-and-back-emf.zh-CN.md)一课的单个线圈相同：
 
 $$
-e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta, \qquad \omega = p\,\omega_\mathrm{m}
+e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta
+$$
+
+$$
+\omega = p\,\omega_\mathrm{m}
 $$
 
 它的峰值是 $$E = \omega\,\psi$$：3000 rpm 时每相 314 V。反电动势有三种给法，要先弄清是哪一种。每相有效值等于峰值除以 $$\sqrt{2}$$，为 222 V；线电压有效值再乘以 $$\sqrt{3}$$，为 385 V。

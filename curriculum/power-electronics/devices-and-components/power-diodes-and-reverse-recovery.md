@@ -27,7 +27,11 @@ A PiN diode conducts with a cloud of stored charge in its middle layer. That cha
 In a leg, the current the diode gives up is the current the switch takes over, at a rate $$di/dt$$ that the gate drive sets. The recovery current rises at that same rate for the time $$t_a$$ to its peak $$I_{rm}$$, and returns to zero in $$t_b$$. With the softness $$S = t_b/t_a$$, the triangle holds
 
 $$
-Q_{rr} = \tfrac12\,I_{rm}\,(t_a + t_b) \quad\Rightarrow\quad I_{rm} = \sqrt{\frac{2\,Q_{rr}\,di/dt}{1 + S}}
+Q_{rr} = \tfrac12\,I_{rm}\,(t_a + t_b)
+$$
+
+$$
+\Rightarrow\quad I_{rm} = \sqrt{\frac{2\,Q_{rr}\,di/dt}{1 + S}}
 $$
 
 The switch carries the load current and this peak together. A faster turn-on makes the peak higher and shorter.

@@ -47,7 +47,11 @@ One step errs by about $$\Delta t^2$$ and a given time needs $$1/\Delta t$$ step
 The midpoint rule goes half a step along the slope now, takes the slope it finds there, and uses that slope for the whole step:
 
 $$
-v_{n+1} = v_n + \Delta t\,\frac{V - v_{n+1/2}}{\tau}, \qquad v_{n+1/2} = v_n + \frac{\Delta t}{2}\,\frac{V - v_n}{\tau}
+v_{n+1} = v_n + \Delta t\,\frac{V - v_{n+1/2}}{\tau}
+$$
+
+$$
+v_{n+1/2} = v_n + \frac{\Delta t}{2}\,\frac{V - v_n}{\tau}
 $$
 
 On the logarithmic axes of Figure 3 the error of forward Euler follows a line of slope 1.02, and that of the midpoint rule a line of slope 2.04. They are close to 1 and 2; the excess comes from the coarsest steps.

@@ -37,7 +37,11 @@ Turn-on has three steps, numbered in Figure 1. First the gate charges to the thr
 Only when the channel carries the whole load current can the voltage fall. The falling drain voltage pulls charge out of the gate through $$C_{GD}$$, and this takes all the gate current: the gate voltage stays at its plateau, the Miller plateau. The gate current at the plateau therefore sets the voltage fall time:
 
 $$
-I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}, \qquad t_{fv} \approx \frac{Q_{GD}}{I_G}
+I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}
+$$
+
+$$
+t_{fv} \approx \frac{Q_{GD}}{I_G}
 $$
 
 In Figure 3 this is the path far from both axes.

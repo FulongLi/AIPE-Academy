@@ -49,7 +49,15 @@ Inductor and capacitor form a low-pass filter. It lets the average through and h
 In steady state the inductor current repeats, so the volt-seconds of the two states cancel. With the output voltage taken as constant:
 
 $$
-(V_{high} - V_{low})\,D\,T = V_{low}\,(1 - D)\,T \quad\Rightarrow\quad V_{low} = D\,V_{high}
+(V_{high} - V_{low})\,D\,T
+$$
+
+$$
+{} = V_{low}\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{low} = D\,V_{high}
 $$
 
 The first state alone gives the ripple of the current, peak to peak:

@@ -59,7 +59,11 @@ The critical field itself falls a little as the doping gets lighter, so real dev
 The emptied part of the drift region, the depletion layer, is the dielectric of a capacitor between drain and source. Its width $$W_d$$ grows with the square root of the voltage $$v$$, so the capacitance per area falls:
 
 $$
-\frac{C}{A} = \frac{\varepsilon}{W_d(v)}, \qquad W_d(v) = W\sqrt{v/V_B}
+\frac{C}{A} = \frac{\varepsilon}{W_d(v)}
+$$
+
+$$
+W_d(v) = W\sqrt{v/V_B}
 $$
 
 This is the falling curve of [the datasheet lesson](reading-a-power-device-datasheet.md). It also explains why the stored charge and the stored energy have to be taken from the whole curve.

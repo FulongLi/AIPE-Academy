@@ -31,7 +31,15 @@ The running design is the [switching cell](../dc-dc-conversion/switching-cells-a
 Take a pulse of largest value $$I$$, in A, that lasts $$t_{on}$$ of the period $$T$$ with edges of duration $$t_e$$, all in s. The amplitude $$\hat{I}$$ of its harmonic at the frequency $$f$$, in Hz, stays below
 
 $$
-\hat{I}(f) \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+\hat{I}(f)
+$$
+
+$$
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)
+$$
+
+$$
+{} \times \min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 With an assumed edge of 40 ns this envelope is flat, falls by 20 dB per decade above 63.7 kHz and by 40 dB per decade above 7.96 MHz.
@@ -81,7 +89,11 @@ The margin $$M$$ is 6 dB here, because two equal contributions in phase add up t
 An inductor $$L_f$$ in series and a capacitor $$C_f$$ across the lines divide the noise voltage. Above their corner frequency $$f_c$$ the attenuation rises by 40 dB per decade:
 
 $$
-f_c = \frac{1}{2\pi\sqrt{L_f C_f}}, \qquad A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
+f_c = \frac{1}{2\pi\sqrt{L_f C_f}}
+$$
+
+$$
+A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
 $$
 
 A harmonic at $$f_h$$ that needs $$A$$ asks for $$f_c \le f_h / 10^{A/40}$$. Noise falls with frequency while attenuation rises, so the lowest harmonic inside the range decides.
