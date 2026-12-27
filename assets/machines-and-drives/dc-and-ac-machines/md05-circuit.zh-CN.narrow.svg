@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 443.03" width="290" height="292" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电枢是电阻、电感与反电动势的串联；转轴把转矩传给负载</title>
+<desc id="figure-desc">一幅电路图：左侧是直流电源，上面的线路中串有 1.5 Ω 的电阻和 20 mH 的电感，右侧是直流电机的电枢，画成带两个电刷的圆，经下面的线路闭合回路。一个箭头表示流入上电刷的电流，电机旁的箭头表示反电动势。画成双线的转轴把电机与代表风机的方框连在一起。下方的文字给出回路方程和额定点：400 V 等于电阻上的 24 V 加上 376 V 的反电动势。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电枢是电阻、电感与反电动势的串联；转轴把转</text>
+<text x="6" y="51.28" class="t">矩传给负载</text>
+<text x="6" y="75.48" class="s secf">课程传动系统直流电机的电枢回路及其风机负载；全部为</text>
+<text x="6" y="99.68" class="s secf">假设值</text>
+<g transform="translate(0 114.1)">
+<rect x="357.75" y="78" width="72.5" height="29" rx="6.07" class="neutral f"/>
+<text x="394" y="98.34" class="s" text-anchor="middle">风机</text>
+<polyline points="24.25,63.5 24.25,34.5 67.75,34.5" class="ink"/>
+<polyline points="125.75,34.5 154.75,34.5" class="ink"/>
+<polyline points="212.75,34.5 270.75,34.5 270.75,63.5" class="ink"/>
+<polyline points="270.75,121.5 270.75,150.5 24.25,150.5 24.25,121.5" class="ink"/>
+<line x1="296.12" y1="90.32" x2="357.75" y2="90.32" class="ink"/>
+<line x1="296.12" y1="94.68" x2="357.75" y2="94.68" class="ink"/>
+<path d="M 24.25 107 L 24.25 121.5" class="ink"/>
+<path d="M 38.75 92.5 C 38.75 100.5 32.25 107 24.25 107 C 16.25 107 9.75 100.5 9.75 92.5 C 9.75 84.5 16.25 78 24.25 78 C 32.25 78 38.75 84.5 38.75 92.5 Z" class="ink"/>
+<path d="M 24.25 63.5 L 24.25 78" class="ink"/>
+<path d="M 19.9 85.97 L 28.6 85.97" class="ink"/>
+<path d="M 24.25 81.62 L 24.25 90.32" class="ink"/>
+<path d="M 19.9 99.03 L 28.6 99.03" class="ink"/>
+<path d="M 125.75 34.5 L 111.25 34.5" class="ink"/>
+<path d="M 82.25 34.5 L 67.75 34.5" class="ink"/>
+<path d="M 96.75 41.75 L 82.25 41.75 L 82.25 27.25 L 111.25 27.25 L 111.25 41.75 L 96.75 41.75" class="ink"/>
+<path d="M 195.35 34.5 C 195.35 32.96 195.96 31.48 197.05 30.4 C 198.13 29.31 199.61 28.7 201.15 28.7 C 202.69 28.7 204.17 29.31 205.25 30.4 C 206.34 31.48 206.95 32.96 206.95 34.5" class="ink"/>
+<path d="M 183.75 34.5 C 183.75 31.3 186.35 28.7 189.55 28.7 C 192.75 28.7 195.35 31.3 195.35 34.5" class="ink"/>
+<path d="M 172.15 34.5 C 172.15 31.3 174.75 28.7 177.95 28.7 C 181.15 28.7 183.75 31.3 183.75 34.5" class="ink"/>
+<path d="M 160.55 34.5 C 160.55 31.3 163.15 28.7 166.35 28.7 C 167.89 28.7 169.37 29.31 170.45 30.4 C 171.54 31.48 172.15 32.96 172.15 34.5" class="ink"/>
+<path d="M 212.75 34.5 L 206.95 34.5" class="ink"/>
+<path d="M 154.75 34.5 L 160.55 34.5" class="ink"/>
+<path d="M 296.12 92.5 C 296.12 106.51 284.76 117.88 270.75 117.88 C 256.74 117.88 245.38 106.51 245.38 92.5 C 245.38 78.49 256.74 67.12 270.75 67.12 C 284.76 67.12 296.12 78.49 296.12 92.5" class="ink"/>
+<path d="M 264.23 63.5 L 277.27 63.5 L 277.27 67.56 L 264.23 67.56 Z" class="ink inkf"/>
+<path d="M 264.23 117.44 L 277.27 117.44 L 277.27 121.5 L 264.23 121.5 Z" class="ink inkf"/>
+<text x="270.75" y="98.51" class="s" text-anchor="middle">M</text>
+<line x1="38.75" y1="20" x2="57.13" y2="20" class="s2 thick"/>
+<polygon points="67.75,20 57.13,15.54 57.13,24.46" class="s2f" style="stroke:none"/>
+<line x1="227.25" y1="121.5" x2="227.25" y2="74.12" class="sec"/>
+<polygon points="227.25,63.5 222.79,74.12 231.71,74.12" class="secf" style="stroke:none"/>
+<line x1="270.75" y1="121.5" x2="227.25" y2="121.5" class="sec dot"/>
+<line x1="270.75" y1="63.5" x2="227.25" y2="63.5" class="sec dot"/>
+<text x="47.45" y="98.76" class="" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+<text x="134.45" y="26.26" class="" text-anchor="start"><tspan font-style="italic">R</tspan></text>
+<text x="221.45" y="23.36" class="" text-anchor="start"><tspan font-style="italic">L</tspan></text>
+<text x="33.67" y="26.26" class="s secf" text-anchor="end"><tspan font-style="italic">i</tspan></text>
+<text x="221.45" y="98.76" class="" text-anchor="end"><tspan font-style="italic">e</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan></text>
+<text x="364.27" y="69.76" class="s secf" text-anchor="start"><tspan font-style="italic">T</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">i</tspan></text>
+<text x="6" y="178.87" class="" text-anchor="start">电枢回路：</text>
+<text x="14" y="202.24" class="" text-anchor="start"><tspan font-style="italic">v</tspan> = <tspan font-style="italic">R</tspan><tspan font-style="italic">i</tspan> + <tspan font-style="italic">L</tspan> d<tspan font-style="italic">i</tspan>/d<tspan font-style="italic">t</tspan> + <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan></text>
+<text x="6" y="228.94" class="" text-anchor="start">额定点：</text>
+<text x="14" y="252.31" class="" text-anchor="start">400 V = 24 V + 376 V</text>
+</g>
+<g transform="translate(0 381.36)">
+<text x="6" y="24.2" class="s secf">R = 1.5 Ω，L = 20 mH，k = 2.4 V s/rad。稳态时电</text>
+<text x="6" y="48.4" class="s secf">流不变，电感上没有电压。</text>
+</g>
+</svg>

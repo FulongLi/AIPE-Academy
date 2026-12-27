@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 266" width="720" height="435.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电流限值越低，用来加速的转矩越少；低于额定转速下的负载转矩时，传动系统永远到不了额定转速</title>
+<desc id="figure-desc">图中电流限值为 15 A，对应转矩 36.0 N m。三行文字给出转矩、最终稳定的转速 1496 rpm，以及到达额定转速的时间：0.78 s。下方是两秒内的转速曲线：从静止迅速上升，随着负载转矩增大而变平。圆点标出它在 0.78 s 后到达额定转速 1496 rpm 的虚线，此后转速保持不变。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电流限值越低，用来加速的转矩越少；低于额定转速下的负载转矩时，传动系统永远到不了额定转速</text>
+<text x="6" y="22.55" class="s secf">电流保持在限值、从静止起动时的转速（rpm），横轴为时间（s）；风机负载在额定转速下需要 30.72 N m，即 12.8 A</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.15" class="" text-anchor="start">15 A 时的转矩：36.0 N m</text>
+<text x="6" y="19.07" class="" text-anchor="start">稳定在：1496 rpm</text>
+<text x="6" y="30.98" class="" text-anchor="start">到达额定转速用时：0.78 s</text>
+<line x1="46" y1="196.15" x2="418" y2="196.15" class="grid thin"/>
+<text x="42.33" y="198.72" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="154.48" x2="418" y2="154.48" class="grid thin"/>
+<text x="42.33" y="157.05" class="s secf num" text-anchor="end">500</text>
+<line x1="46" y1="112.82" x2="418" y2="112.82" class="grid thin"/>
+<text x="42.33" y="115.38" class="s secf num" text-anchor="end">1000</text>
+<line x1="46" y1="71.48" x2="418" y2="71.48" class="grid thin"/>
+<text x="42.33" y="74.05" class="s secf num" text-anchor="end">1496 rpm</text>
+<line x1="46" y1="196.15" x2="418" y2="196.15" class="zero thin"/>
+<line x1="139" y1="46.15" x2="139" y2="196.15" class="grid thin"/>
+<line x1="232" y1="46.15" x2="232" y2="196.15" class="grid thin"/>
+<line x1="325" y1="46.15" x2="325" y2="196.15" class="grid thin"/>
+<line x1="418" y1="46.15" x2="418" y2="196.15" class="grid thin"/>
+<text x="46" y="205.32" class="s secf num" text-anchor="middle">0</text>
+<text x="139" y="205.32" class="s secf num" text-anchor="middle">0.5</text>
+<text x="232" y="205.32" class="s secf num" text-anchor="middle">1</text>
+<text x="325" y="205.32" class="s secf num" text-anchor="middle">1.5</text>
+<text x="418" y="205.32" class="s secf num" text-anchor="middle">2 s</text>
+<line x1="46" y1="71.48" x2="418" y2="71.48" class="sec dash"/>
+<line x1="190.45" y1="71.48" x2="190.45" y2="196.15" class="sec dash thin"/>
+<polyline points="46,196.15 49.72,190.58 53.44,185.03 57.16,179.52 60.88,174.07 64.6,168.68 68.32,163.39 72.04,158.2 75.76,153.13 79.48,148.19 83.2,143.39 86.92,138.75 90.64,134.26 94.36,129.94 98.08,125.79 101.8,121.81 105.52,118.01 109.24,114.39 112.96,110.94 116.68,107.67 120.4,104.56 124.12,101.63 127.84,98.86 131.56,96.25 135.28,93.79 139,91.48 142.72,89.32 146.44,87.29 150.16,85.39 153.88,83.61 157.6,81.95 161.32,80.4 165.04,78.96 168.76,77.62 172.48,76.37 176.2,75.21 179.92,74.13 183.64,73.13 187.36,72.2 190.45,71.48 191.08,71.48 194.8,71.48 198.52,71.48 202.24,71.48 205.96,71.48 209.68,71.48 213.4,71.48 217.12,71.48 220.84,71.48 224.56,71.48 228.28,71.48 232,71.48 235.72,71.48 239.44,71.48 243.16,71.48 246.88,71.48 250.6,71.48 254.32,71.48 258.04,71.48 261.76,71.48 265.48,71.48 269.2,71.48 272.92,71.48 276.64,71.48 280.36,71.48 284.08,71.48 287.8,71.48 291.52,71.48 295.24,71.48 298.96,71.48 302.68,71.48 306.4,71.48 310.12,71.48 313.84,71.48 317.56,71.48 321.28,71.48 325,71.48 328.72,71.48 332.44,71.48 336.16,71.48 339.88,71.48 343.6,71.48 347.32,71.48 351.04,71.48 354.76,71.48 358.48,71.48 362.2,71.48 365.92,71.48 369.64,71.48 373.36,71.48 377.08,71.48 380.8,71.48 384.52,71.48 388.24,71.48 391.96,71.48 395.68,71.48 399.4,71.48 403.12,71.48 406.84,71.48 410.56,71.48 414.28,71.48 418,71.48" class="s1 thick"/>
+<circle cx="190.45" cy="71.48" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="194.12" y="191.26" class="s num" text-anchor="start">0.78 s</text>
+</g>
+<g transform="translate(0 241.43)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">转速</text>
+<line x1="51.78" y1="15.62" x2="65.22" y2="15.62" class="sec dash thick"/>
+<text x="68.89" y="17.97" class="s">额定转速</text>
+</g>
+</svg>

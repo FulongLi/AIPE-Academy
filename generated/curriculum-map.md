@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
-| Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
-| Renewable Energy | 11 | 1 | 24 | 0 | 0 | 3 |
-| **All** | 71 | 5 | 209 | 8 | 34 | 20 |
+| Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
+| Renewable Energy | 11 | 1 | 28 | 0 | 0 | 1 |
+| **All** | 71 | 5 | 223 | 8 | 34 | 13 |
 
 ## 1. Foundations
 
@@ -753,42 +753,38 @@ Requires: `md.electromechanics`, `ps.three-phase`.
 
 Requires: `md.electromechanics`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The DC machine: armature circuit and torque-speed line: Use the armature circuit and the machine constant to predict speed, torque and current at a load.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The DC machine: armature circuit and torque-speed line (`/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/`, en) | lesson | draft | Write the equation of the armature circuit and predict speed, current and torque at a load from the voltage, the resistance and the machine constant | `force-torque-and-back-emf`, `capacitors-inductors-and-rc-rl-transients` |
+| 直流电机：电枢回路与机械特性 (`/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/`, zh-CN) | lesson | draft | 写出电枢回路的方程，并由电压、电阻和电机常数预测带负载时的转速、电流和转矩 | `force-torque-and-back-emf-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
 
 ### 4.5 Drive systems (`md.drive-systems`)
 
 Requires: `md.dc-machines`, `pe.buck`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The mechanical side: load, inertia and four quadrants: Write the equation of motion of a drive and identify motoring and braking quadrants.
-- The DC drive: a current loop inside a speed loop: Design the inner current loop and the outer speed loop of a chopper-fed DC drive.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The mechanical side: load, inertia and four quadrants (`/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/`, en) | lesson | draft | Write the equation of motion of a drive and find the time it takes to change its speed | `dc-machine-model-and-torque-speed-curve`, `rates-areas-and-first-order-equations` |
+| 机械侧：负载、转动惯量与四象限运行 (`/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/`, zh-CN) | lesson | draft | 写出传动系统的运动方程，求出转速变化所需的时间 | `dc-machine-model-and-torque-speed-curve-zh`, `rates-areas-and-first-order-equations-zh` |
+| The DC drive: a current loop inside a speed loop (`/academy/machines-and-drives/dc-drive-with-cascaded-control/`, en) | lesson | draft | Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one | `mechanical-load-and-four-quadrant-operation`, `cascaded-loops-limits-and-anti-windup`, `single-phase-inverter-and-pwm` |
+| 直流调速系统：电流内环与转速外环 (`/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/`, zh-CN) | lesson | draft | 画出整套系统（斩波器、电机、负载和两个环路），并说明电流环为什么是内环 | `mechanical-load-and-four-quadrant-operation-zh`, `cascaded-loops-limits-and-anti-windup-zh`, `single-phase-inverter-and-pwm-zh` |
 
 ### 4.6 Induction machines (`md.induction-machines`)
 
 Requires: `md.rotating-fields`, `md.transformers`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The induction machine: slip and the equivalent circuit: Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.
-- The torque-speed curve, starting and the two tests: Draw the torque-speed curve from the machine parameters and say how two tests give them.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The induction machine: slip and the equivalent circuit (`/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/`, en) | lesson | draft | Explain how the turning field induces the rotor currents and why torque needs slip | `windings-mmf-and-the-rotating-field`, `transformer-tests-losses-and-regulation` |
+| 感应电机：转差率与等效电路 (`/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/`, zh-CN) | lesson | draft | 解释旋转磁场怎样在转子中感应出电流，以及为什么有转差才有转矩 | `windings-mmf-and-the-rotating-field-zh`, `transformer-tests-losses-and-regulation-zh` |
+| The torque-speed curve, starting and the two tests (`/academy/machines-and-drives/induction-machine-torque-speed-and-starting/`, en) | lesson | draft | Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake | `induction-machine-slip-and-equivalent-circuit`, `circuit-analysis-methods` |
+| 机械特性、起动与两项试验 (`/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/`, zh-CN) | lesson | draft | 用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动 | `induction-machine-slip-and-equivalent-circuit-zh`, `circuit-analysis-methods-zh` |
 
 ### 4.7 Scalar control of induction machines (`md.scalar-control`)
 
@@ -953,18 +949,14 @@ Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
 Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Voltage rise and hosting capacity: how much a feeder can take (`/academy/renewable-energy/hosting-capacity-and-voltage-rise/`, en) | lesson | draft | Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder | `pv-inverter-architectures`, `lines-and-cables` |
+| 电压抬升与承载力：一条馈线能接纳多少 (`/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/`, zh-CN) | lesson | draft | 根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升 | `pv-inverter-architectures-zh`, `lines-and-cables-zh` |
 | Variability: ramps, smoothing and curtailment (`/academy/renewable-energy/variability-ramps-and-smoothing/`, en) | lesson | draft | Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes | `pv-inverter-architectures`, `storage-technologies-and-sizing` |
 | 波动性：功率爬坡、平滑与限电 (`/academy/renewable-energy/variability-ramps-and-smoothing-zh/`, zh-CN) | lesson | draft | 用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡 | `pv-inverter-architectures-zh`, `storage-technologies-and-sizing-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Voltage rise and hosting capacity: how much a feeder can take: Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.
-
-</details>
 
 ### 5.9 Microgrids and hybrid energy systems (`re.hybrid-systems`)
 
@@ -992,11 +984,9 @@ Requires: `re.hybrid-systems`, `f.computation`.
 
 Requires: `re.pv-systems`, `re.storage`, `re.integration`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- A design study: sizing array, battery and inverter for a site: Size PV, storage and converter ratings for a site from load and resource data.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| A design study: sizing array, battery and inverter for a site (`/academy/renewable-energy/renewable-system-design-study/`, en) | lesson | draft | Turn a load profile and a resource into requirements: energy, peak power and a share to be covered | `rule-based-and-optimal-dispatch`, `hosting-capacity-and-voltage-rise`, `converter-specification-to-design-review` |
+| 设计研究：为一个场址确定光伏、电池与逆变器容量 (`/academy/renewable-energy/renewable-system-design-study-zh/`, zh-CN) | lesson | draft | 把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额 | `rule-based-and-optimal-dispatch-zh`, `hosting-capacity-and-voltage-rise-zh`, `converter-specification-to-design-review-zh` |

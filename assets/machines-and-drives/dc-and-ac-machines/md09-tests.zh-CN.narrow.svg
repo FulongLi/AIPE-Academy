@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 555.57" width="290" height="366.17" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每项试验都使电路中的一条支路几乎没有电流</title>
+<desc id="figure-desc">电机一相的等效电路画了两次：电压为相电压的电源，跨接在电源上的铁耗电阻，串联的定子电阻和漏电抗，跨接的励磁电抗，然后是转子漏电抗和除以转差率的转子电阻。上面是空载试验，转子支路画成虚线：转差率几乎为零。仪表读数为 线电压 400 V, 6.57 A, 313 W，由此得到励磁电抗 33.8 Ω；从功率中扣除定子铜耗和摩擦损耗后，得到铁耗电阻 1002 Ω。下面是堵转试验，铁耗电阻和励磁电抗画成虚线。仪表读数为 线电压 66.6 V, 14.29 A, 655 W，由此得到转子电阻 0.47 Ω，定子、转子的漏电抗各为 1.23 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">每项试验都使电路中的一条支路几乎没有电流</text>
+<text x="6" y="49.84" class="s secf">上：额定电压下的空载试验。下：额定电流下的堵转试</text>
+<text x="6" y="74.04" class="s secf">验。一相，电源为相电压；虚线：试验中几乎没有电流的</text>
+<text x="6" y="98.24" class="s secf">部分</text>
+<g transform="translate(0 98.94)">
+<polyline points="29.67,67.5 29.67,55 129.67,55" class="ink"/>
+<polyline points="179.67,55 204.67,55" class="ink"/>
+<polyline points="254.67,55 292.17,55" class="ink"/>
+<polyline points="292.17,55 342.17,55" class="sec dash"/>
+<polyline points="392.17,55 429.67,55 429.67,67.5" class="sec dash"/>
+<polyline points="429.67,117.5 429.67,130 292.17,130" class="sec dash"/>
+<polyline points="292.17,130 29.67,130 29.67,117.5" class="ink"/>
+<polyline points="79.67,55 79.67,67.5" class="ink"/>
+<polyline points="79.67,117.5 79.67,130" class="ink"/>
+<polyline points="292.17,55 292.17,67.5" class="ink"/>
+<polyline points="292.17,117.5 292.17,130" class="ink"/>
+<path d="M 29.67 105 L 29.67 117.5" class="ink"/>
+<path d="M 42.17 92.5 C 42.17 99.4 36.57 105 29.67 105 C 22.77 105 17.17 99.4 17.17 92.5 C 17.17 85.6 22.77 80 29.67 80 C 36.57 80 42.17 85.6 42.17 92.5 Z" class="ink"/>
+<path d="M 29.67 67.5 L 29.67 80" class="ink"/>
+<path d="M 22.8 92.5 C 25.05 84.75 27.42 84.75 29.67 92.5 C 31.92 100.25 34.3 100.25 36.55 92.5" class="ink"/>
+<path d="M 79.67 117.5 L 79.67 105" class="ink"/>
+<path d="M 79.67 80 L 79.67 67.5" class="ink"/>
+<path d="M 73.42 92.5 L 73.42 80 L 85.92 80 L 85.92 105 L 73.42 105 L 73.42 92.5" class="ink"/>
+<path d="M 179.67 55 L 167.17 55" class="ink"/>
+<path d="M 142.17 55 L 129.67 55" class="ink"/>
+<path d="M 154.67 61.25 L 142.17 61.25 L 142.17 48.75 L 167.17 48.75 L 167.17 61.25 L 154.67 61.25" class="ink"/>
+<path d="M 239.67 55 C 239.67 53.67 240.2 52.4 241.14 51.46 C 242.07 50.52 243.35 50 244.67 50 C 246 50 247.27 50.52 248.21 51.46 C 249.15 52.4 249.67 53.67 249.67 55" class="ink"/>
+<path d="M 229.67 55 C 229.67 52.24 231.91 50 234.67 50 C 237.44 50 239.67 52.24 239.67 55" class="ink"/>
+<path d="M 219.67 55 C 219.67 52.24 221.91 50 224.67 50 C 227.44 50 229.67 52.24 229.67 55" class="ink"/>
+<path d="M 209.67 55 C 209.67 52.24 211.91 50 214.67 50 C 216 50 217.27 50.52 218.21 51.46 C 219.15 52.4 219.67 53.67 219.67 55" class="ink"/>
+<path d="M 254.67 55 L 249.67 55" class="ink"/>
+<path d="M 204.67 55 L 209.67 55" class="ink"/>
+<path d="M 292.17 102.5 C 293.5 102.5 294.77 103.02 295.71 103.96 C 296.65 104.9 297.17 106.17 297.17 107.5 C 297.17 108.83 296.65 110.1 295.71 111.04 C 294.77 111.97 293.5 112.5 292.17 112.5" class="ink"/>
+<path d="M 292.17 92.5 C 294.94 92.5 297.17 94.74 297.17 97.5 C 297.17 100.26 294.94 102.5 292.17 102.5" class="ink"/>
+<path d="M 292.17 82.5 C 294.94 82.5 297.17 84.74 297.17 87.5 C 297.17 90.26 294.94 92.5 292.17 92.5" class="ink"/>
+<path d="M 292.17 72.5 C 294.94 72.5 297.17 74.74 297.17 77.5 C 297.17 78.83 296.65 80.1 295.71 81.04 C 294.77 81.97 293.5 82.5 292.17 82.5" class="ink"/>
+<path d="M 292.17 117.5 L 292.17 112.5" class="ink"/>
+<path d="M 292.17 67.5 L 292.17 72.5" class="ink"/>
+<path d="M 377.17 55 C 377.17 53.67 377.7 52.4 378.64 51.46 C 379.57 50.52 380.85 50 382.17 50 C 383.5 50 384.77 50.52 385.71 51.46 C 386.65 52.4 387.17 53.67 387.17 55" class="sec dash"/>
+<path d="M 367.17 55 C 367.17 52.24 369.41 50 372.17 50 C 374.94 50 377.17 52.24 377.17 55" class="sec dash"/>
+<path d="M 357.17 55 C 357.17 52.24 359.41 50 362.17 50 C 364.94 50 367.17 52.24 367.17 55" class="sec dash"/>
+<path d="M 347.17 55 C 347.17 52.24 349.41 50 352.17 50 C 353.5 50 354.77 50.52 355.71 51.46 C 356.65 52.4 357.17 53.67 357.17 55" class="sec dash"/>
+<path d="M 392.17 55 L 387.17 55" class="sec dash"/>
+<path d="M 342.17 55 L 347.17 55" class="sec dash"/>
+<path d="M 429.67 117.5 L 429.67 105" class="sec dash"/>
+<path d="M 429.67 80 L 429.67 67.5" class="sec dash"/>
+<path d="M 423.42 92.5 L 423.42 80 L 435.92 80 L 435.92 105 L 423.42 105 L 423.42 92.5" class="sec dash"/>
+<line x1="4.67" y1="117.5" x2="4.67" y2="78.12" class="sec"/>
+<polygon points="4.67,67.5 0.21,78.12 9.13,78.12" class="secf" style="stroke:none"/>
+<line x1="29.67" y1="117.5" x2="4.67" y2="117.5" class="sec dot"/>
+<line x1="29.67" y1="67.5" x2="4.67" y2="67.5" class="sec dot"/>
+<circle cx="292.17" cy="55" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="292.17" cy="130" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="79.67" cy="55" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="79.67" cy="130" r="2.12" class="inkf" style="stroke:none"/>
+<text x="93.42" y="98.76" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="154.67" y="37.08" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="229.67" y="38.33" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="304.67" y="98.76" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="367.17" y="38.33" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="415.92" y="98.76" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="17.17" y="44.58" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="158.37" class="" text-anchor="start">空载：线电压 400 V, 6.57 A, 313 W</text>
+<text x="6" y="183.41" class="" text-anchor="start">由此得到：<tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 33.8 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1002 Ω</text>
+<polyline points="29.67,264.1 29.67,251.6 129.67,251.6" class="ink"/>
+<polyline points="179.67,251.6 204.67,251.6" class="ink"/>
+<polyline points="254.67,251.6 292.17,251.6" class="ink"/>
+<polyline points="292.17,251.6 342.17,251.6" class="ink"/>
+<polyline points="392.17,251.6 429.67,251.6 429.67,264.1" class="ink"/>
+<polyline points="429.67,314.1 429.67,326.6 292.17,326.6" class="ink"/>
+<polyline points="292.17,326.6 29.67,326.6 29.67,314.1" class="ink"/>
+<polyline points="79.67,251.6 79.67,264.1" class="sec dash"/>
+<polyline points="79.67,314.1 79.67,326.6" class="sec dash"/>
+<polyline points="292.17,251.6 292.17,264.1" class="sec dash"/>
+<polyline points="292.17,314.1 292.17,326.6" class="sec dash"/>
+<path d="M 29.67 301.6 L 29.67 314.1" class="ink"/>
+<path d="M 42.17 289.1 C 42.17 296 36.57 301.6 29.67 301.6 C 22.77 301.6 17.17 296 17.17 289.1 C 17.17 282.2 22.77 276.6 29.67 276.6 C 36.57 276.6 42.17 282.2 42.17 289.1 Z" class="ink"/>
+<path d="M 29.67 264.1 L 29.67 276.6" class="ink"/>
+<path d="M 22.8 289.1 C 25.05 281.35 27.42 281.35 29.67 289.1 C 31.92 296.85 34.3 296.85 36.55 289.1" class="ink"/>
+<path d="M 79.67 314.1 L 79.67 301.6" class="sec dash"/>
+<path d="M 79.67 276.6 L 79.67 264.1" class="sec dash"/>
+<path d="M 73.42 289.1 L 73.42 276.6 L 85.92 276.6 L 85.92 301.6 L 73.42 301.6 L 73.42 289.1" class="sec dash"/>
+<path d="M 179.67 251.6 L 167.17 251.6" class="ink"/>
+<path d="M 142.17 251.6 L 129.67 251.6" class="ink"/>
+<path d="M 154.67 257.85 L 142.17 257.85 L 142.17 245.35 L 167.17 245.35 L 167.17 257.85 L 154.67 257.85" class="ink"/>
+<path d="M 239.67 251.6 C 239.67 250.27 240.2 249 241.14 248.06 C 242.07 247.12 243.35 246.6 244.67 246.6 C 246 246.6 247.27 247.12 248.21 248.06 C 249.15 249 249.67 250.27 249.67 251.6" class="ink"/>
+<path d="M 229.67 251.6 C 229.67 248.84 231.91 246.6 234.67 246.6 C 237.44 246.6 239.67 248.84 239.67 251.6" class="ink"/>
+<path d="M 219.67 251.6 C 219.67 248.84 221.91 246.6 224.67 246.6 C 227.44 246.6 229.67 248.84 229.67 251.6" class="ink"/>
+<path d="M 209.67 251.6 C 209.67 248.84 211.91 246.6 214.67 246.6 C 216 246.6 217.27 247.12 218.21 248.06 C 219.15 249 219.67 250.27 219.67 251.6" class="ink"/>
+<path d="M 254.67 251.6 L 249.67 251.6" class="ink"/>
+<path d="M 204.67 251.6 L 209.67 251.6" class="ink"/>
+<path d="M 292.17 299.1 C 293.5 299.1 294.77 299.62 295.71 300.56 C 296.65 301.5 297.17 302.77 297.17 304.1 C 297.17 305.43 296.65 306.7 295.71 307.64 C 294.77 308.57 293.5 309.1 292.17 309.1" class="sec dash"/>
+<path d="M 292.17 289.1 C 294.94 289.1 297.17 291.34 297.17 294.1 C 297.17 296.86 294.94 299.1 292.17 299.1" class="sec dash"/>
+<path d="M 292.17 279.1 C 294.94 279.1 297.17 281.34 297.17 284.1 C 297.17 286.86 294.94 289.1 292.17 289.1" class="sec dash"/>
+<path d="M 292.17 269.1 C 294.94 269.1 297.17 271.34 297.17 274.1 C 297.17 275.43 296.65 276.7 295.71 277.64 C 294.77 278.57 293.5 279.1 292.17 279.1" class="sec dash"/>
+<path d="M 292.17 314.1 L 292.17 309.1" class="sec dash"/>
+<path d="M 292.17 264.1 L 292.17 269.1" class="sec dash"/>
+<path d="M 377.17 251.6 C 377.17 250.27 377.7 249 378.64 248.06 C 379.57 247.12 380.85 246.6 382.17 246.6 C 383.5 246.6 384.77 247.12 385.71 248.06 C 386.65 249 387.17 250.27 387.17 251.6" class="ink"/>
+<path d="M 367.17 251.6 C 367.17 248.84 369.41 246.6 372.17 246.6 C 374.94 246.6 377.17 248.84 377.17 251.6" class="ink"/>
+<path d="M 357.17 251.6 C 357.17 248.84 359.41 246.6 362.17 246.6 C 364.94 246.6 367.17 248.84 367.17 251.6" class="ink"/>
+<path d="M 347.17 251.6 C 347.17 248.84 349.41 246.6 352.17 246.6 C 353.5 246.6 354.77 247.12 355.71 248.06 C 356.65 249 357.17 250.27 357.17 251.6" class="ink"/>
+<path d="M 392.17 251.6 L 387.17 251.6" class="ink"/>
+<path d="M 342.17 251.6 L 347.17 251.6" class="ink"/>
+<path d="M 429.67 314.1 L 429.67 301.6" class="ink"/>
+<path d="M 429.67 276.6 L 429.67 264.1" class="ink"/>
+<path d="M 423.42 289.1 L 423.42 276.6 L 435.92 276.6 L 435.92 301.6 L 423.42 301.6 L 423.42 289.1" class="ink"/>
+<line x1="4.67" y1="314.1" x2="4.67" y2="274.72" class="sec"/>
+<polygon points="4.67,264.1 0.21,274.72 9.13,274.72" class="secf" style="stroke:none"/>
+<line x1="29.67" y1="314.1" x2="4.67" y2="314.1" class="sec dot"/>
+<line x1="29.67" y1="264.1" x2="4.67" y2="264.1" class="sec dot"/>
+<circle cx="292.17" cy="251.6" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="292.17" cy="326.6" r="2.12" class="inkf" style="stroke:none"/>
+<circle cx="79.67" cy="251.6" r="2.12" class="secf" style="stroke:none"/>
+<circle cx="79.67" cy="326.6" r="2.12" class="secf" style="stroke:none"/>
+<text x="93.42" y="295.36" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="154.67" y="233.68" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="229.67" y="234.93" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="304.67" y="295.36" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="367.17" y="234.93" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="415.92" y="295.36" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="17.17" y="241.18" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="354.97" class="" text-anchor="start">堵转：线电压 66.6 V, 14.29 A, 655 W</text>
+<text x="6" y="380.01" class="" text-anchor="start">由此得到：<tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.47 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan> = 1.23 Ω</text>
+</g>
+<g transform="translate(0 493.89)">
+<text x="6" y="24.2" class="s secf">设计值为 33.9 Ω、1000 Ω、0.50 Ω 和 1.26 Ω。仪表</text>
+<text x="6" y="48.4" class="s secf">测得的是线电压、线电流和三相总功率。</text>
+</g>
+</svg>

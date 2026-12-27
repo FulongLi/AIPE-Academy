@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 288.55" width="720" height="472.17" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A lower current limit leaves less torque to accelerate with; below the torque of the load at rated speed the drive never gets there</title>
+<desc id="figure-desc">Drawn for a current limit of 12 A, which gives a torque of 28.8 N m. Three lines of text give the torque, the speed the drive settles at, 1447 rpm, and the time to the rated speed: never. Below, a plot of the speed over two seconds: it rises steeply from standstill and bends over as the load torque grows. It levels off towards 1447 rpm, below the dashed line of the rated speed, 1496 rpm; there the load torque equals the torque of the machine. A dot at the end of the two seconds, just below that speed, is labelled with the speed the drive settles at.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A lower current limit leaves less torque to accelerate with; below the torque of</text>
+<text x="6" y="23.83" class="t">the load at rated speed the drive never gets there</text>
+<text x="6" y="34.47" class="s secf">Speed in rpm against time in s during a start from standstill with the current at its limit; the fan</text>
+<text x="6" y="45.1" class="s secf">load asks for 30.72 N m at the rated speed, which needs 12.8 A</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="7.15" class="" text-anchor="start">Torque at 12 A: 28.8 N m</text>
+<text x="6" y="19.07" class="" text-anchor="start">Settles at: 1447 rpm</text>
+<text x="6" y="30.98" class="" text-anchor="start">Reaches rated speed after: never</text>
+<line x1="46" y1="196.15" x2="418" y2="196.15" class="grid thin"/>
+<text x="42.33" y="198.72" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="154.48" x2="418" y2="154.48" class="grid thin"/>
+<text x="42.33" y="157.05" class="s secf num" text-anchor="end">500</text>
+<line x1="46" y1="112.82" x2="418" y2="112.82" class="grid thin"/>
+<text x="42.33" y="115.38" class="s secf num" text-anchor="end">1000</text>
+<line x1="46" y1="71.48" x2="418" y2="71.48" class="grid thin"/>
+<text x="42.33" y="74.05" class="s secf num" text-anchor="end">1496 rpm</text>
+<line x1="46" y1="196.15" x2="418" y2="196.15" class="zero thin"/>
+<line x1="139" y1="46.15" x2="139" y2="196.15" class="grid thin"/>
+<line x1="232" y1="46.15" x2="232" y2="196.15" class="grid thin"/>
+<line x1="325" y1="46.15" x2="325" y2="196.15" class="grid thin"/>
+<line x1="418" y1="46.15" x2="418" y2="196.15" class="grid thin"/>
+<text x="46" y="205.32" class="s secf num" text-anchor="middle">0</text>
+<text x="139" y="205.32" class="s secf num" text-anchor="middle">0.5</text>
+<text x="232" y="205.32" class="s secf num" text-anchor="middle">1</text>
+<text x="325" y="205.32" class="s secf num" text-anchor="middle">1.5</text>
+<text x="418" y="205.32" class="s secf num" text-anchor="middle">2 s</text>
+<line x1="46" y1="71.48" x2="418" y2="71.48" class="sec dash"/>
+<polyline points="46,196.15 49.72,191.73 53.44,187.32 57.16,182.93 60.88,178.58 64.6,174.27 68.32,170.02 72.04,165.84 75.76,161.74 79.48,157.72 83.2,153.79 86.92,149.96 90.64,146.24 94.36,142.63 98.08,139.14 101.8,135.76 105.52,132.51 109.24,129.38 112.96,126.37 116.68,123.49 120.4,120.74 124.12,118.1 127.84,115.59 131.56,113.2 135.28,110.93 139,108.77 142.72,106.73 146.44,104.79 150.16,102.96 153.88,101.23 157.6,99.59 161.32,98.05 165.04,96.6 168.76,95.23 172.48,93.95 176.2,92.74 179.92,91.61 183.64,90.54 187.36,89.54 191.08,88.61 194.8,87.73 198.52,86.91 202.24,86.15 205.96,85.43 209.68,84.76 213.4,84.13 217.12,83.54 220.84,83 224.56,82.49 228.28,82.01 232,81.57 235.72,81.15 239.44,80.77 243.16,80.41 246.88,80.07 250.6,79.76 254.32,79.47 258.04,79.2 261.76,78.94 265.48,78.71 269.2,78.49 272.92,78.28 276.64,78.09 280.36,77.92 284.08,77.75 287.8,77.6 291.52,77.46 295.24,77.33 298.96,77.2 302.68,77.09 306.4,76.98 310.12,76.88 313.84,76.79 317.56,76.7 321.28,76.62 325,76.55 328.72,76.48 332.44,76.42 336.16,76.36 339.88,76.3 343.6,76.25 347.32,76.2 351.04,76.16 354.76,76.12 358.48,76.08 362.2,76.04 365.92,76.01 369.64,75.98 373.36,75.95 377.08,75.92 380.8,75.9 384.52,75.88 388.24,75.85 391.96,75.83 395.68,75.82 399.4,75.8 403.12,75.78 406.84,75.77 410.56,75.75 414.28,75.74 418,75.73" class="s1 thick"/>
+<circle cx="418" cy="75.73" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="413.11" y="87.31" class="s num" text-anchor="end">settles at 1447 rpm</text>
+</g>
+<g transform="translate(0 263.98)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">speed</text>
+<line x1="57.64" y1="15.62" x2="71.09" y2="15.62" class="sec dash thick"/>
+<text x="74.76" y="17.97" class="s">rated speed</text>
+</g>
+</svg>

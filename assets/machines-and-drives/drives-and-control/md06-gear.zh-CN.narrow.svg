@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 507.98" width="290" height="334.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">经过传动比为 3 的齿轮，负载转速是电机转速的 1/3：折算到电机轴，转矩乘 1/3，转动惯量乘 1/9</title>
+<desc id="figure-desc">两个相切的圆：电机轴上的小齿轮，以及负载轴上半径为其 3 倍的大齿轮，两者转向相反。旁边有五行文字：负载轴的转速是电机转速除以 n；负载转矩折算到电机轴要除以 n；负载的转动惯量要除以 n 的平方；电机要加速的是自身的转动惯量加上这一项；这里 n 为 3。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">经过传动比为 3 的齿轮，负载转速是电机转速的</text>
+<text x="6" y="51.28" class="t">1/3：折算到电机轴，转矩乘 1/3，转动惯量乘</text>
+<text x="6" y="76.92" class="t">1/9</text>
+<text x="6" y="101.12" class="s secf">两个齿轮画成节圆，沿轴向看；小齿轮在电机轴上，大齿</text>
+<text x="6" y="125.32" class="s secf">轮在负载轴上</text>
+<g transform="translate(0 134.41)">
+<circle cx="110" cy="114" r="34" class="s1 thick"/>
+<circle cx="246" cy="114" r="102" class="s2 thick"/>
+<circle cx="110" cy="114" r="3.94" class="inkf" style="stroke:none"/>
+<circle cx="246" cy="114" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="90.19,121.21 89.3,117.96 88.93,114.61 89.1,111.25 89.81,107.95 91.03,104.81 92.73,101.91 94.88,99.31 97.41,97.09 100.27,95.3 103.37,93.99 106.64,93.19 110,92.92 113.36,93.19 116.63,93.99 119.73,95.3 122.59,97.09 125.12,99.31 127.27,101.91 128.97,104.81 130.19,107.95 130.9,111.25 131.07,114.61" class="s1"/>
+<line x1="131.07" y1="114.61" x2="131.8" y2="110.78" class="s1"/>
+<polygon points="129.81,121.21 136.19,111.62 127.42,109.94" class="s1f" style="stroke:none"/>
+<polyline points="293.92,131.44 296.09,123.59 296.98,115.48 296.56,107.34 294.86,99.37 291.9,91.78 287.78,84.75 282.58,78.47 276.46,73.09 269.55,68.76 262.04,65.59 254.12,63.65 246,63 237.88,63.65 229.96,65.59 222.45,68.76 215.54,73.09 209.42,78.47 204.22,84.75 200.1,91.78 197.14,99.37 195.44,107.34 195.02,115.48" class="s2"/>
+<line x1="195.02" y1="115.48" x2="196.08" y2="121.01" class="s2"/>
+<polygon points="198.08,131.44 200.46,120.17 191.7,121.85" class="s2f" style="stroke:none"/>
+<text x="110" y="70.9" class="s" text-anchor="middle">电机</text>
+<text x="246" y="191.7" class="s" text-anchor="middle">负载</text>
+<text x="6" y="256.06" class="" text-anchor="start">负载轴：转速 <tspan font-style="italic">ω</tspan> / <tspan font-style="italic">n</tspan></text>
+<text x="6" y="279.42" class="" text-anchor="start">负载转矩折算到电机轴：<tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan> / <tspan font-style="italic">n</tspan></text>
+<text x="6" y="302.79" class="" text-anchor="start">负载转动惯量折算到电机轴：<tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan> / <tspan font-style="italic">n</tspan>²</text>
+<text x="6" y="326.15" class="" text-anchor="start">电机要加速的转动惯量：<tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="76%">M</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan> / <tspan font-style="italic">n</tspan>²</text>
+<text x="6" y="349.52" class="" text-anchor="start">这里 <tspan font-style="italic">n</tspan> = 3</text>
+</g>
+<g transform="translate(0 498.88)">
+
+</g>
+</svg>

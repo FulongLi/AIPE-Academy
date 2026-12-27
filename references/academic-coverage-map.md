@@ -88,10 +88,10 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Energy Storage | `re.storage` Energy storage | draft | `storage-technologies-and-sizing` (draft); `storage-technologies-and-sizing-zh` (draft) | MIT 10.626 (partial); MIT 2.60J (partial); MIT 22.081J (partial); MIT EC.S07 (partial); MIT 8.21 (introductory) | `pe.topologies` |
 | Energy Storage | `re.batteries` Battery technologies and management | draft | `battery-management-and-charging` (draft); `battery-management-and-charging-zh` (draft); `battery-models-and-state-of-charge` (draft); `battery-models-and-state-of-charge-zh` (draft) | MIT 10.626 (core); MIT 2.60J (partial); MIT 22.081J (introductory); MIT EC.S07 (introductory) | `re.storage` |
 | Wind Energy | `re.wind` Wind energy | draft | `wind-turbine-power-and-control-regions` (draft); `wind-turbine-power-and-control-regions-zh` (draft) | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `re.conversion`, `md.induction-machines`, `pe.rectifiers` |
-| Grid Integration and Energy Systems | `re.integration` Grid integration and stability | draft | `variability-ramps-and-smoothing` (draft); `variability-ramps-and-smoothing-zh` (draft) | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
+| Grid Integration and Energy Systems | `re.integration` Grid integration and stability | draft | `hosting-capacity-and-voltage-rise` (draft); `hosting-capacity-and-voltage-rise-zh` (draft); `variability-ramps-and-smoothing` (draft); `variability-ramps-and-smoothing-zh` (draft) | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
 | Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | draft | `pv-storage-hybrid-system` (draft); `pv-storage-hybrid-system-zh` (draft) | — | `re.integration`, `re.batteries`, `re.wind` |
 | Grid Integration and Energy Systems | `re.energy-management` Energy management | draft | `rule-based-and-optimal-dispatch` (draft); `rule-based-and-optimal-dispatch-zh` (draft) | MIT EC.S07 (introductory) | `re.hybrid-systems`, `f.computation` |
-| Grid Integration and Energy Systems | `re.system-design` Renewable energy system design | planned | — | MIT EC.S07 (core); MIT 15.031J (partial); MIT 2.627 (partial); MIT 22.081J (partial); MIT 2.60J (introductory) | `re.pv-systems`, `re.storage`, `re.integration` |
+| Grid Integration and Energy Systems | `re.system-design` Renewable energy system design | draft | `renewable-system-design-study` (draft); `renewable-system-design-study-zh` (draft) | MIT EC.S07 (core); MIT 15.031J (partial); MIT 2.627 (partial); MIT 22.081J (partial); MIT 2.60J (introductory) | `re.pv-systems`, `re.storage`, `re.integration` |
 
 ## 2. MIT course → MIT topic → AIPE module
 
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 46 |
+| draft | 50 |
 | outline | 1 |
-| planned | 16 |
+| planned | 12 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

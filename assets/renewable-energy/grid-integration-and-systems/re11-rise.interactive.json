@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "re11-rise",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "generation-at-bus-4",
+    "kind": "range",
+    "label": {
+      "en": "Generation connected at bus 4",
+      "zh-CN": "接在母线 4 的发电功率"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "re11-rise.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 kW",
+        "zh-CN": "0 kW"
+      },
+      "alt": {
+        "en": "With 0 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.000 pu, a rise of 0.00 %; transformer T1 carries 0 % of its rating.",
+        "zh-CN": "母线 4 接入 0 kW 发电、馈线上没有负载时，该处电压为 1.000 pu，抬升 0.00 %；变压器 T1 的负载率为 0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.000 pu",
+            "zh-CN": "1.000 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "0.00 %",
+            "zh-CN": "0.00 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "0 %",
+            "zh-CN": "0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise",
+      "number": 12.0,
+      "value": {
+        "en": "12 kW",
+        "zh-CN": "12 kW"
+      },
+      "alt": {
+        "en": "With 12 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.006 pu, a rise of 0.59 %; transformer T1 carries 12 % of its rating.",
+        "zh-CN": "母线 4 接入 12 kW 发电、馈线上没有负载时，该处电压为 1.006 pu，抬升 0.59 %；变压器 T1 的负载率为 12 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.006 pu",
+            "zh-CN": "1.006 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "0.59 %",
+            "zh-CN": "0.59 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "12 %",
+            "zh-CN": "12 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f03",
+      "number": 24.0,
+      "value": {
+        "en": "24 kW",
+        "zh-CN": "24 kW"
+      },
+      "alt": {
+        "en": "With 24 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.012 pu, a rise of 1.18 %; transformer T1 carries 24 % of its rating.",
+        "zh-CN": "母线 4 接入 24 kW 发电、馈线上没有负载时，该处电压为 1.012 pu，抬升 1.18 %；变压器 T1 的负载率为 24 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.012 pu",
+            "zh-CN": "1.012 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "1.18 %",
+            "zh-CN": "1.18 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "24 %",
+            "zh-CN": "24 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f04",
+      "number": 36.0,
+      "value": {
+        "en": "36 kW",
+        "zh-CN": "36 kW"
+      },
+      "alt": {
+        "en": "With 36 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.018 pu, a rise of 1.75 %; transformer T1 carries 35 % of its rating.",
+        "zh-CN": "母线 4 接入 36 kW 发电、馈线上没有负载时，该处电压为 1.018 pu，抬升 1.75 %；变压器 T1 的负载率为 35 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.018 pu",
+            "zh-CN": "1.018 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "1.75 %",
+            "zh-CN": "1.75 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "35 %",
+            "zh-CN": "35 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f05",
+      "number": 48.0,
+      "value": {
+        "en": "48 kW",
+        "zh-CN": "48 kW"
+      },
+      "alt": {
+        "en": "With 48 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.023 pu, a rise of 2.32 %; transformer T1 carries 47 % of its rating.",
+        "zh-CN": "母线 4 接入 48 kW 发电、馈线上没有负载时，该处电压为 1.023 pu，抬升 2.32 %；变压器 T1 的负载率为 47 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.023 pu",
+            "zh-CN": "1.023 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "2.32 %",
+            "zh-CN": "2.32 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "47 %",
+            "zh-CN": "47 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f06",
+      "number": 60.0,
+      "value": {
+        "en": "60 kW",
+        "zh-CN": "60 kW"
+      },
+      "alt": {
+        "en": "With 60 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.029 pu, a rise of 2.88 %; transformer T1 carries 58 % of its rating.",
+        "zh-CN": "母线 4 接入 60 kW 发电、馈线上没有负载时，该处电压为 1.029 pu，抬升 2.88 %；变压器 T1 的负载率为 58 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.029 pu",
+            "zh-CN": "1.029 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "2.88 %",
+            "zh-CN": "2.88 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "58 %",
+            "zh-CN": "58 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f07",
+      "number": 72.0,
+      "value": {
+        "en": "72 kW",
+        "zh-CN": "72 kW"
+      },
+      "alt": {
+        "en": "With 72 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.034 pu, a rise of 3.42 %; transformer T1 carries 70 % of its rating.",
+        "zh-CN": "母线 4 接入 72 kW 发电、馈线上没有负载时，该处电压为 1.034 pu，抬升 3.42 %；变压器 T1 的负载率为 70 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.034 pu",
+            "zh-CN": "1.034 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "3.42 %",
+            "zh-CN": "3.42 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "70 %",
+            "zh-CN": "70 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f08",
+      "number": 84.0,
+      "value": {
+        "en": "84 kW",
+        "zh-CN": "84 kW"
+      },
+      "alt": {
+        "en": "With 84 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.040 pu, a rise of 3.96 %; transformer T1 carries 81 % of its rating.",
+        "zh-CN": "母线 4 接入 84 kW 发电、馈线上没有负载时，该处电压为 1.040 pu，抬升 3.96 %；变压器 T1 的负载率为 81 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.040 pu",
+            "zh-CN": "1.040 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "3.96 %",
+            "zh-CN": "3.96 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "81 %",
+            "zh-CN": "81 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f09",
+      "number": 96.0,
+      "value": {
+        "en": "96 kW",
+        "zh-CN": "96 kW"
+      },
+      "alt": {
+        "en": "With 96 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.045 pu, a rise of 4.49 %; transformer T1 carries 92 % of its rating.",
+        "zh-CN": "母线 4 接入 96 kW 发电、馈线上没有负载时，该处电压为 1.045 pu，抬升 4.49 %；变压器 T1 的负载率为 92 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.045 pu",
+            "zh-CN": "1.045 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "4.49 %",
+            "zh-CN": "4.49 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "92 %",
+            "zh-CN": "92 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f10",
+      "number": 108.0,
+      "value": {
+        "en": "108 kW",
+        "zh-CN": "108 kW"
+      },
+      "alt": {
+        "en": "With 108 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.050 pu, a rise of 5.02 %; transformer T1 carries 103 % of its rating.",
+        "zh-CN": "母线 4 接入 108 kW 发电、馈线上没有负载时，该处电压为 1.050 pu，抬升 5.02 %；变压器 T1 的负载率为 103 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.050 pu",
+            "zh-CN": "1.050 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "5.02 %",
+            "zh-CN": "5.02 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "103 %",
+            "zh-CN": "103 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re11-rise.f11",
+      "number": 120.0,
+      "value": {
+        "en": "120 kW",
+        "zh-CN": "120 kW"
+      },
+      "alt": {
+        "en": "With 120 kW of generation at bus 4 and no load on the feeder, the voltage there is 1.055 pu, a rise of 5.53 %; transformer T1 carries 114 % of its rating.",
+        "zh-CN": "母线 4 接入 120 kW 发电、馈线上没有负载时，该处电压为 1.055 pu，抬升 5.53 %；变压器 T1 的负载率为 114 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage at bus 4",
+            "zh-CN": "母线 4 的电压"
+          },
+          "value": {
+            "en": "1.055 pu",
+            "zh-CN": "1.055 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise",
+            "zh-CN": "电压抬升"
+          },
+          "value": {
+            "en": "5.53 %",
+            "zh-CN": "5.53 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Loading of T1",
+            "zh-CN": "T1 的负载率"
+          },
+          "value": {
+            "en": "114 %",
+            "zh-CN": "114 %"
+          }
+        }
+      ]
+    }
+  ]
+}
