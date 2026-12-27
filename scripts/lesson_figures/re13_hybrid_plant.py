@@ -27,7 +27,7 @@ def fig_plant() -> Figure:
     fig = Figure(520 if narrow() else 330,
                  T("Four converters on one DC bus, and each has one duty", "一条直流母线上的四台变换器，各有一项任务"),
                  T("Single-line diagram of the course plant. 1 tracks the array, 2 follows the rule, 3 sets the rotor speed, 4 holds the DC bus",
-                   "课程电站的单线图。1 跟踪阵列的最大功率点，2 执行调度规则，3 设定转子转速，4 稳住直流母线电压"),
+                   "课程电站的单线图。1 跟踪阵列的最大功率点，2 执行调度规则，3 设定风轮转速，4 稳住直流母线电压"),
                  T("A single-line diagram from top to bottom. A photovoltaic array, a battery and a wind turbine each stand behind a converter, "
                    "numbered 1, 2 and 3, on a common DC bus. Below the bus the inverter, numbered 4, leads to the AC bus, from which the site "
                    "load hangs and a line leads on to the network.",
@@ -76,7 +76,7 @@ def fig_coupling() -> Figure:
     c1 = sch.part("converter", (2, 9), inside=("=", "="))
     c2 = sch.part("converter", (8, 9), inside=("=", "="))
     dc = sch.bus((1, 12), 8)
-    inv = sch.part("converter", (5, 16), inside=("=", "~"))
+    inv = sch.part("converter", (5, 16), inside=("=", "3~"))
     sch.wire(a1.pin("p"), c1.pin("a"))
     sch.wire(b1.pin("p"), c2.pin("a"))
     sch.wire(c1.pin("b"), dc.point(1))
@@ -86,8 +86,8 @@ def fig_coupling() -> Figure:
     sch.label((5, 1), T("DC coupling", "直流侧耦合"), side="above")
     a2 = sch.part("pv_module", (18, 4), "down", open_pins=("n",))
     b2 = sch.part("battery", (24, 4), "down", open_pins=("n",))
-    i1 = sch.part("converter", (18, 12), inside=("=", "~"))
-    i2 = sch.part("converter", (24, 12), inside=("=", "~"))
+    i1 = sch.part("converter", (18, 12), inside=("=", "3~"))
+    i2 = sch.part("converter", (24, 12), inside=("=", "3~"))
     sch.wire(a2.pin("p"), i1.pin("a"))
     sch.wire(b2.pin("p"), i2.pin("a"))
     sch.wire(i1.pin("b"), ac.point(18))
@@ -176,10 +176,10 @@ def fig_soc() -> Figure:
     d = data()
     low, high = (100 * x for x in plant.SOC_WINDOW)
     small = size("small")
-    fig = Figure(190, T("The battery is full by early afternoon and at its floor through the evening peak",
-                        "电池在午后不久充满，整个晚高峰都停在下限"),
-                 T(f"State of charge in % over the {synthetic()}; shaded: the hours in which a limit of the window holds the battery",
-                   f"{synthetic()}中的荷电状态（%）；阴影：电池被荷电状态窗口限住的时段"),
+    fig = Figure(190, T("The battery is full by early afternoon and spent before the evening peak is over",
+                        "电池在午后不久充满，晚高峰还没过完就已用到保留电量"),
+                 T(f"State of charge in % over the {synthetic()}; shaded: the hours in which the battery is held",
+                   f"{synthetic()}中的荷电状态（%）；阴影：电池被限住的时段"),
                  T(f"A plot of state of charge over 24 hours. It starts at {100 * v(d['day']['state_of_charge_at_midnight']):.0f} per cent, falls to "
                    f"{low:.0f} per cent by about five, stays there until nine, rises to {high:.0f} per cent by about thirteen, stays there until "
                    f"about sixteen, falls to {100 * v(d['day']['state_of_charge_at_the_end']):.0f} per cent by eighteen and stays there to midnight. "
@@ -205,7 +205,7 @@ def fig_soc() -> Figure:
     plot.xticks([0.0, 6.0, 12.0, 18.0, 24.0], ["0", "6", "12", "18", "24 h"])
     fig.cursor = small * 0.8
     fig.legend([("line", BATTERY, T("state of charge", "荷电状态")), ("box", "t2", T("full: the surplus is exported", "已充满：富余上网")),
-                ("box", "t1", T("at its floor: the deficit is imported", "到下限：缺额靠购电"))])
+                ("box", "t1", T("empty, or at the reserve of the rule: the deficit is imported", "放空或停在保留电量：缺额靠购电"))])
     return fig
 
 

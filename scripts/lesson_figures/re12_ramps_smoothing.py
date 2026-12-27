@@ -125,7 +125,7 @@ def fig_going() -> Figure:
                    f"一幅十分钟内功率随时间变化的图。阵列的功率在三十秒内陡升。输出沿直线上升，{v(s['time_until_the_output_meets_the_array']):.0f} 秒后与它相遇。"
                    f"两者之间的面积为 {wh(v(s['battery_energy']))}：要么由电池吸收，要么在限制阵列出力时不被收取。"))
     plot = edge_plot(fig, 14.0, 150.0, d["smoothing"]["trace_going"], 8.5)
-    plot.label(200.0, 3.2, wh(v(c["energy_not_harvested_at_the_going_edge"])), "start")
+    plot.label(75.0, 5.0, wh(v(c["energy_not_harvested_at_the_going_edge"])), "start")
     fig.cursor = size("small") * 0.8
     fig.legend([("line", PV, T("array", "阵列")), ("line", "ink", T("output of the plant", "电站输出")),
                 ("box", "t1", T("stored, or not harvested", "存入电池，或不收取")), ("box", "accent", T("edge of the cloud", "云的边缘"))])

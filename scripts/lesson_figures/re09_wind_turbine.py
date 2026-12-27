@@ -52,7 +52,7 @@ def fig_wind() -> Figure:
     plot.marker(speed, v(p["power_of_the_wind"]) / 1e3, "secf")
     plot.label(speed, v(p["power_of_the_wind"]) / 1e3, kw(v(p["power_of_the_wind"])), "end", dx=-8.0, dy=-2.0)
     plot.marker(speed, v(p["power_at_the_dc_bus"]) / 1e3, WIND + "f")
-    plot.label(speed, v(p["power_at_the_dc_bus"]) / 1e3, kw(v(p["power_at_the_dc_bus"])), "start", dx=4.0, dy=20.0)
+    plot.label(speed, v(p["power_at_the_dc_bus"]) / 1e3, kw(v(p["power_at_the_dc_bus"])), "start", dx=6.0, dy=9.0)
     plot.xticks([0.0, 2.0, 4.0, 6.0, 8.0, 10.0], ["0", "2", "4", "6", "8", "10 m/s"])
     fig.cursor = size("small") * 0.8
     fig.legend([("line", "sec", T("in the wind", "风中的功率")), ("dash", "sec", T("limit of an ideal rotor", "理想风轮的极限")),
@@ -187,7 +187,7 @@ def fig_year() -> Figure:
                  T("Above: hours of the year at each wind speed, per m/s. Below: energy of the year from each wind speed, in kWh per m/s",
                    "上：一年中各风速出现的小时数（每 m/s）。下：一年中各风速贡献的能量，单位 kWh 每 m/s"),
                  T(f"Two plots against wind speed. Above, the distribution of the wind: a hump with its top near five metres per second and a "
-                   f"long tail. Below, the energy the turbine delivers from each wind speed: a hump with its top near nine metres per second. "
+                   f"long tail. Below, the energy the turbine delivers from each wind speed: a hump with its top between nine and ten metres per second. "
                    f"The mean wind speed is {v(y['mean_wind_speed']):.0f} metres per second and the capacity factor {100 * v(y['capacity_factor']):.1f} per cent.",
                    f"两幅随风速变化的图。上图是风速分布：峰值在约 5 米每秒处，带一条长尾。下图是风力机在各风速下送出的能量：峰值在约 9 米每秒处。"
                    f"平均风速为 {v(y['mean_wind_speed']):.0f} 米每秒，容量系数为 {100 * v(y['capacity_factor']):.1f} %。"))

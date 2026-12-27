@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 451.09" width="290" height="297.31" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">The battery is full by early afternoon and at its floor through the evening peak</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 476.96" width="290" height="314.36" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The battery is full by early afternoon and spent before the evening peak is over</title>
 <desc id="figure-desc">A plot of state of charge over 24 hours. It starts at 50 per cent, falls to 10 per cent by about five, stays there until nine, rises to 90 per cent by about thirteen, stays there until about sixteen, falls to 50 per cent by eighteen and stays there to midnight. The hours at a limit are shaded.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The battery is full by early afternoon</text>
-<text x="6" y="51.28" class="t">and at its floor through the evening</text>
-<text x="6" y="76.92" class="t">peak</text>
+<text x="6" y="51.28" class="t">and spent before the evening peak is</text>
+<text x="6" y="76.92" class="t">over</text>
 <text x="6" y="101.12" class="s secf">State of charge in % over the synthetic day</text>
 <text x="6" y="125.32" class="s secf">of the course plant; shaded: the hours in</text>
-<text x="6" y="149.52" class="s secf">which a limit of the window holds the battery</text>
+<text x="6" y="149.52" class="s secf">which the battery is held</text>
 <g transform="translate(0 164.54)">
 <line x1="58" y1="131" x2="420" y2="131" class="grid thin"/>
 <text x="48.9" y="136.84" class="s secf num" text-anchor="end">10</text>
@@ -33,6 +33,7 @@
 <rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
 <text x="30.12" y="65.09" class="s">full: the surplus is exported</text>
 <rect x="6" y="78.11" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
-<text x="30.12" y="90.96" class="s">at its floor: the deficit is imported</text>
+<text x="30.12" y="90.96" class="s">empty, or at the reserve of the rule: the</text>
+<text x="30.12" y="116.83" class="s">deficit is imported</text>
 </g>
 </svg>
