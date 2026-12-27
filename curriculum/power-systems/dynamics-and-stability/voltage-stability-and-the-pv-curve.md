@@ -29,7 +29,11 @@ The load draws the power $$p + jq$$ at the voltage $$V$$ of the bus, in per unit
 Put $$V$$ on the real axis. The load current is $$I = (p - jq)/V$$ and the source is $$E = V + zI$$, whose magnitude gives
 
 $$
-E^2 = \left(V + \frac{rp + xq}{V}\right)^2 + \left(\frac{xp - rq}{V}\right)^2
+E^2 = \left(V + \frac{rp + xq}{V}\right)^2
+$$
+
+$$
+{} + \left(\frac{xp - rq}{V}\right)^2
 $$
 
 Multiplied by $$V^2$$ this is a quadratic in the square of the voltage:

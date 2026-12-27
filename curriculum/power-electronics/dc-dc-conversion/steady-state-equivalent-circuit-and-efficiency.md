@@ -61,7 +61,11 @@ It depends on the load and not on the duty cycle, because both switches have the
 Now the source is at the low-voltage port and a load $$R_h$$ at the other. The current flows the other way, so the drop changes sides: $$V_{low} = (1 - D_{low})\,V_{high} + r\,I$$, with $$D_{low} = 1 - D$$ the duty cycle of the lower switch. Charge balance at the high-voltage port says $$(1 - D_{low})\,I = V_{high}/R_h$$, and together they give
 
 $$
-V_{high} = \frac{V_{low}}{1 - D_{low}} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
+V_{high} = \frac{V_{low}}{1 - D_{low}}
+$$
+
+$$
+{} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
 $$
 
 The first factor is the ideal ratio. The second is below one, and it shrinks as the duty cycle rises, because the current grows faster than the voltage. The ratio therefore has a largest value,

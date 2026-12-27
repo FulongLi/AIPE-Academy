@@ -231,7 +231,10 @@ $$
 
 $$
 {} = I_0^{STC} \left( \frac{T}{T_{STC}} \right)^{3}
-\exp\!\left[ \frac{E_g}{n k_B} \left( \frac{1}{T_{STC}} - \frac{1}{T} \right) \right]
+$$
+
+$$
+{} \times \exp\!\left[ \frac{E_g}{n k_B} \left( \frac{1}{T_{STC}} - \frac{1}{T} \right) \right]
 $$
 
 with temperatures in kelvin, $$T_{STC} = 298.15$$ K and $$E_g$$ in joules

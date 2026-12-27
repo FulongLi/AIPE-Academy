@@ -18,16 +18,18 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 # On the website at a width of 390 px one em of a formula is 20.74 px; a line of text and a display formula have
 # 311 px (15.0 em), a line of a numbered step or a list item 271 px (13.0 em). The estimate was held against the
-# renderer on fifteen formulas and lay within 6 % of it either way, so the limits stand that much under the lines.
+# renderer on fifteen formulas and lay within 7 % of it either way, so the limits stand that much under the lines.
 LINE_LIMIT = 14.0       # em: a display formula, and a formula inside a sentence of running text
 STEP_LIMIT = 12.0       # em: a formula inside a numbered step or a list item
 BINARY = {"\\times", "\\cdot", "\\pm", "\\mp"}
 RELATION = {"\\approx", "\\le", "\\ge", "\\leq", "\\geq", "\\neq", "\\propto", "\\to", "\\rightarrow", "\\leftarrow", "\\Longrightarrow", "\\Rightarrow",
             "\\ll", "\\gg", "\\equiv", "\\sim"}
-WRAPPER = {"\\text", "\\mathrm", "\\mathit", "\\mathbf", "\\operatorname", "\\sqrt", "\\bar", "\\hat", "\\vec", "\\underline", "\\overline", "\\tilde", "\\dot"}
+WRAPPER = {"\\sqrt", "\\boxed", "\\bar", "\\hat", "\\vec", "\\underline", "\\overline", "\\tilde", "\\dot", "\\ddot", "\\mathbb", "\\mathcal"}
 UNSEEN = {"\\left", "\\right", "\\bigl", "\\bigr", "\\Bigl", "\\Bigr", "\\big", "\\Big", "\\!", "\\displaystyle", "\\limits", "\\nolimits"}
 SPACE = {"\\,": 0.17, "\\;": 0.28, "\\:": 0.28, "\\ ": 0.28, "\\quad": 1.0, "\\qquad": 2.0}
-WORD = {"\\sin": 1.39, "\\cos": 1.5, "\\tan": 1.61, "\\log": 1.45, "\\exp": 1.7, "\\max": 2.03, "\\min": 1.84, "\\arg": 1.6, "\\ln": 1.0}
+WORD = {"\\sin": 1.22, "\\cos": 1.33, "\\tan": 1.44, "\\log": 1.28, "\\exp": 1.53, "\\max": 1.86, "\\min": 1.67, "\\arg": 1.39, "\\ln": 0.83,
+        "\\arctan": 2.78, "\\arcsin": 2.56, "\\arccos": 2.67, "\\sinh": 1.78, "\\cosh": 1.89, "\\tanh": 2.0, "\\det": 1.39, "\\lim": 1.39,
+        "\\operatorname": 0.0}
 # Widths of the letters of a mathematical italic, in em, rounded: capitals are wide, i, j, l and t narrow.
 LOWER = dict(zip("abcdefghijklmnopqrstuvwxyz", (0.53, 0.43, 0.43, 0.52, 0.47, 0.49, 0.48, 0.58, 0.35, 0.41, 0.52, 0.3, 0.88, 0.6, 0.49, 0.5, 0.45, 0.45,
                                                 0.47, 0.36, 0.57, 0.49, 0.72, 0.57, 0.49, 0.47)))
@@ -38,7 +40,7 @@ MARK = {"(": 0.39, ")": 0.39, "[": 0.28, "]": 0.28, "|": 0.28, "/": 0.5, ".": 0.
 
 def group(tex: str, at: int) -> tuple[str, int]:
     """The argument that begins at `at`: what stands in braces, one command, or one character; and where it ends."""
-    while at < len(tex) and tex[at] == " ":
+    while at < len(tex) and tex[at] in " \t\n":
         at += 1
     if at < len(tex) and tex[at] == "{":
         depth = 0
@@ -53,9 +55,38 @@ def group(tex: str, at: int) -> tuple[str, int]:
     return tex[at:at + 1], at + 1
 
 
+def upright(text: str, scale: float) -> float:
+    """Width of upright text inside a formula: the name of a function, a unit, words of `\\text`."""
+    return sum(0.33 if c == " " else 0.28 if c in "ilj.,:;'!" else 0.39 if c in "frt()-" else 0.83 if c in "mwMW" else 0.7 if c.isupper() else 0.5
+               for c in text) * scale
+
+
+def rows_of(body: str) -> list[list[str]]:
+    """The rows of a matrix or of `cases`, each as its cells: split at `\\\\` and `&` outside braces."""
+    rows, cells, depth, last, at = [], [], 0, 0, 0
+    while at < len(body):
+        if body[at] == "{":
+            depth += 1
+        elif body[at] == "}":
+            depth -= 1
+        elif depth == 0 and body.startswith("\\\\", at):
+            rows.append(cells + [body[last:at]])
+            cells, last, at = [], at + 2, at + 1
+        elif depth == 0 and body[at] == "&":
+            cells.append(body[last:at])
+            last = at + 1
+        at += 1
+    rows.append(cells + [body[last:]])
+    return [row for row in rows if any(cell.strip() for cell in row)]
+
+
 def width(tex: str, display: bool = False, scale: float = 1.0) -> float:
-    """Width in em of a formula as a renderer sets it on one line, estimated from its source."""
-    total, at = 0.0, 0
+    """Width in em of a formula as a renderer sets it on one line, estimated from its source.
+
+    `display` says that the formula stands alone: a fraction then keeps the size of the text, where a fraction inside a
+    sentence is set smaller, and the limits of a sum stand under and over it.
+    """
+    total, at, operand = 0.0, 0, False       # `operand`: something stands before, so that a sign is a binary one
     while at < len(tex):
         c = tex[at]
         if c == "\\":
@@ -64,46 +95,91 @@ def width(tex: str, display: bool = False, scale: float = 1.0) -> float:
             if name in ("\\frac", "\\dfrac", "\\tfrac"):
                 above, at = group(tex, at)
                 below, at = group(tex, at)
-                total += max(width(above, False, 0.8 * scale), width(below, False, 0.8 * scale)) + 0.25 * scale
+                inner = scale if name == "\\dfrac" or (display and name == "\\frac") else 0.7 * scale
+                total += max(width(above, False, inner), width(below, False, inner)) + 0.24 * scale
+                operand = True
+            elif name in ("\\text", "\\mathrm", "\\operatorname", "\\textrm", "\\mathbf", "\\mathit"):
+                inner, at = group(tex, at)
+                total += upright(inner, scale) if name in ("\\text", "\\textrm", "\\operatorname") else width(inner, display, scale)
+                operand = True
             elif name in WRAPPER:
                 inner, at = group(tex, at)
-                total += width(inner, display, scale) + (0.5 * scale if name == "\\sqrt" else 0.0)
+                total += width(inner, display, scale) + {"\\sqrt": 0.85, "\\boxed": 0.7}.get(name, 0.0) * scale
+                operand = True
+            elif name == "\\tag":
+                _, at = group(tex, at)                      # the number of an equation stands at the margin
             elif name == "\\sum":
                 limits = 0.0
                 while at < len(tex) and tex[at] in "_^":  # in a display formula the limits stand under and over the sign
                     inner, at = group(tex, at + 1)
                     limits = max(limits, width(inner, False, 0.7 * scale)) if display else limits + width(inner, False, 0.7 * scale)
-                total += max(1.4 * scale, limits) if display else 1.1 * scale + limits
+                total += (max(1.44 * scale, limits) if display else 1.06 * scale + limits) + 0.17 * scale
+                operand = False
+            elif name == "\\int":
+                total += (0.94 if display else 0.56) * scale
+                operand = False
+            elif name == "\\begin":
+                kind, at = group(tex, at)
+                end = tex.find("\\end{" + kind + "}", at)
+                end = len(tex) if end < 0 else end
+                rows = rows_of(tex[at:end])
+                columns = max(len(row) for row in rows) if rows else 0
+                wide = [max((width(row[k], False, scale) if kind != "cases" or k == 0 else width(row[k], False, scale)) for row in rows if k < len(row))
+                        for k in range(columns)]
+                total += sum(wide) + 1.0 * scale * max(columns - 1, 0) + (0.9 if kind == "cases" else 1.3 if kind in ("pmatrix", "bmatrix") else 0.0) * scale
+                at = min(len(tex), end + len("\\end{" + kind + "}"))
+                operand = True
+            elif name == "\\end":
+                _, at = group(tex, at)
             elif name in BINARY:
                 total += 1.22 * scale
+                operand = False
             elif name in RELATION:
                 total += 1.33 * scale
+                operand = False
             elif name in SPACE:
                 total += SPACE[name] * scale
+            elif name == "\\!":
+                total -= 0.17 * scale
             elif name in WORD:
-                total += WORD[name] * scale
-            elif name in ("\\begin", "\\end"):
-                _, at = group(tex, at)
+                total += (WORD[name] + 0.17) * scale        # a function name, and the thin space after it
+                operand = False
+            elif name in ("\\lvert", "\\rvert", "\\vert", "\\mid"):
+                total += 0.28 * scale
+                operand = name == "\\rvert"
+            elif name in ("\\angle",):
+                total += 0.72 * scale
+                operand = False
+            elif name in ("\\infty", "\\partial", "\\nabla", "\\circ", "\\prime", "\\ldots", "\\cdots", "\\dots"):
+                total += {"\\infty": 1.0, "\\ldots": 1.17, "\\cdots": 1.17, "\\dots": 1.17}.get(name, 0.55) * scale
+                operand = True
             elif name not in UNSEEN:
                 total += 0.57 * scale                   # a Greek letter or another symbol
+                operand = True
         elif c in "_^":
             inner, at = group(tex, at + 1)
             total += width(inner, False, 0.7 * scale)
         elif c == "{":
             inner, at = group(tex, at)
             total += width(inner, display, scale)
+            operand = operand or bool(inner.strip())
         else:
             at += 1
             if c in "+-−":
-                total += 1.22 * scale
+                total += (1.22 if operand else 0.78) * scale      # a sign before its operand has no space round it
+                operand = False
             elif c in "=<>":
                 total += 1.33 * scale
+                operand = False
             elif c in MARK:
                 total += MARK[c] * scale
+                operand = c in ")]|!'."
             elif "\u4e00" <= c <= "\u9fff":
                 total += 1.0 * scale
+                operand = True
             elif c not in " \t\n&}":
                 total += LOWER.get(c, UPPER.get(c, 0.5)) * scale       # a digit is half an em
+                operand = True
     return total
 
 
@@ -111,49 +187,27 @@ def width(tex: str, display: bool = False, scale: float = 1.0) -> float:
 OLDER = ("buck-converter", "buck-converter-fundamentals", "three-phase-fundamentals", "solar-pv-fundamentals")
 # Formulas that stay wider than the limit because breaking them would harm them: one large fraction, a matrix.
 # (file, a piece of the formula's source) -> (its estimated width in em, why it stays).
+def _both(lesson: str, piece: str, em: float, why: str) -> dict:
+    """The same exception for the English and the Chinese edition of a lesson."""
+    return {(f"curriculum/{lesson}{tail}", piece): (em, why) for tail in (".md", ".zh-CN.md")}
+
+
 EXCEPTIONS: dict[tuple[str, str], tuple[float, str]] = {
-    ("curriculum/03-converters/buck-converter.md", r"\boxed{G_{vd}(s)"):
-        (16.7, "a result in a box, which cannot be broken"),
-    ("curriculum/03-converters/buck-converter.md", r"G_{\mathrm{PWM}}(s)G_{vd}(s)H(s)"):
-        (14.4, "a product of four factors beside its equation number"),
+    ("curriculum/03-converters/buck-converter.md", r"\boxed{G_{vd}(s)"): (17.3, "a result in a box, which cannot be broken"),
     ("curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md", r"\begin{cases}"):
-        (39.3, "three cases with conditions in words; the estimate sets their rows side by side"),
-    ("curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md", r"\min\!\left(1, \frac{1}{\pi f t_e}\right)"):
-        (14.6, "a product of factors, with no sign to break at"),
-    ("curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.zh-CN.md", r"\min\!\left(1, \frac{1}{\pi f t_e}\right)"):
-        (14.6, "a product of factors, with no sign to break at"),
-    ("curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.md", r"R_r'/s}{\omega_s\left["):
-        (14.1, "one large fraction, hardly over the limit"),
-    ("curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md", r"R_r'/s}{\omega_s\left["):
-        (14.1, "one large fraction, hardly over the limit"),
-    ("curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md", r"I_{rms}\sqrt{2M\left["):
-        (14.8, "one root over the whole expression"),
-    ("curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md", r"I_{rms}\sqrt{2M\left["):
-        (14.8, "one root over the whole expression"),
-    ("curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md", r"M = \frac{1}{\sqrt{"):
-        (14.3, "one fraction under one root, hardly over the limit"),
-    ("curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md", r"M = \frac{1}{\sqrt{"):
-        (14.3, "one fraction under one root, hardly over the limit"),
-    ("curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md", r"\exp\!\left[ \frac{E_g}{n k_B}"):
-        (14.7, "a product of factors, with no sign to break at"),
-    ("curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.md", r"\frac{T_{j,max} - T_a - P"):
-        (14.1, "one large fraction, hardly over the limit"),
-    ("curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md", r"\frac{T_{j,max} - T_a - P"):
-        (14.1, "one large fraction, hardly over the limit"),
-    ("curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md", r"\frac{\max(m_a, m_b, m_c) + \min"):
-        (15.4, "one fraction; the sum is its numerator"),
-    ("curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md", r"\frac{\max(m_a, m_b, m_c) + \min"):
-        (15.4, "one fraction; the sum is its numerator"),
-    ("curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md", r"Z_\mathrm{pu,old}\,\frac{S_\mathrm{base,new}}"):
-        (14.5, "a product of fractions, with no sign to break at"),
-    ("curriculum/foundations/mathematics/vectors-matrices-and-state-space.md", r"\begin{pmatrix} 0 & -1/L"):
-        (15.3, "a matrix equation; the estimate sets the rows of a matrix side by side"),
-    ("curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md", r"\begin{pmatrix} 0 & -1/L"):
-        (15.3, "a matrix equation; the estimate sets the rows of a matrix side by side"),
-    ("curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md", r"\sum_{k=0}^{2} \cos(\omega t"):
-        (16.9, "a product of two cosines under one sum"),
-    ("curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md", r"\sum_{k=0}^{2} \cos(\omega t"):
-        (16.9, "a product of two cosines under one sum"),
+        (22.8, "three cases whose conditions are written in words"),
+    **_both("machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting", r"R_r'/s}{\omega_s\left[", 17.0,
+            "the torque as one large fraction"),
+    **_both("machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting", r"\rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{", 16.5,
+            "the largest torque as one large fraction with a root in it"),
+    **_both("power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents", r"I_{rms}\sqrt{2M\left[", 16.4, "one root over the whole expression"),
+    **_both("power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals", r"M = \frac{1}{\sqrt{", 18.3, "one fraction under one root"),
+    **_both("power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection", r"\frac{T_{j,max} - T_a - P", 17.2,
+            "one large fraction whose numerator is the whole budget"),
+    **_both("renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch", r"\min_{s'} \left[ c_k(s, s')", 14.6,
+            "a minimum over one bracket, hardly over the limit; a break would fall inside the bracket"),
+    **_both("machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field", r"\sum_{k=0}^{2} \cos(\omega t", 17.0,
+            "a product of two cosines under one sum"),
 }
 # Fifteen formulas as the website sets them at a width of 390 px, in px; the last seven are display formulas.
 MEASURED = (

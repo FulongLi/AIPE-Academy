@@ -79,12 +79,16 @@ A shared test adds one rule the build does not check
 (`tests/test_formula_widths.py`): no formula is wider than a phone's line. A
 renderer sets a formula on one line and does not break it, so a wide one makes
 a reader scroll sideways inside a sentence. The test estimates the width from
-the source and allows 15 em to a formula inside a sentence or a numbered step
-and 20 em to a display formula. Set one formula to a display, not several side
-by side with `\qquad`; break a long one at a relation or an operator into two
-displays, the second beginning with `{}` and that sign; inside a sentence,
-split a long formula into two that stand next to each other, so that the line
-can break between them.
+the source and allows 14 em to a display formula and to a formula inside a
+sentence, and 12 em to one inside a numbered step, a list item or a table row;
+on the website a phone's line is 15 em of a formula, and 13 em inside a step.
+Set one formula to a display, not several side by side with `\qquad`; break a
+long one at a relation or an operator into two displays, the second beginning
+with `{}` and that sign, or with `{} \times` where a product is broken; inside
+a sentence or a step, split a long formula into two that stand next to each
+other, so that the line can break between them. A formula that cannot be
+broken without harm, one large fraction or one root, is named in the test's
+list of exceptions with its width and the reason.
 
 The worked example is short on purpose. A reader can follow about a dozen
 numbers; forty turn the example into a table. Keep the numbers that carry the

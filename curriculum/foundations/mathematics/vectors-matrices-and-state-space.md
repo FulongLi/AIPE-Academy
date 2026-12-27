@@ -41,7 +41,11 @@ At the first voltage peak, 0.388 ms, the state is the point (4.17 A, 20.0 V) of 
 The two storage laws of the previous lesson are $$L\,\mathrm{d}i/\mathrm{d}t = u - v$$ and $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$, with $$u$$ the source voltage. Divided by $$L$$ and by $$C$$, and stacked:
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
 $$
 
 $$

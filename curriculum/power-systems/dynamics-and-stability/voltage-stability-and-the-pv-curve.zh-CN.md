@@ -29,7 +29,11 @@
 把 $$V$$ 放在实轴上。负载电流为 $$I = (p - jq)/V$$，电源为 $$E = V + zI$$，取它的模得到
 
 $$
-E^2 = \left(V + \frac{rp + xq}{V}\right)^2 + \left(\frac{xp - rq}{V}\right)^2
+E^2 = \left(V + \frac{rp + xq}{V}\right)^2
+$$
+
+$$
+{} + \left(\frac{xp - rq}{V}\right)^2
 $$
 
 两边乘以 $$V^2$$，就得到一个关于电压平方的二次方程：

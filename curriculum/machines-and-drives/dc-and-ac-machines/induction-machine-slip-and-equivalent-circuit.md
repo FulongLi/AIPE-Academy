@@ -47,7 +47,11 @@ At the rated point the rotor turns at 1457 rpm: the field passes it at 43 rpm, a
 At standstill the rotor is the short-circuited secondary of a transformer. At the slip $$s$$ the field passes it $$s$$ times as fast, so the induced voltage and the rotor leakage reactance both shrink by the factor $$s$$. With the standstill voltage $$E$$, the resistance $$R_r'$$ and the leakage reactance $$X_{lr}'$$, referred to the stator, the rotor current is
 
 $$
-I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'} = \frac{E}{R_r'/s + j\,X_{lr}'}
+I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'}
+$$
+
+$$
+{} = \frac{E}{R_r'/s + j\,X_{lr}'}
 $$
 
 The second form is a circuit at the stator frequency; only its resistance depends on the slip.

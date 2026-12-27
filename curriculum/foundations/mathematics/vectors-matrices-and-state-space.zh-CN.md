@@ -41,7 +41,11 @@ $$
 上一课的两条储能定律是 $$L\,\mathrm{d}i/\mathrm{d}t = u - v$$ 和 $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$，其中 $$u$$ 是电源电压。分别除以 $$L$$ 和 $$C$$，上下叠在一起：
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
 $$
 
 $$

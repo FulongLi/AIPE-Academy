@@ -71,7 +71,11 @@ $$
 输入电压保持不动时，图 2 中的电源就是 $$V_{in}\,\hat{d}$$，它驱动一个分压器：上面是电感，下面是电容支路与负载并联。用复频率 $$s$$（rad/s）表示，这个分压器写作
 
 $$
-G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}}
+$$
+
+$$
+{} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
 $$
 
 $$

@@ -93,11 +93,11 @@ $$
 Without droop the cables alone decide: the error is 33.3 %. A droop of 1 % brings it to 7.69 %, 10 % to 0.97 %. A load of constant power $$P$$ at the bus then fixes the bus voltage as the upper root of
 
 $$
-V_b\,(V_0 - V_b)\left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right)
+V_b\,(V_0 - V_b)
 $$
 
 $$
-{} = P
+{} \times \left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right) = P
 $$
 
 The bus stands at 794.8 V with 1 % and at 756.4 V with 10 %: better sharing is bought with voltage. [Microgrids](microgrid-structure-and-droop-control.md) shares load on an AC island by frequency droop; frequency is the same everywhere, so there the cables do not disturb the sharing.

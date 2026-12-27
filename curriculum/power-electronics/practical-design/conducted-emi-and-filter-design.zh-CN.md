@@ -35,7 +35,11 @@ $$
 $$
 
 $$
-{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)
+$$
+
+$$
+{} \times \min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 开关沿假设为 40 ns 时，这条包络先是平的，63.7 kHz 以上每十倍频程下降 20 dB，7.96 MHz 以上每十倍频程下降 40 dB。

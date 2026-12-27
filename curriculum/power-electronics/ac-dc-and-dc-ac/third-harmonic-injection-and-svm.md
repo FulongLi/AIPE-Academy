@@ -43,7 +43,11 @@ z_{mm}
 $$
 
 $$
-{} = -\frac{\max(m_a, m_b, m_c) + \min(m_a, m_b, m_c)}{2}
+{} = -\tfrac12\bigl[\max(m_a, m_b, m_c)
+$$
+
+$$
+{} + \min(m_a, m_b, m_c)\bigr]
 $$
 
 Both lower the peak of the reference from $$M$$ to $$\tfrac{\sqrt 3}{2}M$$, now at ±30° instead of 0°. The reference then stays inside the carrier up to

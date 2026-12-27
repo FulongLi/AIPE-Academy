@@ -23,7 +23,11 @@
 它的 800 V 直流母线允许每相 461.9 V，即线性调制范围的上限（[向同一条直流母线多要一点：三次谐波注入与空间矢量调制](../../power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md)）。稳态下忽略电阻，dq 模型把它写成
 
 $$
-(L_d\,i_d + \psi)^2 + (L_q\,i_q)^2 \le \left(\frac{V_\text{max}}{\omega}\right)^2
+(L_d\,i_d + \psi)^2 + (L_q\,i_q)^2
+$$
+
+$$
+{} \le \left(\frac{V_\text{max}}{\omega}\right)^2
 $$
 
 这是围绕 $$i_d = -\psi/L_d$$ = −41.7 A 的椭圆。它的两个半轴在 5000 rpm 时为 36.8 A 和 22.1 A，与电角频率 $$\omega$$ 成反比地缩小。实验脚本计入了电阻，它让曲线略微移动。
@@ -43,7 +47,11 @@ $$
 因为 $$L_q > L_d$$，负的 $$i_d$$ 会增加转矩。让大小为 $$I$$ 的电流超前 q 轴一个角度 $$\beta$$，即 $$i_d = -I\sin\beta$$、$$i_q = I\cos\beta$$。令 $$dT/d\beta = 0$$，得到 MTPA 角度：
 
 $$
-\sin\beta = \frac{-\psi + \sqrt{\psi^2 + 8\,(L_q - L_d)^2 I^2}}{4\,(L_q - L_d)\,I}
+\sin\beta
+$$
+
+$$
+{} = \frac{-\psi + \sqrt{\psi^2 + 8\,(L_q - L_d)^2 I^2}}{4\,(L_q - L_d)\,I}
 $$
 
 在极限电流下，这个角度是 17.4°。电流组合 −6.77 A、21.65 A 给出 36.0 N m，而只用 q 轴电流时是 34.0 N m：其中永磁转矩 32.5 N m，磁阻转矩 3.5 N m。

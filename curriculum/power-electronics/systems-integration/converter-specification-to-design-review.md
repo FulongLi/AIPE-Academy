@@ -37,7 +37,11 @@ Figure 2 shows why the condition belongs to the row. The same limit is met at ra
 A row compares a design value $$x$$ with its limit $$x_{lim}$$. The margin is what is left, in the unit of the quantity and as a share of the limit:
 
 $$
-m = x_{lim} - x, \qquad m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
+m = x_{lim} - x
+$$
+
+$$
+m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
 $$
 
 The reference $$x_0$$ is zero, except for a temperature, which is counted from the ambient. The row is met while $$m \ge 0$$, and the smallest $$m_r$$ is where the review spends its time. In Figure 1 that is the voltage peak at turn-off.

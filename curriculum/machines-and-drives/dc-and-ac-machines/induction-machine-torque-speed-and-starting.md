@@ -33,7 +33,11 @@ V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}
 $$
 
 $$
-R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
+R_\text{th} + jX_\text{th}
+$$
+
+$$
+{} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
 $$
 
 For the course machine $$\lvert V_\text{th} \rvert$$ = 222.7 V, $$R_\text{th}$$ = 0.56 Ω and $$X_\text{th}$$ = 1.22 Ω. One loop is left, and the torque follows:

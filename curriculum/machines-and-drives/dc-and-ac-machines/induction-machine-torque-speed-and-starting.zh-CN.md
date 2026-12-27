@@ -33,7 +33,11 @@ V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}
 $$
 
 $$
-R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
+R_\text{th} + jX_\text{th}
+$$
+
+$$
+{} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
 $$
 
 课程电机的 $$\lvert V_\text{th} \rvert$$ = 222.7 V，$$R_\text{th}$$ = 0.56 Ω，$$X_\text{th}$$ = 1.22 Ω。剩下的是一个单回路，转矩随之得出：

@@ -149,7 +149,11 @@ The effective capacitance means the value available in operation, including tole
 During the on interval the inductor sees $$v_g-v_o$$, giving the approximate peak-to-peak ripple
 
 $$
-\Delta i_{L,\mathrm{pp}}=\frac{(V_g-V)D}{Lf_s}=\frac{V(1-D)}{Lf_s}.
+\Delta i_{L,\mathrm{pp}}=\frac{(V_g-V)D}{Lf_s}
+$$
+
+$$
+{}=\frac{V(1-D)}{Lf_s}.
 \tag{8}
 $$
 

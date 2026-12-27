@@ -35,7 +35,11 @@ $$
 $$
 
 $$
-{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)
+$$
+
+$$
+{} \times \min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 With an assumed edge of 40 ns this envelope is flat, falls by 20 dB per decade above 63.7 kHz and by 40 dB per decade above 7.96 MHz.

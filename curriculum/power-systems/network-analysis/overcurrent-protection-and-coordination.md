@@ -47,7 +47,11 @@ The smallest fault current is not the three-phase one. At bus 3, [Unbalanced fau
 A current above the pick-up current does not say where the fault is. An inverse-time relay therefore waits before it trips, and waits less the larger the current. The design assumes one law for both relays, taken from no standard:
 
 $$
-t = TMS \cdot \frac{A}{M^{B} - 1}, \qquad M = \frac{I}{I_p}
+t = TMS \cdot \frac{A}{M^{B} - 1}
+$$
+
+$$
+M = \frac{I}{I_p}
 $$
 
 Here $$t$$ is the operating time in s, $$M$$ the current as a multiple of the pick-up current, $$A$$ = 10 s and $$B$$ = 1. The time setting $$TMS$$, a number without unit, scales every time alike. At or below $$M$$ = 1 the relay never operates.

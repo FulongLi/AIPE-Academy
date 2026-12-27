@@ -71,7 +71,11 @@ With a constant input voltage nothing is dropped: the averaged buck converter is
 With the input voltage held still, the source of Figure 2 is $$V_{in}\,\hat{d}$$ and drives a divider: the inductor above, the capacitor branch in parallel with the load below. With the complex frequency $$s$$ (rad/s), the divider is
 
 $$
-G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
+G_{vd}(s) = \frac{\hat{v}_{out}}{\hat{d}}
+$$
+
+$$
+{} = V_{in}\,\frac{1 + s/\omega_z}{1 + \dfrac{s}{Q\,\omega_0} + \dfrac{s^2}{\omega_0^2}}
 $$
 
 $$

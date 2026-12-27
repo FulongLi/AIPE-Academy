@@ -218,20 +218,28 @@ The delta connection needs one third of the capacitance, but each capacitor must
 
 ### Per-unit bases and the transformer
 
-Dividing the phase-voltage base by the current base recovers $$Z_\mathrm{base}$$ $${} = (V_\mathrm{base}/\sqrt{3})(\sqrt{3}\,V_\mathrm{base}/S_\mathrm{base})$$ $${} = V_\mathrm{base}^2/S_\mathrm{base}$$. An impedance quoted on one base moves to another with
+Dividing the phase-voltage base by the current base recovers $$Z_\mathrm{base}$$ $${} = (V_\mathrm{base}/\sqrt{3})$$ $$(\sqrt{3}\,V_\mathrm{base}/S_\mathrm{base})$$ $${} = V_\mathrm{base}^2/S_\mathrm{base}$$. An impedance quoted on one base moves to another with
 
 $$
 Z_\mathrm{pu,new}
 $$
 
 $$
-{} = Z_\mathrm{pu,old}\,\frac{S_\mathrm{base,new}}{S_\mathrm{base,old}}\left(\frac{V_\mathrm{base,old}}{V_\mathrm{base,new}}\right)^2 .
+{} = Z_\mathrm{pu,old}\,\frac{S_\mathrm{base,new}}{S_\mathrm{base,old}}
+$$
+
+$$
+{} \times \left(\frac{V_\mathrm{base,old}}{V_\mathrm{base,new}}\right)^2 .
 $$
 
 For an ideal transformer of ratio $$a = V_1/V_2$$, an impedance $$\mathbf{Z}_2$$ on the low-voltage side appears from side 1 as $$a^2\mathbf{Z}_2$$. With the same $$S_\mathrm{base}$$ on both sides and $$V_\mathrm{base,1}/V_\mathrm{base,2} = a$$, $$Z_\mathrm{base,1} = a^2 Z_\mathrm{base,2}$$ and
 
 $$
-\frac{a^2 \mathbf{Z}_2}{Z_\mathrm{base,1}} = \frac{a^2 \mathbf{Z}_2}{a^2 Z_\mathrm{base,2}} = \frac{\mathbf{Z}_2}{Z_\mathrm{base,2}} .
+\frac{a^2 \mathbf{Z}_2}{Z_\mathrm{base,1}} = \frac{a^2 \mathbf{Z}_2}{a^2 Z_\mathrm{base,2}}
+$$
+
+$$
+{} = \frac{\mathbf{Z}_2}{Z_\mathrm{base,2}} .
 $$
 
 The per-unit impedance is the same from either side: the ideal transformer becomes a plain connection in the per-unit diagram.
@@ -245,7 +253,7 @@ All numbers are the lab's default output, rounded for reading: analytical result
 A 400 V (line-to-line), 50 Hz supply feeds a wye load of $$\mathbf{Z} = 10 + j5\ \Omega$$ per phase.
 
 1. Phase voltage: $$V_\mathrm{ph} = 400/\sqrt{3} = 230.94\ \mathrm{V}$$.
-2. Impedance: $$\lvert \mathbf{Z}\rvert = \sqrt{10^2 + 5^2}$$ $${} = 11.180\ \Omega$$, $$\varphi = \arctan(5/10) = 26.565^\circ$$.
+2. Impedance: $$\lvert \mathbf{Z}\rvert = \sqrt{10^2 + 5^2}$$ $${} = 11.180\ \Omega$$, $$\varphi = \arctan(5/10)$$ $${} = 26.565^\circ$$.
 3. Current: $$I_\mathrm{ph} = I_L = 230.94/11.180$$ $${} = 20.656\ \mathrm{A}$$, lagging by 26.565°; $$\mathbf{I}_b$$ and $$\mathbf{I}_c$$ follow 120° behind and ahead, and $$\mathbf{V}_{ab} = 400\angle 30^\circ$$ V.
 4. Per phase: $$P = I^2 R = 20.656^2\times 10$$ $${} = 4266.67\ \mathrm{W}$$, $$Q = I^2 X = 2133.33\ \mathrm{var}$$, $$S = 4770.28\ \mathrm{VA}$$.
 5. Totals: $$P_{3\phi} = 12\,800\ \mathrm{W}$$, $$Q_{3\phi} = 6400\ \mathrm{var}$$, $$S_{3\phi} = 14\,310.84\ \mathrm{VA}$$; power factor $$12\,800/14\,310.84 = 0.8944$$ lagging.
@@ -269,7 +277,11 @@ C_Y = \frac{2192.84}{314.16\times 400^2}
 $$
 
 $$
-{} = 43.6\ \mu\mathrm{F} \ \text{per phase at 230.94 V}
+{} = 43.6\ \mu\mathrm{F}
+$$
+
+$$
+\text{per phase at 230.94 V}
 $$
 
 $$
@@ -377,7 +389,7 @@ Questions 1 and 2 are conceptual; 3 to 6 are numerical. To record this module as
 1. Constant total instantaneous power (smooth torque, no 100 Hz pulsation) and conductor economy (three conductors replace six because the balanced line currents sum to zero).
 2. For equal line currents $$\mathbf{Z}_\Delta = 3\mathbf{Z}_Y$$. The delta elements each carry $$I_L/\sqrt{3}$$ while the wye elements carry $$I_L$$, so the wye elements carry the larger current and see the smaller voltage.
 3. $$\lvert \mathbf{Z}\rvert = 10\ \Omega$$, $$\varphi = 36.87^\circ$$, $$V_\mathrm{ph} = 230.94\ \mathrm{V}$$, $$I_L = 23.094\ \mathrm{A}$$; $$P = 3\times 23.094^2\times 8$$ $${} = 12\,800\ \mathrm{W}$$, $$Q = 9600\ \mathrm{var}$$, $$S = 16\,000\ \mathrm{VA}$$; pf = 0.80 lagging. Check with `--resistance 8 --reactance 6`.
-4. $$Q_1 = 9600\ \mathrm{var}$$; $$Q_2$$ $${} = 12\,800\times\tan(\arccos 0.95)$$ $${} = 4207.16\ \mathrm{var}$$; $$Q_C = 5392.84\ \mathrm{var}$$; $$C_Y$$ $${} = 5392.84/(314.16\times 400^2)$$ $${} = 107.3\ \mu\mathrm{F}$$ per phase; line current after correction $$13\,473.68/(\sqrt{3}\times 400)$$ $${} = 19.448\ \mathrm{A}$$, down from 23.094 A.
+4. $$Q_1 = 9600\ \mathrm{var}$$; $$Q_2$$ $${} = 12\,800$$ $${} \times\tan(\arccos 0.95)$$ $${} = 4207.16\ \mathrm{var}$$; $$Q_C = 5392.84\ \mathrm{var}$$; $$C_Y$$ $${} = 5392.84/(314.16\times 400^2)$$ $${} = 107.3\ \mu\mathrm{F}$$ per phase; line current after correction $$13\,473.68/(\sqrt{3}\times 400)$$ $${} = 19.448\ \mathrm{A}$$, down from 23.094 A.
 5. Wye equivalent $$\mathbf{Z}_Y = 10 + j5\ \Omega$$, the default example: $$I_L = 20.656\ \mathrm{A}$$ and $$P = 12\,800\ \mathrm{W}$$.
 6. Own bases $$Z_\mathrm{base,HV}$$ $${} = 11\,000^2/200\,000$$ $${} = 605\ \Omega$$ and $$Z_\mathrm{base,LV} = 400^2/200\,000$$ $${} = 0.8\ \Omega$$, so $$30.25\ \Omega$$ from the 11 kV side and $$0.04\ \Omega$$ from the 400 V side (ratio $$27.5^2 = 756.25$$, as it must be). On a 100 kVA system base: $$0.05\times 100/200 = 0.025$$ pu.
 
