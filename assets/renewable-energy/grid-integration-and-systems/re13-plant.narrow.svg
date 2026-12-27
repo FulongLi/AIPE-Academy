@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 613.04" width="290" height="404.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Four converters on one DC bus, and each has one duty</title>
+<desc id="figure-desc">A single-line diagram from top to bottom. A photovoltaic array, a battery and a wind turbine each stand behind a converter, numbered 1, 2 and 3, on a common DC bus. Below the bus the inverter, numbered 4, leads to the AC bus, from which the site load hangs and a line leads on to the network.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Four converters on one DC bus, and</text>
+<text x="6" y="51.28" class="t">each has one duty</text>
+<text x="6" y="75.48" class="s secf">Single-line diagram of the course plant. 1</text>
+<text x="6" y="99.68" class="s secf">tracks the array, 2 follows the rule, 3 sets</text>
+<text x="6" y="123.88" class="s secf">the rotor speed, 4 holds the DC bus</text>
+<g transform="translate(0 130.33)">
+<polyline points="90.51,127 90.51,157" class="ink"/>
+<polyline points="195.51,127 195.51,157" class="ink"/>
+<polyline points="300.51,127 300.51,157" class="ink"/>
+<polyline points="90.51,217 90.51,247" class="ink"/>
+<polyline points="195.51,217 195.51,247" class="ink"/>
+<polyline points="300.51,217 300.51,247" class="ink"/>
+<polyline points="195.51,247 195.51,277" class="ink"/>
+<polyline points="195.51,337 195.51,367" class="ink"/>
+<polyline points="240.51,367 240.51,427" class="ink"/>
+<rect x="60.51" y="244.04" width="270" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="120.51" y="364.04" width="150" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 90.51 127 L 90.51 119.5" class="ink"/>
+<path d="M 90.51 74.5 L 90.51 67" class="ink"/>
+<path d="M 107.01 119.5 L 74.01 119.5 L 74.01 74.5 L 107.01 74.5 Z" class="ink"/>
+<path d="M 107.01 119.5 L 90.51 103 L 74.01 119.5" class="ink"/>
+<path d="M 107.01 94 L 74.01 94" class="ink"/>
+<path d="M 107.01 84.25 L 74.01 84.25" class="ink"/>
+<path d="M 90.51 94 L 90.51 74.5" class="ink"/>
+<path d="M 125.01 118.75 L 117.27 112.82" class="ink"/>
+<path d="M 112.26 109 L 118.8 110.83 L 115.74 114.84 Z" class="inkf" style="stroke:none"/>
+<path d="M 125.01 105.25 L 117.27 99.33" class="ink"/>
+<path d="M 112.26 95.5 L 118.8 97.33 L 115.74 101.33 Z" class="inkf" style="stroke:none"/>
+<path d="M 195.51 127 L 195.51 112" class="ink"/>
+<path d="M 195.51 82 L 195.51 67" class="ink"/>
+<path d="M 207.51 112 L 183.51 112" class="ink"/>
+<path d="M 201.51 106 L 189.51 106" class="ink"/>
+<path d="M 207.51 88 L 183.51 88" class="ink"/>
+<path d="M 201.51 82 L 189.51 82" class="ink"/>
+<path d="M 195.51 103 L 195.51 100" class="ink"/>
+<path d="M 195.51 97.75 L 195.51 94.75" class="ink"/>
+<path d="M 195.51 92.5 L 195.51 89.5" class="ink"/>
+<path d="M 300.51 127 L 300.51 73" class="ink"/>
+<path d="M 297.51 70 C 297.51 68.35 298.86 67 300.51 67 C 302.16 67 303.51 68.35 303.51 70 C 303.51 71.65 302.16 73 300.51 73 C 298.86 73 297.51 71.65 297.51 70" class="ink"/>
+<path d="M 302.46 67 L 300.51 44.5 L 298.56 67 Z" class="ink"/>
+<path d="M 302.13 73.19 L 322.59 82.75 L 304.08 69.81 Z" class="ink"/>
+<path d="M 296.94 69.81 L 278.43 82.75 L 298.89 73.19 Z" class="ink"/>
+<path d="M 90.51 157 L 90.51 160.75" class="ink"/>
+<path d="M 90.51 213.25 L 90.51 217" class="ink"/>
+<path d="M 64.26 160.75 L 116.76 160.75 L 116.76 213.25 L 64.26 213.25 Z" class="ink"/>
+<path d="M 64.26 160.75 L 116.76 213.25" class="ink"/>
+<text x="108.7" y="176.07" class="s" text-anchor="middle">=</text>
+<text x="72.32" y="209.95" class="s" text-anchor="middle">=</text>
+<path d="M 195.51 157 L 195.51 160.75" class="ink"/>
+<path d="M 195.51 213.25 L 195.51 217" class="ink"/>
+<path d="M 169.26 160.75 L 221.76 160.75 L 221.76 213.25 L 169.26 213.25 Z" class="ink"/>
+<path d="M 169.26 160.75 L 221.76 213.25" class="ink"/>
+<text x="213.7" y="176.07" class="s" text-anchor="middle">=</text>
+<text x="177.32" y="209.95" class="s" text-anchor="middle">=</text>
+<path d="M 300.51 157 L 300.51 160.75" class="ink"/>
+<path d="M 300.51 213.25 L 300.51 217" class="ink"/>
+<path d="M 274.26 160.75 L 326.76 160.75 L 326.76 213.25 L 274.26 213.25 Z" class="ink"/>
+<path d="M 274.26 160.75 L 326.76 213.25" class="ink"/>
+<text x="313.7" y="176.07" class="s" text-anchor="middle">3~</text>
+<text x="282.32" y="209.95" class="s" text-anchor="middle">=</text>
+<path d="M 195.51 277 L 195.51 280.75" class="ink"/>
+<path d="M 195.51 333.25 L 195.51 337" class="ink"/>
+<path d="M 169.26 280.75 L 221.76 280.75 L 221.76 333.25 L 169.26 333.25 Z" class="ink"/>
+<path d="M 169.26 280.75 L 221.76 333.25" class="ink"/>
+<text x="213.7" y="296.07" class="s" text-anchor="middle">=</text>
+<text x="182.32" y="329.95" class="s" text-anchor="middle">3~</text>
+<path d="M 150.51 367 L 150.51 385" class="ink"/>
+<path d="M 150.51 397 L 145.71 385 L 155.31 385 Z" class="inkf" style="stroke:none"/>
+<path d="M 240.51 427 L 240.51 434.5" class="ink"/>
+<path d="M 225.51 434.5 L 255.51 434.5 L 255.51 464.5 L 225.51 464.5 Z" class="ink"/>
+<path d="M 225.51 449.5 L 240.51 434.5" class="ink"/>
+<path d="M 225.51 464.5 L 255.51 434.5" class="ink"/>
+<path d="M 240.51 464.5 L 255.51 449.5" class="ink"/>
+<path d="M 240.51 434.5 L 255.51 449.5" class="ink"/>
+<path d="M 225.51 434.5 L 255.51 464.5" class="ink"/>
+<path d="M 225.51 449.5 L 240.51 464.5" class="ink"/>
+<text x="99.51" y="53.83" class="" text-anchor="middle">PV array</text>
+<text x="195.51" y="53.83" class="" text-anchor="middle">battery</text>
+<text x="300.51" y="31.33" class="" text-anchor="middle">wind turbine</text>
+<text x="55.26" y="193.26" class="" text-anchor="end">1</text>
+<text x="160.26" y="193.26" class="" text-anchor="end">2</text>
+<text x="265.26" y="193.26" class="" text-anchor="end">3</text>
+<text x="338.01" y="242.83" class="" text-anchor="start">DC bus</text>
+<text x="338.01" y="263.69" class="secf" text-anchor="start">800 V</text>
+<text x="160.26" y="313.26" class="" text-anchor="end">4</text>
+<text x="113.01" y="373.26" class="" text-anchor="end">AC bus</text>
+<text x="135.51" y="403.26" class="" text-anchor="end">site load</text>
+<text x="264.51" y="452.01" class="" text-anchor="start">network</text>
+</g>
+<g transform="translate(0 603.94)">
+
+</g>
+</svg>

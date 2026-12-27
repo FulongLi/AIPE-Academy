@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "re12-cloud",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "ramp-limit",
+    "kind": "range",
+    "label": {
+      "en": "Allowed ramp",
+      "zh-CN": "允许的爬坡率"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "re12-cloud.f01",
+      "number": 5,
+      "value": {
+        "en": "5 % per minute",
+        "zh-CN": "每分钟 5 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 5 % of the inverter rating per minute the battery supplies up to 4.45 kW and 352 Wh while the cloud comes, and the output meets the array after 570 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 5 % 时，云到来的过程中电池最多提供 4.45 kW、共 352 Wh，570 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "4.45 kW",
+            "zh-CN": "4.45 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "352 Wh",
+            "zh-CN": "352 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "570 s",
+            "zh-CN": "570 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud",
+      "number": 10,
+      "value": {
+        "en": "10 % per minute",
+        "zh-CN": "每分钟 10 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 10 % of the inverter rating per minute the battery supplies up to 4.20 kW and 165 Wh while the cloud comes, and the output meets the array after 283 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 10 % 时，云到来的过程中电池最多提供 4.20 kW、共 165 Wh，283 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "4.20 kW",
+            "zh-CN": "4.20 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "165 Wh",
+            "zh-CN": "165 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "283 s",
+            "zh-CN": "283 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud.f03",
+      "number": 20,
+      "value": {
+        "en": "20 % per minute",
+        "zh-CN": "每分钟 20 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 20 % of the inverter rating per minute the battery supplies up to 3.70 kW and 72 Wh while the cloud comes, and the output meets the array after 141 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 20 % 时，云到来的过程中电池最多提供 3.70 kW、共 72 Wh，141 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "3.70 kW",
+            "zh-CN": "3.70 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "72 Wh",
+            "zh-CN": "72 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "141 s",
+            "zh-CN": "141 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud.f04",
+      "number": 30,
+      "value": {
+        "en": "30 % per minute",
+        "zh-CN": "每分钟 30 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 30 % of the inverter rating per minute the battery supplies up to 3.20 kW and 41 Wh while the cloud comes, and the output meets the array after 94 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 30 % 时，云到来的过程中电池最多提供 3.20 kW、共 41 Wh，94 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "3.20 kW",
+            "zh-CN": "3.20 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "41 Wh",
+            "zh-CN": "41 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "94 s",
+            "zh-CN": "94 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud.f05",
+      "number": 40,
+      "value": {
+        "en": "40 % per minute",
+        "zh-CN": "每分钟 40 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 40 % of the inverter rating per minute the battery supplies up to 2.70 kW and 26 Wh while the cloud comes, and the output meets the array after 70 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 40 % 时，云到来的过程中电池最多提供 2.70 kW、共 26 Wh，70 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "2.70 kW",
+            "zh-CN": "2.70 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "26 Wh",
+            "zh-CN": "26 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "70 s",
+            "zh-CN": "70 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud.f06",
+      "number": 60,
+      "value": {
+        "en": "60 % per minute",
+        "zh-CN": "每分钟 60 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 60 % of the inverter rating per minute the battery supplies up to 1.70 kW and 10 Wh while the cloud comes, and the output meets the array after 47 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 60 % 时，云到来的过程中电池最多提供 1.70 kW、共 10 Wh，47 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "1.70 kW",
+            "zh-CN": "1.70 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "10 Wh",
+            "zh-CN": "10 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "47 s",
+            "zh-CN": "47 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud.f07",
+      "number": 80,
+      "value": {
+        "en": "80 % per minute",
+        "zh-CN": "每分钟 80 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 80 % of the inverter rating per minute the battery supplies up to 0.70 kW and 3 Wh while the cloud comes, and the output meets the array after 35 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 80 % 时，云到来的过程中电池最多提供 0.70 kW、共 3 Wh，35 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "0.70 kW",
+            "zh-CN": "0.70 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "3 Wh",
+            "zh-CN": "3 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "35 s",
+            "zh-CN": "35 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re12-cloud.f08",
+      "number": 100,
+      "value": {
+        "en": "100 % per minute",
+        "zh-CN": "每分钟 100 %"
+      },
+      "alt": {
+        "en": "With a ramp limit of 100 % of the inverter rating per minute the battery supplies up to 0.02 kW and 0 Wh while the cloud comes, and the output meets the array after 30 s.",
+        "zh-CN": "爬坡率限值为每分钟逆变器额定功率的 100 % 时，云到来的过程中电池最多提供 0.02 kW、共 0 Wh，30 s 后输出与阵列功率相遇。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Battery power, at most",
+            "zh-CN": "电池最大功率"
+          },
+          "value": {
+            "en": "0.02 kW",
+            "zh-CN": "0.02 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Battery energy",
+            "zh-CN": "电池能量"
+          },
+          "value": {
+            "en": "0 Wh",
+            "zh-CN": "0 Wh"
+          }
+        },
+        {
+          "label": {
+            "en": "Output meets the array after",
+            "zh-CN": "输出与阵列功率相遇所需时间"
+          },
+          "value": {
+            "en": "30 s",
+            "zh-CN": "30 s"
+          }
+        }
+      ]
+    }
+  ]
+}
