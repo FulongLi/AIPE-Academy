@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps08-unbalance",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "phase-a-current",
+    "kind": "range",
+    "label": {
+      "en": "Current of phase a against the other two",
+      "zh-CN": "a 相电流与另外两相之比"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "ps08-unbalance.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 ×",
+        "zh-CN": "0 ×"
+      },
+      "alt": {
+        "en": "Phase a at 0 × the current of phases b and c: line currents 0.0 / 64.2 / 64.2 A, positive sequence 42.8 A, negative and zero sequence 21.4 A each, unbalance 50.0 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 0 ×：线电流 0.0 / 64.2 / 64.2 A，正序 42.8 A，负序和零序各 21.4 A，不平衡度 50.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "42.8 A",
+            "zh-CN": "42.8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "21.4 A",
+            "zh-CN": "21.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "50.0 %",
+            "zh-CN": "50.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f02",
+      "number": 0.25,
+      "value": {
+        "en": "0.25 ×",
+        "zh-CN": "0.25 ×"
+      },
+      "alt": {
+        "en": "Phase a at 0.25 × the current of phases b and c: line currents 16.0 / 64.2 / 64.2 A, positive sequence 48.1 A, negative and zero sequence 16.0 A each, unbalance 33.3 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 0.25 ×：线电流 16.0 / 64.2 / 64.2 A，正序 48.1 A，负序和零序各 16.0 A，不平衡度 33.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "48.1 A",
+            "zh-CN": "48.1 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "16.0 A",
+            "zh-CN": "16.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "33.3 %",
+            "zh-CN": "33.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 ×",
+        "zh-CN": "0.5 ×"
+      },
+      "alt": {
+        "en": "Phase a at 0.5 × the current of phases b and c: line currents 32.1 / 64.2 / 64.2 A, positive sequence 53.5 A, negative and zero sequence 10.7 A each, unbalance 20.0 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 0.5 ×：线电流 32.1 / 64.2 / 64.2 A，正序 53.5 A，负序和零序各 10.7 A，不平衡度 20.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "53.5 A",
+            "zh-CN": "53.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "10.7 A",
+            "zh-CN": "10.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "20.0 %",
+            "zh-CN": "20.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f04",
+      "number": 0.75,
+      "value": {
+        "en": "0.75 ×",
+        "zh-CN": "0.75 ×"
+      },
+      "alt": {
+        "en": "Phase a at 0.75 × the current of phases b and c: line currents 48.1 / 64.2 / 64.2 A, positive sequence 58.8 A, negative and zero sequence 5.3 A each, unbalance 9.1 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 0.75 ×：线电流 48.1 / 64.2 / 64.2 A，正序 58.8 A，负序和零序各 5.3 A，不平衡度 9.1 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "58.8 A",
+            "zh-CN": "58.8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "5.3 A",
+            "zh-CN": "5.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "9.1 %",
+            "zh-CN": "9.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f05",
+      "number": 1.0,
+      "value": {
+        "en": "1 ×",
+        "zh-CN": "1 ×"
+      },
+      "alt": {
+        "en": "Phase a at 1 × the current of phases b and c: line currents 64.2 / 64.2 / 64.2 A, positive sequence 64.2 A, negative and zero sequence 0.0 A each, unbalance 0.0 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 1 ×：线电流 64.2 / 64.2 / 64.2 A，正序 64.2 A，负序和零序各 0.0 A，不平衡度 0.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "64.2 A",
+            "zh-CN": "64.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "0.0 A",
+            "zh-CN": "0.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "0.0 %",
+            "zh-CN": "0.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f06",
+      "number": 1.25,
+      "value": {
+        "en": "1.25 ×",
+        "zh-CN": "1.25 ×"
+      },
+      "alt": {
+        "en": "Phase a at 1.25 × the current of phases b and c: line currents 80.2 / 64.2 / 64.2 A, positive sequence 69.5 A, negative and zero sequence 5.3 A each, unbalance 7.7 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 1.25 ×：线电流 80.2 / 64.2 / 64.2 A，正序 69.5 A，负序和零序各 5.3 A，不平衡度 7.7 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "69.5 A",
+            "zh-CN": "69.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "5.3 A",
+            "zh-CN": "5.3 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "7.7 %",
+            "zh-CN": "7.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f07",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 ×",
+        "zh-CN": "1.5 ×"
+      },
+      "alt": {
+        "en": "Phase a at 1.5 × the current of phases b and c: line currents 96.2 / 64.2 / 64.2 A, positive sequence 74.8 A, negative and zero sequence 10.7 A each, unbalance 14.3 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 1.5 ×：线电流 96.2 / 64.2 / 64.2 A，正序 74.8 A，负序和零序各 10.7 A，不平衡度 14.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "74.8 A",
+            "zh-CN": "74.8 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "10.7 A",
+            "zh-CN": "10.7 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "14.3 %",
+            "zh-CN": "14.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f08",
+      "number": 1.75,
+      "value": {
+        "en": "1.75 ×",
+        "zh-CN": "1.75 ×"
+      },
+      "alt": {
+        "en": "Phase a at 1.75 × the current of phases b and c: line currents 112.3 / 64.2 / 64.2 A, positive sequence 80.2 A, negative and zero sequence 16.0 A each, unbalance 20.0 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 1.75 ×：线电流 112.3 / 64.2 / 64.2 A，正序 80.2 A，负序和零序各 16.0 A，不平衡度 20.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "80.2 A",
+            "zh-CN": "80.2 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "16.0 A",
+            "zh-CN": "16.0 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "20.0 %",
+            "zh-CN": "20.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps08-unbalance.f09",
+      "number": 2.0,
+      "value": {
+        "en": "2 ×",
+        "zh-CN": "2 ×"
+      },
+      "alt": {
+        "en": "Phase a at 2 × the current of phases b and c: line currents 128.3 / 64.2 / 64.2 A, positive sequence 85.5 A, negative and zero sequence 21.4 A each, unbalance 25.0 %.",
+        "zh-CN": "a 相电流为 b 相和 c 相的 2 ×：线电流 128.3 / 64.2 / 64.2 A，正序 85.5 A，负序和零序各 21.4 A，不平衡度 25.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Positive sequence",
+            "zh-CN": "正序"
+          },
+          "value": {
+            "en": "85.5 A",
+            "zh-CN": "85.5 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Negative sequence",
+            "zh-CN": "负序"
+          },
+          "value": {
+            "en": "21.4 A",
+            "zh-CN": "21.4 A"
+          }
+        },
+        {
+          "label": {
+            "en": "Unbalance",
+            "zh-CN": "不平衡度"
+          },
+          "value": {
+            "en": "25.0 %",
+            "zh-CN": "25.0 %"
+          }
+        }
+      ]
+    }
+  ]
+}

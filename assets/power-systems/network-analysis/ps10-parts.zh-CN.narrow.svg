@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 943.25" width="290" height="621.69" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电流互感器测量，继电器判断，断路器分闸：电网与负载之间串联着两套这样的装置</title>
+<desc id="figure-desc">一幅自上而下的单线图。电网接到母线 1，再经断路器接到变压器 T1。变压器下方的电流互感器接到动作电流为 180 A 的继电器，继电器使母线 2 进线的断路器跳闸。电缆 A 从母线 2 引出，经过第二只电流互感器、动作电流为 100 A 的继电器及其断路器，通向母线 3；母线 3 上负载前面装有熔断器。电缆 B 从母线 2 通向母线 4 和变换器。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电流互感器测量，继电器判断，断路器分闸：电</text>
+<text x="6" y="51.28" class="t">网与负载之间串联着两套这样的装置</text>
+<text x="6" y="75.48" class="s secf">带保护的课程网络单线图：线上的圆环是电流互感器，小</text>
+<text x="6" y="99.68" class="s secf">方框是断路器。动作电流为假设值</text>
+<g transform="translate(0 91.27)">
+<rect x="37.96" y="322" width="90" height="60" rx="6.07" class="neutral f"/>
+<text x="82.96" y="347.41" class="s" text-anchor="middle">继电器</text>
+<text x="82.96" y="368.27" class="s secf" text-anchor="middle">180 A</text>
+<rect x="37.96" y="487" width="90" height="60" rx="6.07" class="neutral f"/>
+<text x="82.96" y="512.41" class="s" text-anchor="middle">继电器</text>
+<text x="82.96" y="533.27" class="s secf" text-anchor="middle">100 A</text>
+<polyline points="187.96,67 187.96,82" class="ink"/>
+<polyline points="187.96,142 187.96,157" class="ink"/>
+<polyline points="187.96,217 187.96,247" class="ink"/>
+<polyline points="187.96,307 187.96,322" class="ink"/>
+<polyline points="187.96,382 187.96,397" class="ink"/>
+<polyline points="172.96,277 82.96,277 82.96,322" class="ink"/>
+<polyline points="187.96,397 187.96,412" class="ink"/>
+<polyline points="187.96,472 187.96,487" class="ink"/>
+<polyline points="187.96,547 187.96,562" class="ink"/>
+<polyline points="187.96,622 187.96,637" class="ink"/>
+<polyline points="187.96,637 187.96,652" class="ink"/>
+<polyline points="187.96,712 187.96,727" class="ink"/>
+<polyline points="172.96,442 82.96,442 82.96,487" class="ink"/>
+<polyline points="292.96,397 292.96,412" class="ink"/>
+<polyline points="292.96,472 292.96,487" class="ink"/>
+<polyline points="292.96,487 292.96,502" class="ink"/>
+<rect x="142.96" y="64.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="127.96" y="394.04" width="210" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="157.96" y="634.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="262.96" y="484.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 187.96 67 L 187.96 59.5" class="ink"/>
+<path d="M 202.96 59.5 L 172.96 59.5 L 172.96 29.5 L 202.96 29.5 Z" class="ink"/>
+<path d="M 202.96 44.5 L 187.96 59.5" class="ink"/>
+<path d="M 202.96 29.5 L 172.96 59.5" class="ink"/>
+<path d="M 187.96 29.5 L 172.96 44.5" class="ink"/>
+<path d="M 187.96 59.5 L 172.96 44.5" class="ink"/>
+<path d="M 202.96 59.5 L 172.96 29.5" class="ink"/>
+<path d="M 202.96 44.5 L 187.96 29.5" class="ink"/>
+<path d="M 187.96 82 L 187.96 103" class="ink"/>
+<path d="M 187.96 121 L 187.96 142" class="ink"/>
+<path d="M 178.96 103 L 196.96 103 L 196.96 121 L 178.96 121 Z" class="ink"/>
+<path d="M 206.71 175.75 C 206.71 186.1 198.31 194.5 187.96 194.5 C 177.61 194.5 169.21 186.1 169.21 175.75 C 169.21 165.4 177.61 157 187.96 157 C 198.31 157 206.71 165.4 206.71 175.75" class="ink"/>
+<path d="M 206.71 198.25 C 206.71 208.6 198.31 217 187.96 217 C 177.61 217 169.21 208.6 169.21 198.25 C 169.21 187.9 177.61 179.5 187.96 179.5 C 198.31 179.5 206.71 187.9 206.71 198.25" class="ink"/>
+<path d="M 187.96 162.7 L 194.26 173.5 L 181.66 173.5 Z" class="ink"/>
+<path d="M 187.96 202 L 187.96 208.3" class="ink"/>
+<path d="M 187.96 202 L 182.26 197.5" class="ink"/>
+<path d="M 187.96 202 L 193.66 197.5" class="ink"/>
+<path d="M 183.16 208.3 L 192.76 208.3" class="ink"/>
+<path d="M 184.96 210.55 L 190.96 210.55" class="ink"/>
+<path d="M 186.76 212.8 L 189.16 212.8" class="ink"/>
+<path d="M 187.96 247 L 187.96 307" class="ink"/>
+<path d="M 178.96 277 C 178.96 281.96 183 286 187.96 286 C 192.93 286 196.96 281.96 196.96 277 C 196.96 272.03 192.93 268 187.96 268 C 183 268 178.96 272.03 178.96 277" class="ink"/>
+<path d="M 178.96 277 L 172.96 277" class="ink"/>
+<path d="M 187.96 322 L 187.96 343" class="ink"/>
+<path d="M 187.96 361 L 187.96 382" class="ink"/>
+<path d="M 178.96 343 L 196.96 343 L 196.96 361 L 178.96 361 Z" class="ink"/>
+<path d="M 187.96 412 L 187.96 472" class="ink"/>
+<path d="M 178.96 442 C 178.96 446.96 183 451 187.96 451 C 192.93 451 196.96 446.96 196.96 442 C 196.96 437.04 192.93 433 187.96 433 C 183 433 178.96 437.04 178.96 442" class="ink"/>
+<path d="M 178.96 442 L 172.96 442" class="ink"/>
+<path d="M 187.96 487 L 187.96 508" class="ink"/>
+<path d="M 187.96 526 L 187.96 547" class="ink"/>
+<path d="M 178.96 508 L 196.96 508 L 196.96 526 L 178.96 526 Z" class="ink"/>
+<path d="M 187.96 562 L 187.96 573.25" class="ink"/>
+<path d="M 187.96 610.75 L 187.96 622" class="ink"/>
+<path d="M 181.96 573.25 L 193.96 573.25 L 193.96 610.75 L 181.96 610.75 Z" class="ink"/>
+<path d="M 187.96 712 L 187.96 652" class="ink"/>
+<path d="M 180.46 682 L 180.46 667 L 195.46 667 L 195.46 697 L 180.46 697 L 180.46 682" class="ink"/>
+<path d="M 187.96 727 L 187.96 745" class="ink"/>
+<path d="M 187.96 757 L 183.16 745 L 192.76 745 Z" class="inkf" style="stroke:none"/>
+<path d="M 292.96 412 L 292.96 423.25" class="ink"/>
+<path d="M 292.96 460.75 L 292.96 472" class="ink"/>
+<path d="M 286.96 423.25 L 298.96 423.25 L 298.96 460.75 L 286.96 460.75 Z" class="ink"/>
+<path d="M 292.96 502 L 292.96 505.75" class="ink"/>
+<path d="M 292.96 558.25 L 292.96 562" class="ink"/>
+<path d="M 266.71 505.75 L 319.21 505.75 L 319.21 558.25 L 266.71 558.25 Z" class="ink"/>
+<path d="M 266.71 505.75 L 319.21 558.25" class="ink"/>
+<text x="306.15" y="521.07" class="s" text-anchor="middle">3~</text>
+<text x="274.77" y="554.95" class="s" text-anchor="middle">=</text>
+<line x1="127.96" y1="352" x2="165.34" y2="352" class="s2"/>
+<polygon points="175.96,352 165.34,347.54 165.34,356.46" class="s2f" style="stroke:none"/>
+<line x1="127.96" y1="517" x2="165.34" y2="517" class="s2"/>
+<polygon points="175.96,517 165.34,512.54 165.34,521.46" class="s2f" style="stroke:none"/>
+<text x="163.96" y="54.51" class="" text-anchor="end">电网</text>
+<text x="240.46" y="62.83" class="" text-anchor="start">母线 1</text>
+<text x="240.46" y="83.69" class="secf" text-anchor="start">11 kV</text>
+<text x="215.71" y="193.26" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="205.96" y="283.26" class="" text-anchor="start">电流互感器</text>
+<text x="205.96" y="358.26" class="" text-anchor="start">断路器</text>
+<text x="345.46" y="392.83" class="" text-anchor="start">母线 2</text>
+<text x="345.46" y="413.69" class="secf" text-anchor="start">400 V</text>
+<text x="151.96" y="373.94" class="s secf" text-anchor="middle">跳闸</text>
+<text x="172.96" y="598.26" class="" text-anchor="end">电缆 A</text>
+<text x="150.46" y="643.26" class="" text-anchor="end">母线 3</text>
+<text x="171.46" y="688.26" class="" text-anchor="end">熔断器</text>
+<text x="172.96" y="748.26" class="" text-anchor="end">负载</text>
+<text x="151.96" y="538.94" class="s secf" text-anchor="middle">跳闸</text>
+<text x="307.96" y="448.26" class="" text-anchor="start">电缆 B</text>
+<text x="330.46" y="493.26" class="" text-anchor="start">母线 4</text>
+<text x="328.21" y="538.26" class="" text-anchor="start">变换器</text>
+</g>
+<g transform="translate(0 857.38)">
+<text x="6" y="24.2" class="s secf">这是一个假设的网络，不代表任何实际场站。上面的继电</text>
+<text x="6" y="48.4" class="s secf">器属于母线 2 的进线，下面的属于电缆 A；每台继电器</text>
+<text x="6" y="72.6" class="s secf">使它旁边的断路器跳闸。</text>
+</g>
+</svg>

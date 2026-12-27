@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 397.14" width="290" height="261.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">r p + x q 几乎精确地给出电压损耗，并显示它是由哪种功率造成的</title>
+<desc id="figure-desc">0 到 6 % 刻度上的三条水平条形。第一条由两段组成：电阻乘有功功率的 3.20 % 和电抗乘无功功率的 0.39 %，合计 3.59 %。第二条是精确的电压损耗 3.59 %。第三条是两个相量之间的电压降落 3.66 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">r p + x q 几乎精确地给出电压损耗，并显示它</text>
+<text x="6" y="51.28" class="t">是由哪种功率造成的</text>
+<text x="6" y="75.48" class="s secf">电缆 A 带其负载，以额定电压的百分数表示：近似式的</text>
+<text x="6" y="99.68" class="s secf">两项、精确的电压损耗以及电压降落。基于假设数据的计</text>
+<text x="6" y="123.88" class="s secf">算结果，不是测量值</text>
+<g transform="translate(0 131.62)">
+<line x1="58" y1="19.37" x2="58" y2="161.37" class="grid thin"/>
+<line x1="120" y1="19.37" x2="120" y2="161.37" class="grid thin"/>
+<line x1="182" y1="19.37" x2="182" y2="161.37" class="grid thin"/>
+<line x1="244" y1="19.37" x2="244" y2="161.37" class="grid thin"/>
+<line x1="306" y1="19.37" x2="306" y2="161.37" class="grid thin"/>
+<line x1="368" y1="19.37" x2="368" y2="161.37" class="grid thin"/>
+<line x1="430" y1="19.37" x2="430" y2="161.37" class="grid thin"/>
+<text x="58" y="182.23" class="s secf num" text-anchor="middle">0</text>
+<text x="120" y="182.23" class="s secf num" text-anchor="middle">1</text>
+<text x="182" y="182.23" class="s secf num" text-anchor="middle">2</text>
+<text x="244" y="182.23" class="s secf num" text-anchor="middle">3</text>
+<text x="306" y="182.23" class="s secf num" text-anchor="middle">4</text>
+<text x="368" y="182.23" class="s secf num" text-anchor="middle">5</text>
+<text x="438" y="182.23" class="s secf num" text-anchor="end">6 %</text>
+<line x1="58" y1="161.37" x2="430" y2="161.37" class="zero thin"/>
+<text x="58" y="40.06" class="s" text-anchor="start">近似式：r p + x q = 3.20 % + 0.39 %</text>
+<rect x="58.00" y="48.40" width="197.40" height="12.97" class="s1f" style="stroke:none"/>
+<rect x="256.40" y="48.40" width="23.02" height="12.97" class="s2f" style="stroke:none"/>
+<text x="289.53" y="60.72" class="s num" text-anchor="start">3.59 %</text>
+<text x="58" y="86.06" class="s" text-anchor="start">精确的电压损耗（幅值之差）</text>
+<rect x="58.00" y="94.40" width="221.59" height="12.97" class="s3f" style="stroke:none"/>
+<text x="289.69" y="106.72" class="s num" text-anchor="start">3.59 %</text>
+<text x="58" y="132.06" class="s" text-anchor="start">电压降落（相量之差）</text>
+<rect x="58.00" y="140.40" width="226.23" height="12.97" class="s4f" style="stroke:none"/>
+<text x="294.33" y="152.72" class="s num" text-anchor="start">3.66 %</text>
+</g>
+<g transform="translate(0 328.79)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="52.57" class="s">r p：电阻乘有功功率</text>
+<rect x="205.68" y="39.72" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="229.8" y="52.57" class="s">x q：电抗乘无功功率</text>
+</g>
+</svg>

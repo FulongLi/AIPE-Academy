@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps09-earthing",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "cable-zero-sequence-ratio",
+    "kind": "range",
+    "label": {
+      "en": "Zero-sequence impedance of the cable",
+      "zh-CN": "电缆的零序阻抗"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "ps09-earthing.f01",
+      "number": 1.0,
+      "value": {
+        "en": "× 1",
+        "zh-CN": "1 倍"
+      },
+      "alt": {
+        "en": "Cable with 1 times its positive-sequence impedance in the zero sequence: the earth fault at bus 3 draws 1.32 kA, 101 % of the three-phase current; healthy phases at 0.98 pu and 1.01 pu.",
+        "zh-CN": "电缆零序阻抗为其正序阻抗的 1 倍：母线 3 单相接地短路的电流为 1.32 kA，是三相短路电流的 101 %；非故障相电压为 0.98 pu 和 1.01 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Earth-fault current",
+            "zh-CN": "接地短路电流"
+          },
+          "value": {
+            "en": "1.32 kA",
+            "zh-CN": "1.32 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Of the three-phase current",
+            "zh-CN": "占三相短路电流"
+          },
+          "value": {
+            "en": "101 %",
+            "zh-CN": "101 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Highest healthy-phase voltage",
+            "zh-CN": "非故障相最高电压"
+          },
+          "value": {
+            "en": "1.01 pu",
+            "zh-CN": "1.01 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps09-earthing.f02",
+      "number": 2.0,
+      "value": {
+        "en": "× 2",
+        "zh-CN": "2 倍"
+      },
+      "alt": {
+        "en": "Cable with 2 times its positive-sequence impedance in the zero sequence: the earth fault at bus 3 draws 1.07 kA, 81 % of the three-phase current; healthy phases at 1.05 pu and 1.16 pu.",
+        "zh-CN": "电缆零序阻抗为其正序阻抗的 2 倍：母线 3 单相接地短路的电流为 1.07 kA，是三相短路电流的 81 %；非故障相电压为 1.05 pu 和 1.16 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Earth-fault current",
+            "zh-CN": "接地短路电流"
+          },
+          "value": {
+            "en": "1.07 kA",
+            "zh-CN": "1.07 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Of the three-phase current",
+            "zh-CN": "占三相短路电流"
+          },
+          "value": {
+            "en": "81 %",
+            "zh-CN": "81 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Highest healthy-phase voltage",
+            "zh-CN": "非故障相最高电压"
+          },
+          "value": {
+            "en": "1.16 pu",
+            "zh-CN": "1.16 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps09-earthing.f03",
+      "number": 3.0,
+      "value": {
+        "en": "× 3",
+        "zh-CN": "3 倍"
+      },
+      "alt": {
+        "en": "Cable with 3 times its positive-sequence impedance in the zero sequence: the earth fault at bus 3 draws 0.89 kA, 68 % of the three-phase current; healthy phases at 1.13 pu and 1.26 pu.",
+        "zh-CN": "电缆零序阻抗为其正序阻抗的 3 倍：母线 3 单相接地短路的电流为 0.89 kA，是三相短路电流的 68 %；非故障相电压为 1.13 pu 和 1.26 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Earth-fault current",
+            "zh-CN": "接地短路电流"
+          },
+          "value": {
+            "en": "0.89 kA",
+            "zh-CN": "0.89 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Of the three-phase current",
+            "zh-CN": "占三相短路电流"
+          },
+          "value": {
+            "en": "68 %",
+            "zh-CN": "68 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Highest healthy-phase voltage",
+            "zh-CN": "非故障相最高电压"
+          },
+          "value": {
+            "en": "1.26 pu",
+            "zh-CN": "1.26 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps09-earthing",
+      "number": 4.0,
+      "value": {
+        "en": "× 4",
+        "zh-CN": "4 倍"
+      },
+      "alt": {
+        "en": "Cable with 4 times its positive-sequence impedance in the zero sequence: the earth fault at bus 3 draws 0.76 kA, 58 % of the three-phase current; healthy phases at 1.20 pu and 1.33 pu.",
+        "zh-CN": "电缆零序阻抗为其正序阻抗的 4 倍：母线 3 单相接地短路的电流为 0.76 kA，是三相短路电流的 58 %；非故障相电压为 1.20 pu 和 1.33 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Earth-fault current",
+            "zh-CN": "接地短路电流"
+          },
+          "value": {
+            "en": "0.76 kA",
+            "zh-CN": "0.76 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Of the three-phase current",
+            "zh-CN": "占三相短路电流"
+          },
+          "value": {
+            "en": "58 %",
+            "zh-CN": "58 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Highest healthy-phase voltage",
+            "zh-CN": "非故障相最高电压"
+          },
+          "value": {
+            "en": "1.33 pu",
+            "zh-CN": "1.33 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps09-earthing.f05",
+      "number": 5.0,
+      "value": {
+        "en": "× 5",
+        "zh-CN": "5 倍"
+      },
+      "alt": {
+        "en": "Cable with 5 times its positive-sequence impedance in the zero sequence: the earth fault at bus 3 draws 0.67 kA, 51 % of the three-phase current; healthy phases at 1.26 pu and 1.39 pu.",
+        "zh-CN": "电缆零序阻抗为其正序阻抗的 5 倍：母线 3 单相接地短路的电流为 0.67 kA，是三相短路电流的 51 %；非故障相电压为 1.26 pu 和 1.39 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Earth-fault current",
+            "zh-CN": "接地短路电流"
+          },
+          "value": {
+            "en": "0.67 kA",
+            "zh-CN": "0.67 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Of the three-phase current",
+            "zh-CN": "占三相短路电流"
+          },
+          "value": {
+            "en": "51 %",
+            "zh-CN": "51 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Highest healthy-phase voltage",
+            "zh-CN": "非故障相最高电压"
+          },
+          "value": {
+            "en": "1.39 pu",
+            "zh-CN": "1.39 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps09-earthing.f06",
+      "number": 6.0,
+      "value": {
+        "en": "× 6",
+        "zh-CN": "6 倍"
+      },
+      "alt": {
+        "en": "Cable with 6 times its positive-sequence impedance in the zero sequence: the earth fault at bus 3 draws 0.59 kA, 45 % of the three-phase current; healthy phases at 1.31 pu and 1.43 pu.",
+        "zh-CN": "电缆零序阻抗为其正序阻抗的 6 倍：母线 3 单相接地短路的电流为 0.59 kA，是三相短路电流的 45 %；非故障相电压为 1.31 pu 和 1.43 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Earth-fault current",
+            "zh-CN": "接地短路电流"
+          },
+          "value": {
+            "en": "0.59 kA",
+            "zh-CN": "0.59 kA"
+          }
+        },
+        {
+          "label": {
+            "en": "Of the three-phase current",
+            "zh-CN": "占三相短路电流"
+          },
+          "value": {
+            "en": "45 %",
+            "zh-CN": "45 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Highest healthy-phase voltage",
+            "zh-CN": "非故障相最高电压"
+          },
+          "value": {
+            "en": "1.43 pu",
+            "zh-CN": "1.43 pu"
+          }
+        }
+      ]
+    }
+  ]
+}

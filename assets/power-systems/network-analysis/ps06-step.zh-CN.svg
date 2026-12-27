@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 141.78" width="720" height="232" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">牛顿法的一步：由不平衡量，经雅可比矩阵，得到电压的修正量</title>
+<desc id="figure-desc">由方框组成的一个环路。给定功率 P 和 Q 进入求和点，减去由当前电压算出的功率，得到不平衡量。一个方框解雅可比矩阵的线性方程组，求出修正量；下一个方框把修正量加到电压幅值和相角上；返回支路再次计算功率。对课程网络，这个环路走 4 遍。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">牛顿法的一步：由不平衡量，经雅可比矩阵，得到电压的修正量</text>
+<text x="6" y="22.55" class="s secf">迭代过程的框图。由当前电压算出各母线的功率，再与给定功率比较。这是一种算法，按假设的电网画出；不是测量值</text>
+<g transform="translate(0 -9.37)">
+<line x1="4" y1="58" x2="55.1" y2="58" class="ink"/>
+<polygon points="59.38,58 55.1,56.2 55.1,59.8" class="inkf" style="stroke:none"/>
+<text x="29.86" y="54.33" class="s" text-anchor="middle">给定 <tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan></text>
+<line x1="71.6" y1="58" x2="122.7" y2="58" class="ink"/>
+<polygon points="126.98,58 122.7,56.2 122.7,59.8" class="inkf" style="stroke:none"/>
+<text x="97.46" y="54.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">P</tspan>, Δ<tspan font-style="italic">Q</tspan></text>
+<line x1="226.11" y1="58" x2="277.21" y2="58" class="ink"/>
+<polygon points="281.49,58 277.21,56.2 277.21,59.8" class="inkf" style="stroke:none"/>
+<text x="251.97" y="54.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">x</tspan></text>
+<line x1="380.62" y1="58" x2="431.72" y2="58" class="ink"/>
+<polygon points="436,58 431.72,56.2 431.72,59.8" class="inkf" style="stroke:none"/>
+<text x="406.48" y="54.33" class="s" text-anchor="middle"><tspan font-style="italic">V</tspan>, θ</text>
+<circle cx="65.49" cy="58" r="6.11" class="ink white"/>
+<text x="56.93" y="65.7" class="s secf" text-anchor="end">+</text>
+<text x="68.54" y="71.08" class="s secf" text-anchor="start">−</text>
+<rect x="126.98" y="40.97" width="99.13" height="34.07" rx="3.06" class="accent f"/>
+<text x="176.54" y="55.59" class="" text-anchor="middle"><tspan font-style="italic">J</tspan>·Δ<tspan font-style="italic">x</tspan> = Δ<tspan font-style="italic">P</tspan>, Δ<tspan font-style="italic">Q</tspan></text>
+<text x="176.54" y="65.49" class="s secf" text-anchor="middle">求解</text>
+<rect x="281.49" y="40.97" width="99.13" height="34.07" rx="3.06" class="neutral f"/>
+<text x="331.06" y="55.59" class="" text-anchor="middle"><tspan font-style="italic">x</tspan> + Δ<tspan font-style="italic">x</tspan></text>
+<text x="331.06" y="65.49" class="s secf" text-anchor="middle">修正</text>
+<circle cx="386.12" cy="58" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="386.12,58 386.12,101.85" class="ink"/>
+<line x1="386.12" y1="101.85" x2="262.99" y2="101.85" class="ink"/>
+<polygon points="258.71,101.85 262.99,103.64 262.99,100.05" class="inkf" style="stroke:none"/>
+<rect x="192.9" y="84.81" width="65.8" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="99.44" class="" text-anchor="middle"><tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan></text>
+<text x="225.81" y="109.34" class="s secf" text-anchor="middle">由 Y 和 V 计算</text>
+<line x1="192.9" y1="101.85" x2="65.49" y2="101.85" class="ink"/>
+<line x1="65.49" y1="101.85" x2="65.49" y2="68.39" class="ink"/>
+<polygon points="65.49,64.11 63.69,68.39 67.29,68.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="128.42" class="s secf" text-anchor="middle">重复，直到不平衡量足够小</text>
+</g>
+<g transform="translate(0 125.64)">
+<text x="6" y="10.63" class="s secf">x：未知的相角 θ 和电压幅值 V。J：雅可比矩阵。ΔP、ΔQ：不平衡量，即给定值减去计算值。</text>
+</g>
+</svg>

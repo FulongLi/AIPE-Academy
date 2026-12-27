@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps06-load",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load-power",
+    "kind": "range",
+    "label": {
+      "en": "Load at bus 3",
+      "zh-CN": "母线 3 的负载"
+    }
+  },
+  "default": 7,
+  "steps": [
+    {
+      "frame": "ps06-load.f01",
+      "number": 5.0,
+      "value": {
+        "en": "5 kW",
+        "zh-CN": "5 kW"
+      },
+      "alt": {
+        "en": "Load of 5 kW at bus 3: bus 2 at 1.000 pu, bus 3 at 0.995 pu, bus 4 at 1.004 pu; bus 3 inside the band. Loss of the network 0.07 kW; cable A carries 8.1 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 5 kW：母线 2 为 1.000 pu，母线 3 为 0.995 pu，母线 4 为 1.004 pu；母线 3 在允许范围内。电网损耗 0.07 kW；电缆 A 的电流为 8.1 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.995 pu",
+            "zh-CN": "0.995 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "0.07 kW",
+            "zh-CN": "0.07 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f02",
+      "number": 10.0,
+      "value": {
+        "en": "10 kW",
+        "zh-CN": "10 kW"
+      },
+      "alt": {
+        "en": "Load of 10 kW at bus 3: bus 2 at 0.998 pu, bus 3 at 0.989 pu, bus 4 at 1.002 pu; bus 3 inside the band. Loss of the network 0.14 kW; cable A carries 16.2 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 10 kW：母线 2 为 0.998 pu，母线 3 为 0.989 pu，母线 4 为 1.002 pu；母线 3 在允许范围内。电网损耗 0.14 kW；电缆 A 的电流为 16.2 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.989 pu",
+            "zh-CN": "0.989 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "0.14 kW",
+            "zh-CN": "0.14 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f03",
+      "number": 15.0,
+      "value": {
+        "en": "15 kW",
+        "zh-CN": "15 kW"
+      },
+      "alt": {
+        "en": "Load of 15 kW at bus 3: bus 2 at 0.997 pu, bus 3 at 0.983 pu, bus 4 at 1.001 pu; bus 3 inside the band. Loss of the network 0.28 kW; cable A carries 24.5 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 15 kW：母线 2 为 0.997 pu，母线 3 为 0.983 pu，母线 4 为 1.001 pu；母线 3 在允许范围内。电网损耗 0.28 kW；电缆 A 的电流为 24.5 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.983 pu",
+            "zh-CN": "0.983 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "0.28 kW",
+            "zh-CN": "0.28 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f04",
+      "number": 20.0,
+      "value": {
+        "en": "20 kW",
+        "zh-CN": "20 kW"
+      },
+      "alt": {
+        "en": "Load of 20 kW at bus 3: bus 2 at 0.995 pu, bus 3 at 0.977 pu, bus 4 at 0.999 pu; bus 3 inside the band. Loss of the network 0.47 kW; cable A carries 32.8 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 20 kW：母线 2 为 0.995 pu，母线 3 为 0.977 pu，母线 4 为 0.999 pu；母线 3 在允许范围内。电网损耗 0.47 kW；电缆 A 的电流为 32.8 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.977 pu",
+            "zh-CN": "0.977 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "0.47 kW",
+            "zh-CN": "0.47 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f05",
+      "number": 25.0,
+      "value": {
+        "en": "25 kW",
+        "zh-CN": "25 kW"
+      },
+      "alt": {
+        "en": "Load of 25 kW at bus 3: bus 2 at 0.994 pu, bus 3 at 0.971 pu, bus 4 at 0.998 pu; bus 3 inside the band. Loss of the network 0.74 kW; cable A carries 41.3 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 25 kW：母线 2 为 0.994 pu，母线 3 为 0.971 pu，母线 4 为 0.998 pu；母线 3 在允许范围内。电网损耗 0.74 kW；电缆 A 的电流为 41.3 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.971 pu",
+            "zh-CN": "0.971 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "0.74 kW",
+            "zh-CN": "0.74 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f06",
+      "number": 30.0,
+      "value": {
+        "en": "30 kW",
+        "zh-CN": "30 kW"
+      },
+      "alt": {
+        "en": "Load of 30 kW at bus 3: bus 2 at 0.992 pu, bus 3 at 0.964 pu, bus 4 at 0.996 pu; bus 3 inside the band. Loss of the network 1.06 kW; cable A carries 49.9 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 30 kW：母线 2 为 0.992 pu，母线 3 为 0.964 pu，母线 4 为 0.996 pu；母线 3 在允许范围内。电网损耗 1.06 kW；电缆 A 的电流为 49.9 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.964 pu",
+            "zh-CN": "0.964 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "1.06 kW",
+            "zh-CN": "1.06 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f07",
+      "number": 35.0,
+      "value": {
+        "en": "35 kW",
+        "zh-CN": "35 kW"
+      },
+      "alt": {
+        "en": "Load of 35 kW at bus 3: bus 2 at 0.991 pu, bus 3 at 0.958 pu, bus 4 at 0.995 pu; bus 3 inside the band. Loss of the network 1.46 kW; cable A carries 58.6 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 35 kW：母线 2 为 0.991 pu，母线 3 为 0.958 pu，母线 4 为 0.995 pu；母线 3 在允许范围内。电网损耗 1.46 kW；电缆 A 的电流为 58.6 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.958 pu",
+            "zh-CN": "0.958 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "1.46 kW",
+            "zh-CN": "1.46 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load",
+      "number": 40.0,
+      "value": {
+        "en": "40 kW",
+        "zh-CN": "40 kW"
+      },
+      "alt": {
+        "en": "Load of 40 kW at bus 3: bus 2 at 0.989 pu, bus 3 at 0.951 pu, bus 4 at 0.993 pu; bus 3 inside the band. Loss of the network 1.93 kW; cable A carries 67.4 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 40 kW：母线 2 为 0.989 pu，母线 3 为 0.951 pu，母线 4 为 0.993 pu；母线 3 在允许范围内。电网损耗 1.93 kW；电缆 A 的电流为 67.4 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.951 pu",
+            "zh-CN": "0.951 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "1.93 kW",
+            "zh-CN": "1.93 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 inside the band",
+            "zh-CN": "母线 3 在允许范围内"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f09",
+      "number": 45.0,
+      "value": {
+        "en": "45 kW",
+        "zh-CN": "45 kW"
+      },
+      "alt": {
+        "en": "Load of 45 kW at bus 3: bus 2 at 0.987 pu, bus 3 at 0.945 pu, bus 4 at 0.991 pu; bus 3 below the band. Loss of the network 2.48 kW; cable A carries 76.4 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 45 kW：母线 2 为 0.987 pu，母线 3 为 0.945 pu，母线 4 为 0.991 pu；母线 3 低于允许范围。电网损耗 2.48 kW；电缆 A 的电流为 76.4 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.945 pu",
+            "zh-CN": "0.945 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "2.48 kW",
+            "zh-CN": "2.48 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 below the band",
+            "zh-CN": "母线 3 低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f10",
+      "number": 50.0,
+      "value": {
+        "en": "50 kW",
+        "zh-CN": "50 kW"
+      },
+      "alt": {
+        "en": "Load of 50 kW at bus 3: bus 2 at 0.986 pu, bus 3 at 0.938 pu, bus 4 at 0.990 pu; bus 3 below the band. Loss of the network 3.10 kW; cable A carries 85.5 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 50 kW：母线 2 为 0.986 pu，母线 3 为 0.938 pu，母线 4 为 0.990 pu；母线 3 低于允许范围。电网损耗 3.10 kW；电缆 A 的电流为 85.5 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.938 pu",
+            "zh-CN": "0.938 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "3.10 kW",
+            "zh-CN": "3.10 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 below the band",
+            "zh-CN": "母线 3 低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f11",
+      "number": 55.0,
+      "value": {
+        "en": "55 kW",
+        "zh-CN": "55 kW"
+      },
+      "alt": {
+        "en": "Load of 55 kW at bus 3: bus 2 at 0.984 pu, bus 3 at 0.931 pu, bus 4 at 0.988 pu; bus 3 below the band. Loss of the network 3.81 kW; cable A carries 94.7 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 55 kW：母线 2 为 0.984 pu，母线 3 为 0.931 pu，母线 4 为 0.988 pu；母线 3 低于允许范围。电网损耗 3.81 kW；电缆 A 的电流为 94.7 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.931 pu",
+            "zh-CN": "0.931 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "3.81 kW",
+            "zh-CN": "3.81 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 below the band",
+            "zh-CN": "母线 3 低于允许范围"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps06-load.f12",
+      "number": 60.0,
+      "value": {
+        "en": "60 kW",
+        "zh-CN": "60 kW"
+      },
+      "alt": {
+        "en": "Load of 60 kW at bus 3: bus 2 at 0.982 pu, bus 3 at 0.924 pu, bus 4 at 0.986 pu; bus 3 below the band. Loss of the network 4.60 kW; cable A carries 104.1 A of a rating of 200 A.",
+        "zh-CN": "母线 3 的负载为 60 kW：母线 2 为 0.982 pu，母线 3 为 0.924 pu，母线 4 为 0.986 pu；母线 3 低于允许范围。电网损耗 4.60 kW；电缆 A 的电流为 104.1 A，载流量为 200 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.924 pu",
+            "zh-CN": "0.924 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss of the network",
+            "zh-CN": "电网损耗"
+          },
+          "value": {
+            "en": "4.60 kW",
+            "zh-CN": "4.60 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Against the voltage band",
+            "zh-CN": "对照电压允许范围"
+          },
+          "value": {
+            "en": "bus 3 below the band",
+            "zh-CN": "母线 3 低于允许范围"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -285,7 +285,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   3. find the base speed and the current references above it, and the largest torque at a speed
   4. state the risk at high speed: the back-EMF against the DC link if the inverter stops switching
 - **Prerequisites:** `field-oriented-control-of-pmsm`
-- **Worked example:** The permanent-magnet machine of the course drive at the current limit of 22.7 A peak: 34.0 N m on the q axis alone, 36.0 N m at −6.8 A and 21.7 A; base speed 3386 rpm at rated torque; 29.3 N m at 5000 rpm and 23.4 N m at 6000 rpm, nearly constant power; at 9000 rpm the back-EMF alone is twice what the DC link can take.
+- **Worked example:** The permanent-magnet machine of the course drive at the current limit of 22.7 A peak: 34.0 N m on the q axis alone, 36.0 N m at −6.8 A and 21.6 A; base speed 3386 rpm at rated torque; 29.3 N m at 5000 rpm and 23.4 N m at 6000 rpm, nearly constant power; at 9000 rpm the back-EMF alone is twice what the DC link can take.
 - **Interactive figure:** Speed, twelve steps from 2500 rpm to 8000 rpm: the voltage limit closing over the current limit and the point of largest torque moving along it.
 - **Batch:** 4
 
@@ -352,3 +352,23 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | permanent-magnet synchronous machine | 永磁同步电机 |
 | induction machine (also 异步电机) | 感应电机 |
 | nameplate | 铭牌 |
+| course drive; course network | 课程传动系统；课程电网 |
+| air gap | 气隙 |
+| brush | 电刷 |
+| motor; generator | 电动机；发电机 |
+| stator; rotor | 定子；转子 |
+| copper loss; iron loss, core loss | 铜耗；铁耗 |
+| no-load loss; load loss | 空载损耗；负载损耗 |
+| excitation (field) | 励磁 |
+| temperature rise | 温升 |
+| thermal time constant | 热时间常数 |
+| overload | 过载 |
+| insulation class; duty type | 绝缘等级；工作制 |
+| magnetising reactance | 励磁电抗 |
+| refer (to a winding) | 折算 |
+| per unit | 标幺值 |
+| lagging; leading | 滞后；超前 |
+| fundamental; harmonic | 基波；谐波 |
+| pulsating field | 脉振磁场 |
+| space vector | 空间矢量 |
+| electrical angle | 电角度 |

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 307.78" width="720" height="503.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">接地短路期间，故障相电压为零，两个非故障相的电压高于正常值</title>
+<desc id="figure-desc">从同一原点出发的五个箭头。三个等长、互差三分之一周的灰色箭头是故障前的电压。故障期间 a 相电压为零，没有画出。b 相电压长 1.20 pu，比故障前离 a 相远 20 度；c 相电压长 1.33 pu，远 14 度。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">接地短路期间，故障相电压为零，两个非故障相的电压高于正常值</text>
+<text x="6" y="22.55" class="s secf">母线 3 各相对地电压的相量图：a 相接地短路之前（灰色）和短路期间；以故障前相电压为基准的标幺值。基于假设数据的计算结</text>
+<text x="6" y="33.18" class="s secf">果，不是测量值</text>
+<g transform="translate(0 30.31)">
+<line x1="215.4" y1="138.85" x2="332.05" y2="138.85" class="sec thick"/>
+<polygon points="336.33,138.85 332.05,137.05 332.05,140.65" class="secf" style="stroke:none"/>
+<line x1="215.4" y1="138.85" x2="157.07" y2="239.87" class="sec thick"/>
+<polygon points="154.93,243.58 158.63,240.77 155.52,238.97" class="secf" style="stroke:none"/>
+<line x1="215.4" y1="138.85" x2="157.07" y2="37.83" class="sec thick"/>
+<polygon points="154.93,34.12 155.52,38.73 158.63,36.93" class="secf" style="stroke:none"/>
+<line x1="215.4" y1="138.85" x2="106.96" y2="229.14" class="s2 thick"/>
+<polygon points="103.67,231.88 108.11,230.52 105.81,227.76" class="s2f" style="stroke:none"/>
+<line x1="215.4" y1="138.85" x2="106.64" y2="25.51" class="s3 thick"/>
+<polygon points="103.67,22.42 105.34,26.75 107.93,24.26" class="s3f" style="stroke:none"/>
+<text x="344.96" y="141.63" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="96.55" y="240.59" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="97.79" y="19.07" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 277.34)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="sec thick"/>
+<text x="23.11" y="11.37" class="s">故障前：各相 1 pu</text>
+<line x1="101.64" y1="9.02" x2="115.09" y2="9.02" class="s2 thick"/>
+<text x="118.76" y="11.37" class="s">故障期间 b 相：1.20 pu</text>
+<line x1="217.82" y1="9.02" x2="231.27" y2="9.02" class="s3 thick"/>
+<text x="234.93" y="11.37" class="s">故障期间 c 相：1.33 pu</text>
+<text x="6" y="24.93" class="s secf">1 pu 是故障前的相电压，有效值 231 V：非故障相对地电压为 278 V 和 308 V。a 相电压为零，没有画出。</text>
+</g>
+</svg>

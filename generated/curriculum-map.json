@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 171,
+    "draft": 199,
     "external": 34,
     "outline": 8,
-    "planned": 39
+    "planned": 25
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -5243,8 +5243,9 @@
     {
       "counts": {
         "available": 1,
+        "draft": 20,
         "external": 4,
-        "planned": 20
+        "planned": 10
       },
       "domain": "power-systems",
       "modules": [
@@ -5294,18 +5295,52 @@
           "id": "ps.per-unit",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_per_unit.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram."
+                "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+                "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+                "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
               ],
               "prerequisites": [
                 "three-phase-fundamentals"
               ],
               "slug": "per-unit-network-and-single-line-diagram",
-              "title": "The network in per unit: from single-line diagram to impedance diagram"
+              "title": "The network in per unit: from single-line diagram to impedance diagram",
+              "translations": {
+                "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+              },
+              "url": "/academy/power-systems/per-unit-network-and-single-line-diagram/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_per_unit.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+                "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+                "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals"
+              ],
+              "slug": "per-unit-network-and-single-line-diagram-zh",
+              "title": "标幺制下的电网：从单线图到阻抗图",
+              "translations": {
+                "en": "per-unit-network-and-single-line-diagram"
+              },
+              "url": "/academy/power-systems/per-unit-network-and-single-line-diagram-zh/"
             }
           ],
           "requires": [
@@ -5326,18 +5361,52 @@
           "id": "ps.components",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_lines.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Find the voltage drop and the loss of a feeder from the power it carries."
+                "Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out",
+                "Find the voltage drop and the loss of a feeder from the power it carries, from the phasor diagram and from the approximation r p + x q",
+                "Explain why the ratio of resistance to reactance decides whether active or reactive power moves the voltage, and check a feeder against its current rating and a voltage band"
               ],
               "prerequisites": [
                 "per-unit-network-and-single-line-diagram"
               ],
               "slug": "lines-and-cables",
-              "title": "Lines and cables: resistance, reactance and voltage drop"
+              "title": "Lines and cables: resistance, reactance and voltage drop",
+              "translations": {
+                "zh-CN": "lines-and-cables-zh"
+              },
+              "url": "/academy/power-systems/lines-and-cables/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_lines.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容",
+                "由馈线输送的功率求出电压降落和损耗：用相量图，也用近似式 r p + x q",
+                "解释电阻与电抗之比为什么决定了移动电压的是有功还是无功，并按载流量和电压允许范围校核馈线"
+              ],
+              "prerequisites": [
+                "per-unit-network-and-single-line-diagram-zh"
+              ],
+              "slug": "lines-and-cables-zh",
+              "title": "线路与电缆：电阻、电抗与电压降落",
+              "translations": {
+                "en": "lines-and-cables"
+              },
+              "url": "/academy/power-systems/lines-and-cables-zh/"
             }
           ],
           "requires": [
@@ -5358,19 +5427,54 @@
           "id": "ps.transformers",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_transformer.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap."
+                "Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11",
+                "Place a transformer in the per-unit network as r + jx, read what voltage it costs at a load, and choose a tap that brings a busbar back into the voltage band",
+                "Say which connections let zero-sequence current pass and what an earthed star point does"
               ],
               "prerequisites": [
                 "lines-and-cables",
                 "transformer-design-for-converters"
               ],
               "slug": "three-phase-transformer-connections",
-              "title": "Transformers in the network: connections, vector groups and taps"
+              "title": "Transformers in the network: connections, vector groups and taps",
+              "translations": {
+                "zh-CN": "three-phase-transformer-connections-zh"
+              },
+              "url": "/academy/power-systems/three-phase-transformer-connections/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_transformer.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别",
+                "把变压器以 r + jx 放进标幺值网络，读出它在负载处造成的电压损耗，并选择能把母线电压带回允许范围的分接头",
+                "说出哪些联结方式允许零序电流通过，以及星形中性点接地起什么作用"
+              ],
+              "prerequisites": [
+                "lines-and-cables-zh",
+                "transformer-design-for-converters-zh"
+              ],
+              "slug": "three-phase-transformer-connections-zh",
+              "title": "电网中的变压器：联结方式、联结组别与分接头",
+              "translations": {
+                "en": "three-phase-transformer-connections"
+              },
+              "url": "/academy/power-systems/three-phase-transformer-connections-zh/"
             }
           ],
           "requires": [
@@ -5394,19 +5498,54 @@
           "id": "ps.machines",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_generator.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance."
+                "Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q",
+                "Derive the power-angle relation and say what the prime mover and the excitation each control",
+                "Sketch the operating limits in the P-Q plane, and say which reactance stands for the machine in a fault study, a stability study and a steady-state study"
               ],
               "prerequisites": [
                 "per-unit-network-and-single-line-diagram",
                 "phasors-impedance-and-ac-power"
               ],
               "slug": "synchronous-generator-in-the-network",
-              "title": "The synchronous generator in the network: a voltage behind a reactance"
+              "title": "The synchronous generator in the network: a voltage behind a reactance",
+              "translations": {
+                "zh-CN": "synchronous-generator-in-the-network-zh"
+              },
+              "url": "/academy/power-systems/synchronous-generator-in-the-network/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_generator.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图",
+                "推导功角特性，并说出原动机和励磁各自控制什么",
+                "画出 P-Q 平面上的运行极限，并说出在短路计算、稳定计算和稳态计算中分别用哪个电抗代表这台电机"
+              ],
+              "prerequisites": [
+                "per-unit-network-and-single-line-diagram-zh",
+                "phasors-impedance-and-ac-power-zh"
+              ],
+              "slug": "synchronous-generator-in-the-network-zh",
+              "title": "电网中的同步发电机：电抗后的电动势",
+              "translations": {
+                "en": "synchronous-generator-in-the-network"
+              },
+              "url": "/academy/power-systems/synchronous-generator-in-the-network-zh/"
             }
           ],
           "requires": [
@@ -5428,12 +5567,18 @@
           "id": "ps.power-flow",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_admittance.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Build the bus admittance matrix of a small network and write the power-flow equations."
+                "Build the bus admittance matrix of a small network from its branches",
+                "Classify the buses as slack, PV and PQ, count unknowns against equations, and write the power balance of a bus",
+                "Explain why the equations are not linear, solve a small case by repeated substitution and watch it converge"
               ],
               "prerequisites": [
                 "lines-and-cables",
@@ -5441,15 +5586,51 @@
                 "vectors-matrices-and-state-space"
               ],
               "slug": "power-flow-problem-and-bus-admittance",
-              "title": "The power-flow problem and the bus admittance matrix"
+              "title": "The power-flow problem and the bus admittance matrix",
+              "translations": {
+                "zh-CN": "power-flow-problem-and-bus-admittance-zh"
+              },
+              "url": "/academy/power-systems/power-flow-problem-and-bus-admittance/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_admittance.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由支路建立小型电网的节点导纳矩阵",
+                "把母线分为平衡节点、PV 节点和 PQ 节点，对照未知量与方程的个数，并写出一条母线的功率平衡式",
+                "解释这些方程为什么不是线性的，用反复代入法求解一个小算例并观察它收敛"
+              ],
+              "prerequisites": [
+                "lines-and-cables-zh",
+                "three-phase-transformer-connections-zh",
+                "vectors-matrices-and-state-space-zh"
+              ],
+              "slug": "power-flow-problem-and-bus-admittance-zh",
+              "title": "潮流问题与节点导纳矩阵",
+              "translations": {
+                "en": "power-flow-problem-and-bus-admittance"
+              },
+              "url": "/academy/power-systems/power-flow-problem-and-bus-admittance-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_power_flow.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Solve the course network in Python and interpret voltages, flows and losses."
+                "Explain one Newton step: mismatch, Jacobian matrix, correction",
+                "Solve the four-bus network with the lab, read bus voltages, branch flows and losses, and check the solution by the power balance of every bus",
+                "Predict how a tap, the converter's injection or a generator holding its voltage moves the result, and confirm it by solving again"
               ],
               "prerequisites": [
                 "power-flow-problem-and-bus-admittance",
@@ -5457,7 +5638,37 @@
                 "python-for-engineering-calculations"
               ],
               "slug": "newton-raphson-power-flow",
-              "title": "Newton-Raphson power flow: voltages, flows and losses"
+              "title": "Newton-Raphson power flow: voltages, flows and losses",
+              "translations": {
+                "zh-CN": "newton-raphson-power-flow-zh"
+              },
+              "url": "/academy/power-systems/newton-raphson-power-flow/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 60,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_power_flow.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释牛顿法的一步：不平衡量、雅可比矩阵、修正量",
+                "用实验脚本求解四母线电网，读出母线电压、支路潮流和损耗，并用每条母线的功率平衡检验结果",
+                "预测分接头、变换器的注入功率或保持电压的发电机如何改变结果，并重新求解加以验证"
+              ],
+              "prerequisites": [
+                "power-flow-problem-and-bus-admittance-zh",
+                "synchronous-generator-in-the-network-zh",
+                "python-for-engineering-calculations-zh"
+              ],
+              "slug": "newton-raphson-power-flow-zh",
+              "title": "牛顿-拉夫逊潮流：电压、潮流与损耗",
+              "translations": {
+                "en": "newton-raphson-power-flow"
+              },
+              "url": "/academy/power-systems/newton-raphson-power-flow-zh/"
             }
           ],
           "requires": [
@@ -5481,12 +5692,18 @@
           "id": "ps.faults",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_faults.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent."
+                "Reduce the network seen from a fault to one source behind one impedance and compute the fault current",
+                "State the strength of a bus as a short-circuit power, and add what a generator contributes through its subtransient reactance and a converter through its current limit",
+                "Sketch the fault current over time: the decaying offset and what sets its time constant"
               ],
               "prerequisites": [
                 "lines-and-cables",
@@ -5495,37 +5712,138 @@
                 "capacitors-inductors-and-rc-rl-transients"
               ],
               "slug": "symmetrical-fault-currents",
-              "title": "Three-phase faults and the short-circuit level"
+              "title": "Three-phase faults and the short-circuit level",
+              "translations": {
+                "zh-CN": "symmetrical-fault-currents-zh"
+              },
+              "url": "/academy/power-systems/symmetrical-fault-currents/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_faults.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把从故障点看进去的电网化简为一个阻抗后面的一个电源，并计算短路电流",
+                "用短路容量表示母线的强弱，并加上发电机经次暂态电抗、变换器按其电流限值提供的部分",
+                "画出短路电流随时间的变化：衰减的直流分量，以及决定其时间常数的因素"
+              ],
+              "prerequisites": [
+                "lines-and-cables-zh",
+                "three-phase-transformer-connections-zh",
+                "synchronous-generator-in-the-network-zh",
+                "capacitors-inductors-and-rc-rl-transients-zh"
+              ],
+              "slug": "symmetrical-fault-currents-zh",
+              "title": "三相短路与短路容量",
+              "translations": {
+                "en": "symmetrical-fault-currents"
+              },
+              "url": "/academy/power-systems/symmetrical-fault-currents-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_sequence.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks."
+                "Decompose three unbalanced phasors into positive-, negative- and zero-sequence sets and put them together again",
+                "Explain why a symmetrical network splits into three independent sequence networks, and draw those of the course network",
+                "Say how the transformer connection and the earthing shape the zero-sequence network, and compute the unbalance of a set of voltages or currents"
               ],
               "prerequisites": [
                 "three-phase-transformer-connections",
                 "complex-numbers-for-ac-circuits"
               ],
               "slug": "symmetrical-components",
-              "title": "Symmetrical components: three balanced sets for one unbalanced one"
+              "title": "Symmetrical components: three balanced sets for one unbalanced one",
+              "translations": {
+                "zh-CN": "symmetrical-components-zh"
+              },
+              "url": "/academy/power-systems/symmetrical-components/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_sequence.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把三个不对称相量分解为正序、负序和零序三组，再把它们合成回去",
+                "解释对称电网为什么可以分成三个互相独立的序网络，并画出课程网络的序网络",
+                "说出变压器的联结方式和接地如何决定零序网络，并计算一组电压或电流的不平衡度"
+              ],
+              "prerequisites": [
+                "three-phase-transformer-connections-zh",
+                "complex-numbers-for-ac-circuits-zh"
+              ],
+              "slug": "symmetrical-components-zh",
+              "title": "对称分量法：把一组不对称量分解为三组对称量",
+              "translations": {
+                "en": "symmetrical-components"
+              },
+              "url": "/academy/power-systems/symmetrical-components-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_unbalanced_faults.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the currents of the unbalanced faults from the connected sequence networks."
+                "Connect the sequence networks for each kind of fault and compute the fault currents",
+                "Compare the earth-fault current with the three-phase fault current, say what the earthing does to it, and find the voltages of the healthy phases",
+                "Say what a converter feeds into an unbalanced fault and why its negative-sequence behaviour matters"
               ],
               "prerequisites": [
                 "symmetrical-components",
                 "symmetrical-fault-currents"
               ],
               "slug": "unbalanced-faults",
-              "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth"
+              "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth",
+              "translations": {
+                "zh-CN": "unbalanced-faults-zh"
+              },
+              "url": "/academy/power-systems/unbalanced-faults/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_unbalanced_faults.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "按每种故障类型连接序网络并计算短路电流",
+                "把接地短路电流与三相短路电流作比较，说出接地方式对它的影响，并求出非故障相的电压",
+                "说出变换器向不对称故障提供什么电流，以及它的负序特性为什么重要"
+              ],
+              "prerequisites": [
+                "symmetrical-components-zh",
+                "symmetrical-fault-currents-zh"
+              ],
+              "slug": "unbalanced-faults-zh",
+              "title": "不对称故障：单相接地、两相短路与两相接地",
+              "translations": {
+                "en": "unbalanced-faults"
+              },
+              "url": "/academy/power-systems/unbalanced-faults-zh/"
             }
           ],
           "requires": [
@@ -5546,19 +5864,54 @@
           "id": "ps.protection",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_protection.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Set and grade two overcurrent relays on a radial feeder."
+                "State what protection has to do and name its parts: instrument transformer, relay, breaker, fuse",
+                "Choose a pick-up current between the largest load current and the smallest fault current, and grade two inverse-time relays in series with a time margin",
+                "Explain why a fault fed by converters can stay below the pick-up current, and name what is used instead"
               ],
               "prerequisites": [
                 "symmetrical-fault-currents",
                 "unbalanced-faults"
               ],
               "slug": "overcurrent-protection-and-coordination",
-              "title": "Overcurrent protection: seeing a fault and clearing it in order"
+              "title": "Overcurrent protection: seeing a fault and clearing it in order",
+              "translations": {
+                "zh-CN": "overcurrent-protection-and-coordination-zh"
+              },
+              "url": "/academy/power-systems/overcurrent-protection-and-coordination/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_protection.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说出保护要完成什么任务，并说出它的组成部分：互感器、继电器、断路器、熔断器",
+                "在最大负载电流与最小短路电流之间选定动作电流，并按时间级差整定两台串联的反时限继电器",
+                "解释由变换器供电的故障为什么可能低于动作电流，并说出改用什么方法"
+              ],
+              "prerequisites": [
+                "symmetrical-fault-currents-zh",
+                "unbalanced-faults-zh"
+              ],
+              "slug": "overcurrent-protection-and-coordination-zh",
+              "title": "过电流保护：发现故障并按顺序切除",
+              "translations": {
+                "en": "overcurrent-protection-and-coordination"
+              },
+              "url": "/academy/power-systems/overcurrent-protection-and-coordination-zh/"
             }
           ],
           "requires": [
@@ -5972,7 +6325,8 @@
     },
     {
       "counts": {
-        "planned": 16
+        "draft": 8,
+        "planned": 12
       },
       "domain": "machines-and-drives",
       "modules": [
@@ -5981,34 +6335,104 @@
           "id": "md.electromechanics",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_force_torque.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance."
+                "Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number",
+                "Tell a motor from a generator by the direction of the power",
+                "Compute the torque of an inductance that changes with angle"
               ],
               "prerequisites": [
                 "fields-flux-and-induction",
                 "magnetic-circuits-and-inductance"
               ],
               "slug": "force-torque-and-back-emf",
-              "title": "Force, torque and back-EMF: one coil in a field"
+              "title": "Force, torque and back-EMF: one coil in a field",
+              "translations": {
+                "zh-CN": "force-torque-and-back-emf-zh"
+              },
+              "url": "/academy/machines-and-drives/force-torque-and-back-emf/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_force_torque.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数",
+                "根据功率的方向区分电动机和发电机",
+                "计算电感随角度变化时产生的转矩"
+              ],
+              "prerequisites": [
+                "fields-flux-and-induction-zh",
+                "magnetic-circuits-and-inductance-zh"
+              ],
+              "slug": "force-torque-and-back-emf-zh",
+              "title": "力、转矩与反电动势：磁场中的一个线圈",
+              "translations": {
+                "en": "force-torque-and-back-emf"
+              },
+              "url": "/academy/machines-and-drives/force-torque-and-back-emf-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_losses_ratings.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Separate the losses of a machine and say what its ratings limit."
+                "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
+                "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
+                "Compute from a thermal time constant how long an overload may last"
               ],
               "prerequisites": [
                 "force-torque-and-back-emf",
                 "thermal-networks-and-heatsink-selection"
               ],
               "slug": "losses-efficiency-and-ratings-of-machines",
-              "title": "Losses, efficiency and ratings: what a nameplate promises"
+              "title": "Losses, efficiency and ratings: what a nameplate promises",
+              "translations": {
+                "zh-CN": "losses-efficiency-and-ratings-of-machines-zh"
+              },
+              "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_losses_ratings.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
+                "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
+                "根据热时间常数计算过载可以持续多久"
+              ],
+              "prerequisites": [
+                "force-torque-and-back-emf-zh",
+                "thermal-networks-and-heatsink-selection-zh"
+              ],
+              "slug": "losses-efficiency-and-ratings-of-machines-zh",
+              "title": "损耗、效率与额定值：铭牌承诺了什么",
+              "translations": {
+                "en": "losses-efficiency-and-ratings-of-machines"
+              },
+              "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/"
             }
           ],
           "requires": [
@@ -6029,19 +6453,54 @@
           "id": "md.transformers",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_transformer_tests.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation."
+                "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
+                "Compute the efficiency against the load and find the load of best efficiency",
+                "Compute the voltage regulation at a power factor"
               ],
               "prerequisites": [
                 "transformer-design-for-converters",
                 "phasors-impedance-and-ac-power"
               ],
               "slug": "transformer-tests-losses-and-regulation",
-              "title": "The power transformer: tests, losses and regulation"
+              "title": "The power transformer: tests, losses and regulation",
+              "translations": {
+                "zh-CN": "transformer-tests-losses-and-regulation-zh"
+              },
+              "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_transformer_tests.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
+                "计算效率随负载的变化，找出效率最高的负载",
+                "计算给定功率因数下的电压调整率"
+              ],
+              "prerequisites": [
+                "transformer-design-for-converters-zh",
+                "phasors-impedance-and-ac-power-zh"
+              ],
+              "slug": "transformer-tests-losses-and-regulation-zh",
+              "title": "电力变压器：试验、损耗与电压调整率",
+              "translations": {
+                "en": "transformer-tests-losses-and-regulation"
+              },
+              "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/"
             }
           ],
           "requires": [
@@ -6063,12 +6522,18 @@
           "id": "md.rotating-fields",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_rotating_field.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed."
+                "Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental",
+                "Show that three windings 120° apart with balanced currents make a field of constant size that turns, and relate it to the space vector of the inverter lessons",
+                "Compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases"
               ],
               "prerequisites": [
                 "three-phase-fundamentals",
@@ -6077,7 +6542,38 @@
                 "two-level-inverter-switching-states"
               ],
               "slug": "windings-mmf-and-the-rotating-field",
-              "title": "Windings and the rotating field"
+              "title": "Windings and the rotating field",
+              "translations": {
+                "zh-CN": "windings-mmf-and-the-rotating-field-zh"
+              },
+              "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_rotating_field.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "画出一相绕组沿气隙圆周的磁动势，并指出它的基波",
+                "说明相隔 120° 的三个绕组通入对称电流后，合成一个大小不变的旋转磁场，并把它与逆变器各课的空间矢量联系起来",
+                "由频率和极对数计算同步转速，并通过对调两相使磁场反转"
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals",
+                "magnetic-circuits-and-inductance-zh",
+                "force-torque-and-back-emf-zh",
+                "two-level-inverter-switching-states-zh"
+              ],
+              "slug": "windings-mmf-and-the-rotating-field-zh",
+              "title": "绕组与旋转磁场",
+              "translations": {
+                "en": "windings-mmf-and-the-rotating-field"
+              },
+              "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/"
             }
           ],
           "requires": [

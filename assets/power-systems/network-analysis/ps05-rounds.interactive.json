@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps05-rounds",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "rounds",
+    "kind": "range",
+    "label": {
+      "en": "Rounds of substitution",
+      "zh-CN": "代入的轮数"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "ps05-rounds.f01",
+      "number": 0,
+      "value": {
+        "en": "0 rounds",
+        "zh-CN": "0 轮"
+      },
+      "alt": {
+        "en": "After 0 rounds of substitution: bus 2 at 1.0000 pu, bus 3 at 1.0000 pu, bus 4 at 1.0000 pu. The largest distance of a bus voltage to its solution is 0.0488 pu, the largest power mismatch 0.4444 pu.",
+        "zh-CN": "代入 0 轮之后：母线 2 为 1.0000 pu，母线 3 为 1.0000 pu，母线 4 为 1.0000 pu。各母线电压到解的最大距离为 0.0488 pu，最大功率不平衡量为 0.4444 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "1.0000 pu",
+            "zh-CN": "1.0000 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0488 pu",
+            "zh-CN": "0.0488 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.4444 pu",
+            "zh-CN": "0.4444 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f02",
+      "number": 1,
+      "value": {
+        "en": "1 round",
+        "zh-CN": "1 轮"
+      },
+      "alt": {
+        "en": "After 1 round of substitution: bus 2 at 1.0000 pu, bus 3 at 0.9642 pu, bus 4 at 1.0040 pu. The largest distance of a bus voltage to its solution is 0.0162 pu, the largest power mismatch 0.3571 pu.",
+        "zh-CN": "代入 1 轮之后：母线 2 为 1.0000 pu，母线 3 为 0.9642 pu，母线 4 为 1.0040 pu。各母线电压到解的最大距离为 0.0162 pu，最大功率不平衡量为 0.3571 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9642 pu",
+            "zh-CN": "0.9642 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0162 pu",
+            "zh-CN": "0.0162 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.3571 pu",
+            "zh-CN": "0.3571 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds",
+      "number": 2,
+      "value": {
+        "en": "2 rounds",
+        "zh-CN": "2 轮"
+      },
+      "alt": {
+        "en": "After 2 rounds of substitution: bus 2 at 0.9933 pu, bus 3 at 0.9561 pu, bus 4 at 0.9973 pu. The largest distance of a bus voltage to its solution is 0.0106 pu, the largest power mismatch 0.2603 pu.",
+        "zh-CN": "代入 2 轮之后：母线 2 为 0.9933 pu，母线 3 为 0.9561 pu，母线 4 为 0.9973 pu。各母线电压到解的最大距离为 0.0106 pu，最大功率不平衡量为 0.2603 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9561 pu",
+            "zh-CN": "0.9561 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0106 pu",
+            "zh-CN": "0.0106 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.2603 pu",
+            "zh-CN": "0.2603 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f04",
+      "number": 3,
+      "value": {
+        "en": "3 rounds",
+        "zh-CN": "3 轮"
+      },
+      "alt": {
+        "en": "After 3 rounds of substitution: bus 2 at 0.9890 pu, bus 3 at 0.9514 pu, bus 4 at 0.9930 pu. The largest distance of a bus voltage to its solution is 0.0073 pu, the largest power mismatch 0.1798 pu.",
+        "zh-CN": "代入 3 轮之后：母线 2 为 0.9890 pu，母线 3 为 0.9514 pu，母线 4 为 0.9930 pu。各母线电压到解的最大距离为 0.0073 pu，最大功率不平衡量为 0.1798 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9514 pu",
+            "zh-CN": "0.9514 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0073 pu",
+            "zh-CN": "0.0073 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.1798 pu",
+            "zh-CN": "0.1798 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f05",
+      "number": 4,
+      "value": {
+        "en": "4 rounds",
+        "zh-CN": "4 轮"
+      },
+      "alt": {
+        "en": "After 4 rounds of substitution: bus 2 at 0.9870 pu, bus 3 at 0.9492 pu, bus 4 at 0.9910 pu. The largest distance of a bus voltage to its solution is 0.0049 pu, the largest power mismatch 0.1227 pu.",
+        "zh-CN": "代入 4 轮之后：母线 2 为 0.9870 pu，母线 3 为 0.9492 pu，母线 4 为 0.9910 pu。各母线电压到解的最大距离为 0.0049 pu，最大功率不平衡量为 0.1227 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9492 pu",
+            "zh-CN": "0.9492 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0049 pu",
+            "zh-CN": "0.0049 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.1227 pu",
+            "zh-CN": "0.1227 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f06",
+      "number": 5,
+      "value": {
+        "en": "5 rounds",
+        "zh-CN": "5 轮"
+      },
+      "alt": {
+        "en": "After 5 rounds of substitution: bus 2 at 0.9865 pu, bus 3 at 0.9486 pu, bus 4 at 0.9905 pu. The largest distance of a bus voltage to its solution is 0.0033 pu, the largest power mismatch 0.0830 pu.",
+        "zh-CN": "代入 5 轮之后：母线 2 为 0.9865 pu，母线 3 为 0.9486 pu，母线 4 为 0.9905 pu。各母线电压到解的最大距离为 0.0033 pu，最大功率不平衡量为 0.0830 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9486 pu",
+            "zh-CN": "0.9486 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0033 pu",
+            "zh-CN": "0.0033 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.0830 pu",
+            "zh-CN": "0.0830 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f07",
+      "number": 6,
+      "value": {
+        "en": "6 rounds",
+        "zh-CN": "6 轮"
+      },
+      "alt": {
+        "en": "After 6 rounds of substitution: bus 2 at 0.9868 pu, bus 3 at 0.9489 pu, bus 4 at 0.9908 pu. The largest distance of a bus voltage to its solution is 0.0024 pu, the largest power mismatch 0.0561 pu.",
+        "zh-CN": "代入 6 轮之后：母线 2 为 0.9868 pu，母线 3 为 0.9489 pu，母线 4 为 0.9908 pu。各母线电压到解的最大距离为 0.0024 pu，最大功率不平衡量为 0.0561 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9489 pu",
+            "zh-CN": "0.9489 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0024 pu",
+            "zh-CN": "0.0024 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.0561 pu",
+            "zh-CN": "0.0561 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f08",
+      "number": 7,
+      "value": {
+        "en": "7 rounds",
+        "zh-CN": "7 轮"
+      },
+      "alt": {
+        "en": "After 7 rounds of substitution: bus 2 at 0.9874 pu, bus 3 at 0.9496 pu, bus 4 at 0.9915 pu. The largest distance of a bus voltage to its solution is 0.0017 pu, the largest power mismatch 0.0382 pu.",
+        "zh-CN": "代入 7 轮之后：母线 2 为 0.9874 pu，母线 3 为 0.9496 pu，母线 4 为 0.9915 pu。各母线电压到解的最大距离为 0.0017 pu，最大功率不平衡量为 0.0382 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9496 pu",
+            "zh-CN": "0.9496 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0017 pu",
+            "zh-CN": "0.0017 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.0382 pu",
+            "zh-CN": "0.0382 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f09",
+      "number": 8,
+      "value": {
+        "en": "8 rounds",
+        "zh-CN": "8 轮"
+      },
+      "alt": {
+        "en": "After 8 rounds of substitution: bus 2 at 0.9881 pu, bus 3 at 0.9502 pu, bus 4 at 0.9921 pu. The largest distance of a bus voltage to its solution is 0.0011 pu, the largest power mismatch 0.0264 pu.",
+        "zh-CN": "代入 8 轮之后：母线 2 为 0.9881 pu，母线 3 为 0.9502 pu，母线 4 为 0.9921 pu。各母线电压到解的最大距离为 0.0011 pu，最大功率不平衡量为 0.0264 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9502 pu",
+            "zh-CN": "0.9502 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0011 pu",
+            "zh-CN": "0.0011 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.0264 pu",
+            "zh-CN": "0.0264 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f10",
+      "number": 9,
+      "value": {
+        "en": "9 rounds",
+        "zh-CN": "9 轮"
+      },
+      "alt": {
+        "en": "After 9 rounds of substitution: bus 2 at 0.9886 pu, bus 3 at 0.9508 pu, bus 4 at 0.9926 pu. The largest distance of a bus voltage to its solution is 0.0008 pu, the largest power mismatch 0.0184 pu.",
+        "zh-CN": "代入 9 轮之后：母线 2 为 0.9886 pu，母线 3 为 0.9508 pu，母线 4 为 0.9926 pu。各母线电压到解的最大距离为 0.0008 pu，最大功率不平衡量为 0.0184 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9508 pu",
+            "zh-CN": "0.9508 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0008 pu",
+            "zh-CN": "0.0008 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.0184 pu",
+            "zh-CN": "0.0184 pu"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps05-rounds.f11",
+      "number": 10,
+      "value": {
+        "en": "10 rounds",
+        "zh-CN": "10 轮"
+      },
+      "alt": {
+        "en": "After 10 rounds of substitution: bus 2 at 0.9889 pu, bus 3 at 0.9511 pu, bus 4 at 0.9929 pu. The largest distance of a bus voltage to its solution is 0.0005 pu, the largest power mismatch 0.0128 pu.",
+        "zh-CN": "代入 10 轮之后：母线 2 为 0.9889 pu，母线 3 为 0.9511 pu，母线 4 为 0.9929 pu。各母线电压到解的最大距离为 0.0005 pu，最大功率不平衡量为 0.0128 pu。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage of bus 3",
+            "zh-CN": "母线 3 的电压"
+          },
+          "value": {
+            "en": "0.9511 pu",
+            "zh-CN": "0.9511 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest distance to the solution",
+            "zh-CN": "到解的最大距离"
+          },
+          "value": {
+            "en": "0.0005 pu",
+            "zh-CN": "0.0005 pu"
+          }
+        },
+        {
+          "label": {
+            "en": "Largest power mismatch",
+            "zh-CN": "最大功率不平衡量"
+          },
+          "value": {
+            "en": "0.0128 pu",
+            "zh-CN": "0.0128 pu"
+          }
+        }
+      ]
+    }
+  ]
+}

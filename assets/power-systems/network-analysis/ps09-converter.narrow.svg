@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 726.33" width="290" height="478.71" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The grid is an impedance in each sequence; a converter is a current that its control chooses, in each sequence</title>
+<desc id="figure-desc">Four small circuits in two columns. Left, the grid: in the positive sequence a voltage source behind an impedance, in the negative sequence the impedance alone. Right, the converter: in the positive sequence a current source of at most 19.2 A, in the negative sequence a current source drawn in grey, whose current the control chooses and which is zero when the converter keeps its three currents balanced.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The grid is an impedance in each</text>
+<text x="6" y="51.28" class="t">sequence; a converter is a current</text>
+<text x="6" y="76.92" class="t">that its control chooses, in each</text>
+<text x="6" y="102.57" class="t">sequence</text>
+<text x="6" y="126.77" class="s secf">Positive- and negative-sequence network of</text>
+<text x="6" y="150.97" class="s secf">the grid seen from bus 3 (left) and of the</text>
+<text x="6" y="175.17" class="s secf">converter of the course (right). The</text>
+<text x="6" y="199.37" class="s secf">converter's limit is assumed; a model, not a</text>
+<text x="6" y="223.57" class="s secf">measurement</text>
+<g transform="translate(0 232.34)">
+<polyline points="154.62,88 154.62,117" class="ink"/>
+<polyline points="270.62,33.19 270.62,73.5" class="ink"/>
+<polyline points="270.62,131.5 270.62,171.81" class="ink"/>
+<polyline points="154.62,291 154.62,374.81" class="ink"/>
+<polyline points="270.62,236.19 270.62,276.5" class="ink"/>
+<polyline points="270.62,334.5 270.62,374.81" class="ink"/>
+<path d="M 154.62 30 L 154.62 40.88" class="ink"/>
+<path d="M 154.62 77.12 L 154.62 88" class="ink"/>
+<path d="M 148.82 40.88 L 160.42 40.88 L 160.42 77.12 L 148.82 77.12 Z" class="ink"/>
+<path d="M 154.62 160.5 L 154.62 175" class="ink"/>
+<path d="M 169.12 146 C 169.12 154 162.63 160.5 154.62 160.5 C 146.62 160.5 140.12 154 140.12 146 C 140.12 138 146.62 131.5 154.62 131.5 C 162.63 131.5 169.12 138 169.12 146 Z" class="ink"/>
+<path d="M 154.62 117 L 154.62 131.5" class="ink"/>
+<path d="M 146.65 146 C 149.26 137.01 152.01 137.01 154.62 146 C 157.23 154.99 159.99 154.99 162.6 146" class="ink"/>
+<path d="M 270.62 117 L 270.62 131.5" class="ink"/>
+<path d="M 285.12 102.5 C 285.12 110.5 278.63 117 270.62 117 C 262.62 117 256.12 110.5 256.12 102.5 C 256.12 94.5 262.62 88 270.62 88 C 278.63 88 285.12 94.5 285.12 102.5 Z" class="ink"/>
+<path d="M 270.62 73.5 L 270.62 88" class="ink"/>
+<path d="M 270.62 111.2 L 270.62 98.15" class="ink"/>
+<path d="M 270.62 93.07 L 267.14 99.6 L 274.1 99.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 154.62 233 L 154.62 243.88" class="ink"/>
+<path d="M 154.62 280.12 L 154.62 291" class="ink"/>
+<path d="M 148.82 243.88 L 160.42 243.88 L 160.42 280.12 L 148.82 280.12 Z" class="ink"/>
+<path d="M 270.62 320 L 270.62 334.5" class="sec"/>
+<path d="M 285.12 305.5 C 285.12 313.5 278.63 320 270.62 320 C 262.62 320 256.12 313.5 256.12 305.5 C 256.12 297.5 262.62 291 270.62 291 C 278.63 291 285.12 297.5 285.12 305.5 Z" class="sec"/>
+<path d="M 270.62 276.5 L 270.62 291" class="sec"/>
+<path d="M 270.62 314.2 L 270.62 301.15" class="sec"/>
+<path d="M 270.62 296.08 L 267.14 302.6 L 274.1 302.6 Z" class="secf" style="stroke:none"/>
+<circle cx="154.62" cy="30" r="3.19" class="ink white"/>
+<circle cx="154.62" cy="175" r="3.19" class="ink white"/>
+<circle cx="270.62" cy="30" r="3.19" class="ink white"/>
+<circle cx="270.62" cy="175" r="3.19" class="ink white"/>
+<circle cx="154.62" cy="233" r="3.19" class="ink white"/>
+<circle cx="154.62" cy="378" r="3.19" class="ink white"/>
+<circle cx="270.62" cy="233" r="3.19" class="ink white"/>
+<circle cx="270.62" cy="378" r="3.19" class="ink white"/>
+<text x="169.12" y="65.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="177.82" y="152.26" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="293.82" y="98.33" class="" text-anchor="start"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="293.82" y="119.19" class="secf" text-anchor="start">≤ 19.2 A</text>
+<text x="90.1" y="108.76" class="s" text-anchor="end">positive</text>
+<text x="169.12" y="268.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="293.82" y="301.33" class="" text-anchor="start"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="293.82" y="322.19" class="secf" text-anchor="start">by the control</text>
+<text x="90.1" y="311.76" class="s" text-anchor="end">negative</text>
+<text x="125.62" y="31.46" class="s" text-anchor="middle">grid</text>
+<text x="285.12" y="29.01" class="s" text-anchor="start">converter</text>
+</g>
+<g transform="translate(0 616.25)">
+<text x="6" y="24.2" class="s secf">Grid, seen from bus 3: Z1 = Z2 = 0.09 +</text>
+<text x="6" y="48.4" class="s secf">j0.0637 pu. Converter: 1.2 times its rated</text>
+<text x="6" y="72.6" class="s secf">16.0 A, an assumed limit; 2.5 % of the grid's</text>
+<text x="6" y="96.8" class="s secf">earth-fault current.</text>
+</g>
+</svg>

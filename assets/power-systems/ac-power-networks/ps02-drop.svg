@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260.96" width="720" height="427.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The voltage drop lies almost along the voltage, so nearly all of it is lost in magnitude</title>
+<desc id="figure-desc">A phasor diagram of three arrows. From the origin, the tip of the far-end voltage, the drop across the resistance points down to the right, along the current, which lags the voltage. On its tip the drop across the reactance stands a quarter turn ahead and is a quarter as long. Their sum, the voltage drop of 3.66 %, lies only 11.8 degrees below the axis, so the sending-end voltage is 3.59 % larger in magnitude than the far-end voltage and 0.41 degrees behind it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The voltage drop lies almost along the voltage, so nearly all of it is lost in</text>
+<text x="6" y="23.83" class="t">magnitude</text>
+<text x="6" y="34.47" class="s secf">Phasor diagram at the tips of the two voltages, enlarged: the origin is the tip of the far-end voltage,</text>
+<text x="6" y="45.1" class="s secf">which points along the axis. Cable A with its load, far end at nominal voltage. A calculation on assumed</text>
+<text x="6" y="55.73" class="s secf">data, not a measurement</text>
+<g transform="translate(0 42.36)">
+<line x1="62.09" y1="22.42" x2="420" y2="22.42" class="zero thin"/>
+<line x1="68.2" y1="22.42" x2="335.16" y2="151.71" class="s1 thick"/>
+<polygon points="339.01,153.58 335.94,150.1 334.37,153.33" class="s1f" style="stroke:none"/>
+<line x1="339.01" y1="153.58" x2="369.93" y2="89.73" class="s2 thick"/>
+<polygon points="371.8,85.88 368.31,88.94 371.55,90.51" class="s2f" style="stroke:none"/>
+<line x1="68.2" y1="22.42" x2="367.61" y2="85" class="s4 thick"/>
+<polygon points="371.8,85.88 367.98,83.24 367.24,86.76" class="s4f" style="stroke:none"/>
+<text x="345.96" y="159.73" class="" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-style="italic">I</tspan></text>
+<text x="363.63" y="126.49" class="" text-anchor="middle">j<tspan font-style="italic">x</tspan><tspan font-style="italic">I</tspan></text>
+<text x="221.41" y="50.17" class="" text-anchor="middle">Δ<tspan font-style="italic">V</tspan></text>
+</g>
+<g transform="translate(0 208.53)">
+<line x1="6" y1="9.02" x2="19.44" y2="9.02" class="s1 thick"/>
+<text x="23.11" y="11.37" class="s">across the resistance, along the current: 3.56 %</text>
+<line x1="6" y1="20.39" x2="19.44" y2="20.39" class="s2 thick"/>
+<text x="23.11" y="22.73" class="s">across the reactance, a quarter turn ahead: 0.89 %</text>
+<line x1="242.44" y1="20.39" x2="255.89" y2="20.39" class="s4 thick"/>
+<text x="259.56" y="22.73" class="s">voltage drop: 3.66 %</text>
+<text x="6" y="36.3" class="s secf">Along the axis the drop measures 3.59 %, across it 0.75 %. The voltages themselves are about 27 times as</text>
+<text x="6" y="46.93" class="s secf">long as the drop and are not drawn.</text>
+</g>
+</svg>

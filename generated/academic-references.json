@@ -2671,15 +2671,35 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "lines-and-cables",
+        "lines-and-cables-zh",
         "magnetic-circuits-and-inductance",
         "magnetic-circuits-and-inductance-zh",
+        "newton-raphson-power-flow",
+        "newton-raphson-power-flow-zh",
+        "overcurrent-protection-and-coordination",
+        "overcurrent-protection-and-coordination-zh",
+        "per-unit-network-and-single-line-diagram",
+        "per-unit-network-and-single-line-diagram-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
+        "power-flow-problem-and-bus-admittance",
+        "power-flow-problem-and-bus-admittance-zh",
         "pv-storage-hybrid-system",
         "pv-storage-hybrid-system-zh",
         "rule-based-and-optimal-dispatch",
         "rule-based-and-optimal-dispatch-zh",
+        "symmetrical-components",
+        "symmetrical-components-zh",
+        "symmetrical-fault-currents",
+        "symmetrical-fault-currents-zh",
+        "synchronous-generator-in-the-network",
+        "synchronous-generator-in-the-network-zh",
         "three-phase-fundamentals",
+        "three-phase-transformer-connections",
+        "three-phase-transformer-connections-zh",
+        "unbalanced-faults",
+        "unbalanced-faults-zh",
         "variability-ramps-and-smoothing",
         "variability-ramps-and-smoothing-zh"
       ],
@@ -3995,7 +4015,13 @@
       ],
       "lessons": [
         "dq-frame-and-current-loop",
-        "dq-frame-and-current-loop-zh"
+        "dq-frame-and-current-loop-zh",
+        "force-torque-and-back-emf",
+        "force-torque-and-back-emf-zh",
+        "losses-efficiency-and-ratings-of-machines",
+        "losses-efficiency-and-ratings-of-machines-zh",
+        "windings-mmf-and-the-rotating-field",
+        "windings-mmf-and-the-rotating-field-zh"
       ],
       "level": [
         "Graduate"

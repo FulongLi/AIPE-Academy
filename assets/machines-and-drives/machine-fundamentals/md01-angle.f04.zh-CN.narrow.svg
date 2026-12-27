@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 738.35" width="290" height="486.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">单个线圈的转矩每转半圈变一次号；换向器把电流反过来，使转矩不变号</title>
+<desc id="figure-desc">图中标为 a 的一边位于 90°。上方是两个磁极之间线圈的示意图和两边受到的力，旁边的文字给出：单个线圈为 0.0 N m 和 0 V，电刷上为 0.0 N m 和 0 V。下方是一圈内的曲线：单个线圈的常数是幅值 3.77 N m/A 的余弦，有半圈为负；有换向器时是同一条曲线向上翻折，平均值 2.4 N m/A 用虚线画出。圆点标出当前角度。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">单个线圈的转矩每转半圈变一次号；换向器把电</text>
+<text x="6" y="51.28" class="t">流反过来，使转矩不变号</text>
+<text x="6" y="75.48" class="s secf">电流 16 A、角速度 156.7 rad/s 下的一个线圈：线圈</text>
+<text x="6" y="99.68" class="s secf">的常数（N m/A，也就是 V s/rad）随角度的变化，无换</text>
+<text x="6" y="123.88" class="s secf">向器与有换向器</text>
+<g transform="translate(0 138.9)">
+<rect x="125.2" y="53" width="25.2" height="102" rx="3" class="neutral f"/>
+<text x="137.8" y="109.84" class="" text-anchor="middle">N</text>
+<rect x="289.6" y="53" width="25.2" height="102" rx="3" class="neutral f"/>
+<text x="302.2" y="109.84" class="" text-anchor="middle">S</text>
+<line x1="150.4" y1="66.8" x2="289.6" y2="66.8" class="sec thin"/>
+<line x1="150.4" y1="104" x2="289.6" y2="104" class="sec thin"/>
+<line x1="150.4" y1="141.2" x2="289.6" y2="141.2" class="sec thin"/>
+<line x1="150.4" y1="104" x2="191.7" y2="104" class="sec thin"/>
+<polygon points="200.8,104 191.7,100.18 191.7,107.82" class="secf" style="stroke:none"/>
+<circle cx="220" cy="104" r="60" class="ink thin"/>
+<line x1="220" y1="44" x2="220" y2="164" class="s1"/>
+<line x1="220" y1="104" x2="220" y2="44" class="s1 thick"/>
+<line x1="220" y1="44" x2="220" y2="17.42" class="s2 thick"/>
+<polygon points="220,6.8 215.54,17.42 224.46,17.42" class="s2f" style="stroke:none"/>
+<line x1="220" y1="164" x2="220" y2="190.58" class="s2 thick"/>
+<polygon points="220,201.2 224.46,190.58 215.54,190.58" class="s2f" style="stroke:none"/>
+<circle cx="220" cy="44" r="9.86" class="s1 white"/>
+<circle cx="220" cy="44" r="3.55" class="s1f" style="stroke:none"/>
+<circle cx="220" cy="164" r="9.86" class="s1 white"/>
+<line x1="214.08" y1="158.08" x2="225.92" y2="169.92" class="s1"/>
+<line x1="214.08" y1="169.92" x2="225.92" y2="158.08" class="s1"/>
+<text x="235.02" y="72.22" class="s s1f" text-anchor="middle">a</text>
+<text x="8" y="228" class="" text-anchor="start">a 边的角度：90°</text>
+<text x="8" y="253.03" class="" text-anchor="start">单个线圈：0.0 N m</text>
+<text x="8" y="278.07" class="" text-anchor="start">线圈电压：0 V</text>
+<text x="8" y="303.1" class="" text-anchor="start">经换向器：0.0 N m，0 V</text>
+<text x="8" y="328.14" class="s secf" text-anchor="start">换向器：此刻正在换接</text>
+<line x1="58" y1="472.17" x2="418" y2="472.17" class="grid thin"/>
+<text x="48.9" y="478.02" class="s secf num" text-anchor="end">−3.77</text>
+<line x1="58" y1="424.19" x2="418" y2="424.19" class="grid thin"/>
+<text x="48.9" y="430.03" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="393.65" x2="418" y2="393.65" class="grid thin"/>
+<line x1="58" y1="376.21" x2="418" y2="376.21" class="grid thin"/>
+<text x="48.9" y="382.05" class="s secf num" text-anchor="end">3.77</text>
+<line x1="58" y1="424.19" x2="418" y2="424.19" class="zero thin"/>
+<line x1="58" y1="368.19" x2="58" y2="480.19" class="grid thin"/>
+<line x1="148" y1="368.19" x2="148" y2="480.19" class="grid thin"/>
+<line x1="238" y1="368.19" x2="238" y2="480.19" class="grid thin"/>
+<line x1="328" y1="368.19" x2="328" y2="480.19" class="grid thin"/>
+<line x1="418" y1="368.19" x2="418" y2="480.19" class="grid thin"/>
+<text x="58" y="501.06" class="s secf num" text-anchor="middle">0°</text>
+<text x="148" y="501.06" class="s secf num" text-anchor="middle">90°</text>
+<text x="238" y="501.06" class="s secf num" text-anchor="middle">180°</text>
+<text x="328" y="501.06" class="s secf num" text-anchor="middle">270°</text>
+<text x="418" y="501.06" class="s secf num" text-anchor="middle">360°</text>
+<polyline points="58,376.21 61,376.28 64,376.48 67,376.8 70,377.26 73,377.85 76,378.56 79,379.4 82,380.36 85,381.44 88,382.64 91,383.95 94,385.38 97,386.91 100,388.54 103,390.27 106,392.09 109,394 112,395.99 115,398.06 118,400.2 121,402.41 124,404.68 127,407 130,409.37 133,411.77 136,414.22 139,416.69 142,419.18 145,421.68 148,424.19 151,426.7 154,429.21 157,431.7 160,434.17 163,436.61 166,439.02 169,441.39 172,443.71 175,445.98 178,448.18 181,450.33 184,452.4 187,454.39 190,456.3 193,458.12 196,459.85 199,461.48 202,463.01 205,464.43 208,465.75 211,466.94 214,468.03 217,468.99 220,469.83 223,470.54 226,471.13 229,471.58 232,471.91 235,472.11 238,472.17 241,472.11 244,471.91 247,471.58 250,471.13 253,470.54 256,469.83 259,468.99 262,468.03 265,466.94 268,465.75 271,464.43 274,463.01 277,461.48 280,459.85 283,458.12 286,456.3 289,454.39 292,452.4 295,450.33 298,448.18 301,445.98 304,443.71 307,441.39 310,439.02 313,436.61 316,434.17 319,431.7 322,429.21 325,426.7 328,424.19 331,421.68 334,419.18 337,416.69 340,414.22 343,411.77 346,409.37 349,407 352,404.68 355,402.41 358,400.2 361,398.06 364,395.99 367,394 370,392.09 373,390.27 376,388.54 379,386.91 382,385.38 385,383.95 388,382.64 391,381.44 394,380.36 397,379.4 400,378.56 403,377.85 406,377.26 409,376.8 412,376.48 415,376.28 418,376.21" class="sec thin dash"/>
+<polyline points="58,376.21 61,376.28 64,376.48 67,376.8 70,377.26 73,377.85 76,378.56 79,379.4 82,380.36 85,381.44 88,382.64 91,383.95 94,385.38 97,386.91 100,388.54 103,390.27 106,392.09 109,394 112,395.99 115,398.06 118,400.2 121,402.41 124,404.68 127,407 130,409.37 133,411.77 136,414.22 139,416.69 142,419.18 145,421.68 148,424.19 151,421.68 154,419.18 157,416.69 160,414.22 163,411.77 166,409.37 169,407 172,404.68 175,402.41 178,400.2 181,398.06 184,395.99 187,394 190,392.09 193,390.27 196,388.54 199,386.91 202,385.38 205,383.95 208,382.64 211,381.44 214,380.36 217,379.4 220,378.56 223,377.85 226,377.26 229,376.8 232,376.48 235,376.28 238,376.21 241,376.28 244,376.48 247,376.8 250,377.26 253,377.85 256,378.56 259,379.4 262,380.36 265,381.44 268,382.64 271,383.95 274,385.38 277,386.91 280,388.54 283,390.27 286,392.09 289,394 292,395.99 295,398.06 298,400.2 301,402.41 304,404.68 307,407 310,409.37 313,411.77 316,414.22 319,416.69 322,419.18 325,421.68 328,424.19 331,421.68 334,419.18 337,416.69 340,414.22 343,411.77 346,409.37 349,407 352,404.68 355,402.41 358,400.2 361,398.06 364,395.99 367,394 370,392.09 373,390.27 376,388.54 379,386.91 382,385.38 385,383.95 388,382.64 391,381.44 394,380.36 397,379.4 400,378.56 403,377.85 406,377.26 409,376.8 412,376.48 415,376.28 418,376.21" class="s1 thick"/>
+<line x1="58" y1="393.65" x2="418" y2="393.65" class="s2 dash"/>
+<circle cx="148" cy="424.19" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="148" cy="424.19" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 655.81)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="sec dash thick"/>
+<text x="48.48" y="40.89" class="s">单个线圈</text>
+<line x1="129.24" y1="35.55" x2="162.62" y2="35.55" class="s1 thick"/>
+<text x="171.72" y="40.89" class="s">经换向器</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s2 dash thick"/>
+<text x="48.48" y="66.76" class="s">平均值 2.4 N m/A</text>
+</g>
+</svg>

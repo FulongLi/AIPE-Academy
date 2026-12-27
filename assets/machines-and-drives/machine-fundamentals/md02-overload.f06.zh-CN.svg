@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 284.38" width="720" height="465.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">过载越重，绕组越快达到额定值允许的温升：铜耗随电流的平方增大</title>
+<desc id="figure-desc">图中过载为额定电流的 2.1 倍，即 33.6 A。四行文字给出电流、铜耗 1693 W、绕组最终会稳定到的温升 441 %，以及过载可以持续的时间 2.0 min。下方的曲线：温升从 64 % 开始，沿指数曲线上升；圆点标出它在 2.0 min 后越过 100 % 虚线的位置。圆点之后曲线用虚线延续，表示过载继续下去的情形；图框上端为 180 %，升得更高的虚线从上端离开图框。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">过载越重，绕组越快达到额定值允许的温升：铜耗随电流的平方增大</text>
+<text x="6" y="22.55" class="s secf">绕组温升（以额定连续运行时的温升为 100 %）随时间（min）的变化；过载前电机带 80 % 的额定电流；时间常数 20 min</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.15" class="" text-anchor="start">电流：额定值的 2.1 倍 = 33.6 A</text>
+<text x="6" y="19.07" class="" text-anchor="start">铜耗：1693 W</text>
+<text x="6" y="30.98" class="" text-anchor="start">最终会稳定在：441 %</text>
+<text x="6" y="42.9" class="" text-anchor="start">可以持续：2.0 min</text>
+<line x1="46" y1="202.07" x2="418" y2="202.07" class="grid thin"/>
+<text x="42.33" y="204.63" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="150.87" x2="418" y2="150.87" class="grid thin"/>
+<text x="42.33" y="153.43" class="s secf num" text-anchor="end">64 %</text>
+<line x1="46" y1="122.07" x2="418" y2="122.07" class="grid thin"/>
+<text x="42.33" y="124.63" class="s secf num" text-anchor="end">100 %</text>
+<line x1="46" y1="58.07" x2="418" y2="58.07" class="grid thin"/>
+<text x="42.33" y="60.63" class="s secf num" text-anchor="end">180 %</text>
+<line x1="46" y1="202.07" x2="418" y2="202.07" class="zero thin"/>
+<line x1="123.5" y1="58.07" x2="123.5" y2="202.07" class="grid thin"/>
+<line x1="201" y1="58.07" x2="201" y2="202.07" class="grid thin"/>
+<line x1="278.5" y1="58.07" x2="278.5" y2="202.07" class="grid thin"/>
+<line x1="356" y1="58.07" x2="356" y2="202.07" class="grid thin"/>
+<text x="46" y="211.23" class="s secf num" text-anchor="middle">0</text>
+<text x="123.5" y="211.23" class="s secf num" text-anchor="middle">5</text>
+<text x="201" y="211.23" class="s secf num" text-anchor="middle">10</text>
+<text x="278.5" y="211.23" class="s secf num" text-anchor="middle">15</text>
+<text x="356" y="211.23" class="s secf num" text-anchor="middle">20 min</text>
+<line x1="46" y1="122.07" x2="418" y2="122.07" class="sec dash"/>
+<polyline points="77.11,122.07 78.49,120.85 79.88,119.65 81.26,118.44 82.64,117.25 84.02,116.06 85.4,114.87 86.78,113.69 88.16,112.51 89.54,111.34 90.93,110.18 92.31,109.02 93.69,107.86 95.07,106.71 96.45,105.57 97.83,104.43 99.21,103.29 100.6,102.16 101.98,101.04 103.36,99.92 104.74,98.81 106.12,97.7 107.5,96.59 108.88,95.49 110.27,94.4 111.65,93.31 113.03,92.22 114.41,91.14 115.79,90.07 117.17,89 118.55,87.93 119.93,86.87 121.32,85.81 122.7,84.76 124.08,83.71 125.46,82.67 126.84,81.63 128.22,80.6 129.6,79.57 130.99,78.55 132.37,77.53 133.75,76.51 135.13,75.5 136.51,74.5 137.89,73.5 139.27,72.5 140.66,71.51 142.04,70.52 143.42,69.54 144.8,68.56 146.18,67.58 147.56,66.61 148.94,65.64 150.33,64.68 151.71,63.72 153.09,62.77 154.47,61.82 155.85,60.88 157.23,59.94 158.61,59 159.99,58.07" class="s2 dash"/>
+<polyline points="46,150.87 46.52,150.36 47.04,149.86 47.56,149.36 48.07,148.86 48.59,148.35 49.11,147.85 49.63,147.36 50.15,146.86 50.67,146.36 51.19,145.86 51.7,145.37 52.22,144.87 52.74,144.38 53.26,143.89 53.78,143.39 54.3,142.9 54.82,142.41 55.33,141.92 55.85,141.43 56.37,140.94 56.89,140.46 57.41,139.97 57.93,139.48 58.44,139 58.96,138.51 59.48,138.03 60,137.55 60.52,137.07 61.04,136.59 61.56,136.11 62.07,135.63 62.59,135.15 63.11,134.67 63.63,134.19 64.15,133.72 64.67,133.24 65.19,132.77 65.7,132.29 66.22,131.82 66.74,131.35 67.26,130.88 67.78,130.41 68.3,129.94 68.82,129.47 69.33,129 69.85,128.53 70.37,128.06 70.89,127.6 71.41,127.13 71.93,126.67 72.45,126.2 72.96,125.74 73.48,125.28 74,124.82 74.52,124.36 75.04,123.9 75.56,123.44 76.08,122.98 76.59,122.52 77.11,122.07" class="s1 thick"/>
+<line x1="77.11" y1="122.07" x2="77.11" y2="202.07" class="sec dash thin"/>
+<circle cx="46" cy="150.87" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="77.11" cy="122.07" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="82" y="133.07" class="s num" text-anchor="start">2.0 min</text>
+</g>
+<g transform="translate(0 247.35)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">过载期间</text>
+<line x1="66.44" y1="15.62" x2="79.89" y2="15.62" class="s2 dash thick"/>
+<text x="83.56" y="17.97" class="s">若继续过载</text>
+<line x1="134.22" y1="15.62" x2="147.67" y2="15.62" class="sec dash thick"/>
+<text x="151.33" y="17.97" class="s">额定值允许</text>
+<text x="6" y="31.53" class="s secf">图框上端为 180 %：升得更高的虚线从上端离开图框。</text>
+</g>
+</svg>

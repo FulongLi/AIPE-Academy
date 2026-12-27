@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 710.97" width="290" height="468.59" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Into a fault at bus 2 the generator set adds several times its rated current, the converter hardly more than its own</title>
+<desc id="figure-desc">A circuit with an upright busbar, bus 2, and a fault from it to the reference at the right. Three branches reach the busbar from the left. The first is the grid with the transformer: a source of 1 per unit behind 0.01 + j0.0437 per unit, giving 3.22 kA. The second is the generator set: a source of 1 per unit behind its subtransient reactance of j0.25 per unit, giving 577 A. The third is the converter behind cable B: a current source limited to 1.2 × 16.04 A, giving 19 A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Into a fault at bus 2 the generator</text>
+<text x="6" y="51.28" class="t">set adds several times its rated</text>
+<text x="6" y="76.92" class="t">current, the converter hardly more</text>
+<text x="6" y="102.57" class="t">than its own</text>
+<text x="6" y="126.77" class="s secf">A fault at bus 2 and the three sources that</text>
+<text x="6" y="150.97" class="s secf">feed it, one phase, per unit on 100 kVA: two</text>
+<text x="6" y="175.17" class="s secf">voltage sources behind impedances and one</text>
+<text x="6" y="199.37" class="s secf">current source at its limit. Currents RMS,</text>
+<text x="6" y="223.57" class="s secf">symmetrical, first cycles. Calculated from</text>
+<text x="6" y="247.77" class="s secf">assumed data; the converter's limit is</text>
+<text x="6" y="271.97" class="s secf">assumed</text>
+<g transform="translate(0 286.99)">
+<rect x="88.65" y="219" width="36.4" height="42" rx="6.07" class="accent f"/>
+<polyline points="106.85,44 176.85,44" class="ink"/>
+<polyline points="232.85,44 288.85,44" class="ink"/>
+<polyline points="106.85,128 176.85,128" class="ink"/>
+<polyline points="232.85,128 288.85,128" class="ink"/>
+<polyline points="106.85,212 176.85,212" class="ink"/>
+<polyline points="232.85,212 288.85,212" class="ink"/>
+<polyline points="288.85,128 358.85,128 358.85,156" class="ink"/>
+<rect x="285.89" y="30" width="5.92" height="196" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 176.85 44 L 187.35 44" class="ink"/>
+<path d="M 222.35 44 L 232.85 44" class="ink"/>
+<path d="M 187.35 49.6 L 187.35 38.4 L 222.35 38.4 L 222.35 49.6 Z" class="ink"/>
+<path d="M 106.85 86 L 106.85 100" class="ink"/>
+<path d="M 120.85 72 C 120.85 79.73 114.57 86 106.85 86 C 99.12 86 92.85 79.73 92.85 72 C 92.85 64.27 99.12 58 106.85 58 C 114.57 58 120.85 64.27 120.85 72 Z" class="ink"/>
+<path d="M 106.85 44 L 106.85 58" class="ink"/>
+<path d="M 99.15 72 C 101.67 63.32 104.33 63.32 106.85 72 C 109.37 80.68 112.03 80.68 114.55 72" class="ink"/>
+<path d="M 99.85 107 L 113.85 107" class="ink"/>
+<path d="M 102.65 109.8 L 111.05 109.8" class="ink"/>
+<path d="M 105.45 112.6 L 108.25 112.6" class="ink"/>
+<path d="M 106.85 100 L 106.85 107" class="ink"/>
+<path d="M 176.85 128 L 187.35 128" class="ink"/>
+<path d="M 222.35 128 L 232.85 128" class="ink"/>
+<path d="M 187.35 133.6 L 187.35 122.4 L 222.35 122.4 L 222.35 133.6 Z" class="ink"/>
+<path d="M 106.85 170 L 106.85 184" class="ink"/>
+<path d="M 120.85 156 C 120.85 163.73 114.57 170 106.85 170 C 99.12 170 92.85 163.73 92.85 156 C 92.85 148.27 99.12 142 106.85 142 C 114.57 142 120.85 148.27 120.85 156 Z" class="ink"/>
+<path d="M 106.85 128 L 106.85 142" class="ink"/>
+<path d="M 99.15 156 C 101.67 147.32 104.33 147.32 106.85 156 C 109.37 164.68 112.03 164.68 114.55 156" class="ink"/>
+<path d="M 99.85 191 L 113.85 191" class="ink"/>
+<path d="M 102.65 193.8 L 111.05 193.8" class="ink"/>
+<path d="M 105.45 196.6 L 108.25 196.6" class="ink"/>
+<path d="M 106.85 184 L 106.85 191" class="ink"/>
+<path d="M 176.85 212 L 187.35 212" class="ink"/>
+<path d="M 222.35 212 L 232.85 212" class="ink"/>
+<path d="M 187.35 217.6 L 187.35 206.4 L 222.35 206.4 L 222.35 217.6 Z" class="ink"/>
+<path d="M 106.85 254 L 106.85 268" class="ink"/>
+<path d="M 120.85 240 C 120.85 247.73 114.57 254 106.85 254 C 99.12 254 92.85 247.73 92.85 240 C 92.85 232.27 99.12 226 106.85 226 C 114.57 226 120.85 232.27 120.85 240 Z" class="ink"/>
+<path d="M 106.85 212 L 106.85 226" class="ink"/>
+<path d="M 106.85 248.4 L 106.85 235.8" class="ink"/>
+<path d="M 106.85 230.9 L 103.49 237.2 L 110.21 237.2 Z" class="inkf" style="stroke:none"/>
+<path d="M 99.85 275 L 113.85 275" class="ink"/>
+<path d="M 102.65 277.8 L 111.05 277.8" class="ink"/>
+<path d="M 105.45 280.6 L 108.25 280.6" class="ink"/>
+<path d="M 106.85 268 L 106.85 275" class="ink"/>
+<path d="M 351.85 163 L 365.85 163" class="ink"/>
+<path d="M 354.65 165.8 L 363.05 165.8" class="ink"/>
+<path d="M 357.45 168.6 L 360.25 168.6" class="ink"/>
+<path d="M 358.85 156 L 358.85 163" class="ink"/>
+<text x="288.85" y="18.83" class="" text-anchor="middle">bus 2</text>
+<text x="204.85" y="74.69" class="" text-anchor="middle">grid, <tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="204.85" y="95.55" class="secf" text-anchor="middle">0.01 + j0.0437</text>
+<text x="84.45" y="67.83" class="" text-anchor="end">1 pu</text>
+<text x="84.45" y="88.69" class="secf" text-anchor="end">3.22 kA</text>
+<text x="204.85" y="158.69" class="" text-anchor="middle">generator set</text>
+<text x="204.85" y="179.55" class="secf" text-anchor="middle">j0.25</text>
+<text x="84.45" y="151.83" class="" text-anchor="end">1 pu</text>
+<text x="84.45" y="172.69" class="secf" text-anchor="end">577 A</text>
+<text x="204.85" y="242.69" class="" text-anchor="middle">cable B</text>
+<text x="84.45" y="235.83" class="" text-anchor="end">limit</text>
+<text x="84.45" y="256.69" class="secf" text-anchor="end">19 A</text>
+<text x="374.25" y="168.56" class="" text-anchor="start">fault</text>
+</g>
+<g transform="translate(0 576.69)">
+<text x="6" y="24.2" class="s secf">Each source carries the current it gives. The</text>
+<text x="6" y="48.4" class="s secf">converter: 1.2 × 16.04 A = 19 A, its assumed</text>
+<text x="6" y="72.6" class="s secf">limit. The generator set: 577 A at first,</text>
+<text x="6" y="96.8" class="s secf">346 A behind its transient and 48 A behind</text>
+<text x="6" y="121" class="s secf">its synchronous reactance.</text>
+</g>
+</svg>
