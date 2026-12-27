@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 241.12" width="720" height="394.55" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">只有还有富余可存时，加大电池才有用</title>
+<desc id="figure-desc">一幅有三条上升曲线的图。1 个组串时，曲线在 8 kWh 处变平，略低于 50 %。2 个组串时，曲线直线上升到 32 kWh，在 74 % 附近变平。3 个组串时，曲线一直直线上升到图的右端，超过 80 %。圆点标出所选的容量。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">只有还有富余可存时，加大电池才有用</text>
+<text x="6" y="22.55" class="s secf">课程电站的合成日的自给率（%）与电池标称容量（kWh）的关系：1、2、3 个组串</text>
+<g transform="translate(0 29.15)">
+<text x="6" y="7.33" class="s" text-anchor="start">电池 32 kWh</text>
+<text x="6" y="16.87" class="s" text-anchor="start">1 个组串 49.1 %，2 个 72.1 %，3 个 75.0 %</text>
+<line x1="40" y1="176.4" x2="420" y2="176.4" class="grid thin"/>
+<text x="36.33" y="178.97" class="s secf num" text-anchor="end">40</text>
+<line x1="40" y1="143.07" x2="420" y2="143.07" class="grid thin"/>
+<text x="36.33" y="145.63" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="109.73" x2="420" y2="109.73" class="grid thin"/>
+<text x="36.33" y="112.3" class="s secf num" text-anchor="end">60</text>
+<line x1="40" y1="76.4" x2="420" y2="76.4" class="grid thin"/>
+<text x="36.33" y="78.97" class="s secf num" text-anchor="end">70</text>
+<line x1="40" y1="43.07" x2="420" y2="43.07" class="grid thin"/>
+<text x="36.33" y="45.63" class="s secf num" text-anchor="end">80 %</text>
+<line x1="40" y1="176.4" x2="420" y2="176.4" class="zero thin"/>
+<line x1="344" y1="26.4" x2="344" y2="176.4" class="sec dash"/>
+<polyline points="40,168.74 78,158.49 116,148.15 154,146.45 192,146.33 230,146.27 268,146.23 306,146.2 344,146.17 382,146.15 420,146.14" class="s1"/>
+<circle cx="344" cy="146.17" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="40,152.39 78,142.15 116,131.84 154,121.48 192,111.06 230,100.63 268,90.18 306,79.74 344,69.3 382,64.4 420,64.21" class="s2 thick"/>
+<circle cx="344" cy="69.3" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="40,142.65 78,132.41 116,122.11 154,111.76 192,101.35 230,90.91 268,80.47 306,70.02 344,59.57 382,49.11 420,38.64" class="s3"/>
+<circle cx="344" cy="59.57" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="185.57" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="185.57" class="s secf num" text-anchor="middle">8</text>
+<text x="192" y="185.57" class="s secf num" text-anchor="middle">16</text>
+<text x="268" y="185.57" class="s secf num" text-anchor="middle">24</text>
+<text x="344" y="185.57" class="s secf num" text-anchor="middle">32</text>
+<text x="420" y="185.57" class="s secf num" text-anchor="middle">40 kWh</text>
+</g>
+<g transform="translate(0 220.22)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">1 个组串</text>
+<line x1="67.32" y1="11.95" x2="80.77" y2="11.95" class="s2 thick"/>
+<text x="84.44" y="14.3" class="s">2 个组串</text>
+<line x1="128.65" y1="11.95" x2="142.09" y2="11.95" class="s3 thick"/>
+<text x="145.76" y="14.3" class="s">3 个组串</text>
+<line x1="189.97" y1="11.95" x2="203.42" y2="11.95" class="sec dash thick"/>
+<text x="207.08" y="14.3" class="s">所选容量</text>
+</g>
+</svg>

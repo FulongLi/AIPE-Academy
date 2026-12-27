@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 251.75" width="720" height="411.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">More battery helps only as long as there is a surplus to store</title>
+<desc id="figure-desc">A plot with three rising curves. With 1 string the curve flattens at 8 kilowatt-hours just below 50 per cent. With 2 strings it rises in a straight line to 32 kilowatt-hours and flattens near 74 per cent. With 3 strings it rises in a straight line to the end of the plot, above 80 per cent. Dots mark one capacity.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">More battery helps only as long as there is a surplus to store</text>
+<text x="6" y="22.55" class="s secf">Self-sufficiency of the synthetic day of the course plant in % against the nominal capacity of the</text>
+<text x="6" y="33.18" class="s secf">battery in kWh, for 1, 2 and 3 strings</text>
+<g transform="translate(0 39.78)">
+<text x="6" y="7.33" class="s" text-anchor="start">Battery 4 kWh</text>
+<text x="6" y="16.87" class="s" text-anchor="start">1 string 45.4 %, 2 strings 50.3 %, 3 strings 53.2 %</text>
+<line x1="40" y1="176.4" x2="420" y2="176.4" class="grid thin"/>
+<text x="36.33" y="178.97" class="s secf num" text-anchor="end">40</text>
+<line x1="40" y1="143.07" x2="420" y2="143.07" class="grid thin"/>
+<text x="36.33" y="145.63" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="109.73" x2="420" y2="109.73" class="grid thin"/>
+<text x="36.33" y="112.3" class="s secf num" text-anchor="end">60</text>
+<line x1="40" y1="76.4" x2="420" y2="76.4" class="grid thin"/>
+<text x="36.33" y="78.97" class="s secf num" text-anchor="end">70</text>
+<line x1="40" y1="43.07" x2="420" y2="43.07" class="grid thin"/>
+<text x="36.33" y="45.63" class="s secf num" text-anchor="end">80 %</text>
+<line x1="40" y1="176.4" x2="420" y2="176.4" class="zero thin"/>
+<line x1="78" y1="26.4" x2="78" y2="176.4" class="sec dash"/>
+<polyline points="40,168.74 78,158.49 116,148.15 154,146.45 192,146.33 230,146.27 268,146.23 306,146.2 344,146.17 382,146.15 420,146.14" class="s1"/>
+<circle cx="78" cy="158.49" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="40,152.39 78,142.15 116,131.84 154,121.48 192,111.06 230,100.63 268,90.18 306,79.74 344,69.3 382,64.4 420,64.21" class="s2 thick"/>
+<circle cx="78" cy="142.15" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="40,142.65 78,132.41 116,122.11 154,111.76 192,101.35 230,90.91 268,80.47 306,70.02 344,59.57 382,49.11 420,38.64" class="s3"/>
+<circle cx="78" cy="132.41" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="185.57" class="s secf num" text-anchor="middle">0</text>
+<text x="116" y="185.57" class="s secf num" text-anchor="middle">8</text>
+<text x="192" y="185.57" class="s secf num" text-anchor="middle">16</text>
+<text x="268" y="185.57" class="s secf num" text-anchor="middle">24</text>
+<text x="344" y="185.57" class="s secf num" text-anchor="middle">32</text>
+<text x="420" y="185.57" class="s secf num" text-anchor="middle">40 kWh</text>
+</g>
+<g transform="translate(0 230.85)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s1 thick"/>
+<text x="23.11" y="14.3" class="s">1 string</text>
+<line x1="69.96" y1="11.95" x2="83.41" y2="11.95" class="s2 thick"/>
+<text x="87.08" y="14.3" class="s">2 strings</text>
+<line x1="138.04" y1="11.95" x2="151.48" y2="11.95" class="s3 thick"/>
+<text x="155.15" y="14.3" class="s">3 strings</text>
+<line x1="206.11" y1="11.95" x2="219.55" y2="11.95" class="sec dash thick"/>
+<text x="223.22" y="14.3" class="s">the capacity</text>
+</g>
+</svg>

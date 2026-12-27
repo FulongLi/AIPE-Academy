@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 324.77" width="290" height="214.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一天的电费随电池增大而下降，然后不再下降</title>
+<desc id="figure-desc">一幅有三条下降曲线的图。1 个组串时费用几乎不动，略低于 12。2 个组串时从约 10 降到 36 kWh 处的约 6，之后略有回升。3 个组串时从 9 直线下降到约 3.5。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一天的电费随电池增大而下降，然后不再下降</text>
+<text x="6" y="49.84" class="s secf">在虚构电价下课程电站的合成日的费用（货币单位）与电</text>
+<text x="6" y="74.04" class="s secf">池标称容量（kWh）的关系</text>
+<g transform="translate(0 89.06)">
+<line x1="58" y1="110.92" x2="420" y2="110.92" class="grid thin"/>
+<text x="48.9" y="116.76" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="67.85" x2="420" y2="67.85" class="grid thin"/>
+<text x="48.9" y="73.69" class="s secf num" text-anchor="end">8</text>
+<line x1="58" y1="24.77" x2="420" y2="24.77" class="grid thin"/>
+<text x="48.9" y="30.61" class="s secf num" text-anchor="end">12</text>
+<line x1="58" y1="154" x2="420" y2="154" class="zero thin"/>
+<polyline points="58,22.16 94.2,25.34 130.4,29.54 166.6,29.2 202.8,29.26 239,29.29 275.2,29.31 311.4,29.32 347.6,29.34 383.8,29.34 420,29.35" class="s1"/>
+<polyline points="58,42.01 94.2,45.86 130.4,51.19 166.6,57 202.8,62.87 239,68.76 275.2,74.67 311.4,80.58 347.6,86.49 383.8,87.94 420,85.59" class="s2 thick"/>
+<polyline points="58,57.03 94.2,61.58 130.4,67.23 166.6,73.13 202.8,79.24 239,85.5 275.2,91.65 311.4,98.06 347.6,104.21 383.8,110.55 420,116.64" class="s3"/>
+<text x="58" y="174.86" class="s secf num" text-anchor="middle">0</text>
+<text x="130.4" y="174.86" class="s secf num" text-anchor="middle">8</text>
+<text x="202.8" y="174.86" class="s secf num" text-anchor="middle">16</text>
+<text x="275.2" y="174.86" class="s secf num" text-anchor="middle">24</text>
+<text x="347.6" y="174.86" class="s secf num" text-anchor="middle">32</text>
+<text x="430.01" y="174.86" class="s secf num" text-anchor="end">40 kWh</text>
+</g>
+<g transform="translate(0 276.44)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">1 个组串</text>
+<line x1="131.24" y1="27.2" x2="164.62" y2="27.2" class="s2 thick"/>
+<text x="173.73" y="32.54" class="s">2 个组串</text>
+<line x1="256.49" y1="27.2" x2="289.87" y2="27.2" class="s3 thick"/>
+<text x="298.97" y="32.54" class="s">3 个组串</text>
+</g>
+</svg>
