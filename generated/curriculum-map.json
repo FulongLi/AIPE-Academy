@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 225,
+    "draft": 231,
     "external": 34,
     "outline": 8,
-    "planned": 12
+    "planned": 9
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6500,8 +6500,8 @@
     },
     {
       "counts": {
-        "draft": 18,
-        "planned": 7
+        "draft": 24,
+        "planned": 4
       },
       "domain": "machines-and-drives",
       "modules": [
@@ -7078,12 +7078,18 @@
           "id": "md.scalar-control",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_volts_per_hertz.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain why voltage is scaled with frequency and what limits open-loop scalar control."
+                "Explain why a constant ratio of voltage to frequency keeps the flux, and draw the family of torque-speed curves it gives",
+                "Compute the voltage boost that the stator resistance asks for at low frequency",
+                "Describe the region of constant torque and the region above rated frequency, where the voltage stays and the flux falls, and state what open-loop control cannot do: hold the speed under load, answer fast"
               ],
               "prerequisites": [
                 "induction-machine-torque-speed-and-starting",
@@ -7091,7 +7097,37 @@
                 "third-harmonic-injection-and-svm"
               ],
               "slug": "volts-per-hertz-control",
-              "title": "Volts-per-hertz control: changing the speed and keeping the flux"
+              "title": "Volts-per-hertz control: changing the speed and keeping the flux",
+              "translations": {
+                "zh-CN": "volts-per-hertz-control-zh"
+              },
+              "url": "/academy/machines-and-drives/volts-per-hertz-control/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_volts_per_hertz.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释电压与频率之比恒定为什么能保持磁通，并画出由此得到的一族机械特性",
+                "计算低频时定子电阻所要求的电压补偿",
+                "说明恒转矩区和额定频率以上电压不再升高、磁通下降的区域，并说出开环控制做不到的事：带负载时保持转速、快速响应"
+              ],
+              "prerequisites": [
+                "induction-machine-torque-speed-and-starting-zh",
+                "mechanical-load-and-four-quadrant-operation-zh",
+                "third-harmonic-injection-and-svm-zh"
+              ],
+              "slug": "volts-per-hertz-control-zh",
+              "title": "恒压频比控制：变速而保持磁通",
+              "translations": {
+                "en": "volts-per-hertz-control"
+              },
+              "url": "/academy/machines-and-drives/volts-per-hertz-control-zh/"
             }
           ],
           "requires": [
@@ -7113,19 +7149,54 @@
           "id": "md.synchronous-machines",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_synchronous_machine.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain where the EMF, the synchronous reactance and the two torques of a synchronous machine come from."
+                "Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed",
+                "Say where the EMF and the synchronous reactance of the network model come from, and add the two reactances and the reluctance torque of a rotor whose two axes differ",
+                "Describe the machine as a motor: excitation and power factor, starting and synchronising"
               ],
               "prerequisites": [
                 "windings-mmf-and-the-rotating-field",
                 "synchronous-generator-in-the-network"
               ],
               "slug": "synchronous-machine-field-and-reluctance-torque",
-              "title": "The synchronous machine: a rotor locked to the field"
+              "title": "The synchronous machine: a rotor locked to the field",
+              "translations": {
+                "zh-CN": "synchronous-machine-field-and-reluctance-torque-zh"
+              },
+              "url": "/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_synchronous_machine.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转",
+                "说出电网模型中的电动势和同步电抗从哪里来，并加上两条轴线不同的转子的两个电抗和磁阻转矩",
+                "描述作电动机运行的同步电机：励磁与功率因数，起动与牵入同步"
+              ],
+              "prerequisites": [
+                "windings-mmf-and-the-rotating-field-zh",
+                "synchronous-generator-in-the-network-zh"
+              ],
+              "slug": "synchronous-machine-field-and-reluctance-torque-zh",
+              "title": "同步电机：与旋转磁场同步的转子",
+              "translations": {
+                "en": "synchronous-machine-field-and-reluctance-torque"
+              },
+              "url": "/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/"
             }
           ],
           "requires": [
@@ -7147,12 +7218,18 @@
           "id": "md.pmsm",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_pm_machine.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Relate magnet flux linkage, pole pairs and speed to back-EMF and torque constant."
+                "Tell a rotor with surface magnets from one with buried magnets, and say what each means for the two inductances",
+                "Relate flux linkage, pole pairs and speed to the back-EMF and to the torque constant, and compute the torque of a current on the q axis and what a current on the d axis adds",
+                "Read the ratings of a machine against the DC-link voltage of its inverter"
               ],
               "prerequisites": [
                 "synchronous-machine-field-and-reluctance-torque",
@@ -7160,7 +7237,37 @@
                 "dq-frame-and-current-loop"
               ],
               "slug": "pmsm-construction-flux-and-back-emf",
-              "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF"
+              "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF",
+              "translations": {
+                "zh-CN": "pmsm-construction-flux-and-back-emf-zh"
+              },
+              "url": "/academy/machines-and-drives/pmsm-construction-flux-and-back-emf/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_pm_machine.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "区分表贴式永磁体转子和内置式永磁体转子，并说明两者对 d 轴、q 轴电感各意味着什么",
+                "把磁链、极对数和转速与反电动势、转矩常数联系起来，计算 q 轴电流产生的转矩，并说明 d 轴电流又添上什么",
+                "对照逆变器的直流母线电压读懂电机的额定值"
+              ],
+              "prerequisites": [
+                "synchronous-machine-field-and-reluctance-torque-zh",
+                "third-harmonic-injection-and-svm-zh",
+                "dq-frame-and-current-loop-zh"
+              ],
+              "slug": "pmsm-construction-flux-and-back-emf-zh",
+              "title": "永磁同步电机：磁体、磁链与反电动势",
+              "translations": {
+                "en": "pmsm-construction-flux-and-back-emf"
+              },
+              "url": "/academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/"
             }
           ],
           "requires": [

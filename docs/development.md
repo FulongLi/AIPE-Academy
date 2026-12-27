@@ -52,7 +52,7 @@ claude plugin validate .                         # Claude Code plugin manifest (
 python scripts/verify_academic_sources.py        # network re-verification of the MIT OCW pages (on demand)
 ```
 
-CI (`.github/workflows/validate.yml`) runs the offline checks, every lab with its default inputs, the companion command and the Claude Code plugin validation on every push; the network verification of the MIT OpenCourseWare pages runs on demand only.
+CI (`.github/workflows/validate.yml`) runs the offline checks, every lab with its default inputs, the companion command and the Claude Code plugin validation on every push; the network verification of the MIT OpenCourseWare pages runs on demand only. A head is checked once: a branch of this repository when it is pushed, a pull request only when it comes from a fork. The test suite is the one command above; CI runs it as four parts side by side (`python scripts/run_test_part.py 2 4` runs the second of four), every test file in exactly one part, which `tests/test_suite_parts.py` holds it to. Before a branch is merged, main is taken into it, so that the head CI checked is the tree main will have.
 
 Architecture and contribution details: [architecture.md](architecture.md), [curriculum-guide.md](curriculum-guide.md).
 

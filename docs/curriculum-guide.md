@@ -366,6 +366,27 @@ bd.draw()
   from above. `bd.group(first, last, label)` puts a dashed outline with a name
   round neighbouring elements ("digital controller"); `ring=True` draws a ring
   of blocks that nothing enters or leaves.
+- Loops may be nested: an inner loop inside an outer loop, each with blocks
+  in its return (`via=`), as in speed control round current control. Every
+  return has a lane of its own, as far from the next as its blocks and its
+  name need: one under the other where the path runs left to right, side by
+  side at the left of the path where it runs top to bottom. Of two returns
+  on one side of the line the one that reaches round the other has the
+  higher level, and two returns share no summing junction. Two returns that
+  would cross, two whose lanes do not fit beside the path on a phone, and a
+  name of one return that would lie on the other are refused; the error
+  names both returns and says what to change (shorten a text, drop a block
+  from a return, split the diagram).
+- A signal injected under a local return, such as a feed-forward inside a
+  loop, stands between the line and that return, which stands off by the
+  height of the signal's name. It enters no junction that a return enters
+  from the same side: give it a junction of its own.
+- What a return, an injected signal or a group adds to the path is checked
+  against what stands there: a block of a return lies on no line and no
+  other block, a name on no line, no block, no outline of a group and no
+  other name, and nothing reaches above the drawing area into the title. A
+  diagram that would break this is refused with the two things that would
+  meet, or with the `y` it needs.
 - Blocks have one height, and one width where the line has room. A block holds
   a title and at most one line under it, or a glyph (`saturation`, `pwm`,
   `sampler`, `hold`, `delay`, `comparator`, `droop`, `rate` for a rate
@@ -382,8 +403,12 @@ bd.draw()
   channel, which has a sign on the side that faces this one. Each link has
   a lane of its own between the channels, two links that couple the channels
   crosswise cross once without a dot, and a link that would cross a shared
-  block is refused. `d.draw()` draws both. Two channels do not run top to
-  bottom: keep the path short enough for one line on a phone.
+  block is refused. A feed-forward term or a disturbance enters each channel
+  from its free side: `d.inject(junction, label)` from above in the upper
+  channel, `q.inject(junction, label)` from below in the lower one, into a
+  junction that has a sign on that side. `d.draw()` draws both. Two channels
+  do not run top to bottom: keep the path short enough for one line on a
+  phone, and give the upper channel room above its line (`y`) for its return.
 - In the narrow edition a path too long for a phone is drawn top to bottom by
   the kit; nothing has to be done for it, but look at both editions.
 - Signal names stand above their arrows; signs stand outside the junction.

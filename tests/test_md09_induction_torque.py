@@ -269,8 +269,8 @@ class InductionMachineTorqueSpeedAndStarting(LessonChecks, unittest.TestCase):
                 self.assertIn(phrase, self.text(language=language))
         self.assertTrue(any("assumed" in line for line in lab.analyse()["assumptions"]))
         # The last lesson of the course for now: a Previous and no Next.
-        self.assertTrue(self.text().rstrip().endswith("Previous: [The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md)."))
-        self.assertTrue(self.text(language="zh-CN").rstrip().endswith("上一课：[感应电机：转差率与等效电路](induction-machine-slip-and-equivalent-circuit.zh-CN.md)。"))
+        self.assertIn("Previous: [The induction machine: slip and the equivalent circuit](induction-machine-slip-and-equivalent-circuit.md).", self.text())
+        self.assertIn("上一课：[感应电机：转差率与等效电路](induction-machine-slip-and-equivalent-circuit.zh-CN.md)。", self.text(language="zh-CN"))
 
     def test_every_frame_of_the_rotor_resistance_shows_what_the_lab_computes(self):
         d = lab.analyse()

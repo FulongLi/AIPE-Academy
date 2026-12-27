@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "md12-speed",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "speed",
+    "kind": "range",
+    "label": {
+      "en": "Speed",
+      "zh-CN": "转速"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "md12-speed.f01",
+      "number": 500.0,
+      "value": {
+        "en": "500 rpm",
+        "zh-CN": "500 rpm"
+      },
+      "alt": {
+        "en": "At 500 rpm, which is 33 Hz, the back-EMF is 52 V peak per phase, 11.3 % of the 461.9 V the inverter can give, and 64 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "500 rpm（33 Hz）时，反电动势为每相峰值 52 V，是逆变器能给出的 461.9 V 的 11.3 %，线电压有效值 64 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "52 V",
+            "zh-CN": "52 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "11.3 %",
+            "zh-CN": "11.3 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "64 V",
+            "zh-CN": "64 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f02",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 rpm",
+        "zh-CN": "1000 rpm"
+      },
+      "alt": {
+        "en": "At 1000 rpm, which is 67 Hz, the back-EMF is 105 V peak per phase, 22.7 % of the 461.9 V the inverter can give, and 128 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "1000 rpm（67 Hz）时，反电动势为每相峰值 105 V，是逆变器能给出的 461.9 V 的 22.7 %，线电压有效值 128 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "105 V",
+            "zh-CN": "105 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "22.7 %",
+            "zh-CN": "22.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "128 V",
+            "zh-CN": "128 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f03",
+      "number": 1500.0,
+      "value": {
+        "en": "1500 rpm",
+        "zh-CN": "1500 rpm"
+      },
+      "alt": {
+        "en": "At 1500 rpm, which is 100 Hz, the back-EMF is 157 V peak per phase, 34.0 % of the 461.9 V the inverter can give, and 192 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "1500 rpm（100 Hz）时，反电动势为每相峰值 157 V，是逆变器能给出的 461.9 V 的 34.0 %，线电压有效值 192 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "157 V",
+            "zh-CN": "157 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "34.0 %",
+            "zh-CN": "34.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "192 V",
+            "zh-CN": "192 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f04",
+      "number": 2000.0,
+      "value": {
+        "en": "2000 rpm",
+        "zh-CN": "2000 rpm"
+      },
+      "alt": {
+        "en": "At 2000 rpm, which is 133 Hz, the back-EMF is 209 V peak per phase, 45.3 % of the 461.9 V the inverter can give, and 257 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "2000 rpm（133 Hz）时，反电动势为每相峰值 209 V，是逆变器能给出的 461.9 V 的 45.3 %，线电压有效值 257 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "209 V",
+            "zh-CN": "209 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "45.3 %",
+            "zh-CN": "45.3 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "257 V",
+            "zh-CN": "257 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f05",
+      "number": 2500.0,
+      "value": {
+        "en": "2500 rpm",
+        "zh-CN": "2500 rpm"
+      },
+      "alt": {
+        "en": "At 2500 rpm, which is 167 Hz, the back-EMF is 262 V peak per phase, 56.7 % of the 461.9 V the inverter can give, and 321 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "2500 rpm（167 Hz）时，反电动势为每相峰值 262 V，是逆变器能给出的 461.9 V 的 56.7 %，线电压有效值 321 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "262 V",
+            "zh-CN": "262 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "56.7 %",
+            "zh-CN": "56.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "321 V",
+            "zh-CN": "321 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed",
+      "number": 3000.0,
+      "value": {
+        "en": "3000 rpm",
+        "zh-CN": "3000 rpm"
+      },
+      "alt": {
+        "en": "At 3000 rpm, which is 200 Hz, the back-EMF is 314 V peak per phase, 68.0 % of the 461.9 V the inverter can give, and 385 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "3000 rpm（200 Hz）时，反电动势为每相峰值 314 V，是逆变器能给出的 461.9 V 的 68.0 %，线电压有效值 385 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "314 V",
+            "zh-CN": "314 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "68.0 %",
+            "zh-CN": "68.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "385 V",
+            "zh-CN": "385 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f07",
+      "number": 3500.0,
+      "value": {
+        "en": "3500 rpm",
+        "zh-CN": "3500 rpm"
+      },
+      "alt": {
+        "en": "At 3500 rpm, which is 233 Hz, the back-EMF is 367 V peak per phase, 79.4 % of the 461.9 V the inverter can give, and 449 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "3500 rpm（233 Hz）时，反电动势为每相峰值 367 V，是逆变器能给出的 461.9 V 的 79.4 %，线电压有效值 449 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "367 V",
+            "zh-CN": "367 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "79.4 %",
+            "zh-CN": "79.4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "449 V",
+            "zh-CN": "449 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f08",
+      "number": 4000.0,
+      "value": {
+        "en": "4000 rpm",
+        "zh-CN": "4000 rpm"
+      },
+      "alt": {
+        "en": "At 4000 rpm, which is 267 Hz, the back-EMF is 419 V peak per phase, 90.7 % of the 461.9 V the inverter can give, and 513 V RMS line to line. It is below the limit: the inverter can push current into the machine.",
+        "zh-CN": "4000 rpm（267 Hz）时，反电动势为每相峰值 419 V，是逆变器能给出的 461.9 V 的 90.7 %，线电压有效值 513 V。它低于极限：逆变器能向电机送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "419 V",
+            "zh-CN": "419 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "90.7 %",
+            "zh-CN": "90.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "513 V",
+            "zh-CN": "513 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f09",
+      "number": 4500.0,
+      "value": {
+        "en": "4500 rpm",
+        "zh-CN": "4500 rpm"
+      },
+      "alt": {
+        "en": "At 4500 rpm, which is 300 Hz, the back-EMF is 471 V peak per phase, 102.0 % of the 461.9 V the inverter can give, and 577 V RMS line to line. It is above the limit: the inverter cannot push current in unless a current weakens the flux.",
+        "zh-CN": "4500 rpm（300 Hz）时，反电动势为每相峰值 471 V，是逆变器能给出的 461.9 V 的 102.0 %，线电压有效值 577 V。它高于极限：不用电流削弱磁链，逆变器就无法送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "471 V",
+            "zh-CN": "471 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "102.0 %",
+            "zh-CN": "102.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "577 V",
+            "zh-CN": "577 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f10",
+      "number": 5000.0,
+      "value": {
+        "en": "5000 rpm",
+        "zh-CN": "5000 rpm"
+      },
+      "alt": {
+        "en": "At 5000 rpm, which is 333 Hz, the back-EMF is 524 V peak per phase, 113.4 % of the 461.9 V the inverter can give, and 641 V RMS line to line. It is above the limit: the inverter cannot push current in unless a current weakens the flux.",
+        "zh-CN": "5000 rpm（333 Hz）时，反电动势为每相峰值 524 V，是逆变器能给出的 461.9 V 的 113.4 %，线电压有效值 641 V。它高于极限：不用电流削弱磁链，逆变器就无法送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "524 V",
+            "zh-CN": "524 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "113.4 %",
+            "zh-CN": "113.4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "641 V",
+            "zh-CN": "641 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f11",
+      "number": 5500.0,
+      "value": {
+        "en": "5500 rpm",
+        "zh-CN": "5500 rpm"
+      },
+      "alt": {
+        "en": "At 5500 rpm, which is 367 Hz, the back-EMF is 576 V peak per phase, 124.7 % of the 461.9 V the inverter can give, and 705 V RMS line to line. It is above the limit: the inverter cannot push current in unless a current weakens the flux.",
+        "zh-CN": "5500 rpm（367 Hz）时，反电动势为每相峰值 576 V，是逆变器能给出的 461.9 V 的 124.7 %，线电压有效值 705 V。它高于极限：不用电流削弱磁链，逆变器就无法送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "576 V",
+            "zh-CN": "576 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "124.7 %",
+            "zh-CN": "124.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "705 V",
+            "zh-CN": "705 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md12-speed.f12",
+      "number": 6000.0,
+      "value": {
+        "en": "6000 rpm",
+        "zh-CN": "6000 rpm"
+      },
+      "alt": {
+        "en": "At 6000 rpm, which is 400 Hz, the back-EMF is 628 V peak per phase, 136.0 % of the 461.9 V the inverter can give, and 770 V RMS line to line. It is above the limit: the inverter cannot push current in unless a current weakens the flux.",
+        "zh-CN": "6000 rpm（400 Hz）时，反电动势为每相峰值 628 V，是逆变器能给出的 461.9 V 的 136.0 %，线电压有效值 770 V。它高于极限：不用电流削弱磁链，逆变器就无法送入电流。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Back-EMF, peak per phase",
+            "zh-CN": "反电动势（每相峰值）"
+          },
+          "value": {
+            "en": "628 V",
+            "zh-CN": "628 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Share of the inverter's limit",
+            "zh-CN": "占逆变器极限的比例"
+          },
+          "value": {
+            "en": "136.0 %",
+            "zh-CN": "136.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Back-EMF, RMS line to line",
+            "zh-CN": "反电动势（线电压有效值）"
+          },
+          "value": {
+            "en": "770 V",
+            "zh-CN": "770 V"
+          }
+        }
+      ]
+    }
+  ]
+}
