@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320.5" width="290" height="211.24" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电池把下午的能量搬到夜里和傍晚，购电量就少了这么多</title>
+<desc id="figure-desc">两根等长的堆叠横条。没有电池：47.8 kWh 直接来自阵列和风力机，53.4 kWh 靠购电，自给率 47.2 %。有电池：47.8 kWh 直接供给，16.1 kWh 经过电池，37.3 kWh 靠购电，自给率 63.1 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电池把下午的能量搬到夜里和傍晚，购电量就少</text>
+<text x="6" y="51.28" class="t">了这么多</text>
+<text x="6" y="75.48" class="s secf">课程电站的合成日中负载的 101.2 kWh 从哪里来：没有</text>
+<text x="6" y="99.68" class="s secf">电池和有电池</text>
+<g transform="translate(0 114.7)">
+<text x="8" y="19.86" class="s secf" text-anchor="start">没有电池：自给率 47.2 %</text>
+<rect x="8.00" y="25.70" width="151.71" height="15.02" rx="1.5" class="s2f" style="stroke:none"/>
+<rect x="160.71" y="25.70" width="169.81" height="15.02" rx="1.5" class="s3f" style="stroke:none"/>
+<text x="336.53" y="39.05" class="s num" text-anchor="start"></text>
+<text x="8" y="68.26" class="s secf" text-anchor="start">有电池：自给率 63.1 %</text>
+<rect x="8.00" y="74.10" width="151.71" height="15.02" rx="1.5" class="s2f" style="stroke:none"/>
+<rect x="160.71" y="74.10" width="50.46" height="15.02" rx="1.5" class="s4f" style="stroke:none"/>
+<rect x="212.17" y="74.10" width="118.36" height="15.02" rx="1.5" class="s3f" style="stroke:none"/>
+<text x="336.53" y="87.45" class="s num" text-anchor="start"></text>
+</g>
+<g transform="translate(0 217.1)">
+<rect x="6" y="23.03" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="35.88" class="s">阵列和风力机直接供给，47.8 kWh</text>
+<rect x="6" y="48.9" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="61.75" class="s">经过电池，16.1 kWh</text>
+<rect x="6" y="74.77" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="30.12" y="87.62" class="s">购电，53.4 kWh 和 37.3 kWh</text>
+</g>
+</svg>

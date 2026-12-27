@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216.07" width="720" height="353.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The battery is full by early afternoon and at its floor through the evening peak</title>
+<desc id="figure-desc">A plot of state of charge over 24 hours. It starts at 50 per cent, falls to 10 per cent by about five, stays there until nine, rises to 90 per cent by about thirteen, stays there until about sixteen, falls to 50 per cent by eighteen and stays there to midnight. The hours at a limit are shaded.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The battery is full by early afternoon and at its floor through the evening peak</text>
+<text x="6" y="22.55" class="s secf">State of charge in % over the synthetic day of the course plant; shaded: the hours in which a limit of</text>
+<text x="6" y="33.18" class="s secf">the window holds the battery</text>
+<g transform="translate(0 32.63)">
+<line x1="40" y1="131" x2="420" y2="131" class="grid thin"/>
+<text x="36.33" y="133.57" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="79" x2="420" y2="79" class="grid thin"/>
+<text x="36.33" y="81.57" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="27" x2="420" y2="27" class="grid thin"/>
+<text x="36.33" y="29.57" class="s secf num" text-anchor="end">90 %</text>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<line x1="40" y1="144" x2="420" y2="144" class="zero thin"/>
+<rect x="241.88" y="14" width="55.42" height="130" class="t2" style="stroke:none"/>
+<rect x="123.12" y="14" width="59.38" height="130" class="t1" style="stroke:none"/>
+<rect x="325" y="14" width="95" height="130" class="t1" style="stroke:none"/>
+<polyline points="40,79 43.96,80.59 47.92,81.88 51.88,82.9 55.83,83.76 59.79,84.57 63.75,85.45 67.71,86.54 71.67,87.93 75.62,89.68 79.58,91.79 83.54,94.24 87.5,96.98 91.46,99.95 95.42,103.09 99.38,106.34 103.33,109.66 107.29,113.04 111.25,116.47 115.21,119.95 119.17,123.55 123.12,127.33 127.08,131 131.04,131 135,131 138.96,131 142.92,131 146.88,131 150.83,131 154.79,131 158.75,131 162.71,131 166.67,131 170.62,131 174.58,131 178.54,131 182.5,131 186.46,129.78 190.42,127.13 194.38,123.2 198.33,118.16 202.29,112.18 206.25,105.41 210.21,98.01 214.17,90.14 218.12,81.96 222.08,73.59 226.04,65.15 230,56.72 233.96,48.38 237.92,40.17 241.88,32.15 245.83,27 249.79,27 253.75,27 257.71,27 261.67,27 265.62,27 269.58,27 273.54,27 277.5,27 281.46,27 285.42,27 289.38,27 293.33,27 297.29,27 301.25,28.2 305.21,31.07 309.17,35.71 313.12,42.15 317.08,50.34 321.04,60.13 325,71.29 328.96,79 332.92,79 336.88,79 340.83,79 344.79,79 348.75,79 352.71,79 356.67,79 360.62,79 364.58,79 368.54,79 372.5,79 376.46,79 380.42,79 384.38,79 388.33,79 392.29,79 396.25,79 400.21,79 404.17,79 408.12,79 412.08,79 416.04,79 420,79" class="s4 thick"/>
+<text x="40" y="153.17" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="153.17" class="s secf num" text-anchor="middle">6</text>
+<text x="230" y="153.17" class="s secf num" text-anchor="middle">12</text>
+<text x="325" y="153.17" class="s secf num" text-anchor="middle">18</text>
+<text x="420" y="153.17" class="s secf num" text-anchor="middle">24 h</text>
+</g>
+<g transform="translate(0 192.24)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s4 thick"/>
+<text x="23.11" y="17.23" class="s">state of charge</text>
+<rect x="98.71" y="11.59" width="6.6" height="6.6" rx="1.22" class="t2 f"/>
+<text x="108.98" y="17.23" class="s">full: the surplus is exported</text>
+<rect x="242.07" y="11.59" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
+<text x="252.34" y="17.23" class="s">at its floor: the deficit is imported</text>
+</g>
+</svg>
