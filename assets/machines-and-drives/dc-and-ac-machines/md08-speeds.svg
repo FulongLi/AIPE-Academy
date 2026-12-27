@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214.38" width="720" height="350.8" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The speed on a nameplate lies just below a synchronous speed: that tells the poles, and the gap is the slip</title>
+<desc id="figure-desc">An axis of speed from zero to 3000 rpm with marks at the synchronous speeds of a 50 Hz supply: 3000 rpm for 2 poles, 1500 rpm for 4 poles, 1000 rpm for 6 poles. A dot at 1457 rpm, the speed of the nameplate, sits just below the mark of 4 poles. A second axis enlarges the range near it: the dot at 1457 rpm and the mark at 1500 rpm are 43 rpm apart, a slip of 2.87 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The speed on a nameplate lies just below a synchronous speed: that tells the poles,</text>
+<text x="6" y="23.83" class="t">and the gap is the slip</text>
+<text x="6" y="34.47" class="s secf">The synchronous speeds of a 50 Hz supply in rpm and the speed of the assumed nameplate. Below: the same</text>
+<text x="6" y="45.1" class="s secf">axis, enlarged near that speed</text>
+<g transform="translate(0 32.19)">
+<line x1="46" y1="39.83" x2="418" y2="39.83" class="ink"/>
+<text x="6" y="29.11" class="s secf" text-anchor="start">poles</text>
+<text x="6" y="49" class="s secf" text-anchor="start">rpm</text>
+<line x1="403.69" y1="35.56" x2="403.69" y2="42.28" class="ink"/>
+<text x="403.69" y="29.11" class="s" text-anchor="middle">2</text>
+<line x1="224.85" y1="35.56" x2="224.85" y2="42.28" class="ink"/>
+<text x="224.85" y="29.11" class="s" text-anchor="middle">4</text>
+<line x1="165.23" y1="35.56" x2="165.23" y2="42.28" class="ink"/>
+<text x="165.23" y="29.11" class="s" text-anchor="middle">6</text>
+<text x="403.69" y="49" class="s secf num" text-anchor="middle">3000</text>
+<text x="224.85" y="49" class="s secf num" text-anchor="middle">1500</text>
+<text x="165.23" y="49" class="s secf num" text-anchor="middle">1000</text>
+<circle cx="219.72" cy="39.83" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="206.96" y1="52.3" x2="46" y2="93.24" class="sec thin dash"/>
+<line x1="228.42" y1="52.3" x2="418" y2="93.24" class="sec thin dash"/>
+<line x1="46" y1="120.65" x2="418" y2="120.65" class="ink"/>
+<line x1="46" y1="118.21" x2="46" y2="123.09" class="ink"/>
+<line x1="201" y1="118.21" x2="201" y2="123.09" class="ink"/>
+<line x1="356" y1="116.37" x2="356" y2="123.09" class="ink"/>
+<text x="46" y="129.82" class="s secf num" text-anchor="middle">1350</text>
+<text x="201" y="129.82" class="s secf num" text-anchor="middle">1425</text>
+<text x="356" y="129.82" class="s secf num" text-anchor="middle">1500 rpm</text>
+<line x1="267.13" y1="108.73" x2="356" y2="108.73" class="s2 thick"/>
+<line x1="267.13" y1="106.29" x2="267.13" y2="111.18" class="s2"/>
+<line x1="356" y1="106.29" x2="356" y2="111.18" class="s2"/>
+<text x="311.57" y="105.07" class="s" text-anchor="middle">43 rpm</text>
+<text x="262.24" y="115.76" class="s" text-anchor="end">1457 rpm</text>
+<circle cx="267.13" cy="120.65" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="147.69" class="" text-anchor="start">Just below 1500 rpm: 4 poles</text>
+<text x="6" y="159.61" class="" text-anchor="start">Slip: 43 rpm of 1500 rpm, 2.87 %</text>
+</g>
+<g transform="translate(0 198.24)">
+<text x="6" y="10.63" class="s secf">The circuit has a slip of 2.84 %; the nameplate gives the speed as a whole number of rpm.</text>
+</g>
+</svg>

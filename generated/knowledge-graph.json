@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 222,
+  "lesson_count": 232,
   "modules": [
     {
       "academic_references": [],
@@ -3584,12 +3584,15 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.dc-machines",
-      "lessons": [],
+      "lessons": [
+        "dc-machine-model-and-torque-speed-curve",
+        "dc-machine-model-and-torque-speed-curve-zh"
+      ],
       "related": [],
       "requires": [
         "md.electromechanics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Commutator machine, torque and back-EMF constants, separately excited and series behaviour, torque-speed curves.",
         "zh": "换向器电机、转矩常数与反电动势常数、他励与串励特性、转矩-转速曲线。"
@@ -3604,13 +3607,18 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.induction-machines",
-      "lessons": [],
+      "lessons": [
+        "induction-machine-slip-and-equivalent-circuit",
+        "induction-machine-slip-and-equivalent-circuit-zh",
+        "induction-machine-torque-speed-and-starting",
+        "induction-machine-torque-speed-and-starting-zh"
+      ],
       "related": [],
       "requires": [
         "md.rotating-fields",
         "md.transformers"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Slip, the per-phase equivalent circuit, torque-speed curve, starting, efficiency and parameter tests.",
         "zh": "转差率、单相等效电路、转矩-转速曲线、起动、效率与参数试验。"
@@ -3666,7 +3674,12 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.drive-systems",
-      "lessons": [],
+      "lessons": [
+        "dc-drive-with-cascaded-control",
+        "dc-drive-with-cascaded-control-zh",
+        "mechanical-load-and-four-quadrant-operation",
+        "mechanical-load-and-four-quadrant-operation-zh"
+      ],
       "related": [
         "pe.control"
       ],
@@ -3674,7 +3687,7 @@
         "md.dc-machines",
         "pe.buck"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Load torque and inertia, four-quadrant operation, the converter-fed DC drive with cascaded current and speed loops.",
         "zh": "负载转矩与转动惯量、四象限运行、带电流环与转速环级联控制的变换器供电直流驱动。"

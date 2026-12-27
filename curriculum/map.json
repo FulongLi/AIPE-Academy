@@ -538,21 +538,26 @@
         {
           "id": "md.dc-machines",
           "lessons": [
-            "dc-machine-model-and-torque-speed-curve"
+            "dc-machine-model-and-torque-speed-curve",
+            "dc-machine-model-and-torque-speed-curve-zh"
           ]
         },
         {
           "id": "md.drive-systems",
           "lessons": [
             "mechanical-load-and-four-quadrant-operation",
-            "dc-drive-with-cascaded-control"
+            "mechanical-load-and-four-quadrant-operation-zh",
+            "dc-drive-with-cascaded-control",
+            "dc-drive-with-cascaded-control-zh"
           ]
         },
         {
           "id": "md.induction-machines",
           "lessons": [
             "induction-machine-slip-and-equivalent-circuit",
-            "induction-machine-torque-speed-and-starting"
+            "induction-machine-slip-and-equivalent-circuit-zh",
+            "induction-machine-torque-speed-and-starting",
+            "induction-machine-torque-speed-and-starting-zh"
           ]
         },
         {
@@ -704,67 +709,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "dc-machine-model-and-torque-speed-curve",
-      "kind": "planned",
-      "title": "The DC machine: armature circuit and torque-speed line",
-      "module": "md.dc-machines",
-      "language": "en",
-      "learning_objective": "Use the armature circuit and the machine constant to predict speed, torque and current at a load.",
-      "prerequisites": [
-        "force-torque-and-back-emf",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "mechanical-load-and-four-quadrant-operation",
-      "kind": "planned",
-      "title": "The mechanical side: load, inertia and four quadrants",
-      "module": "md.drive-systems",
-      "language": "en",
-      "learning_objective": "Write the equation of motion of a drive and identify motoring and braking quadrants.",
-      "prerequisites": [
-        "dc-machine-model-and-torque-speed-curve",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "dc-drive-with-cascaded-control",
-      "kind": "planned",
-      "title": "The DC drive: a current loop inside a speed loop",
-      "module": "md.drive-systems",
-      "language": "en",
-      "learning_objective": "Design the inner current loop and the outer speed loop of a chopper-fed DC drive.",
-      "prerequisites": [
-        "mechanical-load-and-four-quadrant-operation",
-        "cascaded-loops-limits-and-anti-windup",
-        "single-phase-inverter-and-pwm"
-      ]
-    },
-    {
-      "slug": "induction-machine-slip-and-equivalent-circuit",
-      "kind": "planned",
-      "title": "The induction machine: slip and the equivalent circuit",
-      "module": "md.induction-machines",
-      "language": "en",
-      "learning_objective": "Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.",
-      "prerequisites": [
-        "windings-mmf-and-the-rotating-field",
-        "transformer-tests-losses-and-regulation"
-      ]
-    },
-    {
-      "slug": "induction-machine-torque-speed-and-starting",
-      "kind": "planned",
-      "title": "The torque-speed curve, starting and the two tests",
-      "module": "md.induction-machines",
-      "language": "en",
-      "learning_objective": "Draw the torque-speed curve from the machine parameters and say how two tests give them.",
-      "prerequisites": [
-        "induction-machine-slip-and-equivalent-circuit",
-        "circuit-analysis-methods"
-      ]
     },
     {
       "slug": "volts-per-hertz-control",

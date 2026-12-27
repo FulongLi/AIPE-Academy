@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "md06-start",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "current-limit",
+    "kind": "range",
+    "label": {
+      "en": "Current limit of the drive",
+      "zh-CN": "驱动器的电流限值"
+    }
+  },
+  "default": 6,
+  "steps": [
+    {
+      "frame": "md06-start.f01",
+      "number": 10.0,
+      "value": {
+        "en": "10 A",
+        "zh-CN": "10 A"
+      },
+      "alt": {
+        "en": "With the current limited to 10 A the machine gives 24.0 N m. The drive settles at 1316 rpm and never reaches its rated speed of 1496 rpm: there the fan would ask for more torque than the limit allows.",
+        "zh-CN": "电流限制在 10 A 时，电机给出 24.0 N m。传动系统稳定在 1316 rpm，永远到不了额定转速 1496 rpm：在那里风机需要的转矩超过限值所允许的转矩。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "24.0 N m",
+            "zh-CN": "24.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1316 rpm",
+            "zh-CN": "1316 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "never",
+            "zh-CN": "达不到"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md06-start.f02",
+      "number": 11.0,
+      "value": {
+        "en": "11 A",
+        "zh-CN": "11 A"
+      },
+      "alt": {
+        "en": "With the current limited to 11 A the machine gives 26.4 N m. The drive settles at 1383 rpm and never reaches its rated speed of 1496 rpm: there the fan would ask for more torque than the limit allows.",
+        "zh-CN": "电流限制在 11 A 时，电机给出 26.4 N m。传动系统稳定在 1383 rpm，永远到不了额定转速 1496 rpm：在那里风机需要的转矩超过限值所允许的转矩。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "26.4 N m",
+            "zh-CN": "26.4 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1383 rpm",
+            "zh-CN": "1383 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "never",
+            "zh-CN": "达不到"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md06-start.f03",
+      "number": 12.0,
+      "value": {
+        "en": "12 A",
+        "zh-CN": "12 A"
+      },
+      "alt": {
+        "en": "With the current limited to 12 A the machine gives 28.8 N m. The drive settles at 1447 rpm and never reaches its rated speed of 1496 rpm: there the fan would ask for more torque than the limit allows.",
+        "zh-CN": "电流限制在 12 A 时，电机给出 28.8 N m。传动系统稳定在 1447 rpm，永远到不了额定转速 1496 rpm：在那里风机需要的转矩超过限值所允许的转矩。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "28.8 N m",
+            "zh-CN": "28.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1447 rpm",
+            "zh-CN": "1447 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "never",
+            "zh-CN": "达不到"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md06-start.f04",
+      "number": 13.0,
+      "value": {
+        "en": "13 A",
+        "zh-CN": "13 A"
+      },
+      "alt": {
+        "en": "With the current limited to 13 A the machine gives 31.2 N m. The drive reaches its rated speed of 1496 rpm after 1.44 s and holds it.",
+        "zh-CN": "电流限制在 13 A 时，电机给出 31.2 N m。传动系统经过 1.44 s 到达额定转速 1496 rpm 并保持。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "31.2 N m",
+            "zh-CN": "31.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1496 rpm",
+            "zh-CN": "1496 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "1.44 s",
+            "zh-CN": "1.44 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md06-start.f05",
+      "number": 14.0,
+      "value": {
+        "en": "14 A",
+        "zh-CN": "14 A"
+      },
+      "alt": {
+        "en": "With the current limited to 14 A the machine gives 33.6 N m. The drive reaches its rated speed of 1496 rpm after 0.95 s and holds it.",
+        "zh-CN": "电流限制在 14 A 时，电机给出 33.6 N m。传动系统经过 0.95 s 到达额定转速 1496 rpm 并保持。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "33.6 N m",
+            "zh-CN": "33.6 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1496 rpm",
+            "zh-CN": "1496 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "0.95 s",
+            "zh-CN": "0.95 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md06-start.f06",
+      "number": 15.0,
+      "value": {
+        "en": "15 A",
+        "zh-CN": "15 A"
+      },
+      "alt": {
+        "en": "With the current limited to 15 A the machine gives 36.0 N m. The drive reaches its rated speed of 1496 rpm after 0.78 s and holds it.",
+        "zh-CN": "电流限制在 15 A 时，电机给出 36.0 N m。传动系统经过 0.78 s 到达额定转速 1496 rpm 并保持。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "36.0 N m",
+            "zh-CN": "36.0 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1496 rpm",
+            "zh-CN": "1496 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "0.78 s",
+            "zh-CN": "0.78 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md06-start",
+      "number": 16.0,
+      "value": {
+        "en": "16 A",
+        "zh-CN": "16 A"
+      },
+      "alt": {
+        "en": "With the current limited to 16 A the machine gives 38.4 N m. The drive reaches its rated speed of 1496 rpm after 0.67 s and holds it.",
+        "zh-CN": "电流限制在 16 A 时，电机给出 38.4 N m。传动系统经过 0.67 s 到达额定转速 1496 rpm 并保持。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Torque at the current limit",
+            "zh-CN": "电流限值下的转矩"
+          },
+          "value": {
+            "en": "38.4 N m",
+            "zh-CN": "38.4 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Speed the drive settles at",
+            "zh-CN": "最终稳定的转速"
+          },
+          "value": {
+            "en": "1496 rpm",
+            "zh-CN": "1496 rpm"
+          }
+        },
+        {
+          "label": {
+            "en": "Time to the rated speed",
+            "zh-CN": "到达额定转速的时间"
+          },
+          "value": {
+            "en": "0.67 s",
+            "zh-CN": "0.67 s"
+          }
+        }
+      ]
+    }
+  ]
+}

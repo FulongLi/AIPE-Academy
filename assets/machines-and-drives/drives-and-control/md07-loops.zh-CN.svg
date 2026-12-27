@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 117.43" width="720" height="192.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转速控制器给出电流给定，电流控制器给出电压给定：限幅就放在两者之间</title>
+<desc id="figure-desc">一幅框图。从左到右排成一行：转速给定进入求和点，误差经过转速 PI 控制器和限幅器，限幅器的输出就是电流给定。第二个求和点把它与电枢电流比较；电流 PI 控制器给出电枢电压给定，由斩波器施加到电枢上。第三个求和点减去反电动势，即常数 k 乘以转速；图中把它画成从外面进入，其实它来自这一行末端的转速。电枢回路把余下的电压变成电流，常数 k 把电流变成转矩。第四个求和点减去从外面进入的负载转矩，转动惯量把余下的转矩变成转速。电流返回第二个求和点，转速在更低一层返回第一个求和点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">转速控制器给出电流给定，电流控制器给出电压给定：限幅就放在两者之间</text>
+<text x="6" y="22.55" class="s secf">直流调速系统的框图；电流给定被限制在 ±16 A 以内。反电动势不是外来信号：它跟随转速</text>
+<g transform="translate(0 -5.39)">
+<line x1="5.94" y1="74" x2="23.27" y2="74" class="ink"/>
+<polygon points="27.55,74 23.27,72.2 23.27,75.8" class="inkf" style="stroke:none"/>
+<text x="14.91" y="70.33" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="37.33" y1="74" x2="41.6" y2="74" class="ink"/>
+<polygon points="45.88,74 41.6,72.2 41.6,75.8" class="inkf" style="stroke:none"/>
+<line x1="75.22" y1="74" x2="79.49" y2="74" class="ink"/>
+<polygon points="83.77,74 79.49,72.2 79.49,75.8" class="inkf" style="stroke:none"/>
+<line x1="120.44" y1="74" x2="135.94" y2="74" class="ink"/>
+<polygon points="140.21,74 135.94,72.2 135.94,75.8" class="inkf" style="stroke:none"/>
+<text x="128.49" y="70.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="149.99" y1="74" x2="154.27" y2="74" class="ink"/>
+<polygon points="158.55,74 154.27,72.2 154.27,75.8" class="inkf" style="stroke:none"/>
+<line x1="187.88" y1="74" x2="192.16" y2="74" class="ink"/>
+<polygon points="196.44,74 192.16,72.2 192.16,75.8" class="inkf" style="stroke:none"/>
+<line x1="233.1" y1="74" x2="237.89" y2="74" class="ink"/>
+<polygon points="242.17,74 237.89,72.2 237.89,75.8" class="inkf" style="stroke:none"/>
+<text x="235.8" y="70.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan></text>
+<line x1="251.95" y1="74" x2="256.23" y2="74" class="ink"/>
+<polygon points="260.5,74 256.23,72.2 256.23,75.8" class="inkf" style="stroke:none"/>
+<line x1="311.84" y1="74" x2="316.12" y2="74" class="ink"/>
+<polygon points="320.39,74 316.12,72.2 316.12,75.8" class="inkf" style="stroke:none"/>
+<text x="314.28" y="70.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+<line x1="349.73" y1="74" x2="354" y2="74" class="ink"/>
+<polygon points="358.28,74 354,72.2 354,75.8" class="inkf" style="stroke:none"/>
+<line x1="368.06" y1="74" x2="372.34" y2="74" class="ink"/>
+<polygon points="376.62,74 372.34,72.2 372.34,75.8" class="inkf" style="stroke:none"/>
+<line x1="420.62" y1="74" x2="429.78" y2="74" class="ink"/>
+<polygon points="434.06,74 429.78,72.2 429.78,75.8" class="inkf" style="stroke:none"/>
+<text x="425.5" y="70.33" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan></text>
+<circle cx="32.44" cy="74" r="4.89" class="ink white"/>
+<text x="25.1" y="81.7" class="s secf" text-anchor="end">+</text>
+<text x="35.49" y="85.86" class="s secf" text-anchor="start">−</text>
+<rect x="45.88" y="56.97" width="29.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="60.55" y="71.59" class="" text-anchor="middle">PI</text>
+<text x="60.55" y="81.49" class="s secf" text-anchor="middle">转速</text>
+<rect x="83.77" y="56.97" width="36.67" height="34.07" rx="3.06" class="accent f"/>
+<polyline points="94.16,70.15 98.44,70.15 105.77,62.81 110.05,62.81" class="ink"/>
+<text x="102.1" y="81.49" class="s secf" text-anchor="middle">限幅</text>
+<circle cx="145.1" cy="74" r="4.89" class="ink white"/>
+<text x="137.77" y="81.7" class="s secf" text-anchor="end">+</text>
+<text x="148.16" y="85.86" class="s secf" text-anchor="start">−</text>
+<rect x="158.55" y="56.97" width="29.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="173.21" y="71.59" class="" text-anchor="middle">PI</text>
+<text x="173.21" y="81.49" class="s secf" text-anchor="middle">电流</text>
+<rect x="196.44" y="56.97" width="36.67" height="34.07" rx="3.06" class="neutral f"/>
+<polyline points="206.82,70.15 212.32,62.81 212.32,70.15 217.82,62.81 217.82,70.15 222.71,63.61" class="ink"/>
+<text x="214.77" y="81.49" class="s secf" text-anchor="middle">斩波器</text>
+<circle cx="247.06" cy="74" r="4.89" class="ink white"/>
+<text x="239.73" y="81.7" class="s secf" text-anchor="end">+</text>
+<text x="250.12" y="67.28" class="s secf" text-anchor="start">−</text>
+<rect x="260.5" y="56.97" width="51.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="286.17" y="71.59" class="" text-anchor="middle">1/(<tspan font-style="italic">R</tspan> + s<tspan font-style="italic">L</tspan>)</text>
+<text x="286.17" y="81.49" class="s secf" text-anchor="middle">电枢</text>
+<rect x="320.39" y="56.97" width="29.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="335.06" y="71.59" class="" text-anchor="middle"><tspan font-style="italic">k</tspan></text>
+<text x="335.06" y="81.49" class="s secf" text-anchor="middle">转矩</text>
+<circle cx="363.17" cy="74" r="4.89" class="ink white"/>
+<text x="355.84" y="81.7" class="s secf" text-anchor="end">+</text>
+<text x="366.23" y="67.28" class="s secf" text-anchor="start">−</text>
+<rect x="376.62" y="56.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="398.62" y="71.59" class="" text-anchor="middle">1/(<tspan font-style="italic">J</tspan>s)</text>
+<text x="398.62" y="81.49" class="s secf" text-anchor="middle">转动惯量</text>
+<line x1="247.06" y1="47.19" x2="247.06" y2="64.83" class="ink"/>
+<polygon points="247.06,69.11 248.86,64.83 245.26,64.83" class="inkf" style="stroke:none"/>
+<text x="247.06" y="44.13" class="s" text-anchor="middle"><tspan font-style="italic">e</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">ω</tspan>（来自转速）</text>
+<line x1="363.17" y1="47.19" x2="363.17" y2="64.83" class="ink"/>
+<polygon points="363.17,69.11 364.97,64.83 361.37,64.83" class="inkf" style="stroke:none"/>
+<text x="363.17" y="44.13" class="s" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="316.12" cy="74" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="316.12,74 316.12,102.03 145.1,102.03" class="ink"/>
+<line x1="145.1" y1="102.03" x2="145.1" y2="83.17" class="ink"/>
+<polygon points="145.1,78.89 143.31,83.17 146.9,83.17" class="inkf" style="stroke:none"/>
+<circle cx="426.12" cy="74" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="426.12,74 426.12,115.48 32.44,115.48" class="ink"/>
+<line x1="32.44" y1="115.48" x2="32.44" y2="83.17" class="ink"/>
+<polygon points="32.44,78.89 30.64,83.17 34.23,83.17" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 113.76)">
+
+</g>
+</svg>

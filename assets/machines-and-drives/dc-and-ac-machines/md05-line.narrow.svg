@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 555.3" width="290" height="365.99" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At a fixed voltage the torque falls in a straight line with the speed; the rated current uses only its lowest part</title>
+<desc id="figure-desc">A straight line that falls from 640 N m at standstill, where the current is 267 A, to zero at the no-load speed of 1592 rpm, each end marked by a dot; the no-load dot is named on the speed axis. A third dot near the lower end, named by a label above the line, marks the rated point: 38.4 N m at 1496 rpm and 16 A. A dashed line at the rated torque shows how little of the line lies below it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">At a fixed voltage the torque falls in</text>
+<text x="6" y="51.28" class="t">a straight line with the speed; the</text>
+<text x="6" y="76.92" class="t">rated current uses only its lowest</text>
+<text x="6" y="102.57" class="t">part</text>
+<text x="6" y="126.77" class="s secf">Air-gap torque in N m against the speed in</text>
+<text x="6" y="150.97" class="s secf">rpm at 400 V and rated field</text>
+<g transform="translate(0 165.99)">
+<line x1="58" y1="204" x2="418" y2="204" class="grid thin"/>
+<text x="48.9" y="209.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="119.18" x2="418" y2="119.18" class="grid thin"/>
+<text x="48.9" y="125.02" class="s secf num" text-anchor="end">320</text>
+<line x1="58" y1="34.36" x2="418" y2="34.36" class="grid thin"/>
+<text x="48.9" y="40.2" class="s secf num" text-anchor="end">640</text>
+<line x1="58" y1="204" x2="418" y2="204" class="zero thin"/>
+<line x1="58" y1="14" x2="58" y2="204" class="grid thin"/>
+<line x1="160.82" y1="14" x2="160.82" y2="204" class="grid thin"/>
+<line x1="263.63" y1="14" x2="263.63" y2="204" class="grid thin"/>
+<line x1="385.27" y1="14" x2="385.27" y2="204" class="grid thin"/>
+<text x="58" y="224.86" class="s secf num" text-anchor="middle">0</text>
+<text x="160.82" y="224.86" class="s secf num" text-anchor="middle">500</text>
+<text x="263.63" y="224.86" class="s secf num" text-anchor="middle"></text>
+<text x="395.29" y="224.86" class="s secf num" text-anchor="end">no load: 1592 rpm</text>
+<line x1="58" y1="193.82" x2="418" y2="193.82" class="sec dash"/>
+<polyline points="58,34.36 385.27,204" class="s1 thick"/>
+<circle cx="58" cy="34.36" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="385.27" cy="204" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="365.64" cy="193.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="76.21" y="40.2" class="s" text-anchor="start">standstill: 267 A</text>
+<text x="418" y="100.87" class="s" text-anchor="end">rated: 1496 rpm, 16 A</text>
+<line x1="369.43" y1="187.75" x2="379.29" y2="108.38" class="sec thin"/>
+</g>
+<g transform="translate(0 395.99)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">torque of the machine</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="sec dash thick"/>
+<text x="48.48" y="66.76" class="s">rated: 38.4 N m at 16 A</text>
+<text x="6" y="97.63" class="s secf">From no load to the rated current the speed</text>
+<text x="6" y="121.83" class="s secf">falls by 95 rpm, 6 % (10 rad/s), from</text>
+<text x="6" y="146.03" class="s secf">1592 rpm to 1496 rpm.</text>
+</g>
+</svg>

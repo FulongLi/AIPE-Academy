@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 209,
+    "draft": 219,
     "external": 34,
     "outline": 8,
-    "planned": 20
+    "planned": 15
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6500,8 +6500,8 @@
     },
     {
       "counts": {
-        "draft": 8,
-        "planned": 12
+        "draft": 18,
+        "planned": 7
       },
       "domain": "machines-and-drives",
       "modules": [
@@ -6770,19 +6770,54 @@
           "id": "md.dc-machines",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_dc_machine.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Use the armature circuit and the machine constant to predict speed, torque and current at a load."
+                "Write the equation of the armature circuit and predict speed, current and torque at a load from the voltage, the resistance and the machine constant",
+                "Draw the torque-speed line and move it with the armature voltage and with the field",
+                "Compute the electrical and the mechanical time constant of a start"
               ],
               "prerequisites": [
                 "force-torque-and-back-emf",
                 "capacitors-inductors-and-rc-rl-transients"
               ],
               "slug": "dc-machine-model-and-torque-speed-curve",
-              "title": "The DC machine: armature circuit and torque-speed line"
+              "title": "The DC machine: armature circuit and torque-speed line",
+              "translations": {
+                "zh-CN": "dc-machine-model-and-torque-speed-curve-zh"
+              },
+              "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_dc_machine.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "写出电枢回路的方程，并由电压、电阻和电机常数预测带负载时的转速、电流和转矩",
+                "画出机械特性直线，并用电枢电压和励磁移动它",
+                "计算起动过程的电气时间常数和机械时间常数"
+              ],
+              "prerequisites": [
+                "force-torque-and-back-emf-zh",
+                "capacitors-inductors-and-rc-rl-transients-zh"
+              ],
+              "slug": "dc-machine-model-and-torque-speed-curve-zh",
+              "title": "直流电机：电枢回路与机械特性",
+              "translations": {
+                "en": "dc-machine-model-and-torque-speed-curve"
+              },
+              "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/"
             }
           ],
           "requires": [
@@ -6803,27 +6838,68 @@
           "id": "md.drive-systems",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_load_quadrants.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Write the equation of motion of a drive and identify motoring and braking quadrants."
+                "Write the equation of motion of a drive and find the time it takes to change its speed",
+                "Describe the kinds of load torque, find the operating point where the two torque curves meet, and say whether it is stable",
+                "Identify the four quadrants with the direction of power in each, say where braking energy goes, and refer an inertia and a torque through a gear"
               ],
               "prerequisites": [
                 "dc-machine-model-and-torque-speed-curve",
                 "rates-areas-and-first-order-equations"
               ],
               "slug": "mechanical-load-and-four-quadrant-operation",
-              "title": "The mechanical side: load, inertia and four quadrants"
+              "title": "The mechanical side: load, inertia and four quadrants",
+              "translations": {
+                "zh-CN": "mechanical-load-and-four-quadrant-operation-zh"
+              },
+              "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_load_quadrants.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "写出传动系统的运动方程，求出转速变化所需的时间",
+                "说出负载转矩的几种类型，找到两条转矩曲线相交的工作点，并判断它是否稳定",
+                "认出四个象限和每个象限里功率的方向，说出制动能量的去向，并把转动惯量和转矩经齿轮折算到电机轴"
+              ],
+              "prerequisites": [
+                "dc-machine-model-and-torque-speed-curve-zh",
+                "rates-areas-and-first-order-equations-zh"
+              ],
+              "slug": "mechanical-load-and-four-quadrant-operation-zh",
+              "title": "机械侧：负载、转动惯量与四象限运行",
+              "translations": {
+                "en": "mechanical-load-and-four-quadrant-operation"
+              },
+              "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_dc_drive.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Design the inner current loop and the outer speed loop of a chopper-fed DC drive."
+                "Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one",
+                "Tune the current controller on the armature circuit and the speed controller a decade below it on the inertia, and read both phase margins",
+                "Set the current limit with anti-windup, and follow a start and a load step"
               ],
               "prerequisites": [
                 "mechanical-load-and-four-quadrant-operation",
@@ -6831,7 +6907,37 @@
                 "single-phase-inverter-and-pwm"
               ],
               "slug": "dc-drive-with-cascaded-control",
-              "title": "The DC drive: a current loop inside a speed loop"
+              "title": "The DC drive: a current loop inside a speed loop",
+              "translations": {
+                "zh-CN": "dc-drive-with-cascaded-control-zh"
+              },
+              "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_dc_drive.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "画出整套系统（斩波器、电机、负载和两个环路），并说明电流环为什么是内环",
+                "在电枢回路上整定电流控制器，在转动惯量上整定比它慢十倍频的转速控制器，并读出两个相位裕度",
+                "设置带抗饱和的电流限幅，并跟踪一次起动和一次负载阶跃"
+              ],
+              "prerequisites": [
+                "mechanical-load-and-four-quadrant-operation-zh",
+                "cascaded-loops-limits-and-anti-windup-zh",
+                "single-phase-inverter-and-pwm-zh"
+              ],
+              "slug": "dc-drive-with-cascaded-control-zh",
+              "title": "直流调速系统：电流内环与转速外环",
+              "translations": {
+                "en": "dc-drive-with-cascaded-control"
+              },
+              "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/"
             }
           ],
           "requires": [
@@ -6853,34 +6959,104 @@
           "id": "md.induction-machines",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_induction_circuit.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit."
+                "Explain how the turning field induces the rotor currents and why torque needs slip",
+                "Build the per-phase equivalent circuit as a transformer whose secondary resistance depends on slip, and compute current, power factor, torque and efficiency at a slip",
+                "Follow the power from the terminals to the shaft, and read a nameplate against the circuit"
               ],
               "prerequisites": [
                 "windings-mmf-and-the-rotating-field",
                 "transformer-tests-losses-and-regulation"
               ],
               "slug": "induction-machine-slip-and-equivalent-circuit",
-              "title": "The induction machine: slip and the equivalent circuit"
+              "title": "The induction machine: slip and the equivalent circuit",
+              "translations": {
+                "zh-CN": "induction-machine-slip-and-equivalent-circuit-zh"
+              },
+              "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_induction_circuit.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "解释旋转磁场怎样在转子中感应出电流，以及为什么有转差才有转矩",
+                "把每相等效电路画成一台副边电阻随转差率变化的变压器，并计算给定转差率下的电流、功率因数、转矩和效率",
+                "跟踪功率从端子到转轴的去向，并对照电路读懂铭牌"
+              ],
+              "prerequisites": [
+                "windings-mmf-and-the-rotating-field-zh",
+                "transformer-tests-losses-and-regulation-zh"
+              ],
+              "slug": "induction-machine-slip-and-equivalent-circuit-zh",
+              "title": "感应电机：转差率与等效电路",
+              "translations": {
+                "en": "induction-machine-slip-and-equivalent-circuit"
+              },
+              "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_induction_torque.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Draw the torque-speed curve from the machine parameters and say how two tests give them."
+                "Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake",
+                "Compute the starting current and torque and compare the ways of starting",
+                "Say how the no-load test and the locked-rotor test give the parameters, as the two tests of the transformer do"
               ],
               "prerequisites": [
                 "induction-machine-slip-and-equivalent-circuit",
                 "circuit-analysis-methods"
               ],
               "slug": "induction-machine-torque-speed-and-starting",
-              "title": "The torque-speed curve, starting and the two tests"
+              "title": "The torque-speed curve, starting and the two tests",
+              "translations": {
+                "zh-CN": "induction-machine-torque-speed-and-starting-zh"
+              },
+              "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_induction_torque.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动",
+                "计算起动电流和起动转矩，比较各种起动方法",
+                "说明空载试验和堵转试验怎样给出参数，正如变压器的两项试验那样"
+              ],
+              "prerequisites": [
+                "induction-machine-slip-and-equivalent-circuit-zh",
+                "circuit-analysis-methods-zh"
+              ],
+              "slug": "induction-machine-torque-speed-and-starting-zh",
+              "title": "机械特性、起动与两项试验",
+              "translations": {
+                "en": "induction-machine-torque-speed-and-starting"
+              },
+              "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/"
             }
           ],
           "requires": [

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206.31" width="720" height="337.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Of the resistance of the rotor branch, a small part is the copper of the rotor; the rest stands for the mechanical power</title>
+<desc id="figure-desc">A circuit. Two terminals at the left, where the power crosses the air gap, feed the rotor leakage reactance and a resistor of 0.50 Ω in series, the rotor resistance, in which 222 W become heat. A highlighted resistor of 17.1 Ω closes the circuit at the right: the power in it, 7575 W, is the mechanical power. Together the two resistors are 17.6 Ω and take the air-gap power of 7797 W.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Of the resistance of the rotor branch, a small part is the copper of the rotor; the</text>
+<text x="6" y="23.83" class="t">rest stands for the mechanical power</text>
+<text x="6" y="34.47" class="s secf">The rotor branch of the circuit at the rated slip of 2.84 %, per phase, referred to the stator; powers</text>
+<text x="6" y="45.1" class="s secf">for the three phases together</text>
+<g transform="translate(0 24.86)">
+<rect x="314.18" y="75.5" width="20.8" height="39" rx="2.44" class="accent f"/>
+<polyline points="93.44,56 142.58,56" class="ink"/>
+<polyline points="194.58,56 220.58,56" class="ink"/>
+<polyline points="272.58,56 324.58,56 324.58,69" class="ink"/>
+<polyline points="324.58,121 324.58,134 93.44,134" class="ink"/>
+<path d="M 178.98 56 C 178.98 54.62 179.52 53.3 180.5 52.32 C 181.47 51.35 182.8 50.8 184.18 50.8 C 185.56 50.8 186.88 51.35 187.86 52.32 C 188.83 53.3 189.38 54.62 189.38 56" class="ink"/>
+<path d="M 168.58 56 C 168.58 53.13 170.9 50.8 173.78 50.8 C 176.65 50.8 178.98 53.13 178.98 56" class="ink"/>
+<path d="M 158.18 56 C 158.18 53.13 160.5 50.8 163.38 50.8 C 166.25 50.8 168.58 53.13 168.58 56" class="ink"/>
+<path d="M 147.78 56 C 147.78 53.13 150.1 50.8 152.98 50.8 C 154.36 50.8 155.68 51.35 156.66 52.32 C 157.63 53.3 158.18 54.62 158.18 56" class="ink"/>
+<path d="M 194.58 56 L 189.38 56" class="ink"/>
+<path d="M 142.58 56 L 147.78 56" class="ink"/>
+<path d="M 272.58 56 L 259.58 56" class="ink"/>
+<path d="M 233.58 56 L 220.58 56" class="ink"/>
+<path d="M 246.58 62.5 L 233.58 62.5 L 233.58 49.5 L 259.58 49.5 L 259.58 62.5 L 246.58 62.5" class="ink"/>
+<path d="M 324.58 121 L 324.58 108" class="ink"/>
+<path d="M 324.58 82 L 324.58 69" class="ink"/>
+<path d="M 318.08 95 L 318.08 82 L 331.08 82 L 331.08 108 L 318.08 108 L 318.08 95" class="ink"/>
+<line x1="103.58" y1="43" x2="131.8" y2="43" class="s2 thick"/>
+<polygon points="136.08,43 131.8,41.2 131.8,44.8" class="s2f" style="stroke:none"/>
+<circle cx="90.58" cy="56" r="2.86" class="ink white"/>
+<circle cx="90.58" cy="134" r="2.86" class="ink white"/>
+<text x="168.58" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="246.58" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="338.88" y="97.98" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′(1 − </tspan><tspan font-style="italic">s</tspan>)/<tspan font-style="italic">s</tspan></text>
+<text x="78.88" y="58.98" class="" text-anchor="end">air gap</text>
+<text x="119.83" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="6" y="147.51" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.50 Ω: rotor copper, 222 W</text>
+<text x="6" y="159.42" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′(1 − </tspan><tspan font-style="italic">s</tspan>)/<tspan font-style="italic">s</tspan> = 17.1 Ω: mechanical, 7575 W</text>
+<text x="6" y="171.34" class="" text-anchor="start">Together <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan> = 17.6 Ω: air gap, 7797 W</text>
+</g>
+<g transform="translate(0 202.65)">
+
+</g>
+</svg>
