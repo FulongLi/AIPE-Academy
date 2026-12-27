@@ -59,7 +59,7 @@ LIMITATIONS = [
     "A model result, not a measurement.",
 ]
 RATED_POWER = nd.G_RATING * nd.G_POWER_FACTOR      # W
-VOLTAGE = 1.0                                      # per unit: the terminals stand at the nominal voltage of bus 2
+VOLTAGE = nd.G_VOLTAGE                             # per unit: the voltage the set holds at its terminals, bus 2
 
 
 def base_current() -> float:

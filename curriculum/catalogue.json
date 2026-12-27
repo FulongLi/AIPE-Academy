@@ -2904,7 +2904,9 @@
       "symmetrical-fault-currents",
       "unbalanced-faults"
     ],
-    "next": [],
+    "next": [
+      "swing-equation-and-equal-area-criterion"
+    ],
     "learning_objectives": [
       "State what protection has to do and name its parts: instrument transformer, relay, breaker, fuse",
       "Choose a pick-up current between the largest load current and the smallest fault current, and grade two inverse-time relays in series with a time margin",
@@ -2947,7 +2949,9 @@
       "symmetrical-fault-currents-zh",
       "unbalanced-faults-zh"
     ],
-    "next": [],
+    "next": [
+      "swing-equation-and-equal-area-criterion-zh"
+    ],
     "learning_objectives": [
       "说出保护要完成什么任务，并说出它的组成部分：互感器、继电器、断路器、熔断器",
       "在最大负载电流与最小短路电流之间选定动作电流，并按时间级差整定两台串联的反时限继电器",
@@ -2961,6 +2965,436 @@
     ],
     "labs": [
       "labs/power-systems/ps_protection.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The swing equation and the equal-area criterion",
+    "slug": "swing-equation-and-equal-area-criterion",
+    "domain": "power-systems",
+    "track": "dynamics-and-stability",
+    "module": "ps.stability",
+    "concept": "swing-equation-and-equal-area-criterion",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/dynamics-and-stability/swing-equation-and-equal-area-criterion.md",
+    "language": "en",
+    "prerequisites": [
+      "synchronous-generator-in-the-network",
+      "numerical-integration-of-circuit-equations"
+    ],
+    "next": [
+      "voltage-stability-and-the-pv-curve"
+    ],
+    "learning_objectives": [
+      "Write the swing equation of one machine against a stiff grid and say what each term stands for",
+      "Find the steady power angle, the frequency of small swings about it, and the critical clearing angle and time of a fault with the equal-area criterion",
+      "Simulate the swing step by step and compare it with the criterion"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-691-2006"
+    ],
+    "labs": [
+      "labs/power-systems/ps_swing.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "摇摆方程与等面积定则",
+    "slug": "swing-equation-and-equal-area-criterion-zh",
+    "domain": "power-systems",
+    "track": "dynamics-and-stability",
+    "module": "ps.stability",
+    "concept": "swing-equation-and-equal-area-criterion",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/dynamics-and-stability/swing-equation-and-equal-area-criterion.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "synchronous-generator-in-the-network-zh",
+      "numerical-integration-of-circuit-equations-zh"
+    ],
+    "next": [
+      "voltage-stability-and-the-pv-curve-zh"
+    ],
+    "learning_objectives": [
+      "写出单机对无穷大电网的摇摆方程，并说出每一项代表什么",
+      "求出稳态功角和围绕它的小幅摇摆频率，并用等面积定则求出故障的极限切除角和极限切除时间",
+      "逐步仿真摇摆过程，并与等面积定则的结果比较"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-691-2006"
+    ],
+    "labs": [
+      "labs/power-systems/ps_swing.py"
+    ],
+    "estimated_time": 60,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Voltage stability: how much power a feeder can deliver",
+    "slug": "voltage-stability-and-the-pv-curve",
+    "domain": "power-systems",
+    "track": "dynamics-and-stability",
+    "module": "ps.stability",
+    "concept": "voltage-stability-and-the-pv-curve",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/dynamics-and-stability/voltage-stability-and-the-pv-curve.md",
+    "language": "en",
+    "prerequisites": [
+      "newton-raphson-power-flow",
+      "symmetrical-fault-currents"
+    ],
+    "next": [
+      "frequency-control-and-droop"
+    ],
+    "learning_objectives": [
+      "Derive the voltage at the end of a feeder as a function of the power delivered and draw the curve",
+      "Find the largest power a feeder can deliver at a given power factor and the voltage at which it does, and relate that limit to the short-circuit power of the bus",
+      "Explain what reactive support does to the limit, and what a constant-power load does beyond it"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-691-2006"
+    ],
+    "labs": [
+      "labs/power-systems/ps_voltage_stability.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电压稳定：一条馈线能输送多少功率",
+    "slug": "voltage-stability-and-the-pv-curve-zh",
+    "domain": "power-systems",
+    "track": "dynamics-and-stability",
+    "module": "ps.stability",
+    "concept": "voltage-stability-and-the-pv-curve",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/dynamics-and-stability/voltage-stability-and-the-pv-curve.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "newton-raphson-power-flow-zh",
+      "symmetrical-fault-currents-zh"
+    ],
+    "next": [
+      "frequency-control-and-droop-zh"
+    ],
+    "learning_objectives": [
+      "推导馈线末端电压与输送功率的关系，并画出这条曲线",
+      "求出给定功率因数下馈线能输送的最大功率及对应的电压，并把这个极限与母线的短路容量联系起来",
+      "解释无功支撑对这个极限的作用，以及恒功率负载在越过极限后会怎样"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-691-2006"
+    ],
+    "labs": [
+      "labs/power-systems/ps_voltage_stability.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Frequency control: inertia, droop and bringing the frequency back",
+    "slug": "frequency-control-and-droop",
+    "domain": "power-systems",
+    "track": "dynamics-and-stability",
+    "module": "ps.grid-control",
+    "concept": "frequency-control-and-droop",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/dynamics-and-stability/frequency-control-and-droop.md",
+    "language": "en",
+    "prerequisites": [
+      "swing-equation-and-equal-area-criterion",
+      "feedback-loop-gain-and-stability-margins"
+    ],
+    "next": [
+      "grid-following-converter-and-pll"
+    ],
+    "learning_objectives": [
+      "Explain why frequency shows the balance of generation and load, and compute the first rate of change of frequency from the inertia",
+      "Compute the steady frequency deviation from the droop, say how two units with droop share a step, and simulate a load step with inertia, droop and a governor lag",
+      "Tell primary, secondary and tertiary control apart by what each does and how fast"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-691-2006"
+    ],
+    "labs": [
+      "labs/power-systems/ps_frequency.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "频率控制：惯量、下垂与频率恢复",
+    "slug": "frequency-control-and-droop-zh",
+    "domain": "power-systems",
+    "track": "dynamics-and-stability",
+    "module": "ps.grid-control",
+    "concept": "frequency-control-and-droop",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/dynamics-and-stability/frequency-control-and-droop.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "swing-equation-and-equal-area-criterion-zh",
+      "feedback-loop-gain-and-stability-margins-zh"
+    ],
+    "next": [
+      "grid-following-converter-and-pll-zh"
+    ],
+    "learning_objectives": [
+      "解释频率为什么反映发电与负载的平衡，并由惯量算出初始频率变化率",
+      "由下垂算出稳态频率偏差，说出两台带下垂的机组如何分担一次负载阶跃，并仿真带惯量、下垂和调速器滞后的负载阶跃",
+      "按各自的作用和快慢区分一次调频、二次调频和三次调频"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-691-2006"
+    ],
+    "labs": [
+      "labs/power-systems/ps_frequency.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The grid-following converter and its PLL",
+    "slug": "grid-following-converter-and-pll",
+    "domain": "power-systems",
+    "track": "modern-grids",
+    "module": "ps.grid-converters",
+    "concept": "grid-following-converter-and-pll",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/modern-grids/grid-following-converter-and-pll.md",
+    "language": "en",
+    "prerequisites": [
+      "dq-frame-and-current-loop",
+      "feedback-loop-gain-and-stability-margins"
+    ],
+    "next": [
+      "grid-codes-and-fault-ride-through"
+    ],
+    "learning_objectives": [
+      "Explain how a phase-locked loop finds the grid angle by driving the q-axis voltage to zero, and tune it for a bandwidth",
+      "Set the d- and q-axis current references for a wanted P and Q and state the limit the current rating sets",
+      "Follow a phase jump of the grid through the loop, say what the converter injects meanwhile, and say why this converter needs a grid that others form"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-systems/ps_pll.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "跟网型变换器及其锁相环",
+    "slug": "grid-following-converter-and-pll-zh",
+    "domain": "power-systems",
+    "track": "modern-grids",
+    "module": "ps.grid-converters",
+    "concept": "grid-following-converter-and-pll",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/modern-grids/grid-following-converter-and-pll.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "dq-frame-and-current-loop-zh",
+      "feedback-loop-gain-and-stability-margins-zh"
+    ],
+    "next": [
+      "grid-codes-and-fault-ride-through-zh"
+    ],
+    "learning_objectives": [
+      "解释锁相环如何通过把 q 轴电压调到零来找到电网相角，并按带宽整定它",
+      "按所需的 P 和 Q 设定 d 轴和 q 轴电流给定值，并说出额定电流给出的限制",
+      "跟踪电网相位跳变在环路中的过程，说出变换器在此期间注入什么，并说出这种变换器为什么需要由别的电源构成的电网"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-systems/ps_pll.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Grid codes, reactive support and fault ride-through",
+    "slug": "grid-codes-and-fault-ride-through",
+    "domain": "power-systems",
+    "track": "modern-grids",
+    "module": "ps.grid-converters",
+    "concept": "grid-codes-and-fault-ride-through",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/modern-grids/grid-codes-and-fault-ride-through.md",
+    "language": "en",
+    "prerequisites": [
+      "grid-following-converter-and-pll",
+      "symmetrical-fault-currents"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "State the kinds of requirement a grid code makes and why each is made, without the numbers of any one code",
+      "Compute the voltage dip at the converter for a fault elsewhere in the network, and the reactive current the converter can add within its limit",
+      "Apply a characteristic of reactive power against voltage in a strong and in a weak connection, and explain riding through a fault"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-systems/ps_ride_through.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "并网导则、无功支撑与故障穿越",
+    "slug": "grid-codes-and-fault-ride-through-zh",
+    "domain": "power-systems",
+    "track": "modern-grids",
+    "module": "ps.grid-converters",
+    "concept": "grid-codes-and-fault-ride-through",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/power-systems/modern-grids/grid-codes-and-fault-ride-through.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "grid-following-converter-and-pll-zh",
+      "symmetrical-fault-currents-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出并网导则提出的各类要求以及提出每类要求的原因，不引用任何一部导则的数值",
+      "计算电网别处发生故障时变换器处的电压跌落，以及变换器在其限值内能增加的无功电流",
+      "在强连接和弱连接中应用无功功率—电压特性，并解释故障穿越"
+    ],
+    "references": [],
+    "academic_references": [],
+    "labs": [
+      "labs/power-systems/ps_ride_through.py"
     ],
     "estimated_time": 55,
     "tools": [

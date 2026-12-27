@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 621.94" width="290" height="409.92" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Bus 2 is the tap of a voltage divider, and the converter adds a little through its own path</title>
+<desc id="figure-desc">A circuit. A source of 1 per unit feeds bus 2 through the impedance of the grid and the transformer, 0.01 + j0.0437 per unit. From bus 2 the impedance of cable A, 0.08 + j0.02, leads to bus 3, which the fault joins to the reference. Also from bus 2 the impedance of cable B, 0.04 + j0.01, leads to bus 4, where a current source, the converter, feeds in 1.03 pu, 16.5 A. Bus 2 stands at 0.751 pu and bus 4 at 0.756 pu; without the converter both would stand at 0.748 pu.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Bus 2 is the tap of a voltage divider,</text>
+<text x="6" y="51.28" class="t">and the converter adds a little</text>
+<text x="6" y="76.92" class="t">through its own path</text>
+<text x="6" y="101.12" class="s secf">Three-phase fault at bus 3, one phase,</text>
+<text x="6" y="125.32" class="s secf">impedances per unit on 100 kVA: the grid as</text>
+<text x="6" y="149.52" class="s secf">1 pu behind its impedance, the converter as a</text>
+<text x="6" y="173.72" class="s secf">current source. Bus voltages with the</text>
+<text x="6" y="197.92" class="s secf">converter's current. Calculated from assumed</text>
+<text x="6" y="222.12" class="s secf">data, not measured</text>
+<g transform="translate(0 204.71)">
+<rect x="284.68" y="234.25" width="37.7" height="43.5" rx="6.07" class="accent f"/>
+<polyline points="86.03,38.5 158.53,38.5 158.53,53" class="ink"/>
+<polyline points="158.53,111 158.53,125.5" class="ink"/>
+<polyline points="158.53,125.5 158.53,140" class="ink"/>
+<polyline points="158.53,198 158.53,212.5" class="ink"/>
+<polyline points="158.53,212.5 158.53,241.5" class="ink"/>
+<polyline points="303.53,125.5 303.53,140" class="ink"/>
+<polyline points="303.53,198 303.53,212.5" class="ink"/>
+<polyline points="303.53,212.5 303.53,227" class="ink"/>
+<rect x="129.53" y="122.54" width="203" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="129.53" y="209.54" width="58" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="274.53" y="209.54" width="58" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 86.03 82 L 86.03 96.5" class="ink"/>
+<path d="M 100.53 67.5 C 100.53 75.5 94.04 82 86.03 82 C 78.03 82 71.53 75.5 71.53 67.5 C 71.53 59.5 78.03 53 86.03 53 C 94.04 53 100.53 59.5 100.53 67.5 Z" class="ink"/>
+<path d="M 86.03 38.5 L 86.03 53" class="ink"/>
+<path d="M 78.06 67.5 C 80.67 58.51 83.42 58.51 86.03 67.5 C 88.64 76.49 91.4 76.49 94.01 67.5" class="ink"/>
+<path d="M 78.78 103.75 L 93.28 103.75" class="ink"/>
+<path d="M 81.68 106.65 L 90.38 106.65" class="ink"/>
+<path d="M 84.58 109.55 L 87.48 109.55" class="ink"/>
+<path d="M 86.03 96.5 L 86.03 103.75" class="ink"/>
+<path d="M 158.53 53 L 158.53 63.88" class="ink"/>
+<path d="M 158.53 100.12 L 158.53 111" class="ink"/>
+<path d="M 152.73 63.88 L 164.33 63.88 L 164.33 100.12 L 152.73 100.12 Z" class="ink"/>
+<path d="M 158.53 140 L 158.53 150.88" class="ink"/>
+<path d="M 158.53 187.12 L 158.53 198" class="ink"/>
+<path d="M 152.73 150.88 L 164.33 150.88 L 164.33 187.12 L 152.73 187.12 Z" class="ink"/>
+<path d="M 151.28 248.75 L 165.78 248.75" class="ink"/>
+<path d="M 154.18 251.65 L 162.88 251.65" class="ink"/>
+<path d="M 157.08 254.55 L 159.98 254.55" class="ink"/>
+<path d="M 158.53 241.5 L 158.53 248.75" class="ink"/>
+<path d="M 303.53 140 L 303.53 150.88" class="ink"/>
+<path d="M 303.53 187.12 L 303.53 198" class="ink"/>
+<path d="M 297.73 150.88 L 309.33 150.88 L 309.33 187.12 L 297.73 187.12 Z" class="ink"/>
+<path d="M 303.53 270.5 L 303.53 285" class="ink"/>
+<path d="M 318.03 256 C 318.03 264 311.54 270.5 303.53 270.5 C 295.53 270.5 289.03 264 289.03 256 C 289.03 248 295.53 241.5 303.53 241.5 C 311.54 241.5 318.03 248 318.03 256 Z" class="ink"/>
+<path d="M 303.53 227 L 303.53 241.5" class="ink"/>
+<path d="M 303.53 264.7 L 303.53 251.65" class="ink"/>
+<path d="M 303.53 246.57 L 300.05 253.1 L 307.01 253.1 Z" class="inkf" style="stroke:none"/>
+<path d="M 296.28 292.25 L 310.78 292.25" class="ink"/>
+<path d="M 299.18 295.15 L 307.88 295.15" class="ink"/>
+<path d="M 302.08 298.05 L 304.98 298.05" class="ink"/>
+<path d="M 303.53 285 L 303.53 292.25" class="ink"/>
+<text x="62.83" y="73.76" class="" text-anchor="end">1 pu</text>
+<text x="173.03" y="77.83" class="" text-anchor="start">grid, <tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="173.03" y="98.69" class="secf" text-anchor="start">0.01 + j0.0437</text>
+<text x="339.78" y="121.33" class="" text-anchor="start">bus 2</text>
+<text x="339.78" y="142.19" class="secf" text-anchor="start">0.751 pu</text>
+<text x="144.03" y="164.83" class="" text-anchor="end">cable A</text>
+<text x="144.03" y="185.69" class="secf" text-anchor="end">0.08 + j0.02</text>
+<text x="122.28" y="218.76" class="" text-anchor="end">bus 3</text>
+<text x="174.48" y="254.28" class="" text-anchor="start">fault</text>
+<text x="289.03" y="164.83" class="" text-anchor="end">cable B</text>
+<text x="289.03" y="185.69" class="secf" text-anchor="end">0.04 + j0.01</text>
+<text x="339.78" y="208.33" class="" text-anchor="start">bus 4</text>
+<text x="339.78" y="229.19" class="secf" text-anchor="start">0.756 pu</text>
+<text x="326.73" y="266.33" class="" text-anchor="start">converter</text>
+<text x="326.73" y="287.19" class="secf" text-anchor="start">1.03 pu</text>
+</g>
+<g transform="translate(0 511.87)">
+<text x="6" y="24.2" class="s secf">Grid alone: 0.748 pu at bus 2 and at bus 4.</text>
+<text x="6" y="48.4" class="s secf">The converter's 1.03 pu, 16.5 A flows back</text>
+<text x="6" y="72.6" class="s secf">through cable B and the two paths in parallel</text>
+<text x="6" y="96.8" class="s secf">behind bus 2, 0.0588 + j0.0378 pu in all.</text>
+</g>
+</svg>

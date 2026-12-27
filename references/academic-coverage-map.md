@@ -69,9 +69,9 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Power Flow, Faults and Protection | `ps.power-flow` Power flow | draft | `newton-raphson-power-flow` (draft); `newton-raphson-power-flow-zh` (draft); `power-flow-problem-and-bus-admittance` (draft); `power-flow-problem-and-bus-admittance-zh` (draft) | MIT 6.691 (core); MIT 6.061 (partial) | `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra` |
 | Power Flow, Faults and Protection | `ps.faults` Fault analysis and symmetrical components | draft | `symmetrical-components` (draft); `symmetrical-components-zh` (draft); `symmetrical-fault-currents` (draft); `symmetrical-fault-currents-zh` (draft); `unbalanced-faults` (draft); `unbalanced-faults-zh` (draft) | MIT 6.061 (core); MIT 6.691 (core) | `ps.power-flow` |
 | Power Flow, Faults and Protection | `ps.protection` Protection and relaying | draft | `overcurrent-protection-and-coordination` (draft); `overcurrent-protection-and-coordination-zh` (draft) | MIT 6.691 (partial); MIT 6.061 (introductory) | `ps.faults` |
-| Stability, Dynamics and Grid Control | `ps.stability` Power system stability and dynamics | planned | — | MIT 6.691 (core); MIT 6.685 (introductory) | `ps.power-flow`, `pe.modelling` |
-| Stability, Dynamics and Grid Control | `ps.grid-control` Grid operation and control | planned | — | MIT 6.691 (core); MIT 15.031J (introductory); MIT 22.081J (introductory) | `ps.stability` |
-| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
+| Stability, Dynamics and Grid Control | `ps.stability` Power system stability and dynamics | draft | `swing-equation-and-equal-area-criterion` (draft); `swing-equation-and-equal-area-criterion-zh` (draft); `voltage-stability-and-the-pv-curve` (draft); `voltage-stability-and-the-pv-curve-zh` (draft) | MIT 6.691 (core); MIT 6.685 (introductory) | `ps.power-flow`, `pe.modelling` |
+| Stability, Dynamics and Grid Control | `ps.grid-control` Grid operation and control | draft | `frequency-control-and-droop` (draft); `frequency-control-and-droop-zh` (draft) | MIT 6.691 (core); MIT 15.031J (introductory); MIT 22.081J (introductory) | `ps.stability` |
+| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `grid-codes-and-fault-ride-through` (draft); `grid-codes-and-fault-ride-through-zh` (draft); `grid-following-converter-and-pll` (draft); `grid-following-converter-and-pll-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
 | Modern and Converter-Dominated Grids | `ps.converter-dominated` Converter-dominated power systems | planned | — | — | `ps.grid-converters`, `ps.stability` |
 | Modern and Converter-Dominated Grids | `ps.dc-grids` AC and DC power networks | planned | — | MIT 6.061 (introductory) | `ps.grid-converters` |
 | Modern and Converter-Dominated Grids | `ps.microgrids` Microgrids | planned | — | — | `ps.grid-converters`, `ps.power-flow` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 44 |
+| draft | 46 |
 | outline | 1 |
-| planned | 18 |
+| planned | 16 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.
