@@ -221,6 +221,30 @@ class CurriculumMapTests(unittest.TestCase):
         self.assertEqual((subject["domain"], subject["plan"], subject["modules_deferred"]), ("made-up-subject", "deferred", 1))
         self.assertEqual(outputs[curriculum_map.MAP_MD].count("**Deferred.**"), 1)
 
+    def test_the_paths_of_the_three_subjects_follow_the_map(self):
+        # Power Systems, Machines and Drives and Renewable Energy each have one path. Its stages are consecutive pieces
+        # of the subject's order in the map, every module that holds a lesson of this repository is in one of them, and
+        # a stage lists exactly those lessons, in the map's order. A stage of prerequisites from another subject may
+        # stand before them.
+        taxonomy = curriculum_map.catalogue.load_taxonomy(ROOT)
+        subjects = {s["domain"]: s for s in json.loads((ROOT / "curriculum/map.json").read_text(encoding="utf-8"))["subjects"]}
+        records = {row["slug"] for row in json.loads((ROOT / "curriculum/catalogue.json").read_text(encoding="utf-8"))}
+        domain_of = {m["id"]: m["domain"] for m in taxonomy["modules"]}
+        for path_id, domain in (("power-systems-intro", "power-systems"), ("machines-and-drives-intro", "machines-and-drives"),
+                                ("renewable-energy-intro", "renewable-energy")):
+            path = next(p for p in taxonomy["learning_paths"] if p["id"] == path_id)
+            own = {m["id"]: [slug for slug in m["lessons"] if slug in records] for m in subjects[domain]["modules"]}
+            with_lessons = [module for module, slugs in own.items() if slugs]
+            staged = [module for stage in path["stages"] for module in stage["modules"] if domain_of[module] == domain]
+            self.assertEqual(staged, [module for module in own if module in staged], f"{path_id}: the stages must follow the order of the map")
+            self.assertEqual([module for module in with_lessons if module not in staged], [], f"{path_id}: a module with lessons is in no stage")
+            for stage in path["stages"]:
+                modules = [module for module in stage["modules"] if domain_of[module] == domain]
+                if modules:
+                    self.assertEqual(stage["lessons"], [slug for module in modules for slug in own[module]], f"{path_id}, stage {stage['id']}")
+            listed = [slug for stage in path["stages"] for slug in stage["lessons"]]
+            self.assertEqual(len(listed), len(set(listed)), path_id)
+
     def test_stage_outline_pages_list_the_modules_of_their_stage(self):
         path = next(p for p in curriculum_map.catalogue.load_taxonomy(ROOT)["learning_paths"] if p["id"] == "power-electronics-core")
         for stage in path["stages"]:
