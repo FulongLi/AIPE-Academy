@@ -33,7 +33,7 @@
 <text x="225.81" y="140.42" class="s secf" text-anchor="middle">环路增益：<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
 </g>
 <g transform="translate(0 136.28)">
-<text x="6" y="10.63" class="s secf">同步电机在母线 2 后面留下的是它们的次暂态电抗（50 Hz）：没有变换器时为 0.40 Ω，占比 50 % 时为 0.80 Ω，占比 90 %</text>
-<text x="6" y="21.27" class="s secf">时为 4.00 Ω。变换器的阻抗没有计算：课程设计中没有它的滤波器和控制器参数。</text>
+<text x="6" y="10.63" class="s secf">同步电机在母线 2 后面留下的是它们在 50 Hz 下的次暂态电抗：没有变换器时 0.40 Ω，占比 50 % 时 0.80 Ω，占比 90 % 时</text>
+<text x="6" y="21.27" class="s secf">4.00 Ω。变换器的阻抗没有计算：课程设计中没有它的滤波器和控制器参数。</text>
 </g>
 </svg>

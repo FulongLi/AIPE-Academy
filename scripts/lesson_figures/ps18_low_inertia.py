@@ -57,6 +57,17 @@ def kw(value: float) -> str:
     return f"{value / 1e3:.0f} kW"
 
 
+def beyond_the_machines(item: dict) -> str:
+    """What a figure says of the results with governors alone at high shares: the linear model asks the machines for
+    more than their rated power, so these are no states the island could reach."""
+    case, share = item["machines_only"], pct(v(item["share"]))
+    rated, settled, peak = (f"{v(case[key]) / 1e3:.{digits}f}" for key, digits in (("machine_rated_power", 0), ("settled_machine_power", 0), ("highest_machine_power", 1)))
+    return T(f"With governors alone, from {share} upwards the lowest points are what the linear model gives, not states this island could reach: its machines would be "
+             f"at their limit first. At {share} they are rated {rated} kW and would be asked for {settled} kW settled and {peak} kW at the peak.",
+             f"只靠调速器时，占比 {share} 及以上的最低点是线性模型给出的数值，不是这个孤岛能够到达的状态：它的同步电机会先到达出力极限。"
+             f"占比 {share} 时它们的额定功率为 {rated} kW，稳态却要出 {settled} kW，峰值要出 {peak} kW。")
+
+
 # ----------------------------------------------------------------------------- key picture: the same step, fewer machines
 
 def fig_step() -> Figure:
@@ -71,11 +82,13 @@ def fig_step() -> Figure:
                  T("Three curves of frequency against time that leave 50 hertz at the load step, pass a lowest point at the same moment and settle below 50 hertz. "
                    + " ".join(f"With {pct(v(item['share']))} of the rating behind converters the frequency falls at first at {abs(v(item['first_rate'])):.2f} hertz per second "
                               f"and is lowest at {v(item['machines_only']['lowest_frequency']):.2f} hertz." for item in rows)
-                   + f" A dashed curve for {pct(v(last['share']))} with a fast response of the converters stays above {v(last['fast_response']['lowest_frequency']):.1f} hertz.",
+                   + f" A dashed curve for {pct(v(last['share']))} with a fast response of the converters leaves 50 hertz too: it falls to "
+                     f"{v(last['fast_response']['lowest_frequency']):.2f} hertz and settles at {v(last['fast_response']['steady_frequency']):.2f} hertz.",
                    "三条频率随时间变化的曲线，在负载阶跃时离开 50 赫兹，在同一时刻经过最低点，最后稳定在 50 赫兹以下。"
                    + "".join(f"变换器占容量的 {pct(v(item['share']))} 时，频率起初以每秒 {abs(v(item['first_rate'])):.2f} 赫兹下降，最低为 "
                              f"{v(item['machines_only']['lowest_frequency']):.2f} 赫兹。" for item in rows)
-                   + f"一条虚线表示占比 {pct(v(last['share']))} 且变换器快速响应的情形，它始终高于 {v(last['fast_response']['lowest_frequency']):.1f} 赫兹。"))
+                   + f"一条虚线表示占比 {pct(v(last['share']))} 且变换器快速响应的情形，它也离开 50 赫兹：降到 {v(last['fast_response']['lowest_frequency']):.2f} 赫兹，"
+                     f"最后稳定在 {v(last['fast_response']['steady_frequency']):.2f} 赫兹。"))
     plot = Plot(fig, 44, 8, 384, 184, WINDOW, (44.5, 50.4))
     plot.grid([45, 46, 47, 48, 49, 50], ["45", "46", "47", "48", "49", unit("50", "Hz")], zero=False)
     plot.curve(trace(SHOWN[-1], True), "s3 dash")
@@ -92,6 +105,7 @@ def fig_step() -> Figure:
     entries.append(("dash", "s3", T(f"{pct(v(last['share']))}, the converters answer too: lowest {hz(v(last['fast_response']['lowest_frequency']))}",
                                     f"占 {pct(v(last['share']))}，变换器也参与响应：最低 {hz(v(last['fast_response']['lowest_frequency']))}")))
     fig.legend(entries)
+    fig.note(beyond_the_machines(row(0.5)))
     return fig
 
 
@@ -148,8 +162,8 @@ def fig_share(share: float | None = None) -> Figure:
                  T(f"Against the share of the rating behind converters in %: the inertia constant in s on {KVA:.0f} kVA, the first rate of change of frequency after a step of "
                    f"{kw(nd.ISLAND_STEP)} in Hz/s as a magnitude on a logarithmic scale, and the fault current at bus 2 in A (RMS, first cycles). "
                    "Calculated from assumed data, not measured",
-                   f"横轴为变换器占容量的比例（%）：以 {KVA:.0f} kVA 为基准的惯性常数（s）、{kw(nd.ISLAND_STEP)} 阶跃后初始频率变化率的大小（Hz/s，对数坐标），"
-                   "以及母线 2 的短路电流（A，有效值，最初几个周波）。由假设数据计算，不是测量值"),
+                   f"横轴为变换器占容量的百分比。自上而下：以 {KVA:.0f} kVA 为基准的惯性常数，单位 s；{kw(nd.ISLAND_STEP)} 阶跃后初始频率变化率的大小，单位 Hz/s，对数坐标；"
+                   "母线 2 的短路电流，单位 A，有效值，最初几个周波。由假设数据计算，不是测量值"),
                  T(f"Three plots one above the other against the share of converters, each with a marker at {pct(share)}. The inertia constant falls in a straight line; "
                    f"at the marker it is {values[0]}. The first rate of change of frequency rises along a curve that grows steeper; at the marker it is {values[1]}. "
                    f"The fault current falls in a straight line; at the marker it is {values[2]}.",
@@ -205,7 +219,7 @@ def fig_lowest() -> Figure:
     lag = nd.G_GOVERNOR_LAG
     fig = Figure(206, T("With governors alone the lowest point sinks ever faster as machines leave; a fast response of the converters holds it",
                         "只靠调速器时，同步电机越少，最低点下沉得越快；变换器的快速响应能把它托住"),
-                 T(f"Lowest frequency in Hz after the load step of {kw(nd.ISLAND_STEP)} against the share of the rating behind converters in %: the governors of the machines "
+                 T(f"Lowest frequency in Hz after the load step of {kw(nd.ISLAND_STEP)} against the share of the rating behind converters, in per cent: the governors of the machines "
                    f"alone, and with the converters' droop of {nd.CONVERTER_DROOP * 100:.0f} % without a lag. A linear model without limits. Simulated on assumed data, not measured",
                    f"{kw(nd.ISLAND_STEP)} 负载阶跃后的最低频率（Hz）与变换器占容量比例（%）的关系：只有同步电机的调速器响应，以及变换器再加上 "
                    f"{nd.CONVERTER_DROOP * 100:.0f} % 的无滞后下垂。线性模型，没有限幅。由假设数据仿真，不是测量值"),
@@ -231,8 +245,9 @@ def fig_lowest() -> Figure:
                                  f"变换器也参与响应：{hz(v(first['fast_response']['lowest_frequency']))} 到 {hz(v(last['fast_response']['lowest_frequency']))}"))])
     fig.note(T(f"At the first rate the frequency loses 1 Hz in {v(first['time_to_fall_at_first_rate']):.2f} s without converters, in "
                f"{v(half['time_to_fall_at_first_rate']):.2f} s at {pct(0.5)} and in {v(last['time_to_fall_at_first_rate']):.3f} s at {pct(0.9)}; the governor lag is {lag:.1f} s.",
-               f"按初始变化率计算，频率下降 1 Hz 所需的时间：没有变换器时为 {v(first['time_to_fall_at_first_rate']):.2f} s，占比 {pct(0.5)} 时为 "
-               f"{v(half['time_to_fall_at_first_rate']):.2f} s，占比 {pct(0.9)} 时为 {v(last['time_to_fall_at_first_rate']):.3f} s；调速器滞后为 {lag:.1f} s。"))
+               f"按初始变化率，频率下降 1 Hz 需要：没有变换器时 {v(first['time_to_fall_at_first_rate']):.2f} s，占比 {pct(0.5)} 时 "
+               f"{v(half['time_to_fall_at_first_rate']):.2f} s，占比 {pct(0.9)} 时 {v(last['time_to_fall_at_first_rate']):.3f} s；调速器滞后为 {lag:.1f} s。"))
+    fig.note(beyond_the_machines(half))
     return fig
 
 
@@ -261,8 +276,8 @@ def fig_loop() -> Figure:
     bd.draw()
     fig.note(T(f"What the machines leave behind bus 2 at {nd.FREQUENCY:.0f} Hz is their subtransient reactance: {ohm(first)} without converters, {ohm(half)} at "
                f"{pct(0.5)} and {ohm(last)} at {pct(0.9)}. The impedance of the converter is not computed: the design holds no filter and no controller for it.",
-               f"同步电机在母线 2 后面留下的是它们的次暂态电抗（{nd.FREQUENCY:.0f} Hz）：没有变换器时为 {ohm(first)}，占比 {pct(0.5)} 时为 {ohm(half)}，"
-               f"占比 {pct(0.9)} 时为 {ohm(last)}。变换器的阻抗没有计算：课程设计中没有它的滤波器和控制器参数。"))
+               f"同步电机在母线 2 后面留下的是它们在 {nd.FREQUENCY:.0f} Hz 下的次暂态电抗：没有变换器时 {ohm(first)}，占比 {pct(0.5)} 时 {ohm(half)}，"
+               f"占比 {pct(0.9)} 时 {ohm(last)}。变换器的阻抗没有计算：课程设计中没有它的滤波器和控制器参数。"))
     return fig
 
 
@@ -270,11 +285,12 @@ def fig_loop() -> Figure:
 
 def fig_remedies() -> Figure:
     columns = [T("grid-forming|converter", "构网型|变换器"), T("synchronous|condenser", "同步|调相机"), T("fast|reserve", "快速|备用")]
-    # full: gives it; part: within its limits; none: does not.
+    # full: gives it; part: within a limit (the half mark); none: does not. A grid-forming converter is a voltage source
+    # only up to its current limit, and a fast reserve gives power only as long as its energy lasts.
     table = [(T("inertia", "惯量"), ("part", "full", "none")),
              (T("fault|current", "短路电流"), ("part", "full", "none")),
-             (T("voltage|source", "电压源"), ("full", "full", "none")),
-             (T("lasting|power", "持续功率"), ("part", "none", "full"))]
+             (T("voltage|source", "电压源"), ("part", "full", "none")),
+             (T("lasting|power", "持续功率"), ("part", "none", "part"))]
     s = size("small")
     step = s * 1.3
     left = 6.0 + max(text_width(line, "small") for name, _ in table for line in name.split("|")) + units(10)
@@ -289,10 +305,10 @@ def fig_remedies() -> Figure:
                    "values; it is not computed and not a measurement",
                    "构网型变换器、同步调相机和快速备用各自能给系统什么。这是原理图，没有假设数值；没有计算，也不是测量值"),
                  T("A chart with four rows and three columns. Inertia: a grid-forming converter gives it within its limits, a synchronous condenser gives it, a fast "
-                   "reserve does not. Fault current: the same. A voltage source behind an impedance: converter and condenser give it, the reserve does not. Lasting "
-                   "power: the converter within its limits, the condenser not, the reserve gives it.",
+                   "reserve does not. Fault current: the same. A voltage source behind an impedance: the converter within its current limit, the condenser gives it, "
+                   "the reserve does not. Lasting power: the converter within its limits, the condenser not, the reserve within its energy.",
                    "一张四行三列的图表。惯量：构网型变换器在自身限度内提供，同步调相机提供，快速备用不提供。短路电流：同上。"
-                   "阻抗后面的电压源：变换器和调相机提供，快速备用不提供。持续功率：变换器在自身限度内提供，调相机不提供，快速备用提供。"))
+                   "阻抗后面的电压源：变换器在电流限值以内提供，调相机提供，快速备用不提供。持续功率：变换器在自身限度内提供，调相机不提供，快速备用在自身能量的限度内提供。"))
 
     def mark(x: float, y: float, kind: str) -> None:
         if kind == "full":
@@ -316,16 +332,16 @@ def fig_remedies() -> Figure:
     foot = head + 4 * row_height
     fig.line(6.0, foot, 436.0, foot, "grid thin")
     for i, (kind, text) in enumerate((("full", T("gives it", "能提供")),
-                                      ("part", T("within its limits of current and energy", "在自身电流和能量的限度内提供")),
+                                      ("part", T("within a limit of current or energy", "在限度内提供：受电流或能量的限制")),
                                       ("none", T("does not give it", "不提供")))):
         y = foot + step * (1.25 * i + 1.3)
         mark(6.0 + radius, y - s * 0.32, kind)
         fig.text(6.0 + 2 * radius + units(6), y, text, "s secf")
     fig.note(T("A grid-forming converter is a voltage source only up to its current limit, and gives energy only if a store or spare power stands behind it. "
                "A synchronous condenser is a machine without a prime mover: its rotor gives energy for a moment, never lasting power. A fast reserve is "
-               "power that follows a measured frequency: it comes after the first instant.",
+               "power that follows a measured frequency: it comes after the first instant, and it lasts as long as its energy.",
                "构网型变换器只在电流限值以内才是电压源，而且背后要有储能或备用功率才能提供能量。同步调相机是没有原动机的同步电机："
-               "它的转子只能短时放出能量，不能持续提供功率。快速备用是跟随所测频率的功率：它在最初一瞬之后才到。"))
+               "它的转子只能短时放出能量，不能持续提供功率。快速备用是跟随所测频率的功率：它在最初一瞬之后才到，能持续多久取决于它的能量。"))
     return fig
 
 

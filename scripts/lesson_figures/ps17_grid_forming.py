@@ -96,7 +96,7 @@ def fig_characteristic() -> Figure:
                         "负载增大时，电压源多给电流；电流源则让电压降下去"),
                  T(f"Terminal voltage in pu of nominal against phase current in A (RMS) for the converter as a voltage source and as a current source, with the "
                    f"load as a resistance before and after the step from {kw(load)} to {kw(load + step)}. Calculated from assumed data, not measured",
-                   f"变换器分别作为电压源和电流源时，端电压（以额定电压为基准的 pu 值）与相电流（A，有效值）的关系；负载取为电阻，"
+                   f"变换器分别作为电压源和电流源时，端电压（以额定电压为基准的标幺值）与相电流（A，有效值）的关系；负载取为电阻，"
                    f"画出从 {kw(load)} 阶跃到 {kw(load + step)} 前后的两条负载线。由假设数据计算，不是测量值"),
                  T(f"A plot of voltage against current. The voltage source is a nearly level line at 1 per unit that turns straight down at the current limit "
                    f"of {limit:.1f} amperes. The current source is an upright line at {before:.1f} amperes. Two rays from the origin are the load before and "
@@ -127,10 +127,11 @@ def fig_characteristic() -> Figure:
     fig.legend([("line", "s1", T("voltage source, to its current limit", "电压源，直到电流限值")),
                 ("line", "s2", T(f"current source at {amps(before)}", f"电流源，{amps(before)}")),
                 ("line", "sec", T("load: a resistance", "负载：电阻"))])
-    fig.note(T(f"Before the step both stand at {amps(before)} and 1 pu. Into a short circuit at its terminals the voltage source would give "
+    fig.note(T(f"Before the step both stand at {amps(before)} and 1 pu. The voltage source holds E at nominal; its terminal voltage follows, "
+               f"{v(s['terminal_voltage_after']):.3f} pu after the step. Into a short circuit at its terminals the voltage source would give "
                f"{v(fault['prospective_current']):.0f} A, {v(fault['prospective_on_rating']):.1f} times its rated current, far off this plot; the assumed limit "
                f"of {v(fault['current_limit']):.1f} pu holds it at {amps(limit)}, and there it is a current source too.",
-               f"阶跃之前，两者都在 {amps(before)}、1 pu。端口短路时，电压源本来会给出 {v(fault['prospective_current']):.0f} A，是额定电流的 "
+               f"阶跃之前，两者都在 {amps(before)}、1 pu。电压源把 E 维持在额定值，端电压随之而定，阶跃后为 {v(s['terminal_voltage_after']):.3f} pu。端口短路时，电压源本来会给出 {v(fault['prospective_current']):.0f} A，是额定电流的 "
                f"{v(fault['prospective_on_rating']):.1f} 倍，远在图外；假设的 {v(fault['current_limit']):.1f} pu 限值把它限制在 {amps(limit)}，这时它也成了电流源。"))
     return fig
 
@@ -192,8 +193,8 @@ def fig_inertia(inertia_constant: float | None = None) -> Figure:
     st, s = size("text"), size("small")
     plot_h = 150.0
     height = 8.0 + plot_h + s * 1.9 + st * 1.5 * 2 + 4.0
-    fig = Figure(height, T("Virtual inertia makes the frequency fall slowly instead of stepping; it settles where the droop puts it, and never lower",
-                           "虚拟惯量使频率缓慢下降，而不是直接跳变；频率停在下垂决定的数值上，不会更低"),
+    fig = Figure(height, T("The larger the virtual inertia, the slower the frequency falls; without it the frequency steps. It settles where the droop puts it, never lower",
+                           "虚拟惯量越大，频率下降得越慢；没有它，频率直接跳变。频率停在下垂决定的数值上，不会更低"),
                  T(f"Frequency in Hz against time in s after the load step of {kw(step)}, the converter alone on the island, for a virtual inertia constant "
                    f"from {lab.INERTIA_CONSTANTS[0]:g} to {lab.INERTIA_CONSTANTS[-1]:g} s: a variation, the design has {nd.VIRTUAL_INERTIA:.0f} s. "
                    "The model has no current limit. Calculated from assumed data, not measured",
@@ -223,7 +224,7 @@ def fig_inertia(inertia_constant: float | None = None) -> Figure:
         fig.text(6.0, y - st * 0.4, text, "num")
     fig.see(height - units(6))
     fig.cursor = s * 0.3
-    fig.legend([("line", "s1", T("frequency", "频率")), ("line", "s2", T("first slope", "初始斜率")),
+    fig.legend([("line", "s1", T("frequency", "频率")), ("line", "s2", T("tangent at the step; upright without inertia", "阶跃时刻的切线；无惯量时竖直")),
                 ("dash", "s3", T("steady value, from the droop", "稳态值，由下垂决定"))])
     return fig
 

@@ -35,7 +35,8 @@ class Microgrid(course.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("ps20-droop",)
     # The design: a load of 40 kW at a power factor of 0.9, 50 Hz, a generator set of 48 kW and a converter of 10 kW.
     # (The droops of 4 %, the band of 5 % and the range of the variation, 1 % to 8 %, are single digits.)
-    GIVEN = ["40", "0.9", "50", "48", "10"]
+    # The per-unit base of the design is 100 kVA.
+    GIVEN = ["40", "0.9", "50", "48", "10", "100"]
 
     @classmethod
     def setUpClass(cls):
@@ -160,6 +161,60 @@ class Microgrid(course.LessonChecks, unittest.TestCase):
                                   ("zh-CN", ("课程设计没有电压下垂，实验也没有对它建模", "看到的主要是有功潮流"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
+
+    def test_what_the_model_is_and_what_its_droop_lines_mean(self):
+        r, en, zh = self.r, self.text(), self.text(language="zh-CN")
+        island = r["island"]
+        # The power flow is per unit on 100 kVA, with a load of constant active and reactive power: the load is the
+        # same whatever the voltage of bus 3.
+        self.assertEqual(nd.S_BASE, 100e3)
+        self.assertTrue(any("constant power" in line for line in r["assumptions"]))
+        self.assertAlmostEqual(v(island["load"]["power"]), 40e3, places=6)
+        self.assertIn("per unit on 100 kVA, the load a constant active and reactive power", en)
+        self.assertIn("用以 100 kVA 为基准的标幺值，负载取恒定的有功和无功功率", zh)
+        self.assertIn("0.08 + j0.02 pu on the design's base of 100 kVA", en)
+        self.assertIn("0.08 + j0.02 pu（以设计的 100 kVA 为基准）", zh)
+        # In this model the generator set forms the island: it alone holds the voltage of bus 2 and gives all the
+        # reactive power; the converter follows the frequency droop and feeds at unity power factor.
+        self.assertEqual(island["voltage"]["2"]["abs"], nd.G_VOLTAGE)
+        self.assertGreater(v(island["generator"]["reactive_power"]), v(island["load"]["reactive_power"]))
+        self.assertLess(v(island["generator"]["reactive_power"]), 1.05 * v(island["load"]["reactive_power"]))
+        self.assertTrue(any("converter runs at unity power factor" in line for line in r["assumptions"]))
+        self.assertNotIn("both sources form the island", en)
+        self.assertNotIn("两个电源都在构网", zh)
+        self.assertIn("In the model of Figure 1 the generator set forms the island; the converter shares active power by its droop, "
+                      "where a grid-forming converter would also hold a voltage", en)
+        self.assertIn("在图 1 的模型里，构网的是发电机组；变换器按自己的下垂分担有功功率，而构网型变换器还会保持一个电压", zh)
+        # The droop lines give nothing at 50 Hz: no load at nominal frequency. The power-flow lessons' case has the set
+        # deliver 30 kW on the grid at 50 Hz, and the grid-forming lesson put 50 Hz at the island's load before the step.
+        self.assertAlmostEqual(lab.island_flow(load_power=1.0)["frequency"], 50.0, places=4)
+        self.assertEqual((nd.G_DISPATCH, nd.CONVERTER_ISLAND_LOAD), (30e3, 5e3))
+        self.assertIn("The lines give nothing at 50 Hz, no load at nominal frequency: a different case from the \"generator on\" case of the power-flow lessons, "
+                      "where the set delivers 30 kW on the grid, and from the grid-forming lesson, which put 50 Hz at the island's load before the step", en)
+        self.assertIn("两条下垂线在 50 Hz 处出力为零，即额定频率下空载：这不同于潮流各课中发电机组并网以 30 kW 运行的情形；"
+                      "也不同于构网型变换器一课，那里 50 Hz 对应阶跃前孤岛的负载", zh)
+        # A droop of the terminal voltage, and one of the voltage behind the converter's own filter inductor.
+        self.assertIn("a converter that droops the voltage behind its own filter inductor has an inductive path of its own, which is why such designs add one", en)
+        self.assertIn("如果变换器对自己滤波电感后面的电压做下垂，它就有一条自己的感性通路，这类设计正是为此才加上它", zh)
+        # Chinese: restoring the frequency is 二次调频; 二次控制 stays where the voltage is included, and the lesson says once that it covers both.
+        self.assertEqual(zh.count("二次控制"), 2)
+        self.assertIn("二次控制较慢，它包括二次调频和电压的恢复", zh)
+        self.assertIn("6. 二次调频：两条下垂线都上移 1.44 Hz", zh)
+        self.assertIn("4. 二次调频把两条下垂线移动同样的量", zh)
+        # The figures: the model in the note of the key picture, the legend of the dashed line at the converter's rated
+        # power in every frame, 二次调频 in the sequence, and no line that ends with an opening bracket or starts with a per-cent sign.
+        outputs = self.outputs()
+        flat = lambda relative: re.sub(r"\s", "", re.sub(r"<[^>]+>", "", outputs[relative]))
+        self.assertIn("Inthismodelthegeneratorsetformstheisland:italoneholdsthevoltageofbus2andgivesallthereactivepower", flat(f"{figures.OUT}/ps20-island.svg"))
+        self.assertIn("在这个模型里，构网的是发电机组：只有它保持母线2的电压，并提供全部无功功率", flat(f"{figures.OUT}/ps20-island.zh-CN.svg"))
+        self.assertIn("100kVA", flat(f"{figures.OUT}/ps20-island.svg"))
+        for relative, content in outputs.items():
+            if "/ps20-droop." in relative and relative.endswith(".svg"):
+                self.assertIn("变换器的额定功率10kW" if ".zh-CN." in relative else "ratedpoweroftheconverter,10kW", flat(relative), relative)
+            for line in re.findall(r"<(?:text|tspan)[^>]*>([^<]+)</(?:text|tspan)>", content):
+                self.assertFalse(line.strip().endswith(("（", "(")) or line.strip().startswith("%"), f"{relative}: {line}")
+        self.assertIn("二次调频", flat(f"{figures.OUT}/ps20-sequence.zh-CN.svg"))
+        self.assertNotIn("二次控制", flat(f"{figures.OUT}/ps20-sequence.zh-CN.svg"))
 
     def test_islanding_and_coming_back(self):
         r = self.r

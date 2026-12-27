@@ -178,6 +178,34 @@ class DcNetwork(course.LessonChecks, unittest.TestCase):
             self.assertRegex(outputs[f"{figures.OUT}/{name}.svg"], r"(?i)assumed|not a measurement|not measured", name)
             self.assertRegex(outputs[f"{figures.OUT}/{name}.zh-CN.svg"], r"假设|不是测量值", name)
 
+    def test_what_the_drop_is_a_share_of_and_which_stations_set_reactive_power(self):
+        en, zh = self.text(), self.text(language="zh-CN")
+        ac, dc = self.r["ac"], self.r["dc"]
+        # The AC drop is a share of the phase voltage, the DC drop a share of the voltage between the poles.
+        self.assertAlmostEqual(v(ac["drop_relative"]), v(ac["current"]) * v(ac["conductor_resistance"]) / (nd.V_BASE_LV / math.sqrt(3.0)), places=12)
+        self.assertAlmostEqual(v(dc["drop_relative"]), v(dc["current"]) * v(dc["loop_resistance"]) / nd.DC_VOLTAGE, places=12)
+        self.assertIn("from 0.40 % of the phase voltage to 0.20 % of the voltage between the poles", en)
+        self.assertIn("从相电压的 0.40 % 降到两极间电压的 0.20 %", zh)
+        # At unity power factor the reactance does not enter the AC figure to first order: the exact fall of the
+        # magnitude, reactance included, differs from current times resistance by far less than that product.
+        self.assertLess(abs(v(ac["drop_exact"]) - v(ac["drop"])), 0.01 * v(ac["drop"]))
+        self.assertIn("At unity power factor the cable's reactance does not enter the AC figure to first order", en)
+        self.assertIn("功率因数为 1 时，电缆的电抗在一阶近似下不进入交流的这个数值", zh)
+        # Which stations set their reactive power, in the text and in the figure of the link.
+        self.assertIn("Stations built from voltage-source converters, as here, also set the reactive power $$Q$$ of their own AC side", en)
+        self.assertIn("stations with thyristors absorb reactive power and cannot set it freely", en)
+        self.assertIn("由晶闸管构成的换流站则要吸收无功功率，不能自由设定", zh)
+        self.assertNotIn("Each station also sets the reactive power", en)
+        outputs = self.outputs()
+        flat = lambda name: re.sub(r"\s", "", re.sub(r"<[^>]+>", "", outputs[f"{figures.OUT}/{name}"]))
+        self.assertIn("astationwiththyristorsabsorbsreactivepowerandcannotsetitfreely", flat("ps19-link.svg"))
+        self.assertIn("由晶闸管构成的换流站要吸收无功功率，不能自由设定", flat("ps19-link.zh-CN.narrow.svg"))
+        self.assertNotIn("eachgivesreactivepowertoitsownACside", flat("ps19-link.svg"))
+        # Chinese: the fall of the magnitude is 电压损耗.
+        self.assertIn("电压损耗从相电压的", zh)
+        self.assertIn("电压损耗", flat("ps19-compare.zh-CN.svg"))
+        self.assertNotIn("电压降落", flat("ps19-compare.zh-CN.svg"))
+
     def test_the_lesson_says_what_is_compared_and_links_what_it_builds_on(self):
         en, zh = self.text(), self.text(language="zh-CN")
         self.assertIn("That sets 800 V against 400 V", en)

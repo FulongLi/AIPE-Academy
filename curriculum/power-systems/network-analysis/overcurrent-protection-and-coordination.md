@@ -18,7 +18,7 @@ A fault must be switched off quickly, and only the faulted part should lose its 
 
 Protection must notice every fault, switch off the faulted part and nothing else, before the current does damage.
 
-An instrument transformer, here a current transformer, gives a small copy of the current in the line. A relay compares that copy with its settings, and a circuit breaker interrupts the current when the relay trips it. A fuse is all three in one part: cheap and fast, but it cannot be set and melts only once.
+An instrument transformer, here a current transformer, gives a small copy of the current in the line. A relay compares that copy with its settings, and a circuit breaker interrupts the current when the relay trips it. A fuse is all three in one part: cheap and fast, but it cannot be set and melts once.
 
 The network and every setting are representative and assumed: they describe no real site and follow no standard. Every result is a model result, not a measurement.
 
@@ -95,6 +95,8 @@ The two relays with the assumed law; fault currents are RMS values at 400 V, fed
 5. Graded at 3.218 kA instead, the incomer relay needs 0.703 and operates after 1.12 s for the fault at bus 3.
 6. Island, converter alone: 19.2 A. Neither relay operates.
 
+Whether the generator set stays in step that long is answered in [The swing equation and the equal-area criterion](../dynamics-and-stability/swing-equation-and-equal-area-criterion.md).
+
 Model results from assumed data, not a measurement.
 
 ## Try it
@@ -105,7 +107,7 @@ python labs/power-systems/ps_protection.py --feeder-time 0.2
 python labs/power-systems/ps_protection.py --cable-a-length 800 --no-sweep
 ```
 
-The script needs only Python and takes every parameter from `labs/power-systems/network_design.py`.
+The script needs only Python.
 
 Predict first: the third command makes cable A twice as long, a variation of the design, and grades at bus 3 again. Does the margin for a fault at bus 2 grow or shrink?
 
@@ -129,7 +131,7 @@ Predict first: the third command makes cable A twice as long, a variation of the
 
 ## Where AIPE uses this
 
-No AIPE tool sets or grades relays yet. The settings are part of the running design in `labs/power-systems/network_design.py`.
+No AIPE tool sets or grades relays yet. `labs/power-systems/network_design.py` holds the settings.
 
 ## Sources
 

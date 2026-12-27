@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520.07" width="290" height="342.77" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 621.04" width="290" height="409.32" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">只靠调速器时，同步电机越少，最低点下沉得越快；变换器的快速响应能把它托住</title>
 <desc id="figure-desc">两条最低频率随变换器占比变化的曲线。只靠调速器时，曲线从没有变换器时的 48.97 赫兹，经过占比 50% 时的 47.93 赫兹，降到占比 90% 时的 39.66 赫兹。变换器快速响应时，曲线略有上升，从 48.97 赫兹到 49.54 赫兹。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -54,8 +54,12 @@
 <text x="48.48" y="32.54" class="s">只靠调速器：48.97 Hz 到 39.66 Hz</text>
 <line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s2 thick"/>
 <text x="48.48" y="58.41" class="s">变换器也参与响应：48.97 Hz 到 49.54 Hz</text>
-<text x="6" y="89.29" class="s secf">按初始变化率计算，频率下降 1 Hz 所需的时间：没有变</text>
-<text x="6" y="113.49" class="s secf">换器时为 0.24 s，占比 50 % 时为 0.12 s，占比 90</text>
-<text x="6" y="137.69" class="s secf"> % 时为 0.024 s；调速器滞后为 0.5 s。</text>
+<text x="6" y="89.29" class="s secf">按初始变化率，频率下降 1 Hz 需要：没有变换器时</text>
+<text x="6" y="113.49" class="s secf">0.24 s，占比 50 % 时 0.12 s，占比 90 % 时</text>
+<text x="6" y="137.69" class="s secf">0.024 s；调速器滞后为 0.5 s。</text>
+<text x="6" y="166.06" class="s secf">只靠调速器时，占比 50 % 及以上的最低点是线性模型给</text>
+<text x="6" y="190.26" class="s secf">出的数值，不是这个孤岛能够到达的状态：它的同步电机</text>
+<text x="6" y="214.46" class="s secf">会先到达出力极限。占比 50 % 时它们的额定功率为</text>
+<text x="6" y="238.66" class="s secf">24 kW，稳态却要出 25 kW，峰值要出 29.9 kW。</text>
 </g>
 </svg>

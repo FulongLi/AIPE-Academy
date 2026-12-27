@@ -61,7 +61,8 @@ Limits
     A linear model without protection and without limits: no under-frequency trip, no load shedding, no limit of the
     prime mover or of the converters' power. At high shares it shows deviations at which a real set would have
     tripped and at which the linearised equation is no longer good; the rows say where the power of the machines or
-    of the converters passes its rated value. The interaction of a converter's control with the grid impedance is
+    of the converters passes its rated value (`reachable`): such a row is what the linear model gives, not a state
+    the island could reach. The interaction of a converter's control with the grid impedance is
     not computed: the design holds no filter and no controller for it. A model result, not a measurement.
 
 Reproduce
@@ -150,6 +151,11 @@ def gains(share: float, fast: bool) -> tuple[float, float]:
     return machines, converters
 
 
+def machine_load_of(share: float, load: float) -> float:
+    """Power in W the machines carry before the step: their share of the load."""
+    return (1.0 - share) * load
+
+
 # ----------------------------------------------------------------------------- the simulation
 def simulate(share: float, step: float = nd.ISLAND_STEP, load: float = nd.ISLAND_LOAD, fast: bool = False,
              time_step: float = 1e-3, duration: float = 8.0) -> dict:
@@ -201,6 +207,7 @@ def case(share: float, step: float, load: float, fast: bool, fall: float, time_s
     reached = time_to_fall(run, fall)
     checks = {
         "ends_at_the_steady_value": abs(run["frequency"][-1] - nd.FREQUENCY - steady) <= 0.01 * abs(steady),
+        "machines_settle_at_the_closed_form_power": abs(run["machine_power"][-1] - (machine_load_of(share, load) - machine_gain * steady)) <= 0.01 * step,
         "half_the_step_gives_the_same_lowest_point": abs(min(finer["frequency"]) - run["frequency"][k]) < 1e-4,
         "the_first_slope_is_the_closed_form": math.isclose(run["first_slope"], first_rate(share, step), rel_tol=1e-12),
     }
@@ -214,12 +221,16 @@ def case(share: float, step: float, load: float, fast: bool, fall: float, time_s
         "lowest_deviation": q(run["frequency"][k] - nd.FREQUENCY, "Hz"),
         "time_of_lowest": q(run["time"][k], "s"),
         "time_to_fall": q(reached, "s"),
+        "settled_machine_power": q(machine_load_of(share, load) - machine_gain * steady, "W"),
         "highest_machine_power": q(max(run["machine_power"]), "W"),
         "highest_converter_power": q(max(run["converter_power"]), "W"),
         "machine_rated_power": q(machine_rated, "W"),
         "machines_within_rated_power": max(run["machine_power"]) <= machine_rated + 1e-6,
         "converter_rated_power": q(share * rated_power(), "W"),
         "converters_within_rated_power": max(run["converter_power"]) <= share * rated_power() + 1e-6,
+        # Where the machines are asked for more than their rated power the row is what the linear model gives, not a
+        # state the island could reach: the machines would be at their limit first.
+        "reachable": max(run["machine_power"]) <= machine_rated + 1e-6 and max(run["converter_power"]) <= share * rated_power() + 1e-6,
     }, checks
 
 
@@ -295,7 +306,10 @@ def analyse(step: float = nd.ISLAND_STEP, load: float = nd.ISLAND_LOAD, fall: fl
                    "frequency": q(nd.FREQUENCY, "Hz")},
         "island": {"rating": q(nd.G_RATING, "VA"), "rated_power": q(rated_power(), "W"), "rated_current": q(rated_current(), "A"),
                    "inertia_constant_of_the_machines": q(nd.G_INERTIA_CONSTANT, "s"), "droop": q(nd.G_DROOP, "pu"), "governor_lag": q(nd.G_GOVERNOR_LAG, "s"),
-                   "converter_droop": q(nd.CONVERTER_DROOP, "pu"), "virtual_inertia": q(nd.VIRTUAL_INERTIA, "s"),
+                   "converter_droop": q(nd.CONVERTER_DROOP, "pu"),
+                   "converter_droop_is_on": "the converters' share of the rated power of the island (its power factor times their kVA), so that the "
+                                            "droop gain of the whole island does not change with the share",
+                   "power_factor": q(nd.G_POWER_FACTOR, "1"), "droop_gain_with_a_fast_response": q(ps_frequency.droop_gain(rated_power(), nd.G_DROOP), "W/Hz"), "virtual_inertia": q(nd.VIRTUAL_INERTIA, "s"),
                    "subtransient_reactance": q(nd.G_XD_SUBTRANSIENT, "pu"),
                    "machine_fault_current": q(machine_fault_current(), "A"),
                    "converter_current_limit": q(nd.CONVERTER_CURRENT_LIMIT, "pu"),

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 478.83" width="290" height="315.6" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 579.81" width="290" height="382.15" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">同样的负载阶跃，同步电机少了：频率下降得更快、更深，除非另有电源快速响应</title>
-<desc id="figure-desc">三条频率随时间变化的曲线，在负载阶跃时离开 50 赫兹，在同一时刻经过最低点，最后稳定在 50 赫兹以下。变换器占容量的 0 % 时，频率起初以每秒 4.17 赫兹下降，最低为 48.97 赫兹。变换器占容量的 50 % 时，频率起初以每秒 8.33 赫兹下降，最低为 47.93 赫兹。变换器占容量的 80 % 时，频率起初以每秒 20.83 赫兹下降，最低为 44.83 赫兹。一条虚线表示占比 80 % 且变换器快速响应的情形，它始终高于 49.5 赫兹。</desc>
+<desc id="figure-desc">三条频率随时间变化的曲线，在负载阶跃时离开 50 赫兹，在同一时刻经过最低点，最后稳定在 50 赫兹以下。变换器占容量的 0 % 时，频率起初以每秒 4.17 赫兹下降，最低为 48.97 赫兹。变换器占容量的 50 % 时，频率起初以每秒 8.33 赫兹下降，最低为 47.93 赫兹。变换器占容量的 80 % 时，频率起初以每秒 20.83 赫兹下降，最低为 44.83 赫兹。一条虚线表示占比 80 % 且变换器快速响应的情形，它也离开 50 赫兹：降到 49.50 赫兹，最后稳定在 49.58 赫兹。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">同样的负载阶跃，同步电机少了：频率下降得更</text>
 <text x="6" y="51.28" class="t">快、更深，除非另有电源快速响应</text>
@@ -42,5 +42,9 @@
 <text x="48.48" y="84.28" class="s">变换器占 80 %：−20.83 Hz/s，最低 44.83 Hz</text>
 <line x1="6" y1="104.81" x2="39.38" y2="104.81" class="s3 dash thick"/>
 <text x="48.48" y="110.15" class="s">占 80 %，变换器也参与响应：最低 49.50 Hz</text>
+<text x="6" y="141.03" class="s secf">只靠调速器时，占比 50 % 及以上的最低点是线性模型给</text>
+<text x="6" y="165.23" class="s secf">出的数值，不是这个孤岛能够到达的状态：它的同步电机</text>
+<text x="6" y="189.43" class="s secf">会先到达出力极限。占比 50 % 时它们的额定功率为</text>
+<text x="6" y="213.63" class="s secf">24 kW，稳态却要出 25 kW，峰值要出 29.9 kW。</text>
 </g>
 </svg>

@@ -45,6 +45,7 @@ class GridFormingConverters(course.LessonChecks, unittest.TestCase):
         return [
             f(v(s["reactance"]), 3, OHM), f(v(s["current_after"]), 1, "A"), f(v(s["current_before"]), 1, "A"),
             f(v(s["angle_before"]), 2) + DEGREE, f(v(s["angle_after"]), 2) + DEGREE, f(v(s["current_source_voltage_after"]), 3, "pu"),
+            f(v(s["terminal_voltage_after"]), 3, "pu"),
             f(v(s["fault"]["prospective_current"]), 0, "A"), f(v(s["fault"]["prospective_on_rating"]), 1), f(v(s["fault"]["limited_current"]), 1, "A"),
             f(v(self.row(0.5)["first_rate"]), 2, "Hz/s"), ms(v(self.row(0.5)["time_constant"])),
             f(v(self.row(5.0)["first_rate"]), 2, "Hz/s"), ms(v(self.row(5.0)["time_constant"])),
@@ -73,7 +74,7 @@ class GridFormingConverters(course.LessonChecks, unittest.TestCase):
         # The plan: a step of 3 kW settles 0.6 Hz low with a droop of 4 %, and falls at first at 3.4 Hz/s with H = 2 s.
         self.assertEqual(f(-v(r["steady"]["deviation"]), 1, "Hz"), "0.6 Hz")
         self.assertEqual(f(-v(r["first_rate"]), 1, "Hz/s"), "3.4 Hz/s")
-        self.assertEqual(self.quoted(), ["0.785 \u03a9", "11.5 A", "7.2 A", "1.41\u00b0", "2.25\u00b0", "0.625 pu", "294 A", "18.3", "19.2 A",
+        self.assertEqual(self.quoted(), ["0.785 \u03a9", "11.5 A", "7.2 A", "1.41\u00b0", "2.25\u00b0", "0.625 pu", "0.999 pu", "294 A", "18.3", "19.2 A",
                                          "\u221213.50 Hz/s", "44 ms", "\u22121.35 Hz/s", "444 ms", "48.97 Hz", "0.41 s", "49.58 Hz", "2.48",
                                          "11.11 kVA", "5 kW/Hz", "\u22120.60 Hz", "49.40 Hz", "\u22123.38 Hz/s", "178 ms", "16.04 A"])
 
@@ -147,6 +148,37 @@ class GridFormingConverters(course.LessonChecks, unittest.TestCase):
             self.assertLess(v(a["first_rate"]), v(b["first_rate"]))
             self.assertLess(v(a["time_constant"]), v(b["time_constant"]))
         self.assertEqual(self.row(nd.VIRTUAL_INERTIA)["time_constant"], r["fall"]["time_constant"])
+
+    def test_the_set_point_the_sharing_and_the_held_voltage(self):
+        r, s = self.r, self.r["sources"]
+        en, zh = self.text(), self.text(language="zh-CN")
+        # The set-point is the 5 kW the island carries before the step, so the frequency is 50 Hz there.
+        self.assertEqual((v(r["droop"]["set_point"]), v(r["droop"]["frequency_at_set_point"])), (nd.CONVERTER_ISLAND_LOAD, nd.FREQUENCY))
+        self.assertEqual(lab.deviation(0.0), 0.0)
+        self.assertIn("$$P_{set}$$ is the 5 kW it carries before the step: the frequency is 50 Hz there, as in the frequency lesson", en)
+        self.assertIn("$$P_{set}$$ 是阶跃前孤岛所带的 5 kW：此时频率为 50 Hz，与频率控制一课相同", zh)
+        # Under f = f0 - (P - P_set) / K a source carries its set-point plus K times the fall: two sources with the
+        # gains 5 and 15 kW/Hz and any set-points share a change of load of 8 kW as 2 kW and 6 kW.
+        gains, sets, change = (5e3, 15e3), (5e3, 1e3), 8e3
+        fall = change / sum(gains)
+        carried = [p_set + k * fall for k, p_set in zip(gains, sets)]
+        self.assertAlmostEqual(sum(carried), sum(sets) + change, places=9)
+        self.assertEqual([round(c - p_set) for c, p_set in zip(carried, sets)], [2000, 6000])
+        self.assertNotAlmostEqual(carried[0] / carried[1], gains[0] / gains[1], places=3)
+        self.assertIn("each carries its set-point plus $$K$$, in W/Hz, times the fall, so they share a change of load in proportion to their gains", en)
+        self.assertIn("每个电源承担自己的给定值加上 $$K$$（单位 W/Hz）乘以频率的下降量，所以它们按各自的增益分担负载的变化量", zh)
+        self.assertNotIn("and each carries $$K$$", en)
+        self.assertIn("set-point plus K times the fall", r["droop"]["law"])
+        # The condition of the power-angle argument, and whose choice the droop law is.
+        self.assertIn("The relation needs an inductive path between the source and its terminals, here the converter's own filter inductor of 2.5 mH. "
+                      "The droop law is the designer's choice", en)
+        self.assertIn("功角关系要求电源与端口之间有一条感性通路，这里就是变换器自己的 2.5 mH 滤波电感。下垂规律是设计者选定的", zh)
+        # In the load-step comparison the source voltage E is held at nominal and the terminal voltage follows it.
+        self.assertEqual((f(v(s["terminal_voltage_before"]), 3), f(v(s["terminal_voltage_after"]), 3)), ("1.000", "0.999"))
+        self.assertAlmostEqual(v(s["terminal_voltage_after"]), math.cos(math.radians(v(s["angle_after"]))), places=12)
+        self.assertIn("E, at nominal", s["held"])
+        self.assertIn("holds $$E$$ at nominal and the terminal voltage follows, 0.999 pu after the step", en)
+        self.assertIn("把 $$E$$ 维持在额定值，端电压随之而定，阶跃后为 0.999 pu", zh)
 
     def test_the_lesson_says_what_the_model_leaves_out(self):
         en, zh = self.text(), self.text(language="zh-CN")
@@ -231,14 +263,28 @@ class GridFormingConverters(course.LessonChecks, unittest.TestCase):
             for string in ("0.785 \u03a9", "2.5 mH", "50 Hz"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps17-characteristic.svg", "ps17-characteristic.zh-CN.narrow.svg"):
-            for string in ("5 kW", "8 kW", "7.2 A", "11.5 A", "0.625 pu", "19.2 A", "294 A", "18.3", "1.2 pu"):
+            for string in ("5 kW", "8 kW", "7.2 A", "11.5 A", "0.625 pu", "19.2 A", "294 A", "18.3", "1.2 pu", "0.999 pu"):
                 self.assertIn(string, strip(name), name)
+            self.assertNotIn("pu 值", strip(name), name)
+        self.assertIn("标幺值", strip("ps17-characteristic.zh-CN.svg"))
         for name in ("ps17-control.svg", "ps17-control.zh-CN.narrow.svg"):
             for string in ("K = 5 kW/Hz", "4 %", "178 ms", "H = 2 s", "11.11 kVA"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps17-inertia.svg", "ps17-inertia.zh-CN.narrow.svg"):
             for string in ("H = 2.0 s", "\u22123.38 Hz/s", "178 ms", "49.40 Hz", "3 kW"):
                 self.assertIn(string, strip(name), name)
+        # The title and the legend of the inertia figure are true in every frame, the one without inertia included:
+        # there the frequency steps, and the legend names a tangent that stands upright, not a slope.
+        for relative, content in outputs.items():
+            if "/ps17-inertia." in relative and relative.endswith(".svg"):
+                text = re.sub(r"\s", "", re.sub(r"<[^>]+>", "", content))
+                if ".zh-CN." in relative:
+                    self.assertIn("没有它，频率直接跳变", text, relative)
+                    self.assertIn("阶跃时刻的切线；无惯量时竖直", text, relative)
+                else:
+                    self.assertIn("withoutitthefrequencysteps", text, relative)
+                    self.assertIn("tangentatthestep;uprightwithoutinertia", text, relative)
+                    self.assertNotIn("makesthefrequencyfallslowly", text, relative)
         for name in ("ps17-against-set.svg", "ps17-against-set.zh-CN.narrow.svg"):
             for string in ("\u22122.48", "0.60 Hz", "0.42 Hz", "48.97 Hz", "49.58 Hz", "0.5 s", "3 kW", "10 kW"):
                 self.assertIn(string, strip(name), name)

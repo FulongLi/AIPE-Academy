@@ -218,10 +218,13 @@ def fig_reactive() -> Figure:
                + [("dash", "sec", T(f"{nd.CONVERTER_POWER / 1e3:.0f} kW, {power:.1f} pu", f"{nd.CONVERTER_POWER / 1e3:.0f} kW，{power:.1f} pu"))])
     fig.note(T(f"Rings: the limits, {v(item['power_limit']):.2f}, {v(hold['power_limit']):.2f} and {v(room['power_limit']):.2f} pu. Dot: with "
                f"{pu(hold['reactive_power'], 1)} of reactive power, {v(hold['reactive_power_var']) / 1e3:.2f} kvar, the converter delivers "
-               f"{nd.CONVERTER_POWER / 1e3:.0f} kW at nominal voltage, with {pu(hold['current'])} of its rated current.",
+               f"{nd.CONVERTER_POWER / 1e3:.0f} kW at nominal voltage, with {pu(hold['current'])} of its rated current. The two rings with reactive power are limits "
+               f"of the network equation, not powers this converter can give: its current there would be {v(hold['current_at_limit']):.2f} and "
+               f"{pu(room['current_at_limit'], 2)}, above its assumed limit of {nd.CONVERTER_CURRENT_LIMIT:g} pu.",
                f"圆环：功率极限，分别为 {v(item['power_limit']):.2f}、{v(hold['power_limit']):.2f} 和 {v(room['power_limit']):.2f} pu。圆点：发出 "
                f"{pu(hold['reactive_power'], 1)}（{v(hold['reactive_power_var']) / 1e3:.2f} kvar）的无功功率时，变换器在额定电压下送出 "
-               f"{nd.CONVERTER_POWER / 1e3:.0f} kW，电流为额定电流的 {pu(hold['current'])}。"))
+               f"{nd.CONVERTER_POWER / 1e3:.0f} kW，电流为额定电流的 {pu(hold['current'])}。发无功时的两个圆环是网络方程的极限，不是这台变换器能送出的功率："
+               f"那里的电流将是 {v(hold['current_at_limit']):.2f} 和 {pu(room['current_at_limit'], 2)}，超过它假设的限值 {nd.CONVERTER_CURRENT_LIMIT:g} pu。"))
     return fig
 
 
@@ -257,17 +260,17 @@ def fig_loop() -> Figure:
     bd.draw()
     fig.cursor = size("small") * 0.6
     fig.note(T(f"{THETA}g: angle of the stiff source, E its peak phase voltage. {THETA}: angle of the PLL. {DELTA_SMALL}0: angle of the connection-point voltage "
-               f"ahead of the source. V: nominal peak phase voltage, here equal to E. At a short-circuit ratio of {DEFAULT:g} with {pu(result()['converter']['active_current'], 1)} of active "
+               f"ahead of the source. V: nominal peak phase voltage, {v(r['pll']['nominal_voltage_peak']):.1f} V, here equal to E; Kp and Ki act on vq / V. At a short-circuit ratio of {DEFAULT:g} with {pu(result()['converter']['active_current'], 1)} of active "
                f"current: cos {DELTA_SMALL}0 = {v(p['gain_left']):.3f}; Kp L id / V = {v(p['feedback']):.3f} with the design's Kp = {v(r['pll']['kp']):.1f} rad/s.",
-               f"{THETA}g：刚性电源的相角，E 是它的相电压峰值。{THETA}：锁相环的相角。{DELTA_SMALL}0：并网点电压超前电源的角度。V：额定相电压峰值，这里等于 E。"
+               f"{THETA}g：刚性电源的相角，E 是它的相电压峰值。{THETA}：锁相环的相角。{DELTA_SMALL}0：并网点电压超前电源的角度。V：额定相电压峰值 {v(r['pll']['nominal_voltage_peak']):.1f} V，这里等于 E；Kp 和 Ki 作用在 vq / V 上。"
                f"短路比 {DEFAULT:g}、有功电流 {pu(result()['converter']['active_current'], 1)} 时：cos {DELTA_SMALL}0 = {v(p['gain_left']):.3f}；"
                f"按设计的 Kp = {v(r['pll']['kp']):.1f} rad/s，Kp L id / V = {v(p['feedback']):.3f}。"))
     return fig
 
 
-# ----------------------------------------------------------------------------- the margin against the natural frequency of the PLL
+# ----------------------------------------------------------------------------- the leading coefficient against the natural frequency of the PLL
 
-MARGIN_AXIS = 120.0   # Hz: the right edge of the plot of the margin; a presentation choice
+MARGIN_AXIS = 120.0   # Hz: the right edge of the plot of the leading coefficient; a presentation choice
 
 
 def fig_margin() -> Figure:
@@ -278,13 +281,13 @@ def fig_margin() -> Figure:
     edge = v(weakest["pll"]["loses_stability_at"])
     shown = [(lab.RATIOS[0], "s1"), (lab.RATIOS[1], "s2"), (lab.RATIOS[2], "s3")]
     top = s * 1.2
-    fig = Figure(top + 180.0 + s * 4.0, T(f"The design's PLL of {design:g} Hz keeps its margin at every ratio; a faster one loses it first on the weakest connection",
-                                          f"设计的 {design:g} Hz 锁相环在各个短路比下都留有裕度；更快的锁相环最先在最弱的连接上失去裕度"),
-                 T(f"What is left of one after the feedback through the inductance, 1 {MINUS} Kp L id / V, against the natural frequency of the PLL, for the "
+    fig = Figure(top + 180.0 + s * 4.0, T(f"The design's PLL of {design:g} Hz keeps a positive leading coefficient at every ratio; a faster one loses it first on the weakest connection",
+                                          f"设计的 {design:g} Hz 锁相环在各个短路比下首项系数都为正；更快的锁相环最先在最弱的连接上使它降到零"),
+                 T(f"The leading coefficient of the loop, 1 {MINUS} Kp L id / V: what remains of the proportional path, against the natural frequency of the PLL, for the "
                    f"short-circuit ratios of the design with {pu(r['converter']['active_current'], 1)} of active current and a damping ratio of "
-                   f"{v(r['pll']['damping']):g}. Below zero the modelled loop is unstable. A model on assumed data, not a measurement",
-                   f"扣除经电感的反馈后还剩多少，即 1 {MINUS} Kp L id / V，随锁相环自然频率的变化；对应设计的各个短路比，有功电流 {pu(r['converter']['active_current'], 1)}，"
-                   f"阻尼比 {v(r['pll']['damping']):g}。低于零时模型中的环路不稳定。基于假设数据的模型，不是测量值"),
+                   f"{v(r['pll']['damping']):g}. Below zero the modelled loop is unstable. A model without filter, delay or current loop on assumed data, not a measurement",
+                   f"环路的首项系数 1 {MINUS} Kp L id / V，即比例通道还剩下的部分，随锁相环自然频率的变化；对应设计的各个短路比，有功电流 {pu(r['converter']['active_current'], 1)}，"
+                   f"阻尼比 {v(r['pll']['damping']):g}。低于零时模型中的环路不稳定。模型没有滤波、延时和电流环，基于假设数据，不是测量值"),
                  T(f"A plot with six straight lines that start at one for a natural frequency of zero and fall as the frequency rises; the weaker the "
                    f"connection, the steeper the line. A dashed vertical line marks the design's {design:g} hertz, where every line is still well above zero: "
                    f"{v(weakest['pll']['margin']):.2f} for a ratio of {lab.RATIOS[0]:g}. The line for a ratio of {lab.RATIOS[0]:g} crosses zero at "
@@ -298,9 +301,10 @@ def fig_margin() -> Figure:
     plot = Plot(fig, 44.0, top, 386.0, 180.0, (0.0, MARGIN_AXIS), (low, 1.1))
     fig.fill_rect(plot.x, plot.py(0.0), plot.w, plot.py(low) - plot.py(0.0), "accent")
     plot.grid([0.0, 0.5, 1.0], ["0", "0.5", "1.0"])
-    for value in (40.0, 80.0, 120.0):
+    ticks = [20.0 * k for k in range(int(MARGIN_AXIS / 20.0) + 1)]      # even ticks: 0, 20, ... 120 Hz
+    for value in ticks[1:]:
         fig.line(plot.px(value), plot.y, plot.px(value), plot.y + plot.h, "grid thin")
-    plot.xticks([0.0, design, 40.0, 80.0, 120.0], ["0", f"{design:g}", "40", "80", "120 Hz"])
+    plot.xticks(ticks, [f"{value:g}" for value in ticks])
     fig.line(plot.px(design), plot.y, plot.px(design), plot.y + plot.h, "sec dash")
 
     def line(ratio: float) -> list[tuple[float, float]]:
@@ -316,17 +320,18 @@ def fig_margin() -> Figure:
     fig.circle(plot.px(edge), plot.py(0.0), units(4.5), "s1")
     plot.label(design, low, T("unstable", "不稳定"), dx=units(8), dy=-units(6), cls="s secf")
     fig.text(plot.x, top - s * 0.5, f"1 {MINUS} " + sym("K", "p") + sym("L") + sym("i", "d") + "/" + sym("V"), "s secf", raw=True)
-    fig.text(plot.x + plot.w / 2.0, plot.y + plot.h + s * 2.6, T("natural frequency of the PLL", "锁相环的自然频率"), "s secf", "middle")
+    fig.text(plot.x + plot.w / 2.0, plot.y + plot.h + s * 2.6, T("natural frequency of the PLL in Hz", "锁相环的自然频率（Hz）"), "s secf", "middle")
     fig.cursor = s * 0.6
     fig.legend([("line", cls, T(f"ratio {ratio:g}", f"短路比 {ratio:g}")) for ratio, cls in shown]
                + [("line", "sec", T("ratios " + ", ".join(f"{ratio:g}" for ratio in lab.RATIOS[3:]), "短路比 " + "、".join(f"{ratio:g}" for ratio in lab.RATIOS[3:]))),
                   ("dash", "sec", T(f"the design, {design:g} Hz", f"设计值 {design:g} Hz"))])
     fig.note(T(f"At {design:g} Hz: " + ", ".join(f"{v(row(ratio)['pll']['margin']):.3f}" for ratio, _ in shown) + " at ratios of "
-               + ", ".join(f"{ratio:g}" for ratio, _ in shown) + f". Ring: at a ratio of {lab.RATIOS[0]:g} the margin is gone at {edge:.1f} Hz. "
+               + ", ".join(f"{ratio:g}" for ratio, _ in shown) + f". Ring: at a ratio of {lab.RATIOS[0]:g} the coefficient reaches zero at {edge:.1f} Hz "
+               "in this model, whose closed loop's own frequency runs away before that point: the real boundary lies lower and is not computed here. "
                "A natural frequency other than the design's is a variation.",
                f"{design:g} Hz 时：短路比 " + "、".join(f"{ratio:g}" for ratio, _ in shown) + " 对应 "
-               + "、".join(f"{v(row(ratio)['pll']['margin']):.3f}" for ratio, _ in shown) + f"。圆环：短路比 {lab.RATIOS[0]:g} 时，裕度在 {edge:.1f} Hz 处用尽。"
-               "不同于设计值的自然频率是一种变化情形。"))
+               + "、".join(f"{v(row(ratio)['pll']['margin']):.3f}" for ratio, _ in shown) + f"。圆环：短路比 {lab.RATIOS[0]:g} 时，在这个模型里系数于 {edge:.1f} Hz 处降到零；"
+               "在此之前模型中闭环自身的频率就已失控：实际的边界更低，这里不计算。不同于设计值的自然频率是一种变化情形。"))
     return fig
 
 

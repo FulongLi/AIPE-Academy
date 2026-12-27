@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 681.99" width="290" height="449.5" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 855.57" width="290" height="563.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The same load step with fewer machines: the frequency falls faster and deeper, unless something else answers quickly</title>
-<desc id="figure-desc">Three curves of frequency against time that leave 50 hertz at the load step, pass a lowest point at the same moment and settle below 50 hertz. With 0 % of the rating behind converters the frequency falls at first at 4.17 hertz per second and is lowest at 48.97 hertz. With 50 % of the rating behind converters the frequency falls at first at 8.33 hertz per second and is lowest at 47.93 hertz. With 80 % of the rating behind converters the frequency falls at first at 20.83 hertz per second and is lowest at 44.83 hertz. A dashed curve for 80 % with a fast response of the converters stays above 49.5 hertz.</desc>
+<desc id="figure-desc">Three curves of frequency against time that leave 50 hertz at the load step, pass a lowest point at the same moment and settle below 50 hertz. With 0 % of the rating behind converters the frequency falls at first at 4.17 hertz per second and is lowest at 48.97 hertz. With 50 % of the rating behind converters the frequency falls at first at 8.33 hertz per second and is lowest at 47.93 hertz. With 80 % of the rating behind converters the frequency falls at first at 20.83 hertz per second and is lowest at 44.83 hertz. A dashed curve for 80 % with a fast response of the converters leaves 50 hertz too: it falls to 49.50 hertz and settles at 49.58 hertz.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The same load step with fewer</text>
 <text x="6" y="51.28" class="t">machines: the frequency falls faster</text>
@@ -50,5 +50,12 @@
 <line x1="6" y1="182.42" x2="39.38" y2="182.42" class="s3 dash thick"/>
 <text x="48.48" y="187.76" class="s">80 %, the converters answer too: lowest</text>
 <text x="48.48" y="213.63" class="s">49.50 Hz</text>
+<text x="6" y="244.5" class="s secf">With governors alone, from 50 % upwards the</text>
+<text x="6" y="268.7" class="s secf">lowest points are what the linear model</text>
+<text x="6" y="292.9" class="s secf">gives, not states this island could reach:</text>
+<text x="6" y="317.1" class="s secf">its machines would be at their limit first.</text>
+<text x="6" y="341.3" class="s secf">At 50 % they are rated 24 kW and would be</text>
+<text x="6" y="365.5" class="s secf">asked for 25 kW settled and 29.9 kW at the</text>
+<text x="6" y="389.7" class="s secf">peak.</text>
 </g>
 </svg>

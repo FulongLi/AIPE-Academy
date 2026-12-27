@@ -95,6 +95,8 @@ $$
 5. 改在 3.218 kA 处整定，进线继电器需要 0.703，对母线 3 的故障经过 1.12 s 动作。
 6. 孤岛，仅有变换器：19.2 A。两台继电器都不动作。
 
+发电机组能否在这些继电器动作所需的时间内保持同步，见[摇摆方程与等面积定则](../dynamics-and-stability/swing-equation-and-equal-area-criterion.zh-CN.md)。
+
 这是由假设数据得到的模型结果，不是测量值。
 
 ## 动手试试
@@ -105,7 +107,7 @@ python labs/power-systems/ps_protection.py --feeder-time 0.2
 python labs/power-systems/ps_protection.py --cable-a-length 800 --no-sweep
 ```
 
-脚本只需要 Python，全部参数取自 `labs/power-systems/network_design.py`。
+脚本只需要 Python。
 
 先预测：第三条命令把电缆 A 加长一倍（这是对课程设计的一种变化），并仍在母线 3 处整定。母线 2 处故障时的时间级差是变大还是变小？
 
@@ -129,7 +131,7 @@ python labs/power-systems/ps_protection.py --cable-a-length 800 --no-sweep
 
 ## AIPE 中的应用
 
-目前还没有 AIPE 工具整定继电器或校验它们的配合。继电器规律、两个动作电流和时间级差都属于 `labs/power-systems/network_design.py` 中的课程设计。
+目前还没有 AIPE 工具整定继电器或校验它们的配合。`labs/power-systems/network_design.py` 记录这些整定值。
 
 ## 参考资料
 

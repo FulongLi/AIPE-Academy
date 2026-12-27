@@ -16,7 +16,7 @@ When the grid is lost, a network with its own sources can carry on alone. This l
 
 *Figure 1. The course network as an island: what each source gives, from the power flow of the island.*
 
-The breaker at bus 1 of the course network is open and the grid is gone. The generator set at bus 2 and the converter at bus 4 feed the load at bus 3, 40 kW at a power factor of 0.9. All parameters are representative and assumed, and every result is a model result, not a measurement.
+The breaker at bus 1 is open and the grid is gone. The generator set at bus 2 and the converter at bus 4 feed the load at bus 3, 40 kW at a power factor of 0.9. All parameters are representative and assumed, and every result is a model result, not a measurement.
 
 Such a network is a microgrid: sources, storage and loads behind one point of connection, able to run with the grid or as an island.
 
@@ -30,13 +30,13 @@ An AC microgrid has an AC busbar only, like the island of Figure 1. A DC microgr
 
 Something must form the grid: hold voltage and frequency as a voltage source. A generator set does, and so does a converter with the control of [Grid-forming converters: droop and virtual inertia](grid-forming-converters.md). Other sources feed: [the grid-following converter](grid-following-converter-and-pll.md) injects current into a voltage that others hold.
 
-Storage takes or gives power; loads consume, and some can be shed. In Figure 1 both sources form the island.
+Storage takes or gives power; loads consume. In the model of Figure 1 the generator set forms the island; the converter shares active power by its droop, where a grid-forming converter would also hold a voltage.
 
 ## Sharing by frequency droop
 
 ![Two straight lines of frequency against power falling from 50 hertz at no load, a shallow one for the generator set and a steeper one for the converter, and a dashed level line that cuts both; the two points where it cuts them are marked](../../../assets/power-systems/modern-grids/ps20-droop.svg)
 
-*Figure 3. The droop lines of the two sources and the frequency at which they meet. On the AIPE website the droop of the converter can be changed.*
+*Figure 3. The droop lines of the two sources and the frequency at which they meet. The converter's droop is varied from 1 % to 8 %; the design has 4 %. At 8 % it gives 3.94 kW and the island runs at 48.43 Hz. The lines give nothing at 50 Hz, no load at nominal frequency: a different case from the "generator on" case of the power-flow lessons, where the set delivers 30 kW on the grid, and from the grid-forming lesson, which put 50 Hz at the island's load before the step. On the AIPE website the droop of the converter can be changed.*
 
 [Frequency control](../dynamics-and-stability/frequency-control-and-droop.md) gave a unit with droop its gain. Source $$i$$ has the rated power $$P_{r,i}$$, in W, and the droop $$R_i$$, in per unit. Here its line gives nothing at the nominal frequency $$f_0$$, 50 Hz, so at the frequency $$f$$, in Hz, it gives
 
@@ -54,9 +54,9 @@ Equal droops share as the ratings are, here 48 to 10.
 
 In [Newton-Raphson power flow](../network-analysis/newton-raphson-power-flow.md) the slack bus supplied the cable losses at 50 Hz; an island has none, and its frequency is the unknown that balances it.
 
-The lab solves the frequency with the voltages of buses 3 and 4. The generator set holds bus 2 at 1.000 pu and gives all the reactive power; the converter runs at unity power factor.
+The lab solves the frequency with the voltages of buses 3 and 4, per unit on 100 kVA, the load a constant active and reactive power. The generator set holds bus 2 at 1.000 pu and gives all the reactive power; the converter runs at unity power factor.
 
-Figure 3 varies the converter's droop from 1 % to 8 %; the design has 4 %. At 8 % it gives 3.94 kW and the island runs at 48.43 Hz. At 1 % the droop law asks 19.02 kW, more than its rating: the lab does not cap it, and a real converter would be at its limit.
+At 1 % droop the law asks 19.02 kW of the converter, more than its rating: the lab does not cap it, and a real converter would be at its limit.
 
 ## Why reactive power shares poorly here
 
@@ -72,7 +72,7 @@ $$
 
 Where lines are inductive, voltage follows $$q$$, and a droop of voltage against reactive power shares it as frequency droop shares active power. This cable has four times as much resistance as reactance: the converter's 7.19 kW raise bus 4 by 0.29 %, the same number of kvar by 0.07 %.
 
-A voltage droop here would mostly see the active flows. Voltage also differs from bus to bus, so the cable in front of each source shifts its share. The design holds no voltage droop and the lab models none.
+A droop of the terminal voltage here would mostly see the active flows; a converter that droops the voltage behind its own filter inductor has an inductive path of its own, which is why such designs add one. Voltage differs from bus to bus, so the cable in front of each source shifts its share. The design holds no voltage droop and the lab models none.
 
 ## Islanding and coming back
 
@@ -80,9 +80,9 @@ A voltage droop here would mostly see the active flows. Voltage also differs fro
 
 *Figure 5. The frequency of bus 2 through islanding, restoring and reconnecting; the levels are computed, the time has no scale.*
 
-The loss of the grid must be detected and the breaker opened. The forming sources then hold voltage and frequency, and load is shed if generation is short.
+The loss of the grid must be detected and the breaker opened. The forming sources hold voltage and frequency, and load is shed if generation is short.
 
-Here it is not: the sources have 58 kW of rated power. With the generator set off, the converter's 10 kW could not carry 40 kW, and at least 30 kW would be shed. Protection changes: a fault fed by converters can stay below the pick-up currents of [Overcurrent protection](../network-analysis/overcurrent-protection-and-coordination.md).
+Here it is not: the sources have 58 kW of rated power. With the generator set off, the converter's 10 kW could not carry 40 kW: at least 30 kW would be shed. Protection changes: a fault fed by converters can stay below the pick-up currents of [Overcurrent protection](../network-analysis/overcurrent-protection-and-coordination.md).
 
 Secondary control is slower: it shifts both droop lines up until the frequency is nominal, and restores the voltage by its set-point. The design holds no gain for it: it is drawn, not simulated.
 
@@ -109,7 +109,7 @@ python labs/power-systems/ps_microgrid.py --converter-droop 0.02 --no-sweep
 python labs/power-systems/ps_microgrid.py --load-power 50e3 --no-sweep
 ```
 
-The script needs only Python. It refuses a load beyond the two ratings.
+The script needs only Python.
 
 Predict first: the second command halves the converter's droop. Does the island's frequency rise or fall, and which source gains?
 
@@ -119,7 +119,7 @@ Predict first: the second command halves the converter's droop. Does the island'
 2. The load is 50 kW instead of 40 kW, both droops 4 %. Share the load alone and find the frequency. Is the generator set within its rating?
 3. The converter is at its limit of 10 kW. Without losses, what does the generator set give for the load of 40 kW, and at what frequency does the island run?
 4. Secondary control shifts both droop lines by the same amount. Why does the sharing stay as it was, and what shift does the load alone, without losses, need?
-5. Cable A is 0.08 + j0.02 pu and carries the load's 0.4 pu of active and 0.194 pu of reactive power. Compute the two terms of the rule and compare their sum with the power flow.
+5. Cable A is 0.08 + j0.02 pu on the design's base of 100 kVA and carries the load's 0.4 pu of active and 0.194 pu of reactive power. Compute the two terms of the rule and compare their sum with the power flow.
 
 <details><summary>Answers</summary>
 
@@ -133,7 +133,7 @@ Predict first: the second command halves the converter's droop. Does the island'
 
 ## Where AIPE uses this
 
-No AIPE tool computes a microgrid yet. The two sources, their droops and the network are in the running design, `labs/power-systems/network_design.py`.
+No AIPE tool computes a microgrid yet. `labs/power-systems/network_design.py` holds the design.
 
 ## Sources
 

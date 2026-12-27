@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 259.72" width="720" height="424.99" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">虚拟惯量使频率缓慢下降，而不是直接跳变；频率停在下垂决定的数值上，不会更低</title>
+<title id="figure-title">虚拟惯量越大，频率下降得越慢；没有它，频率直接跳变。频率停在下垂决定的数值上，不会更低</title>
 <desc id="figure-desc">虚拟惯性常数为 5.0 秒时频率随时间变化的曲线。它从 50 赫兹沿一条逐渐变平的曲线下降，时间常数为 444 ms，到 49.40 Hz 的虚线上并停在那里；不会降到虚线以下。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
-<text x="6" y="11.92" class="t">虚拟惯量使频率缓慢下降，而不是直接跳变；频率停在下垂决定的数值上，不会更低</text>
+<text x="6" y="11.92" class="t">虚拟惯量越大，频率下降得越慢；没有它，频率直接跳变。频率停在下垂决定的数值上，不会更低</text>
 <text x="6" y="22.55" class="s secf">变换器单独带孤岛运行，3 kW 负载阶跃之后频率（Hz）随时间（s）的变化，虚拟惯性常数从 0 到 5 s：这是一种变化，课程设</text>
 <text x="6" y="33.18" class="s secf">计取 2 s。模型中没有电流限制。由假设数据计算，不是测量值</text>
 <g transform="translate(0 39.78)">
@@ -30,8 +30,8 @@
 <line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
 <text x="23.11" y="13.57" class="s">频率</text>
 <line x1="51.78" y1="11.22" x2="65.22" y2="11.22" class="s2 thick"/>
-<text x="68.89" y="13.57" class="s">初始斜率</text>
-<line x1="112.22" y1="11.22" x2="125.67" y2="11.22" class="s3 dash thick"/>
-<text x="129.33" y="13.57" class="s">稳态值，由下垂决定</text>
+<text x="68.89" y="13.57" class="s">阶跃时刻的切线；无惯量时竖直</text>
+<line x1="185.56" y1="11.22" x2="199" y2="11.22" class="s3 dash thick"/>
+<text x="202.67" y="13.57" class="s">稳态值，由下垂决定</text>
 </g>
 </svg>

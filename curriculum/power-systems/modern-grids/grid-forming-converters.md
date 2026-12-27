@@ -24,13 +24,13 @@ Such a converter forms a grid and can feed an island alone. All parameters are r
 
 ![A plot of terminal voltage against current: the voltage source is a nearly level line that turns straight down at its current limit, the current source is an upright line, and two rays from the origin are the load before and after the step](../../../assets/power-systems/modern-grids/ps17-characteristic.svg)
 
-*Figure 2. Terminal voltage against current for the two kinds of source, with the load before and after the step.*
+*Figure 2. Terminal voltage against current for the two kinds of source, with the load before and after the step. The angle of $$E$$ against the terminals moves from 1.41° to 2.25°.*
 
-The converter carries 5 kW alone and the load, taken as a resistance, steps up by 3 kW. The voltage source holds the voltage, so the load draws its new current at once: 11.5 A instead of 7.2 A (RMS). The angle of $$E$$ against the terminals moves from 1.41° to 2.25°.
+The converter carries 5 kW alone and the load, taken as a resistance, steps up by 3 kW. The voltage source holds $$E$$ at nominal and the terminal voltage follows, 0.999 pu after the step, so the load draws its new current at once: 11.5 A instead of 7.2 A (RMS).
 
 A current source keeps its 7.2 A. Into the larger load that leaves 0.625 pu of the voltage, unless another source holds it.
 
-At a short circuit at the terminals the voltage source would give its phase voltage over $$x$$, $$E/(\sqrt{3}\,x)$$: 294 A, 18.3 times its rated current, which its switches cannot carry.
+At a short circuit at the terminals the voltage source would give its phase voltage over $$x$$, $$E/(\sqrt{3}\,x)$$: 294 A, 18.3 times its rated current.
 
 It limits the current, at the assumed 1.2 pu of [Grid codes, reactive support and fault ride-through](grid-codes-and-fault-ride-through.md), 19.2 A. While it limits, it is no longer a voltage source: what happens then depends on its control and is not computed here.
 
@@ -58,13 +58,15 @@ $$
 f = f_0 - \frac{P - P_{set}}{K}, \qquad K = \frac{P_r}{R\,f_0}
 $$
 
-A source that delivers too much then slows down, loses angle and delivers less. The loop comes to rest where all sources have one frequency, and each carries $$K$$, in W/Hz, times the fall. It is the droop $$R$$ and the rated power $$P_r$$ of [Frequency control](../dynamics-and-stability/frequency-control-and-droop.md), and it needs no PLL.
+A source that delivers too much then slows down, loses angle and delivers less. The loop comes to rest where all sources have one frequency: each carries its set-point plus $$K$$, in W/Hz, times the fall, so they share a change of load in proportion to their gains. $$K$$ holds the droop $$R$$ and the rated power $$P_r$$ of [Frequency control](../dynamics-and-stability/frequency-control-and-droop.md), and the loop needs no PLL.
+
+The relation needs an inductive path between the source and its terminals, here the converter's own filter inductor of 2.5 mH. The droop law is the designer's choice; the relation shows why sources that follow it settle at one frequency.
 
 ## Virtual inertia
 
 ![The frequency after the load step for one virtual inertia constant: from 50 hertz it falls along a curve that flattens onto a dashed line at the steady value, with a straight first slope drawn from the moment of the step](../../../assets/power-systems/modern-grids/ps17-inertia.svg)
 
-*Figure 4. The frequency of the island after the load step. On the AIPE website the virtual inertia constant can be changed.*
+*Figure 4. The frequency of the island after the load step. With 0.5 s the frequency starts at −13.50 Hz/s and $$\tau$$ is 44 ms; with 5 s, at −1.35 Hz/s and 444 ms. On the AIPE website the virtual inertia constant can be changed.*
 
 Droop alone makes the frequency jump with the load. The control can give it the equation of a rotor instead, with an inertia constant $$H$$, in s, on the rating $$S_r$$, in VA:
 
@@ -72,23 +74,23 @@ $$
 \frac{2 H S_r}{f_0}\,\frac{df}{dt} = P_{set} - K\,(f - f_0) - P
 $$
 
-Alone on the island, $$P$$ is the load. After a step $$\Delta P$$, in W, the frequency starts to fall at $$-\Delta P\,f_0/(2 H S_r)$$, with the time constant $$\tau$$, in s:
+Alone on the island, $$P$$ is the load, and $$P_{set}$$ is the 5 kW it carries before the step: the frequency is 50 Hz there, as in the frequency lesson. After a step $$\Delta P$$, in W, the frequency starts to fall at $$-\Delta P\,f_0/(2 H S_r)$$, with the time constant $$\tau$$, in s:
 
 $$
 \tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
 $$
 
-The fall is of first order, so the lowest point is the settled value. $$H$$ is varied here from 0 to 5 s; the design has 2 s. With 0.5 s the frequency starts at −13.50 Hz/s and $$\tau$$ is 44 ms; with 5 s, at −1.35 Hz/s and 444 ms.
+The fall is of first order, so the lowest point is the settled value. $$H$$ is varied here from 0 to 5 s; the design has 2 s.
 
-Alone, the converter supplies the step at once whatever $$H$$ is: the inertia shapes only its frequency. Beside other sources a slowly moving frequency makes it take the first of a step, from its DC side.
+Alone, the converter supplies the step at once whatever $$H$$ is: the inertia shapes only its frequency.
 
 ## Against the generator set
 
 ![Two curves of frequency deviation against time, in multiples of the steady deviation: the converter falls smoothly to minus one and stays; the generator set falls to about minus two and a half, swings back and settles at minus one](../../../assets/power-systems/modern-grids/ps17-against-set.svg)
 
-*Figure 5. The fall of the frequency for the converter and for the generator set, each in multiples of its own steady deviation.*
+*Figure 5. The fall of the frequency for the converter and for the generator set, each in multiples of its own steady deviation. After its step of 10 kW the generator set of the frequency lesson was lowest at 48.97 Hz after 0.41 s and settled at 49.58 Hz.*
 
-After its step of 10 kW the generator set of the frequency lesson was lowest at 48.97 Hz after 0.41 s and settled at 49.58 Hz. The lowest point lay 2.48 times as deep, because its governor answers with a lag of 0.5 s.
+The lowest point of the generator set lay 2.48 times as deep as its settled value, because its governor answers with a lag of 0.5 s.
 
 The design holds no lag for the converter's droop, so its frequency never passes below the settled value. The model holds only inside the rated current.
 
@@ -96,7 +98,7 @@ The design holds no lag for the converter's droop, so its frequency never passes
 
 The inverter of the course alone on an island; every value is assumed.
 
-1. The converter: 11.11 kVA, 10 kW rated, a droop of 4 %, a virtual inertia constant of 2 s, at 50 Hz. It carries 5 kW and the load steps up by 3 kW.
+1. The converter: 11.11 kVA, 10 kW rated, a droop of 4 %, a virtual inertia constant of 2 s, at 50 Hz. It carries 5 kW, its set-point, and the load steps up by 3 kW.
 2. Droop gain: 4 % of 50 Hz is 2 Hz, and 10 kW over 2 Hz is 5 kW/Hz.
 3. Steady deviation, 3 kW over 5 kW/Hz: −0.60 Hz. The frequency settles at 49.40 Hz.
 4. First rate, from 3 kW × 50 Hz over 2 × 2 s × 11.11 kVA: −3.38 Hz/s.
@@ -114,7 +116,7 @@ python labs/power-systems/ps_grid_forming.py --inertia-constant 0 --no-sweep
 python labs/power-systems/ps_grid_forming.py --droop 0.02 --no-sweep
 ```
 
-The script needs only Python and refuses a load beyond the rating.
+The script needs only Python.
 
 Predict first: the third command sets the droop to 2 %. Which numbers of the worked example change?
 
@@ -138,7 +140,7 @@ Predict first: the third command sets the droop to 2 %. Which numbers of the wor
 
 ## Where AIPE uses this
 
-No AIPE tool designs grid-forming control yet. `labs/power-systems/network_design.py` holds the converter's droop, virtual inertia constant and assumed current limit.
+No AIPE tool designs grid-forming control yet. `labs/power-systems/network_design.py` holds the design.
 
 ## Sources
 

@@ -3,7 +3,7 @@
 <desc id="figure-desc">一幅电压随电流变化的图。电压源是一条几乎水平、位于 1 标幺值的线，在 19.2 安的电流限值处垂直向下。电流源是 7.2 安处的一条竖线。从原点出发的两条射线是阶跃前后的负载。电压源沿水平线从 7.2 安移到 11.5 安；电流源沿竖线下降到 0.625 标幺值。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">负载增大时，电压源多给电流；电流源则让电压降下去</text>
-<text x="6" y="22.55" class="s secf">变换器分别作为电压源和电流源时，端电压（以额定电压为基准的 pu 值）与相电流（A，有效值）的关系；负载取为电阻，画出从</text>
+<text x="6" y="22.55" class="s secf">变换器分别作为电压源和电流源时，端电压（以额定电压为基准的标幺值）与相电流（A，有效值）的关系；负载取为电阻，画出从</text>
 <text x="6" y="33.18" class="s secf">5 kW 阶跃到 8 kW 前后的两条负载线。由假设数据计算，不是测量值</text>
 <g transform="translate(0 36.63)">
 <line x1="44" y1="180" x2="428" y2="180" class="grid thin"/>
@@ -43,7 +43,7 @@
 <text x="127.56" y="14.3" class="s">电流源，7.2 A</text>
 <line x1="191.42" y1="11.95" x2="204.87" y2="11.95" class="sec thick"/>
 <text x="208.53" y="14.3" class="s">负载：电阻</text>
-<text x="6" y="27.87" class="s secf">阶跃之前，两者都在 7.2 A、1 pu。端口短路时，电压源本来会给出 294 A，是额定电流的 18.3 倍，远在图外；假设的 1.2 pu</text>
-<text x="6" y="38.5" class="s secf">限值把它限制在 19.2 A，这时它也成了电流源。</text>
+<text x="6" y="27.87" class="s secf">阶跃之前，两者都在 7.2 A、1 pu。电压源把 E 维持在额定值，端电压随之而定，阶跃后为 0.999 pu。端口短路时，电压源本来</text>
+<text x="6" y="38.5" class="s secf">会给出 294 A，是额定电流的 18.3 倍，远在图外；假设的 1.2 pu 限值把它限制在 19.2 A，这时它也成了电流源。</text>
 </g>
 </svg>

@@ -103,7 +103,7 @@ def fig_compare() -> Figure:
                                                       "直流电压等于交流电压峰值时，两根导体的损耗与交流三根导体相同；等于交流电压的两倍时，损耗减半"),
                  T(f"Loss in W in the {v(r['inputs']['length']):.0f} m of cable B for {kw(v(r['inputs']['power']))}; each row also gives the current in a "
                    f"conductor and the voltage drop in per cent of the nominal voltage. Calculated from assumed data, not measured",
-                   f"经 {v(r['inputs']['length']):.0f} m 的电缆 B 输送 {kw(v(r['inputs']['power']))} 时的损耗（W）；每行还给出每根导体的电流和电压降落占额定电压的百分数。"
+                   f"经 {v(r['inputs']['length']):.0f} m 的电缆 B 输送 {kw(v(r['inputs']['power']))} 时的损耗（W）；每行还给出每根导体的电流和电压损耗占额定电压的百分数。"
                    f"由假设数据计算，不是测量值"),
                  T(f"Three horizontal bars on a scale from 0 to 50 watts. Three-phase AC at {v(ac['voltage']):.0f} volts: {v(ac['current']):.2f} amperes in each "
                    f"of three conductors, {v(ac['loss']):.0f} watts, a drop of {pct(v(ac['drop_relative']))}. DC at {v(peak['voltage']):.0f} volts, the peak "
@@ -111,7 +111,7 @@ def fig_compare() -> Figure:
                    f"{pct(v(peak['drop_relative']))}. DC at {v(dc['voltage']):.0f} volts: {v(dc['current']):.1f} amperes, {v(dc['loss']):.0f} watts, "
                    f"{pct(v(dc['drop_relative']))}.",
                    f"同一刻度（0 到 50 瓦）上的三条水平条形。{v(ac['voltage']):.0f} 伏三相交流：三根导体各流过 {v(ac['current']):.2f} 安，损耗 {v(ac['loss']):.0f} 瓦，"
-                   f"电压降落 {pct(v(ac['drop_relative']))}。{v(peak['voltage']):.0f} 伏直流（交流线电压的峰值）：两根导体流过 {v(peak['current']):.2f} 安，"
+                   f"电压损耗 {pct(v(ac['drop_relative']))}。{v(peak['voltage']):.0f} 伏直流（交流线电压的峰值）：两根导体流过 {v(peak['current']):.2f} 安，"
                    f"损耗 {v(peak['loss']):.0f} 瓦，{pct(v(peak['drop_relative']))}。{v(dc['voltage']):.0f} 伏直流：{v(dc['current']):.1f} 安，"
                    f"{v(dc['loss']):.0f} 瓦，{pct(v(dc['drop_relative']))}。"))
     plot = Plot(fig, 58.0, top, 372.0, pitch * len(rows), (0.0, 50.0), (0.0, float(len(rows))))
@@ -128,17 +128,18 @@ def fig_compare() -> Figure:
         fig.text(plot.px(v(case["loss"])) + units(6), y + s * 1.7 + bar / 2 + s * 0.35, f"{v(case['loss']):.0f} W", "s num")
     fig.cursor = s * 1.6
     fig.note(T(f"{v(peak['voltage']):.0f} V is the peak of {v(ac['voltage']):.0f} V RMS between two lines; {v(dc['voltage']):.0f} V is the DC link voltage "
-               f"of the design. The percentage is the drop along the cable against the nominal voltage: phase voltage for AC, pole-to-pole for DC.",
+               f"of the design. The percentage is the drop along the cable against the nominal voltage: phase voltage for AC, pole-to-pole for DC. "
+               f"At unity power factor the cable's reactance does not enter the AC figure to first order.",
                f"{v(peak['voltage']):.0f} V 是两线之间 {v(ac['voltage']):.0f} V 有效值的峰值；{v(dc['voltage']):.0f} V 是课程设计的直流母线电压。"
-               f"百分数是电缆上的电压降落与额定电压之比：交流取相电压，直流取两极之间的电压。"))
+               f"百分数是电缆上的电压损耗与额定电压之比：交流取相电压，直流取两极之间的电压。功率因数为 1 时，电缆的电抗在一阶近似下不进入交流的这个数值。"))
     return fig
 
 
 # ----------------------------------------------------------------------------- a DC link between two AC networks
 
 def fig_link() -> Figure:
-    fig = Figure(470, T("In a DC link one station holds the DC voltage and the other sets the power; each gives reactive power to its own AC side",
-                        "直流联络中，一端换流站控制直流电压，另一端控制功率；两端各自向本侧交流电网提供无功功率"),
+    fig = Figure(470, T("In a DC link one station holds the DC voltage and the other sets the power; a voltage-source station also sets the reactive power of its own AC side",
+                        "直流联络中，一端换流站控制直流电压，另一端控制功率；电压源型换流站还设定本侧交流电网的无功功率"),
                  T("Single-line diagram of a DC link between two AC networks. A drawing of the principle: no number and no real link; not a measurement",
                    "连接两个交流电网的直流联络的单线图。原理示意图：不含数值，也不代表任何实际工程；不是测量值"),
                  T("A single-line diagram from top to bottom: AC network 1, a busbar, converter station 1, the DC line, converter station 2, a busbar, "
@@ -165,8 +166,10 @@ def fig_link() -> Figure:
     sch.draw()
     fig.cursor = size("small") * 0.4
     fig.note(T("P: active power through the link, here from network 1 to network 2. Q1, Q2: the reactive power each station exchanges with its own "
-               "network; none passes through the DC line. The two networks need not be in step.",
-               "P：经直流联络输送的有功功率，这里从电网 1 送往电网 2。Q1、Q2：各换流站与本侧电网交换的无功功率；无功功率不经过直流线路。两个电网不必同步。"))
+               "network; none passes through the DC line. The two networks need not be in step. A station sets its reactive power when it is built from "
+               "voltage-source converters, such as those of the multilevel lesson; a station with thyristors absorbs reactive power and cannot set it freely.",
+               "P：经直流联络输送的有功功率，这里从电网 1 送往电网 2。Q1、Q2：各换流站与本侧电网交换的无功功率；无功功率不经过直流线路。两个电网不必同步。由电压源型变换器（如多电平逆变器一课中的变换器）构成的换流站才能设定自己的无功功率；"
+               "由晶闸管构成的换流站要吸收无功功率，不能自由设定。"))
     return fig
 
 

@@ -28,7 +28,8 @@ class LowInertia(course.LessonChecks, unittest.TestCase):
     # The design: 60 kVA and 48 kW, 30 kW before the step of 10 kW, an inertia constant of 1.0 s, a governor lag of
     # 0.5 s, 400 V, 50 Hz, the converters' assumed limit of 1.2; the shares 50 % and 90 % (and the 10 % that is left).
     # (The droops of 4 %, the virtual inertia of 2 s and the yardstick of 1 Hz are single digits.)
-    GIVEN = ["60", "48", "30", "10", "1.0", "0.5", "400", "50", "1.2", "90"]
+    # The key picture also shows a share of 80 %.
+    GIVEN = ["60", "48", "30", "10", "1.0", "0.5", "400", "50", "1.2", "90", "80"]
 
     @classmethod
     def setUpClass(cls):
@@ -49,7 +50,70 @@ class LowInertia(course.LessonChecks, unittest.TestCase):
             f(v(most["inertia_constant"]), 2, "s"), f(v(none["first_rate"]), 2, "Hz/s"), f(v(most["first_rate"]), 2, "Hz/s"),
             f(v(island["converter_fault_current"]), 1, "A"), f(v(most["fault_current"]), 0, "A"),
             f(v(none["machines_only"]["lowest_frequency"]), 2, "Hz"),
+        ] + self.added()
+
+    def added(self) -> list[str]:
+        """What the lesson says of the share of 80 % of its key picture, of the power the linear model asks of the
+        machines with governors alone, and of the base of the converters' droop."""
+        island, half, much, most = self.r["island"], self.rows[50], self.rows[80], self.rows[90]
+        kw = lambda quantity, digits=0: f(v(quantity) / 1e3, digits, "kW")
+        return [
+            f(v(much["machines_only"]["lowest_frequency"]), 2, "Hz"), f(v(much["fast_response"]["lowest_frequency"]), 2, "Hz"),
+            f(v(much["fast_response"]["steady_frequency"]), 2, "Hz"),
+            f(v(island["power_factor"]), 1), f(v(island["droop_gain_with_a_fast_response"]) / 1e3, 0, "kW/Hz"),
+            kw(half["machines_only"]["machine_rated_power"]), kw(half["machines_only"]["settled_machine_power"]), kw(half["machines_only"]["highest_machine_power"], 1),
+            kw(most["machines_only"]["machine_rated_power"], 1), kw(most["machines_only"]["settled_machine_power"]), kw(most["machines_only"]["highest_machine_power"], 1),
         ]
+
+    def test_what_the_linear_model_gives_is_not_what_the_island_could_reach(self):
+        en, zh = self.text(), self.text(language="zh-CN")
+        self.assertEqual(self.added(), ["44.83 Hz", "49.50 Hz", "49.58 Hz", "0.8", "24 kW/Hz", "24 kW", "25 kW", "29.9 kW", "4.8 kW", "13 kW", "17.9 kW"])
+        # With governors alone the machines settle at their share of the load plus the whole step: from 50 % upwards
+        # that is more than their rated power, and the peak passes it at lower shares already.
+        for share, row in self.rows.items():
+            case = row["machines_only"]
+            self.assertAlmostEqual(v(case["settled_machine_power"]), (1.0 - share / 100.0) * nd.ISLAND_LOAD + nd.ISLAND_STEP, places=6)
+            self.assertEqual(v(case["settled_machine_power"]) > v(case["machine_rated_power"]) + 1e-6, share >= 50, share)
+            self.assertEqual(case["reachable"], case["machines_within_rated_power"] and case["converters_within_rated_power"])
+            self.assertGreater(v(case["highest_machine_power"]), v(case["settled_machine_power"]))
+        for share in (50, 80, 90):      # the three lowest points the lesson quotes are no states the island could reach
+            self.assertFalse(self.rows[share]["machines_only"]["reachable"])
+        self.assertTrue(self.rows[0]["machines_only"]["reachable"])
+        for phrase in ("These are what the model gives, not states this island could reach: its machines would be at their limit first, which is the point",
+                       "at 90 % the linear model gives 39.66 Hz, which this island could not reach"):
+            self.assertIn(phrase, en)
+        for phrase in ("这些是模型给出的数值，不是这个孤岛能够到达的状态：它的同步电机会先到达出力极限", "占比 90 % 时线性模型给出 39.66 Hz，这个孤岛到不了这个状态"):
+            self.assertIn(phrase, zh)
+        # The dashed curve of the key picture does leave 50 Hz: at 80 % with the converters' droop the frequency falls
+        # to 49.50 Hz and settles at 49.58 Hz; no alternative text says that it hardly moves.
+        self.assertLess(v(self.rows[80]["fast_response"]["lowest_frequency"]), v(self.rows[80]["fast_response"]["steady_frequency"]))
+        self.assertNotIn("hardly leaves", en)
+        self.assertNotIn("几乎不离开", zh)
+        self.assertEqual(figures.SHOWN, (0.0, 0.5, 0.8))
+        # The converters' droop is taken on their share of the 48 kW, 0.8 of their kVA, so the gain of the island
+        # stays 24 kW/Hz at every share; the converter of the grid-forming lesson has its droop on its own 10 kW.
+        self.assertEqual({round(v(row["fast_response"]["droop_gain"])) for row in self.r["rows"]}, {24000})
+        self.assertEqual(v(self.r["island"]["droop_gain_with_a_fast_response"]), 24e3)
+        self.assertAlmostEqual(v(self.rows[50]["fast_response"]["converter_droop_gain"]),
+                               0.5 * nd.G_POWER_FACTOR * nd.G_RATING / (nd.CONVERTER_DROOP * nd.FREQUENCY), places=6)
+        self.assertEqual(nd.CONVERTER_POWER, 10e3)
+        self.assertIn("so that the total gain stays 24 kW/Hz; the converter of the grid-forming lesson has its droop on its own 10 kW", en)
+        self.assertIn("这样总增益保持为 24 kW/Hz；而构网型变换器一课中的变换器，下垂按它自己的 10 kW 计算", zh)
+        # The figures carry the note, and the chart of remedies marks what holds only within a limit with the half mark.
+        outputs = self.outputs()
+        flat = lambda name: re.sub(r"\s", "", re.sub(r"<[^>]+>", "", outputs[f"{figures.OUT}/{name}"]))
+        for name in ("ps18-step", "ps18-lowest"):
+            self.assertIn("notstatesthisislandcouldreach", flat(name + ".svg"), name)
+            self.assertIn("29.9kWatthepeak", flat(name + ".svg"), name)
+            self.assertIn("不是这个孤岛能够到达的状态", flat(name + ".zh-CN.narrow.svg"), name)
+        self.assertIn("withinalimitofcurrentorenergy", flat("ps18-remedies.svg"))
+        self.assertIn("在限度内提供：受电流或能量的限制", flat("ps18-remedies.zh-CN.svg"))
+        source = (course.ROOT / "scripts/lesson_figures/ps18_low_inertia.py").read_text(encoding="utf-8")
+        self.assertIn('("part", "full", "none")),\n             (T("lasting|power", "持续功率"), ("part", "none", "part"))]', source)
+        # No line of a Chinese figure of this lesson ends with an opening bracket or starts with a per-cent sign.
+        for relative, content in outputs.items():
+            for line in re.findall(r"<(?:text|tspan)[^>]*>([^<]+)</(?:text|tspan)>", content):
+                self.assertFalse(line.strip().endswith(("（", "(")) or line.strip().startswith("%"), f"{relative}: {line}")
 
     # ---- the givens are the running design, and the lab restates none of it
     def test_the_givens_are_the_running_design(self):
@@ -70,7 +134,7 @@ class LowInertia(course.LessonChecks, unittest.TestCase):
     def test_the_plan_s_numbers_come_out_of_the_lab(self):
         self.assertEqual(self.quoted(), ["\u22128.33 Hz/s", "577 A", "86.6 A", "341 A", "236 kVA", "0.41 s", "47.93 Hz", "39.66 Hz", "0.24 s", "0.024 s",
                                          "49.35 Hz", "49.54 Hz", f"0.40 {OHM}", f"4.00 {OHM}", "\u22122.19 Hz/s", "0.10 s", "\u22124.17 Hz/s", "\u221241.67 Hz/s",
-                                         "103.9 A", "151 A", "48.97 Hz"])
+                                         "103.9 A", "151 A", "48.97 Hz"] + self.added())
 
     def test_without_converters_the_numbers_are_those_of_the_frequency_and_the_fault_lesson(self):
         none = self.rows[0]
@@ -96,7 +160,7 @@ class LowInertia(course.LessonChecks, unittest.TestCase):
     def test_statements_of_the_lesson(self):
         r, rows = self.r, self.r["rows"]
         self.assertTrue(all(r["checks"].values()))
-        self.assertEqual(len(r["checks"]), 14)
+        self.assertEqual(len(r["checks"]), 16)
         for row in rows:
             share = v(row["share"])
             # The two formulas of the lesson, by hand.

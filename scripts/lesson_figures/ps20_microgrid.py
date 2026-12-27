@@ -95,9 +95,13 @@ def fig_island() -> Figure:
     sch.draw()
     loss_a, loss_b = kw(v(island["branches"]["2-3"]["loss"])), kw(v(island["branches"]["2-4"]["loss"]))
     fig.note(T(f"The island runs at {hz(v(island['frequency']))}. The generator set holds bus 2 at {pu(volts[2])}; bus 3 is at {pu(volts[3])} and bus 4 at "
-               f"{pu(volts[4])}. Cable A loses {loss_a} and cable B {loss_b}. Both sources have a droop of {percent(nd.G_DROOP)}.",
+               f"{pu(volts[4])}. Cable A loses {loss_a} and cable B {loss_b}. Both sources have a droop of {percent(nd.G_DROOP)}. In this model the generator set "
+               f"forms the island: it alone holds the voltage of bus 2 and gives all the reactive power. The converter follows its frequency droop and feeds at unity "
+               f"power factor. The power flow is per unit on {nd.S_BASE / 1e3:.0f} kVA, with a load of constant active and reactive power.",
                f"孤岛运行在 {hz(v(island['frequency']))}。发电机组把母线 2 保持在 {pu(volts[2])}；母线 3 为 {pu(volts[3])}，母线 4 为 {pu(volts[4])}。"
-               f"电缆 A 损耗 {loss_a}，电缆 B 损耗 {loss_b}。两个电源的下垂都是 {percent(nd.G_DROOP)}。"))
+               f"电缆 A 损耗 {loss_a}，电缆 B 损耗 {loss_b}。两个电源的下垂都是 {percent(nd.G_DROOP)}。在这个模型里，构网的是发电机组："
+               f"只有它保持母线 2 的电压，并提供全部无功功率。变换器按自己的频率下垂以单位功率因数馈电。潮流用以 {nd.S_BASE / 1e3:.0f} kVA 为基准的标幺值，"
+               f"负载取恒定的有功和无功功率。"))
     return fig
 
 
@@ -166,8 +170,8 @@ def fig_droop(droop: float | None = None) -> Figure:
                  T(f"Frequency in Hz against active power in kW: the droop lines of the generator set ({percent(nd.G_DROOP)}) and of the converter "
                    f"({percent(lab.DROOPS[0])} to {percent(lab.DROOPS[-1])}: a variation, the design has {percent(nd.CONVERTER_DROOP)}), cable losses included. "
                    f"The lab does not cap the converter: beyond its rating of {rated_converter:.0f} kW its line is dashed. Calculated on assumed data, not measured",
-                   f"频率（Hz）与有功功率（kW）的关系：发电机组（{percent(nd.G_DROOP)}）和变换器（{percent(lab.DROOPS[0])} 到 {percent(lab.DROOPS[-1])}："
-                   f"这是一种变化，课程设计取 {percent(nd.CONVERTER_DROOP)}）的下垂线，已计入电缆损耗。"
+                   f"频率（Hz）与有功功率（kW）的关系：发电机组的下垂线，下垂 {percent(nd.G_DROOP)}；变换器的下垂线，下垂从 {percent(lab.DROOPS[0])} 到 "
+                   f"{percent(lab.DROOPS[-1])}，这是一种变化，课程设计取 {percent(nd.CONVERTER_DROOP)}。已计入电缆损耗。"
                    f"实验不对变换器限幅：超过其额定的 {rated_converter:.0f} kW 后，它的下垂线画成虚线。由假设数据计算，不是测量值"),
                  T(f"Two straight lines fall from 50 hertz at no load: the line of the generator set reaches 48 hertz at its rated {rated_set:.0f} kilowatts, the "
                    f"line of the converter, with a droop of {percent(droop)}, is steeper or flatter. A dashed level line at {frequency} cuts both; where it cuts "
@@ -203,7 +207,8 @@ def fig_droop(droop: float | None = None) -> Figure:
     fig.see(height - units(6))
     fig.cursor = s * 0.3
     fig.legend([("line", "s1", T("generator set", "发电机组")), ("line", "s2", T("converter", "变换器")),
-                ("dash", "s3", T("frequency of the island", "孤岛频率"))])
+                ("dash", "s3", T("frequency of the island", "孤岛频率")),
+                ("dash", "sec", T(f"rated power of the converter, {rated_converter:.0f} kW", f"变换器的额定功率 {rated_converter:.0f} kW"))])
     return fig
 
 
@@ -235,8 +240,8 @@ def fig_terms() -> Figure:
                         "在这条电缆上，1 千瓦对电压的影响是 1 千乏的四倍：电压反映的是有功功率，而不是无功功率"),
                  T(f"Voltage rise at bus 4 over bus 2 in % of 400 V against what the converter injects through cable B: active power in kW (the term r p) and, "
                    f"as a what-if, reactive power in kvar (the term x q). Calculated on assumed data, not measured",
-                   "母线 4 相对母线 2 的电压升高（以 400 V 的百分数表示）与变换器经电缆 B 注入的功率的关系：有功功率（kW，即 r p 项），"
-                   "以及作为假想情况的无功功率（kvar，即 x q 项）。由假设数据计算，不是测量值"),
+                   "母线 4 相对母线 2 的电压升高，以 400 V 的百分数表示，与变换器经电缆 B 注入的功率的关系：有功功率，单位 kW，即 r p 项；"
+                   "以及作为假想情况的无功功率，单位 kvar，即 x q 项。由假设数据计算，不是测量值"),
                  T(f"Two straight lines from the origin. The steeper one is the voltage rise for active power and passes through {percent(v(b['r_p']), 2)} at the "
                    f"{power:.2f} kilowatts the converter injects. The flatter one is the rise for the same number of kilovars and reaches only "
                    f"{percent(v(b['x_q_what_if']), 2)} there: a quarter, because the resistance of the cable is {v(b['r_over_x']):.0f} times its reactance.",
@@ -270,7 +275,7 @@ def fig_sequence() -> Figure:
     low, shift = v(r["island"]["frequency"]), v(r["secondary"]["shift"])
     nominal = nd.FREQUENCY
     fig = Figure(215, T("Out and back in five stages: the grid is lost, droop catches the load, secondary control restores the frequency, and only then the breaker closes",
-                        "离网和并网的五个阶段：失去电网，下垂接住负载，二次控制恢复频率，然后断路器才合上"),
+                        "离网和并网的五个阶段：失去电网，下垂接住负载，二次调频恢复频率，然后断路器才合上"),
                  T("Frequency of bus 2 in Hz through the five stages. The levels are calculated on assumed data; the time axis has no scale and the changes "
                    "between the levels are drawn, not simulated. It is not a measurement",
                    "五个阶段中母线 2 的频率（Hz）。各段的数值由假设数据计算；时间轴没有刻度，各段之间的变化只是示意，没有仿真。不是测量值"),
@@ -301,7 +306,7 @@ def fig_sequence() -> Figure:
                f"the two sources take the load at {hz(low)}. 3 Secondary control raises both droop lines by {hz(shift)}. 4 At 50 Hz the island is matched to the "
                f"grid in voltage, frequency and phase angle. 5 The breaker closes.",
                f"1 并网：电网保持 50 Hz，按这样的下垂线，负载由电网承担。2 检测到失去电网，母线 1 处的断路器断开：两个电源在 {hz(low)} 接住负载。"
-               f"3 二次控制把两条下垂线都抬高 {hz(shift)}。4 在 50 Hz 下，使孤岛与电网的电压、频率和相角一致。5 断路器合上。"))
+               f"3 二次调频把两条下垂线都抬高 {hz(shift)}。4 在 50 Hz 下，使孤岛与电网的电压、频率和相角一致。5 断路器合上。"))
     return fig
 
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 322.11" width="720" height="527.1" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 343.38" width="720" height="561.9" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Reactive power supplied at the connection point lifts the voltage and moves the limit out</title>
 <desc id="figure-desc">A plot with three curves of voltage against injected power at a short-circuit ratio of 1.5. Without reactive power the curve starts at 1 per unit and turns back at 0.75 per unit of power, left of a dashed line at 0.9, the power of the design. With 0.3 per unit of reactive power the curve starts higher, passes through nominal voltage exactly on the dashed line and turns back at 1.01. With all the reactive power the rating leaves, 0.436 per unit, it starts higher still and turns back at 1.10.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
@@ -41,6 +41,8 @@
 <line x1="316.99" y1="13.42" x2="330.43" y2="13.42" class="sec dash thick"/>
 <text x="334.1" y="15.77" class="s">10 kW, 0.9 pu</text>
 <text x="6" y="29.33" class="s secf">Rings: the limits, 0.75, 1.01 and 1.10 pu. Dot: with 0.3 pu of reactive power, 3.33 kvar, the converter</text>
-<text x="6" y="39.97" class="s secf">delivers 10 kW at nominal voltage, with 0.949 pu of its rated current.</text>
+<text x="6" y="39.97" class="s secf">delivers 10 kW at nominal voltage, with 0.949 pu of its rated current. The two rings with reactive power</text>
+<text x="6" y="50.6" class="s secf">are limits of the network equation, not powers this converter can give: its current there would be</text>
+<text x="6" y="61.23" class="s secf">1.25 and 1.33 pu, above its assumed limit of 1.2 pu.</text>
 </g>
 </svg>

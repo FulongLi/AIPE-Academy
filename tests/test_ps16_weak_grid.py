@@ -43,7 +43,8 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
     INTERACTIVE = ("ps16-voltage",)
     # The design: the 400 V network, the converter's 10 kW (0.9 pu of its rating as active current), the weak
     # connection's ratios from 20 down to 1.5, and the PLL's natural frequency of 20 Hz with a damping ratio of 0.707.
-    GIVEN = ["400", "10", "0.9", "20", "1.5", "0.707"]
+    # The converter's assumed current limit of 1.2 pu is the design's too.
+    GIVEN = ["400", "10", "0.9", "20", "1.5", "0.707", "1.2"]
 
     @classmethod
     def setUpClass(cls):
@@ -64,6 +65,9 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
             f(v(hold["reactive_power"]), 1, "pu"), f(v(hold["power_limit"]), 2, "pu"), f(v(hold["current"]), 3, "pu"),
             f(v(r["converter"]["reactive_room"]) / 1e3, 2, "kvar"), f(v(r["converter"]["reactive_room_own_base"]), 3, "pu"),
             f(v(w["with_reactive_power"]["power_limit"]), 2, "pu"),
+            f(v(hold["current_at_limit"]), 2, "pu"), f(v(w["with_reactive_power"]["current_at_limit"]), 2, "pu"),
+            f(v(w["with_reactive_power"]["at_reference_power"]["voltage"]), 2, "pu"),
+            f(v(r["pll"]["nominal_voltage_peak"]), 1, "V"), f(v(pll["leading_coefficient_first_above"]), 1),
             f(v(r["pll"]["nominal_frequency"]), 1, "rad/s"), f(v(r["pll"]["kp"]), 1, "rad/s"),
             f(v(w["reactance"]) * v(point["current"]), 1), f(v(pll["gain_left"]), 3), f(v(pll["feedback"]), 3), f(v(pll["margin"]), 3), f(v(pll["loses_stability_at"]), 1, "Hz"),
         ]
@@ -84,8 +88,19 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
         # What is assumed is called assumed, and the model of the PLL says what it leaves out.
         self.assertIn("All parameters are representative and assumed", self.text())
         self.assertIn("所有参数都是有代表性的假设值", self.text(language="zh-CN"))
-        self.assertIn("The model has no filter and no delay", self.text())
-        self.assertIn("模型里没有滤波和延时", self.text(language="zh-CN"))
+        self.assertIn("The model has no filter, delay or current loop", self.text())
+        self.assertIn("模型里没有滤波、延时和电流环", self.text(language="zh-CN"))
+        # The stated boundary is called a result of that model, where it stands: lesson, worked example, answer, figure, lab.
+        self.assertEqual(self.text().count("the real boundary lies lower"), 3)
+        self.assertEqual(self.text(language="zh-CN").count("实际的边界更低"), 3)
+        self.assertIn("a real boundary lies lower", self.r["pll"]["limit_is"])
+        # The name of the lab's argument, and no "margin" for a coefficient that is neither a gain nor a phase margin.
+        self.assertIn("The design calls this natural frequency the bandwidth, and so does the lab's `--bandwidth`", self.text())
+        self.assertIn("设计把这个自然频率称为带宽，实验的 `--bandwidth` 也是它", self.text(language="zh-CN"))
+        self.assertNotIn("margin", self.text().split("## Where AIPE uses this")[0].replace("ps16-margin", ""))
+        self.assertNotIn("裕度", self.text(language="zh-CN"))
+        self.assertIn("divided by the nominal peak phase voltage $$V$$, 326.6 V", self.text())
+        self.assertIn("除以额定相电压峰值 $$V$$（326.6 V）", self.text(language="zh-CN"))
         self.assertTrue(any("without filter or delay" in line for line in self.r["assumptions"]))
 
     def test_the_plan_s_numbers_come_out_of_the_lab(self):
@@ -157,6 +172,27 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
         self.assertAlmostEqual(v(hold["reactive_power"]), 0.3, places=12)
         self.assertAlmostEqual(lab.voltages(x, 0.9, 0.3)[0], 1.0, places=12)
         self.assertTrue(hold["within_rated_current"])
+        # The limits with reactive power are limits of the network equation, not powers this converter can give: the
+        # current there is above its rated current and above its assumed limit, and the voltage is outside the band.
+        room = w["with_reactive_power"]
+        self.assertEqual((f(v(hold["current_at_limit"]), 2), f(v(room["current_at_limit"]), 2)), ("1.25", "1.33"))
+        self.assertEqual(nd.CONVERTER_CURRENT_LIMIT, 1.2)
+        for part in (hold, room):
+            self.assertGreater(v(part["current_at_limit"]), nd.CONVERTER_CURRENT_LIMIT)
+            self.assertEqual(part["limit_is"], {"within_current_limit": False, "within_rated_current": False, "within_voltage_band": False})
+            xq, limit = x * v(part["reactive_power"]), v(part["power_limit"])
+            self.assertAlmostEqual(v(part["voltage_at_limit"]), math.sqrt((1.0 + 2.0 * xq) / 2.0), places=12)
+            self.assertAlmostEqual(v(part["current_at_limit"]), math.hypot(limit, v(part["reactive_power"])) / v(part["voltage_at_limit"]), places=12)
+            self.assertAlmostEqual(lab.voltages(x, limit * (1.0 - 1e-12), v(part["reactive_power"]))[0], v(part["voltage_at_limit"]), places=5)
+        # With all 4.84 kvar at the design's 10 kW the voltage is 1.10 pu: inside the current, outside the assumed band.
+        full = room["at_reference_power"]
+        self.assertEqual((f(v(full["voltage"]), 2), v(full["power"])), ("1.10", 0.9))
+        self.assertAlmostEqual(v(full["voltage"]), lab.voltages(x, 0.9, v(room["reactive_power"]))[0], places=12)
+        self.assertEqual(full["is"], {"within_current_limit": True, "within_rated_current": True, "within_voltage_band": False})
+        self.assertGreater(v(full["voltage"]), 1.0 + nd.VOLTAGE_BAND)
+        for phrase, language in (("limits of the network equation, not powers this converter can give", "en"), ("outside the design's assumed voltage band", "en"),
+                                 ("网络方程的极限，不是这台变换器能送出的功率", "zh-CN"), ("超出本设计假设的电压允许范围", "zh-CN")):
+            self.assertIn(phrase, self.text(language=language))
         # Without reactive power the design's 10 kW is beyond the limit at a ratio of 1.5.
         self.assertEqual(lab.voltages(x, 0.9), ())
         # All the rating leaves beside 10 kW: the 4.84 kvar of the two lessons before.
@@ -189,8 +225,12 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
             self.assertTrue(pll["stable"])
             self.assertLess(v(pll["jump"]["largest_departure_from_closed_form"]), 1e-6)
             self.assertLess(v(pll["jump"]["final_error_with_sine"]), 1e-3)
-            # "Here the first coefficient fails first", at f_0 / (2 zeta x i_d).
+            # "The leading coefficient reaches zero first only while cos(delta_0) exceeds 1 / (4 zeta^2), 0.5 here, as
+            # at every ratio of the design", at f_0 / (2 zeta x i_d).
             self.assertLess(v(pll["limit_by_feedback"]), v(pll["limit_by_damping"]))
+            self.assertTrue(pll["leading_coefficient_is_first"])
+            self.assertEqual(f(v(pll["leading_coefficient_first_above"]), 1), "0.5")
+            self.assertGreater(v(pll["gain_left"]), v(pll["leading_coefficient_first_above"]))
             self.assertAlmostEqual(v(pll["loses_stability_at"]), 50.0 / (2.0 * 0.707 * x * 0.9), places=9)
             edge = v(pll["loses_stability_at"])
             self.assertTrue(lab.loop(x, 0.9, 0.99 * edge, 0.707)["stable"])
@@ -205,6 +245,16 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
         # The numbers of the worked example as a reader computes them.
         self.assertEqual((f(177.7 * 0.6 / 314.2, 3), f(1.0 - 0.339, 3), f(50.0 / (2.0 * 0.707 * 0.6), 1)), ("0.339", "0.661", "58.9"))
         self.assertEqual(f(math.sqrt(1.0 - 0.6 ** 2), 3), "0.800")
+        # Where the cosine is below 1 / (4 zeta^2) the middle coefficient is the first to reach zero: the condition is needed.
+        low = lab.loop(1.0, 0.95, 20.0, 0.707)
+        self.assertLess(low["gain_left"], 1.0 / (4.0 * 0.707 ** 2))
+        self.assertLess(low["limit_by_damping"], low["limit_by_feedback"])
+        # "Its closed loop's own frequency runs away before that point": the natural frequency of the modelled closed
+        # loop grows without bound as the leading coefficient goes to zero.
+        edge = v(weak(r)["pll"]["loses_stability_at"])
+        own = [lab.loop(v(weak(r)["reactance"]), 0.9, share * edge, 0.707)["natural_frequency"] for share in (0.5, 0.9, 0.99, 0.999)]
+        self.assertEqual(own, sorted(own))
+        self.assertGreater(own[-1], 20.0 * edge)
         # A grid that is strong against the converter gives back the loop of the PLL lesson.
         strong = lab.loop(1e-9, 0.9, 20.0, 0.707)
         self.assertAlmostEqual(strong["damping"], 0.707, places=6)
@@ -290,14 +340,21 @@ class WeakGrid(course.LessonChecks, unittest.TestCase):
             for string in ("1 pu", f"0.667 pu, 9.6 {OHM}", "0.800 pu", "0.9 pu", "14.4 A", "8.00 kW", "11.11 kVA"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps16-reactive.svg", "ps16-reactive.zh-CN.narrow.svg"):
-            for string in ("3.33 kvar", "4.84 kvar", "0.75", "1.01", "1.10", "0.3 pu", "0.949 pu", "10 kW"):
+            for string in ("3.33 kvar", "4.84 kvar", "0.75", "1.01", "1.10", "0.3 pu", "0.949 pu", "10 kW", "1.25", "1.33 pu", "1.2 pu"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps16-loop.svg", "ps16-loop.zh-CN.narrow.svg"):
-            for string in ("0.800", "0.339", "177.7 rad/s"):
+            for string in ("0.800", "0.339", "177.7 rad/s", "326.6 V"):
                 self.assertIn(string, strip(name), name)
         for name in ("ps16-margin.svg", "ps16-margin.zh-CN.narrow.svg"):
             for string in ("0.661", "0.745", "0.830", "58.9 Hz", "20 Hz"):
                 self.assertIn(string, strip(name), name)
+            # Even ticks on the frequency axis, and no "margin" in the figure.
+            ticks = re.findall(r'<text x="[\d.]+" y="([\d.]+)" class="s secf num" text-anchor="(?:middle|end)">(\d+)</text>', outputs[f"{figures.OUT}/{name}"])
+            self.assertEqual([label for _, label in ticks][-7:], ["0", "20", "40", "60", "80", "100", "120"], name)
+            self.assertEqual(len({y for y, _ in ticks[-7:]}), 1, name)
+            self.assertNotRegex(strip(name), "margin|裕度", name)
+        for name, phrase in (("ps16-margin.svg", "the real boundary lies lower"), ("ps16-margin.zh-CN.svg", "实际的边界更低")):
+            self.assertIn(phrase.replace(" ", ""), re.sub(r"\s", "", strip(name)), name)
         self.assertEqual([f(v(weak(self.r, ratio)["pll"]["margin"]), 3) for ratio in (1.5, 2.0, 3.0)], ["0.661", "0.745", "0.830"])
         self.assertEqual(f(v(weak(self.r)["holding_nominal_voltage"]["reactive_power_var"]) / 1e3, 2), "3.33")
         # The title of the margin figure holds: at the design's natural frequency every ratio keeps a positive first coefficient.

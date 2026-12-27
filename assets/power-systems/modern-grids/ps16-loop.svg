@@ -61,8 +61,8 @@
 </g>
 <g transform="translate(0 156.69)">
 <text x="6" y="15.03" class="s secf">θg: angle of the stiff source, E its peak phase voltage. θ: angle of the PLL. δ0: angle of the</text>
-<text x="6" y="25.67" class="s secf">connection-point voltage ahead of the source. V: nominal peak phase voltage, here equal to E. At a</text>
-<text x="6" y="36.3" class="s secf">short-circuit ratio of 1.5 with 0.9 pu of active current: cos δ0 = 0.800; Kp L id / V = 0.339 with the</text>
-<text x="6" y="46.93" class="s secf">design's Kp = 177.7 rad/s.</text>
+<text x="6" y="25.67" class="s secf">connection-point voltage ahead of the source. V: nominal peak phase voltage, 326.6 V, here equal to E;</text>
+<text x="6" y="36.3" class="s secf">Kp and Ki act on vq / V. At a short-circuit ratio of 1.5 with 0.9 pu of active current: cos δ0 = 0.800;</text>
+<text x="6" y="46.93" class="s secf">Kp L id / V = 0.339 with the design's Kp = 177.7 rad/s.</text>
 </g>
 </svg>

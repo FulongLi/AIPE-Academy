@@ -22,10 +22,12 @@ Assumptions
     real site. The converter is a voltage source of nominal voltage behind the reactance of its own inductor, and
     it has the power the load asks for on its DC side. Its control sets the frequency of that source from the
     measured power P: (2 H S / f0) df/dt = P_set - K (f - f0) - P, with K = P_rated / (droop f0) and the set-point
-    P_set left where it was before the step. The droop acts without a lag: the design holds none for the converter.
+    P_set equal to the load the island carries before the step, so that the frequency is nominal there (as in
+    labs/power-systems/ps_frequency.py), and left there after the step. The droop acts without a lag: the design holds none for the converter.
     Alone on the island the converter supplies whatever the load draws, so P is the load. The load is a resistance
     (unity power factor) that draws its power at nominal voltage, whatever the frequency; the voltage drop across
-    the reactance is left out of the currents. At a fault the limit of the current is the design's assumed one.
+    the reactance is left out of the currents: the source voltage E is the one held at nominal, and the terminal
+    voltage, which follows, is given beside them. At a fault the limit of the current is the design's assumed one.
 
 Outputs (JSON)
     converter       rating, rated power and current, the assumed current limit, the reactance of its inductor
@@ -157,6 +159,10 @@ def sources(load: float, step: float) -> dict:
         "current_after": q(current(load + step), "A"),
         "angle_before": q(angle(load), "deg"),
         "angle_after": q(angle(load + step), "deg"),
+        # The source voltage E is held at nominal; the terminal voltage follows it, behind the reactance, as the cosine of that angle.
+        "held": "the source voltage E, at nominal; the terminal voltage follows",
+        "terminal_voltage_before": q(math.cos(math.radians(angle(load))), "pu"),
+        "terminal_voltage_after": q(math.cos(math.radians(angle(load + step))), "pu"),
         # A current source that keeps its current into the larger load, a fixed resistance, with nobody else to hold the voltage.
         "current_source_voltage_after": q(load / (load + step), "pu"),
         "current_source_power_after": q(load ** 2 / (load + step), "W"),
@@ -213,7 +219,10 @@ def analyse(inertia_constant: float = nd.VIRTUAL_INERTIA, load: float = nd.CONVE
                    "frequency": q(nd.FREQUENCY, "Hz")},
         "converter": {"rating": q(rating, "VA"), "rated_power": q(nd.CONVERTER_POWER, "W"), "rated_current": q(nd.converter_rated_current(), "A"),
                       "load_after_step": q(load + step, "W")},
-        "droop": {"gain": q(gain, "W/Hz"), "droop_in_hertz": q(droop * nd.FREQUENCY, "Hz")},
+        "droop": {"gain": q(gain, "W/Hz"), "droop_in_hertz": q(droop * nd.FREQUENCY, "Hz"), "set_point": q(load, "W"),
+                  "frequency_at_set_point": q(nd.FREQUENCY, "Hz"),
+                  "law": "f = f0 - (P - P_set) / K: a source carries its set-point plus K times the fall of the frequency, "
+                         "so sources share a change of load in proportion to their gains"},
         "first_rate": row["first_rate"],
         "steady": {"deviation": row["steady_deviation"], "frequency": row["steady_frequency"]},
         "fall": {"inertia": q(inertia(inertia_constant), "W/(Hz/s)"), **{key: row[key] for key in (

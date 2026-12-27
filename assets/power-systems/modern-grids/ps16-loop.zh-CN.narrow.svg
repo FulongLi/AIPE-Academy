@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 860.35" width="290" height="567.05" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 884.55" width="290" height="583" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电网电抗削弱锁相环的环路，并加进第二条正反馈</title>
 <desc id="figure-desc">一幅自左向右的框图。刚性电源的相角进入求和点，在那里减去锁相环的相角。差值经过增益为 cos δ0 的方框，进入第二个求和点。PI 调节器把和变成频率修正量，积分器再把它变成锁相环的相角。相角回到第一个求和点。频率修正量还经过方框 L·i_d/V，以正号回到第二个求和点：这是一条正反馈。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
@@ -63,8 +63,9 @@
 <g transform="translate(0 716.06)">
 <text x="6" y="34.21" class="s secf">θg：刚性电源的相角，E 是它的相电压峰值。θ：锁相环</text>
 <text x="6" y="58.41" class="s secf">的相角。δ0：并网点电压超前电源的角度。V：额定相电</text>
-<text x="6" y="82.61" class="s secf">压峰值，这里等于 E。短路比 1.5、有功电流 0.9 pu</text>
-<text x="6" y="106.81" class="s secf">时：cos δ0 = 0.800；按设计的 Kp = 177.7 rad/s，</text>
-<text x="6" y="131.01" class="s secf">Kp L id / V = 0.339。</text>
+<text x="6" y="82.61" class="s secf">压峰值 326.6 V，这里等于 E；Kp 和 Ki 作用在 vq /</text>
+<text x="6" y="106.81" class="s secf">V 上。短路比 1.5、有功电流 0.9 pu 时：cos δ0 =</text>
+<text x="6" y="131.01" class="s secf">0.800；按设计的 Kp = 177.7 rad/s，Kp L id / V =</text>
+<text x="6" y="155.21" class="s secf">0.339。</text>
 </g>
 </svg>

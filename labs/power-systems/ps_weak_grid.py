@@ -5,7 +5,7 @@ Purpose
     behind a pure reactance to a stiff source, and that reactance is one over the short-circuit ratio on the
     converter's own rating. The lab turns each ratio of the design into a reactance, follows the voltage at the
     connection point as the converter injects power, finds the largest power the connection carries with and without
-    reactive power, and then puts the reactance into the loop of the converter's phase-locked loop (PLL): what is
+    reactive power, says what current and voltage those limits would ask of the converter, and then puts the reactance into the loop of the converter's phase-locked loop (PLL): what is
     left of its loop gain, how strong the positive feedback through the inductance is, and at which natural
     frequency the loop loses stability.
 
@@ -14,8 +14,8 @@ Inputs (SI units)
                    reference (default: the design's 10 kW; another value is a variation)
     --reactive     reactive power in var supplied at the connection point for the second voltage curve (default: all
                    that the rating leaves beside the active power)
-    --bandwidth    natural frequency of the PLL in Hz, which the design calls its bandwidth (default: the design's 20 Hz;
-                   another value is a variation)
+    --bandwidth    the natural frequency of the PLL in Hz: the design calls this natural frequency the bandwidth
+                   (default: the design's 20 Hz; another value is a variation)
     --damping      damping ratio of the PLL (default: the design's, assumed)
     --jump-deg     phase jump of the stiff source in degrees for the simulated response (default 20, the test signal of the PLL lesson)
 
@@ -41,7 +41,9 @@ Outputs (JSON)
     bus_4           the short-circuit ratio of bus 4 for the one converter and the impedance behind it on the converter's base
     weak            one row for each short-circuit ratio of the design, in ascending order (the steps of the interactive
                     figure): reactance, power limit at unity power factor, the operating point at the current
-                    reference and at rated current, what reactive power does, and the PLL on that reactance
+                    reference and at rated current, what reactive power does (with the current and the voltage at each
+                    limit, and whether the converter's assumed current limit and the voltage band allow them), and
+                    the PLL on that reactance
     pll             the gains of the PLL and the model of the loop
     variation_of_bandwidth   at the weakest connection: the natural frequency at which the loop loses stability
 
@@ -59,7 +61,9 @@ Method
 
 Limits
     A model of the mechanism, not of a product: an ideal current source, a pure inductance and an unfiltered
-    measurement. A filter on the measured voltage, a current loop of finite speed, sampling delay, the resistance and
+    measurement. In this model the natural frequency of the closed loop grows without bound as the leading
+    coefficient goes to zero, so the stated limit is a result of the model and a real boundary lies lower; it is
+    not computed here. A filter on the measured voltage, a current loop of finite speed, sampling delay, the resistance and
     capacitance of a real grid and an outer loop for power or voltage all change where the loop loses stability;
     none is in this lab. A model result, not a measurement.
 
@@ -128,6 +132,18 @@ def curve(x: float, reactive: float = 0.0, points: int = 60) -> list[tuple[float
     lower = [(p, voltages(x, p, reactive)[-1]) for p in powers]
     nose = math.sqrt((1.0 + 2.0 * x * reactive) / 2.0)
     return upper + [(top, nose)] + lower[::-1]
+
+
+def at_limit(x: float, reactive: float, source: float = 1.0) -> tuple[float, float]:
+    """The voltage and the current in per unit at the power limit with `reactive` supplied at the bus."""
+    voltage = math.sqrt((source ** 2 + 2.0 * x * reactive) / 2.0)
+    return voltage, math.hypot(power_limit(x, reactive, source), reactive) / voltage
+
+
+def allowed(voltage: float, current: float) -> dict:
+    """Whether the converter's assumed current limit and the assumed voltage band of the design allow a point."""
+    return {"within_current_limit": current <= nd.CONVERTER_CURRENT_LIMIT, "within_rated_current": current <= 1.0 + 1e-12,
+            "within_voltage_band": abs(voltage - 1.0) <= nd.VOLTAGE_BAND + 1e-12}
 
 
 def holding(x: float, p: float, voltage: float = 1.0, source: float = 1.0) -> float | None:
@@ -257,11 +273,20 @@ def row(ratio: float, current: float, room: float, bandwidth: float, damping: fl
     # Reactive power: what it does to the limit, and what holds the nominal voltage at the active power of the reference.
     with_all = power_limit(x, room)
     hold = holding(x, current)
-    out["with_reactive_power"] = {"reactive_power": q(room, "pu"), "power_limit": q(with_all, "pu"), "power_limit_w": q(with_all * rating, "W")}
+    nose_v, nose_i = at_limit(x, room)
+    out["with_reactive_power"] = {"reactive_power": q(room, "pu"), "power_limit": q(with_all, "pu"), "power_limit_w": q(with_all * rating, "W"),
+                                  "voltage_at_limit": q(nose_v, "pu"), "current_at_limit": q(nose_i, "pu"), "limit_is": allowed(nose_v, nose_i)}
+    both = voltages(x, current, room)      # all that reactive power at the active power of the reference
+    if both:
+        out["with_reactive_power"]["at_reference_power"] = {"power": q(current, "pu"), "voltage": q(both[0], "pu"),
+                                                            "current": q(math.hypot(current, room) / both[0], "pu"),
+                                                            "is": allowed(both[0], math.hypot(current, room) / both[0])}
     if hold is not None:
         out["holding_nominal_voltage"] = {"power": q(current, "pu"), "reactive_power": q(hold, "pu"), "reactive_power_var": q(hold * rating, "var"),
                                           "current": q(math.hypot(current, hold), "pu"), "within_rated_current": math.hypot(current, hold) <= 1.0 + 1e-12,
-                                          "power_limit": q(power_limit(x, hold), "pu"), "power_limit_w": q(power_limit(x, hold) * rating, "W")}
+                                          "power_limit": q(power_limit(x, hold), "pu"), "power_limit_w": q(power_limit(x, hold) * rating, "W"),
+                                          "voltage_at_limit": q(at_limit(x, hold)[0], "pu"), "current_at_limit": q(at_limit(x, hold)[1], "pu"),
+                                          "limit_is": allowed(*at_limit(x, hold))}
     model = loop(x, current, bandwidth, damping)
     if model is not None:
         out["pll"] = {
@@ -270,6 +295,9 @@ def row(ratio: float, current: float, room: float, bandwidth: float, damping: fl
             "roots": [cq(root, "1/s") for root in model["roots"]],
             "loses_stability_at": q(model["limit"], "Hz"), "limit_by_feedback": q(model["limit_by_feedback"], "Hz"),
             "limit_by_damping": q(model["limit_by_damping"], "Hz"),
+            # The leading coefficient is the first to reach zero only while cos(delta_0) exceeds 1 / (4 zeta^2).
+            "leading_coefficient_first_above": q(1.0 / (4.0 * damping * damping), "1"),
+            "leading_coefficient_is_first": model["gain_left"] > 1.0 / (4.0 * damping * damping),
         }
         if model["stable"]:
             out["pll"]["damping"] = q(model["damping"], "1")
@@ -312,6 +340,9 @@ def analyse(power: float = nd.CONVERTER_POWER, reactive: float | None = None, ba
                 "nominal_frequency": q(2.0 * math.pi * nd.FREQUENCY, "rad/s"), "nominal_voltage_peak": q(ps_pll.d_axis_voltage(), "V"), "active_current_peak": q(current * ps_pll.rated_peak_current(), "A"),
                 "model": "v_q / V = -sin(delta) + x i_d (1 + d_omega / omega_0), in per unit; linearised: "
                          "(1 - K_p a) s^2 + (K_p c - K_i a) s + K_i c = 0, c = cos(delta_0), a = L i_d / V = x i_d / omega_0",
+                "voltage_divided_by": "the gains K_p and K_i act on the q-axis voltage divided by the nominal peak phase voltage, as in ps_pll.py",
+                "limit_is": "a result of this model without filter, delay or current loop; the natural frequency of its closed loop grows without bound "
+                            "towards it, so a real boundary lies lower and is not computed here",
                 "stable_at_every_ratio": all(item.get("pll", {}).get("stable", False) for item in weak)},
         "variation_of_bandwidth": {"short_circuit_ratio": weakest["short_circuit_ratio"],
                                    "loses_stability_at": weakest["pll"]["loses_stability_at"] if "pll" in weakest else q(0.0, "Hz"),
@@ -331,6 +362,11 @@ def analyse(power: float = nd.CONVERTER_POWER, reactive: float | None = None, ba
             point = item["at_reference"]
             both = voltages(x, v(point["power"]))
             checks[f"current_source_lies_on_the_curve_{ratio:g}"] = any(math.isclose(v(point["voltage"]), value, rel_tol=1e-9) for value in both)
+        for key in ("with_reactive_power", "holding_nominal_voltage"):
+            if key in item:      # the stated voltage and current at a limit solve the network equation there
+                part = item[key]
+                only = voltages(x, v(part["power_limit"]) * (1.0 - 1e-12), v(part["reactive_power"]))
+                checks[f"point_at_the_limit_{key}_{ratio:g}"] = bool(only) and math.isclose(only[0], v(part["voltage_at_limit"]), rel_tol=1e-4)
         if "holding_nominal_voltage" in item:
             checks[f"held_voltage_is_nominal_{ratio:g}"] = math.isclose(voltages(x, current, v(item["holding_nominal_voltage"]["reactive_power"]))[0], 1.0, rel_tol=1e-9)
         if "pll" in item and "jump" in item["pll"]:
@@ -355,7 +391,7 @@ def main() -> dict:
     parser.add_argument("--power", type=float, default=nd.CONVERTER_POWER,
                         help="active power in W that the active current gives at nominal voltage (default: %(default)s)")
     parser.add_argument("--reactive", type=float, default=None, help="reactive power supplied at the connection point in var (default: all the rating leaves)")
-    parser.add_argument("--bandwidth", type=float, default=nd.PLL_BANDWIDTH, help="natural frequency of the PLL in Hz (default: %(default)s)")
+    parser.add_argument("--bandwidth", type=float, default=nd.PLL_BANDWIDTH, help="natural frequency of the PLL in Hz, which the design calls its bandwidth (default: %(default)s)")
     parser.add_argument("--damping", type=float, default=nd.PLL_DAMPING, help="damping ratio of the PLL (default: %(default)s)")
     parser.add_argument("--jump-deg", type=float, default=20.0, help="phase jump of the source in degrees (default: %(default)s)")
     args = parser.parse_args()

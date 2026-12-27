@@ -32,11 +32,13 @@ $$
 P_{AC} = 3 I^2 R = \frac{P^2 R}{V^2}, \qquad P_{DC} = 2 I_{dc}^2 R = \frac{2 P^2 R}{V_{dc}^2}
 $$
 
-With $$R$$ = 0.064 Ω, AC loses 40 W and DC at 800 V loses 20 W; the voltage drop falls from 0.40 % to 0.20 % of the nominal voltage. That sets 800 V against 400 V. At 566 V, the peak of the AC voltage between two lines, DC loses 40 W too, but in two conductors where AC needs three.
+With $$R$$ = 0.064 Ω, AC loses 40 W and DC at 800 V loses 20 W; the voltage drop falls from 0.40 % of the phase voltage to 0.20 % of the voltage between the poles. At unity power factor the cable's reactance does not enter the AC figure to first order.
+
+That sets 800 V against 400 V. At 566 V, the peak of the AC voltage between two lines, DC loses 40 W too, in two conductors instead of three.
 
 Several limits of AC have no counterpart. In steady state the reactance drops no voltage and the capacitance draws no charging current, so of the rule $$r\,p + x\,q$$ only the first term is left. There is no reactive power to carry, no skin effect, and no angle between the two ends to limit a long line.
 
-One thing is harder. An AC fault current passes through zero twice in every cycle, and a circuit breaker interrupts it there. A DC fault current has no zero: the breaker must force it to zero and absorb the energy stored in the circuit's inductance.
+An AC fault current passes through zero twice in every cycle, and a circuit breaker interrupts it there. A DC fault current has no zero: the breaker must force it to zero and absorb the energy stored in the circuit's inductance.
 
 ## A DC link between two AC networks
 
@@ -48,7 +50,7 @@ High-voltage DC transmission (HVDC) is the same idea at transmission scale: a lo
 
 The DC line stores almost no energy, so the power that enters must leave. One station therefore holds the DC voltage, taking or giving whatever power keeps it. The other sets the power $$P$$, as a [grid-following converter](grid-following-converter-and-pll.md) does.
 
-Each station also sets the reactive power $$Q$$ of its own AC side, since none crosses the DC line. The two AC networks need not be in step, and may have different frequencies.
+Stations built from voltage-source converters, as here, also set the reactive power $$Q$$ of their own AC side, since none crosses the DC line; stations with thyristors absorb reactive power and cannot set it freely.
 
 ## Two sources on one DC bus: voltage droop
 
@@ -84,7 +86,7 @@ $$
 \varepsilon = \frac{i_1 - i_2}{i_1 + i_2} = \frac{R_2 - R_1}{2 R_d + R_1 + R_2}
 $$
 
-Without droop the cables alone decide, and the error is 33.3 %. A droop of 1 % brings it to 7.69 %, a droop of 10 % to 0.97 %. A load of constant power $$P$$ at the bus then fixes the bus voltage as the upper root of
+Without droop the cables alone decide: the error is 33.3 %. A droop of 1 % brings it to 7.69 %, 10 % to 0.97 %. A load of constant power $$P$$ at the bus then fixes the bus voltage as the upper root of
 
 $$
 V_b\,(V_0 - V_b)\left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right) = P
@@ -112,7 +114,7 @@ python labs/power-systems/ps_dc_network.py --droop 0.01 --no-sweep
 python labs/power-systems/ps_dc_network.py --source-lengths 200 200 --no-sweep
 ```
 
-The script needs only Python and checks the sharing error against the formula above.
+The script needs only Python.
 
 Predict first: the third command puts both sources behind 200 m of cable, a variation. What is the sharing error, and does the bus voltage rise or fall?
 
