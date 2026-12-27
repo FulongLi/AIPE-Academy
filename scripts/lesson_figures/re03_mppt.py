@@ -193,13 +193,13 @@ def fig_step(step: float = plant.MPPT_STEP) -> Figure:
     fig = Figure(head + upper + small * 2.4 + lower + small * 2.0,
                  T("A small step is slow and strays while the light changes; a large step wastes power all the time",
                    "步长小，找得慢，光照变化时还会走偏；步长大，则一直在浪费功率"),
-                 T("Above: array voltage in V while the cloud of the synthetic day goes. Below: time from open circuit and steady loss against the step",
-                   "上：合成日中云离开时的阵列电压，单位 V。下：从开路出发所需的时间和稳态损失随步长的变化"),
+                 T("Above: array voltage in V while the cloud of the synthetic day goes. Below: time from open circuit (left) and steady loss (right) against the step in V",
+                   "上：合成日中云离开时的阵列电压，单位 V。下：从开路出发所需的时间（左）和稳态损失（右）随步长（V）的变化"),
                  T("Two plots. Above, the array voltage against time while the irradiance rises over thirty seconds: the tracker's voltage "
-                   "wanders away from the dashed voltage of the true maximum and returns. Below, on logarithmic axes against the size of the step: "
-                   "the time to reach the maximum from open circuit falls, and the power lost in steady state rises.",
+                   "wanders away from the dashed voltage of the true maximum and returns. Below, two small plots on logarithmic axes against the size of the step: "
+                   "on the left the time to reach the maximum from open circuit, which falls; on the right the power lost in steady state, which rises.",
                    "两幅图。上图是辐照度在三十秒内上升时阵列电压随时间的变化：跟踪器的电压偏离虚线表示的真实最大功率点电压，然后回来。"
-                   "下图用对数坐标表示随步长的变化：从开路到达最大功率点的时间下降，稳态损失的功率上升。"), fixed=True)
+                   "下面是两幅对数坐标的小图，表示随步长的变化：左图是从开路到达最大功率点的时间，它下降；右图是稳态损失的功率，它上升。"), fixed=True)
     fig.text(6.0, small * 1.0, T(f"Step of {step:.0f} V: {reach} from open circuit", f"步长 {step:.0f} V：从开路出发需 {reach}"), "s")
     fig.text(6.0, small * 2.3, T(f"lost in steady state: {lost}", f"稳态损失：{lost}"), "s")
     fig.text(6.0, small * 3.6, T(f"strays by up to {stray} under the cloud edge", f"云的边缘经过时离最大功率点最远 {stray}"), "s")
@@ -211,21 +211,24 @@ def fig_step(step: float = plant.MPPT_STEP) -> Figure:
     plot.curve(samples, "s2 thin")
     plot.curve([(t, lab.maximum_at(t)[0]) for t in range(-5, 46)], "ink dash")
     plot.xticks([0.0, 15.0, 30.0, 45.0], ["0", "15", "30", "45 s"])
-    low = Plot(fig, 40, head + upper + small * 2.4, 380, lower, (-0.3, 5.3), (-1.2, 2.6))
-    for exponent, label in ((-1.0, "0.1"), (0.0, "1"), (1.0, "10"), (2.0, "100")):
-        fig.line(low.x, low.py(exponent), low.x + low.w, low.py(exponent), "grid thin")
-        fig.text(low.x - 4.0, low.py(exponent) + small * 0.35, label, "s secf num", "end")
-    low.xaxis()
-    low.curve([(math.log2(v(r["step"])), math.log10(v(r["time_from_open_circuit"]))) for r in rows], "s1 thick")
-    low.curve([(math.log2(v(r["step"])), math.log10(v(r["power_lost_at_standard_test_conditions"]))) for r in rows], "s4 thick")
     here = next(r for r in rows if v(r["step"]) == step)
-    low.marker(math.log2(step), math.log10(v(here["time_from_open_circuit"])), "s1f")
-    low.marker(math.log2(step), math.log10(v(here["power_lost_at_standard_test_conditions"])), "s4f")
-    low.xticks([math.log2(x) for x in lab.STEPS], [f"{x:.0f}" if x < lab.STEPS[-1] else f"{x:.0f} V" for x in lab.STEPS])
+    # Two quantities with two units: two panels side by side, each with its own logarithmic axis, the same steps across.
+    for x0, key, cls, name in ((40.0, "time_from_open_circuit", "s1", "s"), (250.0, "power_lost_at_standard_test_conditions", "s4", "W")):
+        values = [math.log10(v(r[key])) for r in rows]
+        bottom, top = math.floor(min(values)), math.ceil(max(values))
+        low = Plot(fig, x0, head + upper + small * 2.4, 170, lower, (-0.4, 5.4), (bottom - 0.15, top + 0.15))
+        for exponent in range(bottom, top + 1):
+            label = f"{10.0 ** exponent:g}"
+            fig.line(low.x, low.py(exponent), low.x + low.w, low.py(exponent), "grid thin")
+            fig.text(low.x - 4.0, low.py(exponent) + small * 0.35, unit(label, name) if exponent == top else label, "s secf num", "end")
+        low.xaxis()
+        low.curve([(math.log2(v(r["step"])), math.log10(v(r[key]))) for r in rows], cls + " thick")
+        low.marker(math.log2(step), math.log10(v(here[key])), cls + "f")
+        low.xticks([math.log2(x) for x in lab.STEPS], [f"{x:.0f}" for x in lab.STEPS])
     fig.cursor = small * 0.4
     fig.legend([("line", "s2", T("array voltage", "阵列电压")), ("dash", "ink", T("true maximum", "真实最大功率点")),
-                ("box", "accent", T("edge of the cloud", "云的边缘")), ("line", "s1", T("time from open circuit, s", "从开路出发的时间，s")),
-                ("line", "s4", T("steady loss, W", "稳态损失，W"))])
+                ("box", "accent", T("edge of the cloud", "云的边缘")), ("line", "s1", T("time from open circuit", "从开路出发的时间")),
+                ("line", "s4", T("steady loss", "稳态损失"))])
     return fig
 
 

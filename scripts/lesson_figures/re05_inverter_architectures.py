@@ -76,11 +76,11 @@ def fig_shade() -> Figure:
     row = small * 2.9
     fig = Figure(len(rows) * row + 10.0,
                  T("The nearer the tracker stands to the shaded module, the less the shade costs", "跟踪器离被遮挡的组件越近，遮挡的代价越小"),
-                 T(f"Power of the array of 36 modules with one module at {v(a['shade']):.0f} W/m², in kW; the axis starts at 8 kW",
-                   f"36 块组件的阵列中有一块处于 {v(a['shade']):.0f} W/m² 时的功率，单位 kW；横轴从 8 kW 起"),
-                 T("Four horizontal bars on an axis that starts at 8 kilowatts: " + "; ".join(f"{name}, {kw(value)}" for name, value, _ in rows) + ".",
-                   "四根水平条，横轴从 8 千瓦起：" + "；".join(f"{name}，{kw(value)}" for name, value, _ in rows) + "。"))
-    left, full, base, top = 8.0, 330.0, 8000.0, 9000.0
+                 T(f"Power of the array of 36 modules with one module at {v(a['shade']):.0f} W/m², in kW",
+                   f"36 块组件的阵列中有一块处于 {v(a['shade']):.0f} W/m² 时的功率，单位 kW"),
+                 T("Four horizontal bars of nearly equal length: " + "; ".join(f"{name}, {kw(value)}" for name, value, _ in rows) + ".",
+                   "四根长度相近的水平条：" + "；".join(f"{name}，{kw(value)}" for name, value, _ in rows) + "。"))
+    left, full, base, top = 8.0, 330.0, 0.0, 9000.0
     y0 = 4.0
     for name, value, cls in rows:
         fig.text(left, y0 + small * 0.95, name, "s secf")

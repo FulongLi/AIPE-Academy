@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262.57" width="720" height="429.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The voltage rises almost in a straight line with the generation, and the least load is the worst case</title>
+<desc id="figure-desc">A plot of the voltage at bus 4 against the generation from 0 to 120 kilowatts with three rising lines. The steepest, at the least load and unity power factor, starts at 1.000 and crosses the dashed top of the band at 1.05 near 108 kilowatts. A parallel line with the full load on lies about 0.012 lower. The flattest, with reactive power absorbed, reaches about 1.027. A dot marks one generation.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The voltage rises almost in a straight line with the generation, and the least load</text>
+<text x="6" y="23.83" class="t">is the worst case</text>
+<text x="6" y="34.47" class="s secf">Voltage at bus 4 in per unit against the generation connected there, in kW; dashed: the top of the band</text>
+<g transform="translate(0 41.07)">
+<text x="6" y="7.33" class="s" text-anchor="start">Generation 72 kW at bus 4, least load</text>
+<text x="6" y="16.87" class="s" text-anchor="start">voltage 1.034 pu, a rise of 3.42 %</text>
+<text x="6" y="26.4" class="s" text-anchor="start">T1 at 70 % of its rating</text>
+<line x1="46" y1="150.64" x2="420" y2="150.64" class="grid thin"/>
+<text x="42.33" y="153.21" class="s secf num" text-anchor="end">1.00</text>
+<line x1="46" y1="115.35" x2="420" y2="115.35" class="grid thin"/>
+<text x="42.33" y="117.91" class="s secf num" text-anchor="end">1.02</text>
+<line x1="46" y1="80.05" x2="420" y2="80.05" class="grid thin"/>
+<text x="42.33" y="82.62" class="s secf num" text-anchor="end">1.04</text>
+<line x1="46" y1="44.76" x2="420" y2="44.76" class="grid thin"/>
+<text x="42.33" y="47.32" class="s secf num" text-anchor="end">1.06 pu</text>
+<line x1="46" y1="185.93" x2="420" y2="185.93" class="zero thin"/>
+<polyline points="46,62.4 420,62.4" class="sec dash"/>
+<polyline points="46,171.98 83.4,161.22 120.8,150.64 158.2,140.24 195.6,130.02 233,119.97 270.4,110.08 307.8,100.35 345.2,90.76 382.6,81.33 420,72.03" class="s3"/>
+<polyline points="46,150.64 83.4,145.13 120.8,139.79 158.2,134.62 195.6,129.6 233,124.73 270.4,120.02 307.8,115.46 345.2,111.04 382.6,106.77 420,102.64" class="s4"/>
+<polyline points="46,150.64 83.4,140.14 120.8,129.83 158.2,119.68 195.6,109.71 233,99.89 270.4,90.23 307.8,80.71 345.2,71.35 382.6,62.11 420,53.02" class="s2 thick"/>
+<circle cx="270.4" cy="90.23" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="46" y="195.1" class="s secf num" text-anchor="middle">0</text>
+<text x="120.8" y="195.1" class="s secf num" text-anchor="middle">24</text>
+<text x="195.6" y="195.1" class="s secf num" text-anchor="middle">48</text>
+<text x="270.4" y="195.1" class="s secf num" text-anchor="middle">72</text>
+<text x="345.2" y="195.1" class="s secf num" text-anchor="middle">96</text>
+<text x="420" y="195.1" class="s secf num" text-anchor="middle">120 kW</text>
+</g>
+<g transform="translate(0 241.67)">
+<line x1="6" y1="11.95" x2="19.44" y2="11.95" class="s2 thick"/>
+<text x="23.11" y="14.3" class="s">least load</text>
+<line x1="78.18" y1="11.95" x2="91.62" y2="11.95" class="s3 thick"/>
+<text x="95.29" y="14.3" class="s">full load</text>
+<line x1="146.25" y1="11.95" x2="159.69" y2="11.95" class="s4 thick"/>
+<text x="163.36" y="14.3" class="s">least load, absorbing at power factor 0.9</text>
+<line x1="345.73" y1="11.95" x2="359.18" y2="11.95" class="sec dash thick"/>
+<text x="362.84" y="14.3" class="s">top of the band</text>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216.07" width="720" height="353.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Once the generation passes the load, the transformer carries power back to the grid</title>
+<desc id="figure-desc">A plot against the generation from 0 to 120 kilowatts with two falling lines. With the full load of 40 kW on, the power through T1 starts above the load and crosses zero at 42.5 kW. At the least load it starts at zero and is negative for every generation.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Once the generation passes the load, the transformer carries power back to the grid</text>
+<text x="6" y="22.55" class="s secf">Active power that T1 takes from the grid, in kW, against the generation at bus 4; below zero the flow is</text>
+<text x="6" y="33.18" class="s secf">reversed</text>
+<g transform="translate(0 32.63)">
+<line x1="46" y1="125.94" x2="420" y2="125.94" class="grid thin"/>
+<text x="42.33" y="128.51" class="s secf num" text-anchor="end">−100</text>
+<line x1="46" y1="89.83" x2="420" y2="89.83" class="grid thin"/>
+<text x="42.33" y="92.4" class="s secf num" text-anchor="end">−50</text>
+<line x1="46" y1="53.72" x2="420" y2="53.72" class="grid thin"/>
+<text x="42.33" y="56.29" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="17.61" x2="420" y2="17.61" class="grid thin"/>
+<text x="42.33" y="20.18" class="s secf num" text-anchor="end">50 kW</text>
+<line x1="46" y1="53.72" x2="420" y2="53.72" class="zero thin"/>
+<polyline points="46,53.72 83.4,62.34 120.8,70.85 158.2,79.27 195.6,87.59 233,95.83 270.4,103.97 307.8,112.03 345.2,120.01 382.6,127.9 420,135.72" class="s2"/>
+<polyline points="46,23.41 83.4,32.1 120.8,40.69 158.2,49.18 195.6,57.57 233,65.86 270.4,74.07 307.8,82.19 345.2,90.22 382.6,98.17 420,106.03" class="s3 thick"/>
+<circle cx="178.41" cy="53.72" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="46" y="153.17" class="s secf num" text-anchor="middle">0</text>
+<text x="120.8" y="153.17" class="s secf num" text-anchor="middle">24</text>
+<text x="195.6" y="153.17" class="s secf num" text-anchor="middle">48</text>
+<text x="270.4" y="153.17" class="s secf num" text-anchor="middle">72</text>
+<text x="345.2" y="153.17" class="s secf num" text-anchor="middle">96</text>
+<text x="420" y="153.17" class="s secf num" text-anchor="middle">120 kW</text>
+</g>
+<g transform="translate(0 192.24)">
+<line x1="6" y1="14.89" x2="19.44" y2="14.89" class="s3 thick"/>
+<text x="23.11" y="17.23" class="s">full load</text>
+<line x1="74.07" y1="14.89" x2="87.52" y2="14.89" class="s2 thick"/>
+<text x="91.18" y="17.23" class="s">least load</text>
+<circle cx="149.55" cy="14.89" r="2.44" class="s3f" style="stroke:none"/>
+<text x="156.52" y="17.23" class="s">reversal at 42.5 kW</text>
+</g>
+</svg>

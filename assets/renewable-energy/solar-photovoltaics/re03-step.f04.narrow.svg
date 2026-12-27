@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 633.69" width="290" height="417.66" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 632.02" width="290" height="416.56" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">A small step is slow and strays while the light changes; a large step wastes power all the time</title>
-<desc id="figure-desc">Two plots. Above, the array voltage against time while the irradiance rises over thirty seconds: the tracker's voltage wanders away from the dashed voltage of the true maximum and returns. Below, on logarithmic axes against the size of the step: the time to reach the maximum from open circuit falls, and the power lost in steady state rises.</desc>
+<desc id="figure-desc">Two plots. Above, the array voltage against time while the irradiance rises over thirty seconds: the tracker's voltage wanders away from the dashed voltage of the true maximum and returns. Below, two small plots on logarithmic axes against the size of the step: on the left the time to reach the maximum from open circuit, which falls; on the right the power lost in steady state, which rises.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">A small step is slow and strays while</text>
 <text x="6" y="51.28" class="t">the light changes; a large step wastes</text>
 <text x="6" y="76.92" class="t">power all the time</text>
 <text x="6" y="101.12" class="s secf">Above: array voltage in V while the cloud of</text>
 <text x="6" y="125.32" class="s secf">the synthetic day goes. Below: time from open</text>
-<text x="6" y="149.52" class="s secf">circuit and steady loss against the step</text>
-<g transform="translate(0 164.54)">
+<text x="6" y="149.52" class="s secf">circuit (left) and steady loss (right)</text>
+<text x="6" y="173.72" class="s secf">against the step in V</text>
+<g transform="translate(0 188.74)">
 <text x="6" y="16.69" class="s" text-anchor="start">Step of 8 V: 0.95 s from open circuit</text>
 <text x="6" y="38.39" class="s" text-anchor="start">lost in steady state: 8.0 W</text>
 <text x="6" y="60.08" class="s" text-anchor="start">strays by up to 17.6 V under the cloud edge</text>
@@ -28,27 +29,42 @@
 <text x="202.8" y="206.64" class="s secf num" text-anchor="middle">15</text>
 <text x="311.4" y="206.64" class="s secf num" text-anchor="middle">30</text>
 <text x="430.01" y="206.64" class="s secf num" text-anchor="end">45 s</text>
-<line x1="58" y1="305.41" x2="420" y2="305.41" class="grid thin"/>
-<text x="54" y="311.25" class="s secf num" text-anchor="end">0.1</text>
-<line x1="58" y1="283.31" x2="420" y2="283.31" class="grid thin"/>
-<text x="54" y="289.15" class="s secf num" text-anchor="end">1</text>
-<line x1="58" y1="261.2" x2="420" y2="261.2" class="grid thin"/>
-<text x="54" y="267.04" class="s secf num" text-anchor="end">10</text>
-<line x1="58" y1="239.1" x2="420" y2="239.1" class="grid thin"/>
-<text x="54" y="244.94" class="s secf num" text-anchor="end">100</text>
-<line x1="58" y1="309.83" x2="420" y2="309.83" class="zero thin"/>
-<polyline points="77.39,264.42 142.04,271.01 206.68,277.67 271.32,283.8 335.96,289.96 400.61,296.62" class="s1 thick"/>
-<polyline points="77.39,302.12 142.04,290.54 206.68,274.78 271.32,263.36 335.96,251.19 400.61,232.64" class="s4 thick"/>
-<circle cx="271.32" cy="283.8" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
-<circle cx="271.32" cy="263.36" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
-<text x="77.39" y="330.7" class="s secf num" text-anchor="middle">1</text>
-<text x="142.04" y="330.7" class="s secf num" text-anchor="middle">2</text>
-<text x="206.68" y="330.7" class="s secf num" text-anchor="middle">4</text>
-<text x="271.32" y="330.7" class="s secf num" text-anchor="middle">8</text>
-<text x="335.96" y="330.7" class="s secf num" text-anchor="middle">16</text>
-<text x="400.61" y="330.7" class="s secf num" text-anchor="middle">32 V</text>
+<line x1="58" y1="304.36" x2="210" y2="304.36" class="grid thin"/>
+<text x="54" y="310.2" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="267.83" x2="210" y2="267.83" class="grid thin"/>
+<text x="54" y="273.68" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="231.31" x2="210" y2="231.31" class="grid thin"/>
+<text x="54" y="237.15" class="s secf num" text-anchor="end">10 s</text>
+<line x1="58" y1="309.83" x2="210" y2="309.83" class="zero thin"/>
+<polyline points="68.48,236.63 94.69,247.52 120.9,258.51 147.1,268.65 173.31,278.83 199.52,289.82" class="s1 thick"/>
+<circle cx="147.1" cy="268.65" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="68.48" y="330.7" class="s secf num" text-anchor="middle">1</text>
+<text x="94.69" y="330.7" class="s secf num" text-anchor="middle">2</text>
+<text x="120.9" y="330.7" class="s secf num" text-anchor="middle">4</text>
+<text x="147.1" y="330.7" class="s secf num" text-anchor="middle">8</text>
+<text x="173.31" y="330.7" class="s secf num" text-anchor="middle">16</text>
+<text x="199.52" y="330.7" class="s secf num" text-anchor="middle">32</text>
+<line x1="250" y1="306.9" x2="420" y2="306.9" class="grid thin"/>
+<text x="246" y="312.75" class="s secf num" text-anchor="end">0.1</text>
+<line x1="250" y1="287.37" x2="420" y2="287.37" class="grid thin"/>
+<text x="246" y="293.21" class="s secf num" text-anchor="end">1</text>
+<line x1="250" y1="267.83" x2="420" y2="267.83" class="grid thin"/>
+<text x="246" y="273.68" class="s secf num" text-anchor="end">10</text>
+<line x1="250" y1="248.3" x2="420" y2="248.3" class="grid thin"/>
+<text x="246" y="254.14" class="s secf num" text-anchor="end">100</text>
+<line x1="250" y1="228.76" x2="420" y2="228.76" class="grid thin"/>
+<text x="246" y="234.61" class="s secf num" text-anchor="end">1000</text>
+<line x1="250" y1="309.83" x2="420" y2="309.83" class="zero thin"/>
+<polyline points="261.72,303.99 291.03,293.76 320.34,279.84 349.66,269.74 378.97,258.99 408.28,242.59" class="s4 thick"/>
+<circle cx="349.66" cy="269.74" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="261.72" y="330.7" class="s secf num" text-anchor="middle">1</text>
+<text x="291.03" y="330.7" class="s secf num" text-anchor="middle">2</text>
+<text x="320.34" y="330.7" class="s secf num" text-anchor="middle">4</text>
+<text x="349.66" y="330.7" class="s secf num" text-anchor="middle">8</text>
+<text x="378.97" y="330.7" class="s secf num" text-anchor="middle">16</text>
+<text x="408.28" y="330.7" class="s secf num" text-anchor="middle">32</text>
 </g>
-<g transform="translate(0 507.76)">
+<g transform="translate(0 531.96)">
 <line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s2 thick"/>
 <text x="48.48" y="32.54" class="s">array voltage</text>
 <line x1="183.98" y1="27.2" x2="217.36" y2="27.2" class="ink dash thick"/>
@@ -56,8 +72,8 @@
 <rect x="6" y="45.56" width="15.02" height="15.02" rx="3.03" class="accent f"/>
 <text x="30.12" y="58.41" class="s">edge of the cloud</text>
 <line x1="6" y1="78.94" x2="39.38" y2="78.94" class="s1 thick"/>
-<text x="48.48" y="84.28" class="s">time from open circuit, s</text>
-<line x1="6" y1="104.81" x2="39.38" y2="104.81" class="s4 thick"/>
-<text x="48.48" y="110.15" class="s">steady loss, W</text>
+<text x="48.48" y="84.28" class="s">time from open circuit</text>
+<line x1="268.1" y1="78.94" x2="301.48" y2="78.94" class="s4 thick"/>
+<text x="310.58" y="84.28" class="s">steady loss</text>
 </g>
 </svg>
