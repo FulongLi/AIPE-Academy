@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420.66" width="720" height="688.35" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一条直流母线上的四台变换器，各有一项任务</title>
+<desc id="figure-desc">一幅自上而下的单线图。光伏阵列、电池和风力机各自经一台变换器接到公共直流母线上，变换器编号为 1、2、3。母线下方编号为 4 的逆变器通向交流母线，交流母线上挂着本地负载，并有一条线路通向电网。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一条直流母线上的四台变换器，各有一项任务</text>
+<text x="6" y="22.55" class="s secf">课程电站的单线图。1 跟踪阵列的最大功率点，2 执行调度规则，3 设定风轮转速，4 稳住直流母线电压</text>
+<g transform="translate(0 7.82)">
+<polyline points="114.36,113 114.36,139" class="ink"/>
+<polyline points="205.36,113 205.36,139" class="ink"/>
+<polyline points="296.36,113 296.36,139" class="ink"/>
+<polyline points="114.36,191 114.36,217" class="ink"/>
+<polyline points="205.36,191 205.36,217" class="ink"/>
+<polyline points="296.36,191 296.36,217" class="ink"/>
+<polyline points="205.36,217 205.36,243" class="ink"/>
+<polyline points="205.36,295 205.36,321" class="ink"/>
+<polyline points="244.36,321 244.36,373" class="ink"/>
+<rect x="88.36" y="215.62" width="234" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="140.36" y="319.62" width="130" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 114.36 113 L 114.36 106.5" class="ink"/>
+<path d="M 114.36 67.5 L 114.36 61" class="ink"/>
+<path d="M 128.66 106.5 L 100.06 106.5 L 100.06 67.5 L 128.66 67.5 Z" class="ink"/>
+<path d="M 128.66 106.5 L 114.36 92.2 L 100.06 106.5" class="ink"/>
+<path d="M 128.66 84.4 L 100.06 84.4" class="ink"/>
+<path d="M 128.66 75.95 L 100.06 75.95" class="ink"/>
+<path d="M 114.36 84.4 L 114.36 67.5" class="ink"/>
+<path d="M 144.26 105.85 L 137.55 100.72" class="ink"/>
+<path d="M 133.21 97.4 L 138.88 98.99 L 136.23 102.46 Z" class="inkf" style="stroke:none"/>
+<path d="M 144.26 94.15 L 137.55 89.02" class="ink"/>
+<path d="M 133.21 85.7 L 138.88 87.29 L 136.23 90.76 Z" class="inkf" style="stroke:none"/>
+<path d="M 205.36 113 L 205.36 100" class="ink"/>
+<path d="M 205.36 74 L 205.36 61" class="ink"/>
+<path d="M 215.76 100 L 194.96 100" class="ink"/>
+<path d="M 210.56 94.8 L 200.16 94.8" class="ink"/>
+<path d="M 215.76 79.2 L 194.96 79.2" class="ink"/>
+<path d="M 210.56 74 L 200.16 74" class="ink"/>
+<path d="M 205.36 92.2 L 205.36 89.6" class="ink"/>
+<path d="M 205.36 87.65 L 205.36 85.05" class="ink"/>
+<path d="M 205.36 83.1 L 205.36 80.5" class="ink"/>
+<path d="M 296.36 113 L 296.36 66.2" class="ink"/>
+<path d="M 293.76 63.6 C 293.76 62.17 294.93 61 296.36 61 C 297.79 61 298.96 62.17 298.96 63.6 C 298.96 65.03 297.79 66.2 296.36 66.2 C 294.93 66.2 293.76 65.03 293.76 63.6" class="ink"/>
+<path d="M 298.05 61 L 296.36 41.5 L 294.67 61 Z" class="ink"/>
+<path d="M 297.76 66.37 L 315.5 74.65 L 299.45 63.43 Z" class="ink"/>
+<path d="M 293.27 63.43 L 277.22 74.65 L 294.96 66.37 Z" class="ink"/>
+<path d="M 114.36 139 L 114.36 142.25" class="ink"/>
+<path d="M 114.36 187.75 L 114.36 191" class="ink"/>
+<path d="M 91.61 142.25 L 137.11 142.25 L 137.11 187.75 L 91.61 187.75 Z" class="ink"/>
+<path d="M 91.61 142.25 L 137.11 187.75" class="ink"/>
+<text x="132.16" y="150.39" class="s" text-anchor="middle">=</text>
+<text x="96.56" y="184.89" class="s" text-anchor="middle">=</text>
+<path d="M 205.36 139 L 205.36 142.25" class="ink"/>
+<path d="M 205.36 187.75 L 205.36 191" class="ink"/>
+<path d="M 182.61 142.25 L 228.11 142.25 L 228.11 187.75 L 182.61 187.75 Z" class="ink"/>
+<path d="M 182.61 142.25 L 228.11 187.75" class="ink"/>
+<text x="223.16" y="150.39" class="s" text-anchor="middle">=</text>
+<text x="187.56" y="184.89" class="s" text-anchor="middle">=</text>
+<path d="M 296.36 139 L 296.36 142.25" class="ink"/>
+<path d="M 296.36 187.75 L 296.36 191" class="ink"/>
+<path d="M 273.61 142.25 L 319.11 142.25 L 319.11 187.75 L 273.61 187.75 Z" class="ink"/>
+<path d="M 273.61 142.25 L 319.11 187.75" class="ink"/>
+<text x="311.96" y="150.39" class="s" text-anchor="middle">3~</text>
+<text x="278.56" y="184.89" class="s" text-anchor="middle">=</text>
+<path d="M 205.36 243 L 205.36 246.25" class="ink"/>
+<path d="M 205.36 291.75 L 205.36 295" class="ink"/>
+<path d="M 182.61 246.25 L 228.11 246.25 L 228.11 291.75 L 182.61 291.75 Z" class="ink"/>
+<path d="M 182.61 246.25 L 228.11 291.75" class="ink"/>
+<text x="223.16" y="254.39" class="s" text-anchor="middle">=</text>
+<text x="189.76" y="288.89" class="s" text-anchor="middle">3~</text>
+<path d="M 166.36 321 L 166.36 336.6" class="ink"/>
+<path d="M 166.36 347 L 162.2 336.6 L 170.52 336.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 244.36 373 L 244.36 379.5" class="ink"/>
+<path d="M 231.36 379.5 L 257.36 379.5 L 257.36 405.5 L 231.36 405.5 Z" class="ink"/>
+<path d="M 231.36 392.5 L 244.36 379.5" class="ink"/>
+<path d="M 231.36 405.5 L 257.36 379.5" class="ink"/>
+<path d="M 244.36 405.5 L 257.36 392.5" class="ink"/>
+<path d="M 244.36 379.5 L 257.36 392.5" class="ink"/>
+<path d="M 231.36 379.5 L 257.36 405.5" class="ink"/>
+<path d="M 231.36 392.5 L 244.36 405.5" class="ink"/>
+<text x="122.16" y="51.21" class="" text-anchor="middle">光伏阵列</text>
+<text x="205.36" y="51.21" class="" text-anchor="middle">电池</text>
+<text x="296.36" y="31.71" class="" text-anchor="middle">风力机</text>
+<text x="83.81" y="167.98" class="" text-anchor="end">1</text>
+<text x="174.81" y="167.98" class="" text-anchor="end">2</text>
+<text x="265.81" y="167.98" class="" text-anchor="end">3</text>
+<text x="328.86" y="215.01" class="" text-anchor="start">直流母线</text>
+<text x="328.86" y="224.94" class="secf" text-anchor="start">800 V</text>
+<text x="174.81" y="271.98" class="" text-anchor="end">4</text>
+<text x="133.86" y="323.98" class="" text-anchor="end">交流母线</text>
+<text x="179.36" y="336.98" class="" text-anchor="start">本地负载</text>
+<text x="265.16" y="392.23" class="" text-anchor="start">电网</text>
+</g>
+<g transform="translate(0 416.99)">
+
+</g>
+</svg>

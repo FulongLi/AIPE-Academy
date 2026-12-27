@@ -543,21 +543,26 @@
         {
           "id": "md.dc-machines",
           "lessons": [
-            "dc-machine-model-and-torque-speed-curve"
+            "dc-machine-model-and-torque-speed-curve",
+            "dc-machine-model-and-torque-speed-curve-zh"
           ]
         },
         {
           "id": "md.drive-systems",
           "lessons": [
             "mechanical-load-and-four-quadrant-operation",
-            "dc-drive-with-cascaded-control"
+            "mechanical-load-and-four-quadrant-operation-zh",
+            "dc-drive-with-cascaded-control",
+            "dc-drive-with-cascaded-control-zh"
           ]
         },
         {
           "id": "md.induction-machines",
           "lessons": [
             "induction-machine-slip-and-equivalent-circuit",
-            "induction-machine-torque-speed-and-starting"
+            "induction-machine-slip-and-equivalent-circuit-zh",
+            "induction-machine-torque-speed-and-starting",
+            "induction-machine-torque-speed-and-starting-zh"
           ]
         },
         {
@@ -651,6 +656,7 @@
           "id": "re.wind",
           "lessons": [
             "wind-turbine-power-and-control-regions",
+            "wind-turbine-power-and-control-regions-zh",
             "wind-generator-and-converter-concepts"
           ]
         },
@@ -658,19 +664,22 @@
           "id": "re.integration",
           "lessons": [
             "hosting-capacity-and-voltage-rise",
-            "variability-ramps-and-smoothing"
+            "variability-ramps-and-smoothing",
+            "variability-ramps-and-smoothing-zh"
           ]
         },
         {
           "id": "re.hybrid-systems",
           "lessons": [
-            "pv-storage-hybrid-system"
+            "pv-storage-hybrid-system",
+            "pv-storage-hybrid-system-zh"
           ]
         },
         {
           "id": "re.energy-management",
           "lessons": [
-            "rule-based-and-optimal-dispatch"
+            "rule-based-and-optimal-dispatch",
+            "rule-based-and-optimal-dispatch-zh"
           ]
         },
         {
@@ -705,67 +714,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "dc-machine-model-and-torque-speed-curve",
-      "kind": "planned",
-      "title": "The DC machine: armature circuit and torque-speed line",
-      "module": "md.dc-machines",
-      "language": "en",
-      "learning_objective": "Use the armature circuit and the machine constant to predict speed, torque and current at a load.",
-      "prerequisites": [
-        "force-torque-and-back-emf",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "mechanical-load-and-four-quadrant-operation",
-      "kind": "planned",
-      "title": "The mechanical side: load, inertia and four quadrants",
-      "module": "md.drive-systems",
-      "language": "en",
-      "learning_objective": "Write the equation of motion of a drive and identify motoring and braking quadrants.",
-      "prerequisites": [
-        "dc-machine-model-and-torque-speed-curve",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "dc-drive-with-cascaded-control",
-      "kind": "planned",
-      "title": "The DC drive: a current loop inside a speed loop",
-      "module": "md.drive-systems",
-      "language": "en",
-      "learning_objective": "Design the inner current loop and the outer speed loop of a chopper-fed DC drive.",
-      "prerequisites": [
-        "mechanical-load-and-four-quadrant-operation",
-        "cascaded-loops-limits-and-anti-windup",
-        "single-phase-inverter-and-pwm"
-      ]
-    },
-    {
-      "slug": "induction-machine-slip-and-equivalent-circuit",
-      "kind": "planned",
-      "title": "The induction machine: slip and the equivalent circuit",
-      "module": "md.induction-machines",
-      "language": "en",
-      "learning_objective": "Explain slip and compute current, torque and efficiency from the per-phase equivalent circuit.",
-      "prerequisites": [
-        "windings-mmf-and-the-rotating-field",
-        "transformer-tests-losses-and-regulation"
-      ]
-    },
-    {
-      "slug": "induction-machine-torque-speed-and-starting",
-      "kind": "planned",
-      "title": "The torque-speed curve, starting and the two tests",
-      "module": "md.induction-machines",
-      "language": "en",
-      "learning_objective": "Draw the torque-speed curve from the machine parameters and say how two tests give them.",
-      "prerequisites": [
-        "induction-machine-slip-and-equivalent-circuit",
-        "circuit-analysis-methods"
-      ]
     },
     {
       "slug": "volts-per-hertz-control",
@@ -1511,17 +1459,6 @@
       "objective_basis": "headings-and-description"
     },
     {
-      "slug": "wind-turbine-power-and-control-regions",
-      "kind": "planned",
-      "title": "Wind turbines: the power in the wind and the power curve",
-      "module": "re.wind",
-      "language": "en",
-      "learning_objective": "Compute the power a turbine takes from the wind and explain the regions of its power curve.",
-      "prerequisites": [
-        "energy-power-and-conversion-efficiency"
-      ]
-    },
-    {
       "slug": "wind-generator-and-converter-concepts",
       "kind": "planned",
       "title": "Wind generators and their converters",
@@ -1545,43 +1482,6 @@
       "prerequisites": [
         "pv-inverter-architectures",
         "lines-and-cables"
-      ]
-    },
-    {
-      "slug": "variability-ramps-and-smoothing",
-      "kind": "planned",
-      "title": "Variability: ramps, smoothing and curtailment",
-      "module": "re.integration",
-      "language": "en",
-      "learning_objective": "Quantify the ramp of a plant under a passing cloud and size what smooths it.",
-      "prerequisites": [
-        "pv-inverter-architectures",
-        "storage-technologies-and-sizing"
-      ]
-    },
-    {
-      "slug": "pv-storage-hybrid-system",
-      "kind": "planned",
-      "title": "A hybrid plant: array, turbine and battery on one DC bus",
-      "module": "re.hybrid-systems",
-      "language": "en",
-      "learning_objective": "Simulate the power balance of a plant with PV, wind and a battery over a day.",
-      "prerequisites": [
-        "variability-ramps-and-smoothing",
-        "battery-management-and-charging",
-        "wind-turbine-power-and-control-regions"
-      ]
-    },
-    {
-      "slug": "rule-based-and-optimal-dispatch",
-      "kind": "planned",
-      "title": "Energy management: a rule, and something better than a rule",
-      "module": "re.energy-management",
-      "language": "en",
-      "learning_objective": "Schedule storage against a tariff with a rule and with a small optimisation.",
-      "prerequisites": [
-        "pv-storage-hybrid-system",
-        "python-for-engineering-calculations"
       ]
     },
     {

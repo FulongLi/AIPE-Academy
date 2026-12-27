@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 395.15" width="290" height="260.44" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A rotor held at one speed is right at one wind only; a rotor that follows the wind is right at all of them</title>
+<desc id="figure-desc">Two curves of power against wind speed up to rated. The curve for variable speed lies above the curve for the fixed speed everywhere below the rated wind speed, where the two meet. Over the year of the site the fixed speed delivers 84.7 per cent of the energy.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A rotor held at one speed is right at</text>
+<text x="6" y="51.28" class="t">one wind only; a rotor that follows</text>
+<text x="6" y="76.92" class="t">the wind is right at all of them</text>
+<text x="6" y="101.12" class="s secf">Power at the DC bus in kW against wind speed:</text>
+<text x="6" y="125.32" class="s secf">rotor speed variable, and held at 317 rpm</text>
+<g transform="translate(0 140.34)">
+<line x1="58" y1="136.73" x2="420" y2="136.73" class="grid thin"/>
+<text x="48.9" y="142.57" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="109.45" x2="420" y2="109.45" class="grid thin"/>
+<text x="48.9" y="115.3" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="82.18" x2="420" y2="82.18" class="grid thin"/>
+<text x="48.9" y="88.02" class="s secf num" text-anchor="end">3</text>
+<line x1="58" y1="54.91" x2="420" y2="54.91" class="grid thin"/>
+<text x="48.9" y="60.75" class="s secf num" text-anchor="end">4</text>
+<line x1="58" y1="27.64" x2="420" y2="27.64" class="grid thin"/>
+<text x="48.9" y="33.48" class="s secf num" text-anchor="end">5 kW</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<polyline points="148.5,163.95 151.52,163.93 154.53,163.9 157.55,163.87 160.57,163.82 163.58,163.76 166.6,163.69 169.62,163.61 172.63,163.5 175.65,163.38 178.67,163.24 181.68,163.07 184.7,162.87 187.72,162.65 190.73,162.39 193.75,162.1 196.77,161.78 199.78,161.41 202.8,161.01 205.82,160.56 208.83,160.07 211.85,159.54 214.87,158.95 217.88,158.31 220.9,157.62 223.92,156.88 226.93,156.08 229.95,155.22 232.97,154.31 235.98,153.34 239,152.31 242.02,151.21 245.03,150.06 248.05,148.84 251.07,147.55 254.08,146.21 257.1,144.8 260.12,143.32 263.13,141.78 266.15,140.17 269.17,138.5 272.18,136.77 275.2,134.97 278.22,133.1 281.23,131.17 284.25,129.17 287.27,127.12 290.28,124.99 293.3,122.81 296.32,120.56 299.33,118.25 302.35,115.88 305.37,113.45 308.38,110.96 311.4,108.41 314.42,105.8 317.43,103.14 320.45,100.41 323.47,97.63 326.48,94.8 329.5,91.92 332.52,88.98 335.53,85.98 338.55,82.94 341.57,79.85 344.58,76.71 347.6,73.51 350.62,70.28 353.63,66.99 356.65,63.66 359.67,60.29 362.68,56.87 365.7,53.42 368.72,49.92 371.73,46.37 374.75,42.8 377.77,39.18 380.78,35.52 383.8,31.83 386.82,28.1 389.83,27.64 392.85,27.64 395.87,27.64 398.88,27.64 401.9,27.64 404.92,27.64 407.93,27.64 410.95,27.64 413.97,27.64 416.98,27.64 420,27.64" class="s2 thick"/>
+<polyline points="148.5,161.17 151.52,160.87 154.53,160.56 157.55,160.23 160.57,159.88 163.58,159.5 166.6,159.1 169.62,158.68 172.63,158.24 175.65,157.78 178.67,157.28 181.68,156.77 184.7,156.23 187.72,155.66 190.73,155.06 193.75,154.44 196.77,153.79 199.78,153.11 202.8,152.39 205.82,151.65 208.83,150.88 211.85,150.08 214.87,149.24 217.88,148.38 220.9,147.48 223.92,146.54 226.93,145.57 229.95,144.57 232.97,143.53 235.98,142.45 239,141.33 242.02,140.18 245.03,138.99 248.05,137.76 251.07,136.49 254.08,135.18 257.1,133.83 260.12,132.44 263.13,131 266.15,129.53 269.17,128.01 272.18,126.44 275.2,124.83 278.22,123.18 281.23,121.48 284.25,119.73 287.27,117.93 290.28,116.09 293.3,114.2 296.32,112.26 299.33,110.27 302.35,108.23 305.37,106.14 308.38,104 311.4,101.8 314.42,99.56 317.43,97.25 320.45,94.9 323.47,92.49 326.48,90.02 329.5,87.5 332.52,84.92 335.53,82.29 338.55,79.59 341.57,76.84 344.58,74.03 347.6,71.16 350.62,68.23 353.63,65.23 356.65,62.18 359.67,59.06 362.68,55.88 365.7,52.64 368.72,49.33 371.73,45.96 374.75,42.52 377.77,39.02 380.78,35.45 383.8,31.81 386.82,28.1 389.83,27.64 392.85,27.64 395.87,27.64 398.88,27.64 401.9,27.64 404.92,27.64 407.93,27.64 410.95,27.64 413.97,27.64 416.98,27.64 420,27.64" class="s1 thick"/>
+<text x="58" y="184.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148.5" y="184.86" class="s secf num" text-anchor="middle">3</text>
+<text x="239" y="184.86" class="s secf num" text-anchor="middle">6</text>
+<text x="329.5" y="184.86" class="s secf num" text-anchor="middle">9</text>
+<text x="430.01" y="184.86" class="s secf num" text-anchor="end">12 m/s</text>
+</g>
+<g transform="translate(0 340.15)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">variable speed</text>
+<line x1="193.33" y1="33.88" x2="226.71" y2="33.88" class="s2 thick"/>
+<text x="235.81" y="39.22" class="s">fixed at 317 rpm</text>
+</g>
+</svg>

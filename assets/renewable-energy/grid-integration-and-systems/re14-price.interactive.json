@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "re14-price",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "peak-price",
+    "kind": "range",
+    "label": {
+      "en": "Price in the peak hours, per kWh",
+      "zh-CN": "高峰时段电价（每 kWh）"
+    }
+  },
+  "default": 3,
+  "steps": [
+    {
+      "frame": "re14-price.f01",
+      "number": 0.15,
+      "value": {
+        "en": "0.15",
+        "zh-CN": "0.15"
+      },
+      "alt": {
+        "en": "With 0.15 per kWh in the peak hours the day costs 5.05 with the rule and 5.02 with the best schedule: the search saves 0.03.",
+        "zh-CN": "高峰时段每 kWh 0.15 时，全天费用按规则为 5.05，按最优计划为 5.02：搜索省下 0.03。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "5.05",
+            "zh-CN": "5.05"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "5.02",
+            "zh-CN": "5.02"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "0.03",
+            "zh-CN": "0.03"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f02",
+      "number": 0.2,
+      "value": {
+        "en": "0.20",
+        "zh-CN": "0.20"
+      },
+      "alt": {
+        "en": "With 0.20 per kWh in the peak hours the day costs 5.98 with the rule and 5.60 with the best schedule: the search saves 0.38.",
+        "zh-CN": "高峰时段每 kWh 0.20 时，全天费用按规则为 5.98，按最优计划为 5.60：搜索省下 0.38。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "5.98",
+            "zh-CN": "5.98"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "5.60",
+            "zh-CN": "5.60"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "0.38",
+            "zh-CN": "0.38"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f03",
+      "number": 0.25,
+      "value": {
+        "en": "0.25",
+        "zh-CN": "0.25"
+      },
+      "alt": {
+        "en": "With 0.25 per kWh in the peak hours the day costs 6.91 with the rule and 6.06 with the best schedule: the search saves 0.85.",
+        "zh-CN": "高峰时段每 kWh 0.25 时，全天费用按规则为 6.91，按最优计划为 6.06：搜索省下 0.85。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "6.91",
+            "zh-CN": "6.91"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "6.06",
+            "zh-CN": "6.06"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "0.85",
+            "zh-CN": "0.85"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price",
+      "number": 0.3,
+      "value": {
+        "en": "0.30",
+        "zh-CN": "0.30"
+      },
+      "alt": {
+        "en": "With 0.30 per kWh in the peak hours the day costs 7.85 with the rule and 6.53 with the best schedule: the search saves 1.32.",
+        "zh-CN": "高峰时段每 kWh 0.30 时，全天费用按规则为 7.85，按最优计划为 6.53：搜索省下 1.32。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "7.85",
+            "zh-CN": "7.85"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "6.53",
+            "zh-CN": "6.53"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "1.32",
+            "zh-CN": "1.32"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f05",
+      "number": 0.35,
+      "value": {
+        "en": "0.35",
+        "zh-CN": "0.35"
+      },
+      "alt": {
+        "en": "With 0.35 per kWh in the peak hours the day costs 8.78 with the rule and 6.99 with the best schedule: the search saves 1.79.",
+        "zh-CN": "高峰时段每 kWh 0.35 时，全天费用按规则为 8.78，按最优计划为 6.99：搜索省下 1.79。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "8.78",
+            "zh-CN": "8.78"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "6.99",
+            "zh-CN": "6.99"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "1.79",
+            "zh-CN": "1.79"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f06",
+      "number": 0.4,
+      "value": {
+        "en": "0.40",
+        "zh-CN": "0.40"
+      },
+      "alt": {
+        "en": "With 0.40 per kWh in the peak hours the day costs 9.72 with the rule and 7.46 with the best schedule: the search saves 2.26.",
+        "zh-CN": "高峰时段每 kWh 0.40 时，全天费用按规则为 9.72，按最优计划为 7.46：搜索省下 2.26。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "9.72",
+            "zh-CN": "9.72"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "7.46",
+            "zh-CN": "7.46"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "2.26",
+            "zh-CN": "2.26"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f07",
+      "number": 0.45,
+      "value": {
+        "en": "0.45",
+        "zh-CN": "0.45"
+      },
+      "alt": {
+        "en": "With 0.45 per kWh in the peak hours the day costs 10.65 with the rule and 7.93 with the best schedule: the search saves 2.73.",
+        "zh-CN": "高峰时段每 kWh 0.45 时，全天费用按规则为 10.65，按最优计划为 7.93：搜索省下 2.73。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "10.65",
+            "zh-CN": "10.65"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "7.93",
+            "zh-CN": "7.93"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "2.73",
+            "zh-CN": "2.73"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f08",
+      "number": 0.5,
+      "value": {
+        "en": "0.50",
+        "zh-CN": "0.50"
+      },
+      "alt": {
+        "en": "With 0.50 per kWh in the peak hours the day costs 11.59 with the rule and 8.39 with the best schedule: the search saves 3.20.",
+        "zh-CN": "高峰时段每 kWh 0.50 时，全天费用按规则为 11.59，按最优计划为 8.39：搜索省下 3.20。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "11.59",
+            "zh-CN": "11.59"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "8.39",
+            "zh-CN": "8.39"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "3.20",
+            "zh-CN": "3.20"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f09",
+      "number": 0.55,
+      "value": {
+        "en": "0.55",
+        "zh-CN": "0.55"
+      },
+      "alt": {
+        "en": "With 0.55 per kWh in the peak hours the day costs 12.52 with the rule and 8.86 with the best schedule: the search saves 3.67.",
+        "zh-CN": "高峰时段每 kWh 0.55 时，全天费用按规则为 12.52，按最优计划为 8.86：搜索省下 3.67。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "12.52",
+            "zh-CN": "12.52"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "8.86",
+            "zh-CN": "8.86"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "3.67",
+            "zh-CN": "3.67"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re14-price.f10",
+      "number": 0.6,
+      "value": {
+        "en": "0.60",
+        "zh-CN": "0.60"
+      },
+      "alt": {
+        "en": "With 0.60 per kWh in the peak hours the day costs 13.46 with the rule and 9.32 with the best schedule: the search saves 4.13.",
+        "zh-CN": "高峰时段每 kWh 0.60 时，全天费用按规则为 13.46，按最优计划为 9.32：搜索省下 4.13。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Cost with the rule",
+            "zh-CN": "按规则的费用"
+          },
+          "value": {
+            "en": "13.46",
+            "zh-CN": "13.46"
+          }
+        },
+        {
+          "label": {
+            "en": "Cost with the best schedule",
+            "zh-CN": "按最优计划的费用"
+          },
+          "value": {
+            "en": "9.32",
+            "zh-CN": "9.32"
+          }
+        },
+        {
+          "label": {
+            "en": "The search saves",
+            "zh-CN": "搜索省下"
+          },
+          "value": {
+            "en": "4.13",
+            "zh-CN": "4.13"
+          }
+        }
+      ]
+    }
+  ]
+}

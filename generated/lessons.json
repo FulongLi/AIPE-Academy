@@ -117,7 +117,9 @@
       ],
       "level": "undergraduate",
       "module": "re.batteries",
-      "next": [],
+      "next": [
+        "wind-turbine-power-and-control-regions"
+      ],
       "prerequisites": [
         "battery-models-and-state-of-charge",
         "cascaded-loops-limits-and-anti-windup"
@@ -125,7 +127,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "ae18f53a8debba205d91a6760fb2fb4d6d1eba4f4f44add73b8491f4ca64a884",
+      "sha256": "ef4fa4ad5270e5b62e30148ec154bf22ed6b427b7c22c78f0605edb2c1f83d0a",
       "slug": "battery-management-and-charging",
       "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.md",
       "sources_verification": "not-verified-online",
@@ -168,7 +170,9 @@
       ],
       "level": "undergraduate",
       "module": "re.batteries",
-      "next": [],
+      "next": [
+        "wind-turbine-power-and-control-regions-zh"
+      ],
       "prerequisites": [
         "battery-models-and-state-of-charge-zh",
         "cascaded-loops-limits-and-anti-windup-zh"
@@ -176,7 +180,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "5d88f520eace680a21d2abf16d43f336e84862d0a95414001b8109b2a3b4e472",
+      "sha256": "aae325e4b5b3718e02738bb4d0812163f76b027cc9193309ca6038865bf672dd",
       "slug": "battery-management-and-charging-zh",
       "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -2111,6 +2115,212 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/dc-circuit-fundamentals-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "dc-drive-with-cascaded-control",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_drive.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one",
+        "Tune the current controller on the armature circuit and the speed controller a decade below it on the inertia, and read both phase margins",
+        "Set the current limit with anti-windup, and follow a start and a load step"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "induction-machine-slip-and-equivalent-circuit"
+      ],
+      "prerequisites": [
+        "mechanical-load-and-four-quadrant-operation",
+        "cascaded-loops-limits-and-anti-windup",
+        "single-phase-inverter-and-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9e054ee12c2c8466f7bba171f5d3915ad4132530fc4efa5e521d81b4d1a5c9c1",
+      "slug": "dc-drive-with-cascaded-control",
+      "source": "curriculum/machines-and-drives/drives-and-control/dc-drive-with-cascaded-control.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The DC drive: a current loop inside a speed loop",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "dc-drive-with-cascaded-control",
+        "zh-CN": "dc-drive-with-cascaded-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control/"
+    },
+    {
+      "academic_references": [],
+      "concept": "dc-drive-with-cascaded-control",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_drive.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "画出整套系统（斩波器、电机、负载和两个环路），并说明电流环为什么是内环",
+        "在电枢回路上整定电流控制器，在转动惯量上整定比它慢十倍频的转速控制器，并读出两个相位裕度",
+        "设置带抗饱和的电流限幅，并跟踪一次起动和一次负载阶跃"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "induction-machine-slip-and-equivalent-circuit-zh"
+      ],
+      "prerequisites": [
+        "mechanical-load-and-four-quadrant-operation-zh",
+        "cascaded-loops-limits-and-anti-windup-zh",
+        "single-phase-inverter-and-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "768ddcd5cd758485235f3a954ede373b30f64d43285555db13cd99fb119726a1",
+      "slug": "dc-drive-with-cascaded-control-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/dc-drive-with-cascaded-control.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "直流调速系统：电流内环与转速外环",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dc-drive-with-cascaded-control",
+        "zh-CN": "dc-drive-with-cascaded-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "dc-machine-model-and-torque-speed-curve",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_machine.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write the equation of the armature circuit and predict speed, current and torque at a load from the voltage, the resistance and the machine constant",
+        "Draw the torque-speed line and move it with the armature voltage and with the field",
+        "Compute the electrical and the mechanical time constant of a start"
+      ],
+      "level": "undergraduate",
+      "module": "md.dc-machines",
+      "next": [
+        "mechanical-load-and-four-quadrant-operation"
+      ],
+      "prerequisites": [
+        "force-torque-and-back-emf",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "4c8b9ce3df29ceac121d34b35453614ba99f879a72017b91fe44e03fac4b02c0",
+      "slug": "dc-machine-model-and-torque-speed-curve",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/dc-machine-model-and-torque-speed-curve.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The DC machine: armature circuit and torque-speed line",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "dc-machine-model-and-torque-speed-curve",
+        "zh-CN": "dc-machine-model-and-torque-speed-curve-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "dc-machine-model-and-torque-speed-curve",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_machine.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "写出电枢回路的方程，并由电压、电阻和电机常数预测带负载时的转速、电流和转矩",
+        "画出机械特性直线，并用电枢电压和励磁移动它",
+        "计算起动过程的电气时间常数和机械时间常数"
+      ],
+      "level": "undergraduate",
+      "module": "md.dc-machines",
+      "next": [
+        "mechanical-load-and-four-quadrant-operation-zh"
+      ],
+      "prerequisites": [
+        "force-torque-and-back-emf-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "fbeead78135dab6bd12c713023ff8a05711ff62b368de65de19a1c3e44488c0c",
+      "slug": "dc-machine-model-and-torque-speed-curve-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/dc-machine-model-and-torque-speed-curve.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "直流电机：电枢回路与机械特性",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dc-machine-model-and-torque-speed-curve",
+        "zh-CN": "dc-machine-model-and-torque-speed-curve-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/"
     },
     {
       "academic_references": [
@@ -4511,6 +4721,202 @@
       "url": "/academy/power-systems/hvdc-and-dc-distribution-zh/"
     },
     {
+      "academic_references": [],
+      "concept": "induction-machine-slip-and-equivalent-circuit",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_circuit.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the turning field induces the rotor currents and why torque needs slip",
+        "Build the per-phase equivalent circuit as a transformer whose secondary resistance depends on slip, and compute current, power factor, torque and efficiency at a slip",
+        "Follow the power from the terminals to the shaft, and read a nameplate against the circuit"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [
+        "induction-machine-torque-speed-and-starting"
+      ],
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field",
+        "transformer-tests-losses-and-regulation"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "eac3b141bb612e3dab3b029899944e31faf28ec97e4ceb466d001eb132248de9",
+      "slug": "induction-machine-slip-and-equivalent-circuit",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The induction machine: slip and the equivalent circuit",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "induction-machine-slip-and-equivalent-circuit",
+        "zh-CN": "induction-machine-slip-and-equivalent-circuit-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-slip-and-equivalent-circuit",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_circuit.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释旋转磁场怎样在转子中感应出电流，以及为什么有转差才有转矩",
+        "把每相等效电路画成一台副边电阻随转差率变化的变压器，并计算给定转差率下的电流、功率因数、转矩和效率",
+        "跟踪功率从端子到转轴的去向，并对照电路读懂铭牌"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [
+        "induction-machine-torque-speed-and-starting-zh"
+      ],
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field-zh",
+        "transformer-tests-losses-and-regulation-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "6df164929f45994deeb90ffb11f1bfcf19efddbf56a73861e62d9745f2e5d3c4",
+      "slug": "induction-machine-slip-and-equivalent-circuit-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "感应电机：转差率与等效电路",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "induction-machine-slip-and-equivalent-circuit",
+        "zh-CN": "induction-machine-slip-and-equivalent-circuit-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-torque-speed-and-starting",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_torque.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake",
+        "Compute the starting current and torque and compare the ways of starting",
+        "Say how the no-load test and the locked-rotor test give the parameters, as the two tests of the transformer do"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [],
+      "prerequisites": [
+        "induction-machine-slip-and-equivalent-circuit",
+        "circuit-analysis-methods"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b358219c544ca7d4c3331a6c9ba3af5cd39195d8cb0e11b11ed040b3bd5879ad",
+      "slug": "induction-machine-torque-speed-and-starting",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The torque-speed curve, starting and the two tests",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "induction-machine-torque-speed-and-starting",
+        "zh-CN": "induction-machine-torque-speed-and-starting-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-torque-speed-and-starting",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_torque.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动",
+        "计算起动电流和起动转矩，比较各种起动方法",
+        "说明空载试验和堵转试验怎样给出参数，正如变压器的两项试验那样"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [],
+      "prerequisites": [
+        "induction-machine-slip-and-equivalent-circuit-zh",
+        "circuit-analysis-methods-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "08c4e70ee1632565141e19657283d57420b16c5f9ef45541d10cce9bafb8284a",
+      "slug": "induction-machine-torque-speed-and-starting-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "机械特性、起动与两项试验",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "induction-machine-torque-speed-and-starting",
+        "zh-CN": "induction-machine-torque-speed-and-starting-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023"
       ],
@@ -5861,6 +6267,106 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/measuring-voltage-current-and-time-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "mechanical-load-and-four-quadrant-operation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_load_quadrants.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write the equation of motion of a drive and find the time it takes to change its speed",
+        "Describe the kinds of load torque, find the operating point where the two torque curves meet, and say whether it is stable",
+        "Identify the four quadrants with the direction of power in each, say where braking energy goes, and refer an inertia and a torque through a gear"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "dc-drive-with-cascaded-control"
+      ],
+      "prerequisites": [
+        "dc-machine-model-and-torque-speed-curve",
+        "rates-areas-and-first-order-equations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "dda5b0320e10b8f66936bb6a6a3ac1fedb8c7b3fcf33452b121c6778f25eb7ef",
+      "slug": "mechanical-load-and-four-quadrant-operation",
+      "source": "curriculum/machines-and-drives/drives-and-control/mechanical-load-and-four-quadrant-operation.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The mechanical side: load, inertia and four quadrants",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "mechanical-load-and-four-quadrant-operation",
+        "zh-CN": "mechanical-load-and-four-quadrant-operation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/"
+    },
+    {
+      "academic_references": [],
+      "concept": "mechanical-load-and-four-quadrant-operation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_load_quadrants.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "写出传动系统的运动方程，求出转速变化所需的时间",
+        "说出负载转矩的几种类型，找到两条转矩曲线相交的工作点，并判断它是否稳定",
+        "认出四个象限和每个象限里功率的方向，说出制动能量的去向，并把转动惯量和转矩经齿轮折算到电机轴"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "dc-drive-with-cascaded-control-zh"
+      ],
+      "prerequisites": [
+        "dc-machine-model-and-torque-speed-curve-zh",
+        "rates-areas-and-first-order-equations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9d7d20a90b1ab47ef18128b9f87de457310bffab8805bc461176339fc53512d1",
+      "slug": "mechanical-load-and-four-quadrant-operation-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/mechanical-load-and-four-quadrant-operation.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "机械侧：负载、转动惯量与四象限运行",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "mechanical-load-and-four-quadrant-operation",
+        "zh-CN": "mechanical-load-and-four-quadrant-operation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/"
     },
     {
       "academic_references": [],
@@ -7821,6 +8327,114 @@
       "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/"
     },
     {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-6-061-2011"
+      ],
+      "concept": "pv-storage-hybrid-system",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_hybrid_plant.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Describe coupling on the DC side and on the AC side, and say which converter holds the DC bus",
+        "Write the power balance of the DC bus and simulate a day step by step: the state of charge and the exchange with the network",
+        "Compute the self-sufficiency and the self-consumption of the day, and find where a limit binds"
+      ],
+      "level": "undergraduate",
+      "module": "re.hybrid-systems",
+      "next": [
+        "rule-based-and-optimal-dispatch"
+      ],
+      "prerequisites": [
+        "variability-ramps-and-smoothing",
+        "battery-management-and-charging",
+        "wind-turbine-power-and-control-regions"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "93523cbb81cd399c936722579b238834d467090d55437b44e5cad8074acab581",
+      "slug": "pv-storage-hybrid-system",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "A hybrid plant: array, turbine and battery on one DC bus",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "pv-storage-hybrid-system",
+        "zh-CN": "pv-storage-hybrid-system-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-storage-hybrid-system/"
+    },
+    {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-6-061-2011"
+      ],
+      "concept": "pv-storage-hybrid-system",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_hybrid_plant.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说明直流侧耦合与交流侧耦合，并指出由哪台变换器稳住直流母线",
+        "写出直流母线的功率平衡，逐步仿真一天：荷电状态和与电网的交换功率",
+        "计算这一天的自给率和自发自用率，并找出哪个限值在起作用"
+      ],
+      "level": "undergraduate",
+      "module": "re.hybrid-systems",
+      "next": [
+        "rule-based-and-optimal-dispatch-zh"
+      ],
+      "prerequisites": [
+        "variability-ramps-and-smoothing-zh",
+        "battery-management-and-charging-zh",
+        "wind-turbine-power-and-control-regions-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "7d509d83b562ff2a27b92131b31fce411b7ef175cc7197c364034f6842a4d977",
+      "slug": "pv-storage-hybrid-system-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "混合电站：光伏、风电与电池共用一条直流母线",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "pv-storage-hybrid-system",
+        "zh-CN": "pv-storage-hybrid-system-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/pv-storage-hybrid-system-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "python-for-engineering-calculations",
       "covers": [],
@@ -8321,6 +8935,108 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/rlc-circuits-and-resonance-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-15-031j-2012",
+        "mit-6-061-2011"
+      ],
+      "concept": "rule-based-and-optimal-dispatch",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_dispatch.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "State the dispatch problem: what is decided, what constrains it and what it costs",
+        "Apply a rule and compute the cost of the day under a tariff",
+        "Pose a small optimisation with the tariff in view, solve it by a search in plain Python, and say what a forecast adds and what a wrong one costs"
+      ],
+      "level": "undergraduate",
+      "module": "re.energy-management",
+      "next": [],
+      "prerequisites": [
+        "pv-storage-hybrid-system",
+        "python-for-engineering-calculations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "2218a72977e35168b73e5408712840b524e95d2f045edb8b7599ca137970a204",
+      "slug": "rule-based-and-optimal-dispatch",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Energy management: a rule, and something better than a rule",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "rule-based-and-optimal-dispatch",
+        "zh-CN": "rule-based-and-optimal-dispatch-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch/"
+    },
+    {
+      "academic_references": [
+        "mit-15-031j-2012",
+        "mit-6-061-2011"
+      ],
+      "concept": "rule-based-and-optimal-dispatch",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_dispatch.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说清调度问题：决定什么，受什么约束，代价是什么",
+        "应用一条规则，并计算给定电价下一天的费用",
+        "结合电价提出一个小型优化问题，用纯 Python 的搜索求解，并说出预测带来什么、预测错了要付出什么"
+      ],
+      "level": "undergraduate",
+      "module": "re.energy-management",
+      "next": [],
+      "prerequisites": [
+        "pv-storage-hybrid-system-zh",
+        "python-for-engineering-calculations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "942769b626134178abc96f8c4e3e4fb44e28f19f4a88a5da4e10a854d7fd83e2",
+      "slug": "rule-based-and-optimal-dispatch-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "能量管理：规则调度与优化调度",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "rule-based-and-optimal-dispatch",
+        "zh-CN": "rule-based-and-optimal-dispatch-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/"
     },
     {
       "academic_references": [
@@ -10995,6 +11711,112 @@
     },
     {
       "academic_references": [
+        "mit-22-081j-2010",
+        "mit-6-061-2011"
+      ],
+      "concept": "variability-ramps-and-smoothing",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_ramps_smoothing.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes",
+        "Compute the battery power and energy that hold the plant to a ramp limit",
+        "Compare smoothing by storage with curtailment by what each loses, and say what headroom lets a plant offer to frequency control"
+      ],
+      "level": "undergraduate",
+      "module": "re.integration",
+      "next": [
+        "pv-storage-hybrid-system"
+      ],
+      "prerequisites": [
+        "pv-inverter-architectures",
+        "storage-technologies-and-sizing"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "1a4560f395ce9914bfc3f9d0f50b8f7ee72ac48adcbacdf1f83de73377ed3f99",
+      "slug": "variability-ramps-and-smoothing",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Variability: ramps, smoothing and curtailment",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "variability-ramps-and-smoothing",
+        "zh-CN": "variability-ramps-and-smoothing-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/variability-ramps-and-smoothing/"
+    },
+    {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-6-061-2011"
+      ],
+      "concept": "variability-ramps-and-smoothing",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_ramps_smoothing.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡",
+        "计算把电站限制在爬坡率限值之内所需的电池功率和能量",
+        "从各自的损失比较储能平滑与限电，并说出备用能让电站为频率控制提供什么"
+      ],
+      "level": "undergraduate",
+      "module": "re.integration",
+      "next": [
+        "pv-storage-hybrid-system-zh"
+      ],
+      "prerequisites": [
+        "pv-inverter-architectures-zh",
+        "storage-technologies-and-sizing-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b985f59efa4065b226c87eb614041d1f416ffac4de5cabc0cf2a7c80ccdd51e0",
+      "slug": "variability-ramps-and-smoothing-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "波动性：功率爬坡、平滑与限电",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "variability-ramps-and-smoothing",
+        "zh-CN": "variability-ramps-and-smoothing-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/variability-ramps-and-smoothing-zh/"
+    },
+    {
+      "academic_references": [
         "mit-18-06sc-2011"
       ],
       "concept": "vectors-matrices-and-state-space",
@@ -11403,6 +12225,110 @@
     },
     {
       "academic_references": [
+        "mit-22-081j-2010",
+        "mit-8-21-2009"
+      ],
+      "concept": "wind-turbine-power-and-control-regions",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_wind_turbine.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the power of the wind through a rotor and the share a turbine can take, with its limit",
+        "Explain the tip-speed ratio, why a variable rotor speed keeps the power coefficient at its best, and what controls the turbine in each region of its power curve",
+        "Compute the energy of a year from a distribution of wind speeds, and the capacity factor"
+      ],
+      "level": "undergraduate",
+      "module": "re.wind",
+      "next": [
+        "variability-ramps-and-smoothing"
+      ],
+      "prerequisites": [
+        "energy-power-and-conversion-efficiency"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ea4fca65422e60e1d2fdf99fc90f01057d8151040a23bda017049ad74095fe1c",
+      "slug": "wind-turbine-power-and-control-regions",
+      "source": "curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Wind turbines: the power in the wind and the power curve",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "wind-energy",
+      "translation_status": "original",
+      "translations": {
+        "en": "wind-turbine-power-and-control-regions",
+        "zh-CN": "wind-turbine-power-and-control-regions-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions/"
+    },
+    {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-8-21-2009"
+      ],
+      "concept": "wind-turbine-power-and-control-regions",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_wind_turbine.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "计算风通过风轮的功率，以及风力机能取走的份额和它的极限",
+        "解释叶尖速比、为什么变速能让风能利用系数保持在最佳值，以及功率曲线各区段分别由什么来控制",
+        "由风速分布计算一年的能量和容量系数"
+      ],
+      "level": "undergraduate",
+      "module": "re.wind",
+      "next": [
+        "variability-ramps-and-smoothing-zh"
+      ],
+      "prerequisites": [
+        "energy-power-and-conversion-efficiency-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "3016681b75178ebace5c258707b6a97fc8266c85259821f8579a74798f13ff2d",
+      "slug": "wind-turbine-power-and-control-regions-zh",
+      "source": "curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "风力机：风中的功率与功率曲线",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "wind-energy",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "wind-turbine-power-and-control-regions",
+        "zh-CN": "wind-turbine-power-and-control-regions-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-685-2013"
       ],
       "concept": "windings-mmf-and-the-rotating-field",
@@ -11421,7 +12347,9 @@
       ],
       "level": "undergraduate",
       "module": "md.rotating-fields",
-      "next": [],
+      "next": [
+        "dc-machine-model-and-torque-speed-curve"
+      ],
       "prerequisites": [
         "three-phase-fundamentals",
         "magnetic-circuits-and-inductance",
@@ -11431,7 +12359,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "808fcaa631aec8d3214fa9a385fcd4320fa4acde099ae902046a1b2e5a4d66d5",
+      "sha256": "4546590104b580593c4b50b291e50cbab31e9efaf534f6bd97b04b0ece490007",
       "slug": "windings-mmf-and-the-rotating-field",
       "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md",
       "sources_verification": "not-verified-online",
@@ -11473,7 +12401,9 @@
       ],
       "level": "undergraduate",
       "module": "md.rotating-fields",
-      "next": [],
+      "next": [
+        "dc-machine-model-and-torque-speed-curve-zh"
+      ],
       "prerequisites": [
         "three-phase-fundamentals",
         "magnetic-circuits-and-inductance-zh",
@@ -11483,7 +12413,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8dbcbbab6b51a5254ba5b93ad4b19599d641088d3e0da8e0dd972a02aa1ea674",
+      "sha256": "3eed3115179fd6f875002332c59bd0087e0a9a2cf9e33f1e94267d1dd41e7a13",
       "slug": "windings-mmf-and-the-rotating-field-zh",
       "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md",
       "sources_verification": "not-verified-online",

@@ -272,7 +272,7 @@ Each lesson is a picture-first lesson in English and Chinese (`templates/lesson-
   4. say what a forecast adds and what a wrong forecast costs
 - **Prerequisites:** `pv-storage-hybrid-system`, `python-for-engineering-calculations`
 - **Worked example:** The synthetic day of the course plant under the made-up tariff (0.30 from 17 h to 21 h, 0.15 otherwise, 0.05 for export): the cost without a battery, with the rule and with the best schedule that ends the day at half charge.
-- **Interactive figure:** Price in the peak hours, ten steps from 0.15 to 0.60 per kWh: the best schedule of the battery and what it saves over the rule.
+- **Interactive figure:** Usable capacity of the battery, seven steps from none to about twice the design's: the schedule of the rule and the best schedule in each frame, with the cost by the rule, the cost by the best schedule and what the search saves. The price in the peak hours is not swept in a figure: the picture moves at one step only, so the lesson gives that in a sentence with its two numbers.
 - **Batch:** 4
 
 ### 15. `renewable-system-design-study`

@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 224,
+  "lesson_count": 242,
   "modules": [
     {
       "academic_references": [],
@@ -3136,7 +3136,10 @@
       "domain": "renewable-energy",
       "id": "re.wind",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
+      ],
       "related": [
         "ps.machines",
         "ps.grid-converters"
@@ -3146,7 +3149,7 @@
         "md.induction-machines",
         "pe.rectifiers"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Wind resource and power in the wind, turbine aerodynamics, generators and the back-to-back converters that connect them to the grid.",
         "zh": "风资源与风能、风机空气动力学、发电机及其连接电网的背靠背变换器。"
@@ -3314,7 +3317,10 @@
       "domain": "renewable-energy",
       "id": "re.integration",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh"
+      ],
       "related": [
         "re.pv-systems",
         "re.wind",
@@ -3328,7 +3334,7 @@
         "re.storage",
         "ps.components"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Connecting variable renewable generation and storage to the grid: grid codes, hosting capacity and stability.",
         "zh": "把波动性可再生能源与储能接入电网：并网导则、承载力与稳定性。"
@@ -3344,7 +3350,10 @@
       "domain": "renewable-energy",
       "id": "re.hybrid-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh"
+      ],
       "related": [
         "ps.microgrids"
       ],
@@ -3353,7 +3362,7 @@
         "re.batteries",
         "re.wind"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Combining solar, wind, storage and conventional sources in microgrids and hybrid systems.",
         "zh": "在微电网与混合系统中组合光伏、风电、储能与常规电源。"
@@ -3374,7 +3383,10 @@
       "domain": "renewable-energy",
       "id": "re.energy-management",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "related": [
         "ps.grid-control"
       ],
@@ -3382,7 +3394,7 @@
         "re.hybrid-systems",
         "f.computation"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Forecasting, scheduling and control of energy flows in renewable and storage systems.",
         "zh": "可再生能源与储能系统中能量流的预测、调度与控制。"
@@ -3585,12 +3597,15 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.dc-machines",
-      "lessons": [],
+      "lessons": [
+        "dc-machine-model-and-torque-speed-curve",
+        "dc-machine-model-and-torque-speed-curve-zh"
+      ],
       "related": [],
       "requires": [
         "md.electromechanics"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Commutator machine, torque and back-EMF constants, separately excited and series behaviour, torque-speed curves.",
         "zh": "换向器电机、转矩常数与反电动势常数、他励与串励特性、转矩-转速曲线。"
@@ -3605,13 +3620,18 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.induction-machines",
-      "lessons": [],
+      "lessons": [
+        "induction-machine-slip-and-equivalent-circuit",
+        "induction-machine-slip-and-equivalent-circuit-zh",
+        "induction-machine-torque-speed-and-starting",
+        "induction-machine-torque-speed-and-starting-zh"
+      ],
       "related": [],
       "requires": [
         "md.rotating-fields",
         "md.transformers"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Slip, the per-phase equivalent circuit, torque-speed curve, starting, efficiency and parameter tests.",
         "zh": "转差率、单相等效电路、转矩-转速曲线、起动、效率与参数试验。"
@@ -3667,7 +3687,12 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.drive-systems",
-      "lessons": [],
+      "lessons": [
+        "dc-drive-with-cascaded-control",
+        "dc-drive-with-cascaded-control-zh",
+        "mechanical-load-and-four-quadrant-operation",
+        "mechanical-load-and-four-quadrant-operation-zh"
+      ],
       "related": [
         "pe.control"
       ],
@@ -3675,7 +3700,7 @@
         "md.dc-machines",
         "pe.buck"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Load torque and inertia, four-quadrant operation, the converter-fed DC drive with cascaded current and speed loops.",
         "zh": "负载转矩与转动惯量、四象限运行、带电流环与转速环级联控制的变换器供电直流驱动。"
