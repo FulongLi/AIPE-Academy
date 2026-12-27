@@ -5,9 +5,10 @@ a phone scroll sideways inside a sentence. The width is estimated here from the 
 no renderer runs in the tests: digits and letters half an em, an operator or a relation with the space round it, a
 fraction as wide as its wider part, sub- and superscripts smaller. The estimate is rough and errs on the wide side.
 
-Two limits. A formula inside a sentence or a numbered step may be 15 em wide; a display formula, alone between `$$`
-on lines of its own, 20 em. A longer one is split: several formulas side by side become one display formula each, and
-a long one is broken at a relation or an operator, the second part beginning with `{}` and that sign.
+Two limits. A display formula, alone between `$$` on lines of its own, and a formula inside a sentence of running text
+may be 14 em wide; a formula inside a numbered step, a list item or a table row, 12 em. A longer one is split: several
+formulas side by side become one display formula each, and a long one is broken at a relation or an operator, the
+second part beginning with `{}` and that sign.
 """
 import json
 from pathlib import Path
@@ -111,7 +112,68 @@ OLDER = ("buck-converter", "buck-converter-fundamentals", "three-phase-fundament
 # Formulas that stay wider than the limit because breaking them would harm them: one large fraction, a matrix.
 # (file, a piece of the formula's source) -> (its estimated width in em, why it stays).
 EXCEPTIONS: dict[tuple[str, str], tuple[float, str]] = {
+    ("curriculum/03-converters/buck-converter.md", r"\boxed{G_{vd}(s)"):
+        (16.7, "a result in a box, which cannot be broken"),
+    ("curriculum/03-converters/buck-converter.md", r"G_{\mathrm{PWM}}(s)G_{vd}(s)H(s)"):
+        (14.4, "a product of four factors beside its equation number"),
+    ("curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md", r"\begin{cases}"):
+        (39.3, "three cases with conditions in words; the estimate sets their rows side by side"),
+    ("curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md", r"\min\!\left(1, \frac{1}{\pi f t_e}\right)"):
+        (14.6, "a product of factors, with no sign to break at"),
+    ("curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.zh-CN.md", r"\min\!\left(1, \frac{1}{\pi f t_e}\right)"):
+        (14.6, "a product of factors, with no sign to break at"),
+    ("curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.md", r"R_r'/s}{\omega_s\left["):
+        (14.1, "one large fraction, hardly over the limit"),
+    ("curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md", r"R_r'/s}{\omega_s\left["):
+        (14.1, "one large fraction, hardly over the limit"),
+    ("curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md", r"I_{rms}\sqrt{2M\left["):
+        (14.8, "one root over the whole expression"),
+    ("curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md", r"I_{rms}\sqrt{2M\left["):
+        (14.8, "one root over the whole expression"),
+    ("curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md", r"M = \frac{1}{\sqrt{"):
+        (14.3, "one fraction under one root, hardly over the limit"),
+    ("curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md", r"M = \frac{1}{\sqrt{"):
+        (14.3, "one fraction under one root, hardly over the limit"),
+    ("curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md", r"\exp\!\left[ \frac{E_g}{n k_B}"):
+        (14.7, "a product of factors, with no sign to break at"),
+    ("curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.md", r"\frac{T_{j,max} - T_a - P"):
+        (14.1, "one large fraction, hardly over the limit"),
+    ("curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md", r"\frac{T_{j,max} - T_a - P"):
+        (14.1, "one large fraction, hardly over the limit"),
+    ("curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md", r"\frac{\max(m_a, m_b, m_c) + \min"):
+        (15.4, "one fraction; the sum is its numerator"),
+    ("curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md", r"\frac{\max(m_a, m_b, m_c) + \min"):
+        (15.4, "one fraction; the sum is its numerator"),
+    ("curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md", r"Z_\mathrm{pu,old}\,\frac{S_\mathrm{base,new}}"):
+        (14.5, "a product of fractions, with no sign to break at"),
+    ("curriculum/foundations/mathematics/vectors-matrices-and-state-space.md", r"\begin{pmatrix} 0 & -1/L"):
+        (15.3, "a matrix equation; the estimate sets the rows of a matrix side by side"),
+    ("curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md", r"\begin{pmatrix} 0 & -1/L"):
+        (15.3, "a matrix equation; the estimate sets the rows of a matrix side by side"),
+    ("curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md", r"\sum_{k=0}^{2} \cos(\omega t"):
+        (16.9, "a product of two cosines under one sum"),
+    ("curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md", r"\sum_{k=0}^{2} \cos(\omega t"):
+        (16.9, "a product of two cosines under one sum"),
 }
+# Fifteen formulas as the website sets them at a width of 390 px, in px; the last seven are display formulas.
+MEASURED = (
+    (r"(0.0588 \times 0.9 + 0.0378 \times 0.504) \times 11.11/100", 395, False),
+    (r"V_2 = (y_T V_1 + y_A V_3 + y_B V_4)/(y_T + y_A + y_B)", 392, False),
+    (r"V_2 = (230 + 230 a + 207 a^2)/3 = -23 a^2/3", 366, False),
+    (r"P_m(\delta_m - \delta_0) = P_{max}(\cos\delta_c - \cos\delta_m)", 328, False),
+    (r"0.128 / (2 \times 1.28 + 0.128 + 0.256)", 292, False),
+    (r"(v - V)/R_1 + v/R_2 + v/R_\mathrm{L} = 0", 284, False),
+    (r"t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi + (r_F - R_{DS(on)})\,\hat{I}^2/2)", 344, False),
+    (r"(0.0588 \times 0.9 + 0.0378 \times 0.504)", 281, False),
+    (r"V_1 = Z_1 I_1, \qquad V_2 = Z_2 I_2, \qquad V_0 = Z_0 I_0", 354, True),
+    (r"P_r = -s\,P_s, \qquad P = P_s + P_r = (1 - s)\,P_s", 360, True),
+    (r"Q = V\,I\sin\varphi, \qquad S = V\,I = \sqrt{P^2 + Q^2}", 350, True),
+    (r"v_{MOSFET} = R_{DS(on)}\,i, \qquad v_{IGBT} = V_0 + r\,i", 364, True),
+    (r"(a + jb) + (c + jd) = (a + c) + j(b + d)", 333, True),
+    (r"y[n] = b_0\,e[n] + b_1\,e[n-1] + b_2\,e[n-2]", 333, True),
+    (r"T_j = T_a + P\,(R_{th(j-c)} + R_{th(c-s)} + R_{th(s-a)})", 365, True),
+)
+EM = 20.74              # px: one em of a formula on the website
 
 
 def formulas(text: str):
@@ -143,22 +205,41 @@ def too_wide(text: str) -> list[tuple[int, float, str]]:
 
 class FormulaWidths(unittest.TestCase):
     def test_the_estimate_on_formulas_whose_width_is_known_roughly(self):
-        self.assertAlmostEqual(width("x"), 0.52)
-        self.assertAlmostEqual(width("a + b"), 2 * 0.52 + 1.22)
-        self.assertAlmostEqual(width("a = b"), 2 * 0.52 + 1.33)
+        self.assertAlmostEqual(width("x"), 0.57)
+        self.assertAlmostEqual(width("7"), 0.5)
+        self.assertAlmostEqual(width("a + b"), 0.53 + 0.43 + 1.22)
+        self.assertAlmostEqual(width("a = b"), 0.53 + 0.43 + 1.33)
+        self.assertLess(width("il"), width("x") + 0.2)                                    # narrow letters, and wide ones
+        self.assertGreater(width("MW"), 3 * width("x"))
         self.assertLess(width(r"\frac{V_{in}}{1 - D}"), width("V_{in}/(1 - D)"))          # a fraction is as wide as its wider part
         self.assertLess(width("V_{out}"), width("Vout"))                                  # a subscript is smaller
         self.assertAlmostEqual(width(r"\Bigl[x\Bigr]"), width("[x]"))                      # sizing commands add nothing
         self.assertLess(width(r"\sum_{k=0}^{2} x", display=True), width(r"\sum_{k=0}^{2} x"))   # limits stack in a display formula
         self.assertGreater(width(r"a, \qquad b"), width("a") + width("b") + 2.0)
-        self.assertGreater(width("(0.0588 \\times 0.9 + 0.0378 \\times 0.504) \\times 11.11/100"), INLINE_LIMIT)
+        self.assertGreater(width("(0.0588 \\times 0.9 + 0.0378 \\times 0.504) \\times 11.11/100"), LINE_LIMIT)
+
+    def test_the_estimate_lies_within_seven_per_cent_of_the_renderer(self):
+        self.assertEqual(len(MEASURED), 15)
+        for tex, px, display in MEASURED:
+            self.assertAlmostEqual(width(tex, display) * EM / px, 1.0, delta=0.07, msg=tex)
+        # The limits stand under the renderer's lines by more than the estimate lies under the renderer.
+        low = min(width(tex, display) * EM / px for tex, px, display in MEASURED)
+        self.assertLessEqual(LINE_LIMIT, low * 311 / EM)
+        self.assertLessEqual(STEP_LIMIT, low * 271 / EM)
 
     def test_formulas_are_found_inside_sentences_and_between_lines(self):
         text = "A step with $$a = b$$ and $$c$$.\n\n$$\nx = y\n$$\n\n$$\np\n= q\n$$\n"
-        self.assertEqual(list(formulas(text)), [(1, False, "a = b"), (1, False, "c"), (3, True, "x = y"), (7, True, "p\n= q")])
+        self.assertEqual(list(formulas(text)), [(1, "sentence", "a = b"), (1, "sentence", "c"), (3, "display", "x = y"), (7, "display", "p\n= q")])
+        steps = "1. A numbered step with $$a$$.\n- An item with $$b$$.\n* Another with $$c$$.\n| a cell | $$d$$ |\nA sentence with $$e$$.\n"
+        self.assertEqual(list(formulas(steps)), [(1, "step", "a"), (2, "step", "b"), (3, "step", "c"), (4, "step", "d"), (5, "sentence", "e")])
+        self.assertEqual((limit("display"), limit("sentence"), limit("step")), (LINE_LIMIT, LINE_LIMIT, STEP_LIMIT))
         wide = "$$\n" + " + ".join("x_{%d}" % k for k in range(12)) + "\n$$\n"
         self.assertEqual([line for line, _, _ in too_wide(wide)], [1])
         self.assertEqual(too_wide("Short: $$a = b$$.\n"), [])
+        between = " + ".join("x_{%d}" % k for k in range(7))             # wider than a step's line, narrower than a sentence's
+        self.assertTrue(STEP_LIMIT < width(between) < LINE_LIMIT)
+        self.assertEqual(too_wide("In a sentence $$" + between + "$$ it fits.\n"), [])
+        self.assertEqual([line for line, _, _ in too_wide("1. In a step $$" + between + "$$ it does not.\n")], [1])
 
     def lessons(self) -> list[dict]:
         """Every picture-first lesson, and the four lessons of the older forms that a reader meets first."""
