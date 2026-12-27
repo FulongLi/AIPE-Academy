@@ -1234,8 +1234,26 @@
         },
         {
           "id": "vector-control",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "field-oriented-control-of-induction-machines": "draft",
+            "field-oriented-control-of-induction-machines-zh": "draft",
+            "field-oriented-control-of-pmsm": "draft",
+            "field-oriented-control-of-pmsm-zh": "draft",
+            "mtpa-and-field-weakening": "draft",
+            "mtpa-and-field-weakening-zh": "draft",
+            "space-vectors-and-machine-dq-equations": "draft",
+            "space-vectors-and-machine-dq-equations-zh": "draft"
+          },
+          "lessons": [
+            "space-vectors-and-machine-dq-equations",
+            "space-vectors-and-machine-dq-equations-zh",
+            "field-oriented-control-of-pmsm",
+            "field-oriented-control-of-pmsm-zh",
+            "mtpa-and-field-weakening",
+            "mtpa-and-field-weakening-zh",
+            "field-oriented-control-of-induction-machines",
+            "field-oriented-control-of-induction-machines-zh"
+          ],
           "modules": [
             "md.machine-dq-models",
             "md.foc"
