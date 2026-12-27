@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 417.28" width="290" height="275.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">感应电机是一台二次侧电阻随转差率变化的变压器</title>
+<desc id="figure-desc">一个电路。左侧的交流电源是 230.9 V 的相电压，即 400 V 的线电压除以根号三，接在两条线之间。跨接在两线之间的电阻是 1000 Ω 的铁耗电阻。上面一条线里依次是 0.60 Ω 的定子电阻和 1.26 Ω 的定子漏电抗。其后，33.9 Ω 的励磁电抗跨接在两线之间。与它并联的是转子支路：上面一条线里是 1.26 Ω 的转子漏电抗，右端把电路闭合的是一只突出显示的电阻，即 0.50 Ω 的转子电阻除以转差率，在额定转差率 2.84 % 下为 17.6 Ω。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">感应电机是一台二次侧电阻随转差率变化的变压</text>
+<text x="6" y="51.28" class="t">器</text>
+<text x="6" y="75.48" class="s secf">课程传动系统的感应电机，400 V，50 Hz：星形等效的一</text>
+<text x="6" y="99.68" class="s secf">相，转子折算到定子；全部为假设值</text>
+<g transform="translate(0 103.18)">
+<rect x="414.47" y="75.5" width="20.8" height="39" rx="6.07" class="accent f"/>
+<polyline points="34.87,69 34.87,56 151.87,56" class="ink"/>
+<polyline points="203.87,56 229.87,56" class="ink"/>
+<polyline points="281.87,56 346.87,56" class="ink"/>
+<polyline points="398.87,56 424.87,56 424.87,69" class="ink"/>
+<polyline points="424.87,121 424.87,134 34.87,134 34.87,121" class="ink"/>
+<polyline points="99.87,56 99.87,69" class="ink"/>
+<polyline points="99.87,121 99.87,134" class="ink"/>
+<polyline points="307.87,56 307.87,69" class="ink"/>
+<polyline points="307.87,121 307.87,134" class="ink"/>
+<path d="M 34.87 108 L 34.87 121" class="ink"/>
+<path d="M 47.87 95 C 47.87 102.18 42.05 108 34.87 108 C 27.7 108 21.87 102.18 21.87 95 C 21.87 87.82 27.7 82 34.87 82 C 42.05 82 47.87 87.82 47.87 95 Z" class="ink"/>
+<path d="M 34.87 69 L 34.87 82" class="ink"/>
+<path d="M 27.72 95 C 30.06 86.94 32.53 86.94 34.87 95 C 37.21 103.06 39.68 103.06 42.02 95" class="ink"/>
+<path d="M 99.87 121 L 99.87 108" class="ink"/>
+<path d="M 99.87 82 L 99.87 69" class="ink"/>
+<path d="M 93.37 95 L 93.37 82 L 106.37 82 L 106.37 108 L 93.37 108 L 93.37 95" class="ink"/>
+<path d="M 203.87 56 L 190.87 56" class="ink"/>
+<path d="M 164.87 56 L 151.87 56" class="ink"/>
+<path d="M 177.87 62.5 L 164.87 62.5 L 164.87 49.5 L 190.87 49.5 L 190.87 62.5 L 177.87 62.5" class="ink"/>
+<path d="M 266.27 56 C 266.27 54.62 266.82 53.3 267.79 52.32 C 268.77 51.35 270.1 50.8 271.47 50.8 C 272.85 50.8 274.18 51.35 275.15 52.32 C 276.13 53.3 276.67 54.62 276.67 56" class="ink"/>
+<path d="M 255.87 56 C 255.87 53.13 258.2 50.8 261.07 50.8 C 263.95 50.8 266.27 53.13 266.27 56" class="ink"/>
+<path d="M 245.47 56 C 245.47 53.13 247.8 50.8 250.67 50.8 C 253.55 50.8 255.87 53.13 255.87 56" class="ink"/>
+<path d="M 235.07 56 C 235.07 53.13 237.4 50.8 240.27 50.8 C 241.65 50.8 242.98 51.35 243.95 52.32 C 244.93 53.3 245.47 54.62 245.47 56" class="ink"/>
+<path d="M 281.87 56 L 276.67 56" class="ink"/>
+<path d="M 229.87 56 L 235.07 56" class="ink"/>
+<path d="M 307.87 105.4 C 309.25 105.4 310.58 105.95 311.55 106.92 C 312.53 107.9 313.07 109.22 313.07 110.6 C 313.07 111.98 312.53 113.3 311.55 114.28 C 310.58 115.25 309.25 115.8 307.87 115.8" class="ink"/>
+<path d="M 307.87 95 C 310.75 95 313.07 97.33 313.07 100.2 C 313.07 103.07 310.75 105.4 307.87 105.4" class="ink"/>
+<path d="M 307.87 84.6 C 310.75 84.6 313.07 86.93 313.07 89.8 C 313.07 92.67 310.75 95 307.87 95" class="ink"/>
+<path d="M 307.87 74.2 C 310.75 74.2 313.07 76.53 313.07 79.4 C 313.07 80.78 312.53 82.1 311.55 83.08 C 310.58 84.05 309.25 84.6 307.87 84.6" class="ink"/>
+<path d="M 307.87 121 L 307.87 115.8" class="ink"/>
+<path d="M 307.87 69 L 307.87 74.2" class="ink"/>
+<path d="M 383.27 56 C 383.27 54.62 383.82 53.3 384.79 52.32 C 385.77 51.35 387.1 50.8 388.47 50.8 C 389.85 50.8 391.18 51.35 392.15 52.32 C 393.13 53.3 393.67 54.62 393.67 56" class="ink"/>
+<path d="M 372.87 56 C 372.87 53.13 375.2 50.8 378.07 50.8 C 380.95 50.8 383.27 53.13 383.27 56" class="ink"/>
+<path d="M 362.47 56 C 362.47 53.13 364.8 50.8 367.67 50.8 C 370.55 50.8 372.87 53.13 372.87 56" class="ink"/>
+<path d="M 352.07 56 C 352.07 53.13 354.4 50.8 357.27 50.8 C 358.65 50.8 359.98 51.35 360.95 52.32 C 361.93 53.3 362.47 54.62 362.47 56" class="ink"/>
+<path d="M 398.87 56 L 393.67 56" class="ink"/>
+<path d="M 346.87 56 L 352.07 56" class="ink"/>
+<path d="M 424.87 121 L 424.87 108" class="ink"/>
+<path d="M 424.87 82 L 424.87 69" class="ink"/>
+<path d="M 418.37 95 L 418.37 82 L 431.37 82 L 431.37 108 L 418.37 108 L 418.37 95" class="ink"/>
+<line x1="47.87" y1="43" x2="76.25" y2="43" class="s2 thick"/>
+<polygon points="86.87,43 76.25,38.54 76.25,47.46" class="s2f" style="stroke:none"/>
+<line x1="8.87" y1="121" x2="8.87" y2="79.62" class="sec"/>
+<polygon points="8.87,69 4.41,79.62 13.33,79.62" class="secf" style="stroke:none"/>
+<line x1="34.87" y1="121" x2="8.87" y2="121" class="sec dot"/>
+<line x1="34.87" y1="69" x2="8.87" y2="69" class="sec dot"/>
+<circle cx="99.87" cy="56" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="99.87" cy="134" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="307.87" cy="56" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="307.87" cy="134" r="2.21" class="inkf" style="stroke:none"/>
+<text x="114.17" y="101.26" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="177.87" y="37.53" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="255.87" y="38.83" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="300.07" y="101.26" class="" text-anchor="end"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="372.87" y="38.83" class="" text-anchor="middle"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="410.57" y="101.26" class="" text-anchor="end"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan></text>
+<text x="67.37" y="34.28" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="21.87" y="45.33" class="" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="162.37" class="" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="76%">φ</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">V</tspan>/√3 = 230.9 V；线电压 <tspan font-style="italic">V</tspan> = 400 V</text>
+<text x="6" y="187.41" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">s</tspan><tspan dy="-0.21em">&#8203;</tspan> = 0.60 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′</tspan> = 0.50 Ω, <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan> = 1000 Ω</text>
+<text x="6" y="212.44" class="" text-anchor="start"><tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">ls</tspan><tspan dy="-0.21em">&#8203;</tspan> = <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">lr</tspan><tspan dy="-0.21em">′</tspan> = 1.26 Ω, <tspan font-style="italic">X</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan> = 33.9 Ω</text>
+<text x="6" y="237.48" class="" text-anchor="start">额定转差率 <tspan font-style="italic">s</tspan> = 2.84 %: <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">′/</tspan><tspan font-style="italic">s</tspan> = 17.6 Ω</text>
+</g>
+<g transform="translate(0 355.61)">
+<text x="6" y="24.2" class="s secf">每相的数值，电源电压为相电压 230.9 V，频率</text>
+<text x="6" y="48.4" class="s secf">50 Hz。带撇号的量是折算到定子的转子量。</text>
+</g>
+</svg>

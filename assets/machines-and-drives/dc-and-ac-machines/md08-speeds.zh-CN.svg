@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 191.82" width="720" height="313.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">铭牌上的转速略低于某个同步转速：由此可知极数，差值就是转差</title>
+<desc id="figure-desc">一条从零到 3000 rpm 的转速轴，标出 50 Hz 电源下的同步转速：2 极为 3000 rpm，4 极为 1500 rpm，6 极为 1000 rpm。1457 rpm 处的圆点是铭牌转速，紧挨在 4 极的标记下方。第二条轴把这附近放大：1457 rpm 处的圆点与 1500 rpm 处的标记相距 43 rpm，即转差率 2.87 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">铭牌上的转速略低于某个同步转速：由此可知极数，差值就是转差</text>
+<text x="6" y="22.55" class="s secf">50 Hz 电源下的各个同步转速（rpm）与假设铭牌上的转速。下：同一坐标轴在该转速附近的放大</text>
+<g transform="translate(0 9.64)">
+<line x1="46" y1="39.83" x2="418" y2="39.83" class="ink"/>
+<text x="6" y="29.11" class="s secf" text-anchor="start">极数</text>
+<text x="6" y="49" class="s secf" text-anchor="start">rpm</text>
+<line x1="403.69" y1="35.56" x2="403.69" y2="42.28" class="ink"/>
+<text x="403.69" y="29.11" class="s" text-anchor="middle">2</text>
+<line x1="224.85" y1="35.56" x2="224.85" y2="42.28" class="ink"/>
+<text x="224.85" y="29.11" class="s" text-anchor="middle">4</text>
+<line x1="165.23" y1="35.56" x2="165.23" y2="42.28" class="ink"/>
+<text x="165.23" y="29.11" class="s" text-anchor="middle">6</text>
+<text x="403.69" y="49" class="s secf num" text-anchor="middle">3000</text>
+<text x="224.85" y="49" class="s secf num" text-anchor="middle">1500</text>
+<text x="165.23" y="49" class="s secf num" text-anchor="middle">1000</text>
+<circle cx="219.72" cy="39.83" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="206.96" y1="52.3" x2="46" y2="93.24" class="sec thin dash"/>
+<line x1="228.42" y1="52.3" x2="418" y2="93.24" class="sec thin dash"/>
+<line x1="46" y1="120.65" x2="418" y2="120.65" class="ink"/>
+<line x1="46" y1="118.21" x2="46" y2="123.09" class="ink"/>
+<line x1="201" y1="118.21" x2="201" y2="123.09" class="ink"/>
+<line x1="356" y1="116.37" x2="356" y2="123.09" class="ink"/>
+<text x="46" y="129.82" class="s secf num" text-anchor="middle">1350</text>
+<text x="201" y="129.82" class="s secf num" text-anchor="middle">1425</text>
+<text x="356" y="129.82" class="s secf num" text-anchor="middle">1500 rpm</text>
+<line x1="267.13" y1="108.73" x2="356" y2="108.73" class="s2 thick"/>
+<line x1="267.13" y1="106.29" x2="267.13" y2="111.18" class="s2"/>
+<line x1="356" y1="106.29" x2="356" y2="111.18" class="s2"/>
+<text x="311.57" y="105.07" class="s" text-anchor="middle">43 rpm</text>
+<text x="262.24" y="115.76" class="s" text-anchor="end">1457 rpm</text>
+<circle cx="267.13" cy="120.65" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="6" y="147.69" class="" text-anchor="start">略低于 1500 rpm：4 极</text>
+<text x="6" y="159.61" class="" text-anchor="start">转差率：1500 rpm 中的 43 rpm，即 2.87 %</text>
+</g>
+<g transform="translate(0 175.69)">
+<text x="6" y="10.63" class="s secf">电路算出的转差率是 2.84 %；铭牌上的转速取整到 1 rpm。</text>
+</g>
+</svg>

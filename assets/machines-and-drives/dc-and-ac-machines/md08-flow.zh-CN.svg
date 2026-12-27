@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 278.76" width="720" height="456.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">转差率越大，到达转轴的功率越多，留在两个绕组里的份额也越大</title>
+<desc id="figure-desc">图中转差率为 2.84 %，此时转子转速 1457 rpm，电流 14.3 A，效率 90.2 %。同一功率标尺上的三条横条分别是端子处的 8.31 kW、穿过气隙的 7.80 kW 和转轴处的 7.50 kW。同一损耗标尺上的四条横条是沿途分出的损耗：铁耗 160 W，定子铜耗 357 W，转子铜耗 222 W，摩擦与通风损耗 75 W。各个转差率下标尺相同。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">转差率越大，到达转轴的功率越多，留在两个绕组里的份额也越大</text>
+<text x="6" y="22.55" class="s secf">课程传动系统的感应电机，400 V、50 Hz：功率在沿途三处的数值，以及四项损耗；全部为假设值</text>
+<g transform="translate(0 29.15)">
+<text x="8" y="15.22" class="" text-anchor="start">转差率：2.84 %</text>
+<text x="228" y="15.22" class="" text-anchor="start">转速：1457 rpm</text>
+<text x="8" y="26.73" class="" text-anchor="start">电流：14.3 A</text>
+<text x="228" y="26.73" class="" text-anchor="start">效率：90.2 %</text>
+<text x="8" y="41.13" class="s secf" text-anchor="start">沿途各处的功率；整条为 24 kW</text>
+<text x="8" y="52.08" class="" text-anchor="start">端子处：8.31 kW</text>
+<rect x="8" y="54.96" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="54.96" width="146.88" height="8" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="76.6" class="" text-anchor="start">穿过气隙：7.80 kW</text>
+<rect x="8" y="79.48" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="79.48" width="137.74" height="8" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="101.12" class="" text-anchor="start">转轴处：7.50 kW</text>
+<rect x="8" y="104" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="104" width="132.5" height="8" rx="2" class="secf" style="stroke:none"/>
+<text x="8" y="123.91" class="s secf" text-anchor="start">损耗；整条为 2800 W</text>
+<text x="8" y="134.85" class="" text-anchor="start">铁耗：160 W</text>
+<rect x="8" y="137.73" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="137.73" width="24.23" height="8" rx="2" class="s4f" style="stroke:none"/>
+<text x="8" y="159.37" class="" text-anchor="start">定子铜耗：357 W</text>
+<rect x="8" y="162.25" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="162.25" width="54.13" height="8" rx="2" class="s2f" style="stroke:none"/>
+<text x="8" y="183.89" class="" text-anchor="start">转子铜耗：222 W</text>
+<rect x="8" y="186.77" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="186.77" width="33.55" height="8" rx="2" class="s1f" style="stroke:none"/>
+<text x="8" y="208.41" class="" text-anchor="start">摩擦与通风损耗：75 W</text>
+<rect x="8" y="211.29" width="424" height="8" rx="2" class="neutral f"/>
+<rect x="8" y="211.29" width="11.36" height="8" rx="2" class="s3f" style="stroke:none"/>
+</g>
+<g transform="translate(0 262.62)">
+<text x="6" y="10.63" class="s secf">额定点：转差率 2.84 %，14.3 A。转差率更大时，电机的电流超过额定电流。</text>
+</g>
+</svg>

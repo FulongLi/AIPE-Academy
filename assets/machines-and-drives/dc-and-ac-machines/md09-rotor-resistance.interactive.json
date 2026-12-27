@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "md09-rotor-resistance",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "rotor-resistance",
+    "kind": "range",
+    "label": {
+      "en": "Rotor resistance",
+      "zh-CN": "转子电阻"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "md09-rotor-resistance.f01",
+      "number": 0.25,
+      "value": {
+        "en": "0.25 Ω",
+        "zh-CN": "0.25 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 0.25 Ω the breakdown torque of 153 N m lies at a slip of 9.8 %, which is 1352 rpm. The start gives 34.8 N m at 88.7 A.",
+        "zh-CN": "转子电阻为 0.25 Ω 时，最大转矩 153 N m 出现在转差率 9.8 % 处，即 1352 rpm。起动转矩为 34.8 N m，起动电流为 88.7 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "9.8 %",
+            "zh-CN": "9.8 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "34.8 N m",
+            "zh-CN": "34.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "88.7 A",
+            "zh-CN": "88.7 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance",
+      "number": 0.5,
+      "value": {
+        "en": "0.50 Ω",
+        "zh-CN": "0.50 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 0.50 Ω the breakdown torque of 153 N m lies at a slip of 19.7 %, which is 1205 rpm. The start gives 65.2 N m at 85.8 A.",
+        "zh-CN": "转子电阻为 0.50 Ω 时，最大转矩 153 N m 出现在转差率 19.7 % 处，即 1205 rpm。起动转矩为 65.2 N m，起动电流为 85.8 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "19.7 %",
+            "zh-CN": "19.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "65.2 N m",
+            "zh-CN": "65.2 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "85.8 A",
+            "zh-CN": "85.8 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance.f03",
+      "number": 0.75,
+      "value": {
+        "en": "0.75 Ω",
+        "zh-CN": "0.75 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 0.75 Ω the breakdown torque of 153 N m lies at a slip of 29.5 %, which is 1057 rpm. The start gives 90.5 N m at 82.5 A.",
+        "zh-CN": "转子电阻为 0.75 Ω 时，最大转矩 153 N m 出现在转差率 29.5 % 处，即 1057 rpm。起动转矩为 90.5 N m，起动电流为 82.5 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "29.5 %",
+            "zh-CN": "29.5 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "90.5 N m",
+            "zh-CN": "90.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "82.5 A",
+            "zh-CN": "82.5 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance.f04",
+      "number": 1.0,
+      "value": {
+        "en": "1.00 Ω",
+        "zh-CN": "1.00 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 1.00 Ω the breakdown torque of 153 N m lies at a slip of 39.4 %, which is 909 rpm. The start gives 110.5 N m at 79.0 A.",
+        "zh-CN": "转子电阻为 1.00 Ω 时，最大转矩 153 N m 出现在转差率 39.4 % 处，即 909 rpm。起动转矩为 110.5 N m，起动电流为 79.0 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "39.4 %",
+            "zh-CN": "39.4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "110.5 N m",
+            "zh-CN": "110.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "79.0 A",
+            "zh-CN": "79.0 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance.f05",
+      "number": 1.25,
+      "value": {
+        "en": "1.25 Ω",
+        "zh-CN": "1.25 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 1.25 Ω the breakdown torque of 153 N m lies at a slip of 49.2 %, which is 762 rpm. The start gives 125.8 N m at 75.5 A.",
+        "zh-CN": "转子电阻为 1.25 Ω 时，最大转矩 153 N m 出现在转差率 49.2 % 处，即 762 rpm。起动转矩为 125.8 N m，起动电流为 75.5 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "49.2 %",
+            "zh-CN": "49.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "125.8 N m",
+            "zh-CN": "125.8 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "75.5 A",
+            "zh-CN": "75.5 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance.f06",
+      "number": 1.5,
+      "value": {
+        "en": "1.50 Ω",
+        "zh-CN": "1.50 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 1.50 Ω the breakdown torque of 153 N m lies at a slip of 59.1 %, which is 614 rpm. The start gives 136.9 N m at 71.9 A.",
+        "zh-CN": "转子电阻为 1.50 Ω 时，最大转矩 153 N m 出现在转差率 59.1 % 处，即 614 rpm。起动转矩为 136.9 N m，起动电流为 71.9 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "59.1 %",
+            "zh-CN": "59.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "136.9 N m",
+            "zh-CN": "136.9 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "71.9 A",
+            "zh-CN": "71.9 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance.f07",
+      "number": 1.75,
+      "value": {
+        "en": "1.75 Ω",
+        "zh-CN": "1.75 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 1.75 Ω the breakdown torque of 153 N m lies at a slip of 68.9 %, which is 466 rpm. The start gives 144.5 N m at 68.4 A.",
+        "zh-CN": "转子电阻为 1.75 Ω 时，最大转矩 153 N m 出现在转差率 68.9 % 处，即 466 rpm。起动转矩为 144.5 N m，起动电流为 68.4 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "68.9 %",
+            "zh-CN": "68.9 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "144.5 N m",
+            "zh-CN": "144.5 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "68.4 A",
+            "zh-CN": "68.4 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md09-rotor-resistance.f08",
+      "number": 2.0,
+      "value": {
+        "en": "2.00 Ω",
+        "zh-CN": "2.00 Ω"
+      },
+      "alt": {
+        "en": "With a rotor resistance of 2.00 Ω the breakdown torque of 153 N m lies at a slip of 78.7 %, which is 319 rpm. The start gives 149.3 N m at 65.1 A.",
+        "zh-CN": "转子电阻为 2.00 Ω 时，最大转矩 153 N m 出现在转差率 78.7 % 处，即 319 rpm。起动转矩为 149.3 N m，起动电流为 65.1 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Slip at breakdown",
+            "zh-CN": "临界转差率"
+          },
+          "value": {
+            "en": "78.7 %",
+            "zh-CN": "78.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting torque",
+            "zh-CN": "起动转矩"
+          },
+          "value": {
+            "en": "149.3 N m",
+            "zh-CN": "149.3 N m"
+          }
+        },
+        {
+          "label": {
+            "en": "Starting current",
+            "zh-CN": "起动电流"
+          },
+          "value": {
+            "en": "65.1 A",
+            "zh-CN": "65.1 A"
+          }
+        }
+      ]
+    }
+  ]
+}

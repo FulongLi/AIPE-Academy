@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 312.03" width="720" height="510.59" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Below the rated slip the power factor is poor; above it the current and the losses grow fast</title>
+<desc id="figure-desc">Two plots against the slip from 0.5 to 10 per cent, with a dashed line at the rated slip of 2.84 %. Above, the stator current: it starts near 7 A, the current that magnetises the machine, passes the rated 14.3 A at the rated slip and grows almost in a straight line to 38.5 A. Below, the power factor climbs steeply to 0.840 at the rated slip and then flattens; the efficiency rises quickly, is highest, 90.6 %, a little below the rated slip, is 90.2 % at the rated slip and falls steadily beyond it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Below the rated slip the power factor is poor; above it the current and the losses</text>
+<text x="6" y="23.83" class="t">grow fast</text>
+<text x="6" y="34.47" class="s secf">The induction machine of the course drive at 400 V and 50 Hz, against the slip in per cent. Above:</text>
+<text x="6" y="45.1" class="s secf">stator current in A. Below: power factor and efficiency</text>
+<g transform="translate(0 44.73)">
+<line x1="46" y1="106" x2="418" y2="106" class="grid thin"/>
+<text x="42.33" y="108.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="83" x2="418" y2="83" class="grid thin"/>
+<text x="42.33" y="85.57" class="s secf num" text-anchor="end">10</text>
+<line x1="46" y1="60" x2="418" y2="60" class="grid thin"/>
+<text x="42.33" y="62.57" class="s secf num" text-anchor="end">20</text>
+<line x1="46" y1="37" x2="418" y2="37" class="grid thin"/>
+<text x="42.33" y="39.57" class="s secf num" text-anchor="end">30</text>
+<line x1="46" y1="14" x2="418" y2="14" class="grid thin"/>
+<text x="42.33" y="16.57" class="s secf num" text-anchor="end">40 A</text>
+<line x1="46" y1="106" x2="418" y2="106" class="zero thin"/>
+<line x1="46" y1="202.46" x2="418" y2="202.46" class="grid thin"/>
+<text x="42.33" y="205.02" class="s secf num" text-anchor="end">0.4</text>
+<line x1="46" y1="176.17" x2="418" y2="176.17" class="grid thin"/>
+<text x="42.33" y="178.74" class="s secf num" text-anchor="end">0.6</text>
+<line x1="46" y1="149.89" x2="418" y2="149.89" class="grid thin"/>
+<text x="42.33" y="152.45" class="s secf num" text-anchor="end">0.8</text>
+<line x1="46" y1="123.6" x2="418" y2="123.6" class="grid thin"/>
+<text x="42.33" y="126.17" class="s secf num" text-anchor="end">1</text>
+<line x1="46" y1="14" x2="46" y2="106" class="grid thin"/>
+<line x1="120.4" y1="14" x2="120.4" y2="106" class="grid thin"/>
+<line x1="194.8" y1="14" x2="194.8" y2="106" class="grid thin"/>
+<line x1="269.2" y1="14" x2="269.2" y2="106" class="grid thin"/>
+<line x1="343.6" y1="14" x2="343.6" y2="106" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="106" class="grid thin"/>
+<line x1="151.71" y1="14" x2="151.71" y2="106" class="sec dash"/>
+<line x1="46" y1="123.6" x2="46" y2="215.6" class="grid thin"/>
+<line x1="120.4" y1="123.6" x2="120.4" y2="215.6" class="grid thin"/>
+<line x1="194.8" y1="123.6" x2="194.8" y2="215.6" class="grid thin"/>
+<line x1="269.2" y1="123.6" x2="269.2" y2="215.6" class="grid thin"/>
+<line x1="343.6" y1="123.6" x2="343.6" y2="215.6" class="grid thin"/>
+<line x1="418" y1="123.6" x2="418" y2="215.6" class="grid thin"/>
+<line x1="151.71" y1="123.6" x2="151.71" y2="215.6" class="sec dash"/>
+<text x="46" y="224.77" class="s secf num" text-anchor="middle">0</text>
+<text x="120.4" y="224.77" class="s secf num" text-anchor="middle">2</text>
+<text x="194.8" y="224.77" class="s secf num" text-anchor="middle">4</text>
+<text x="269.2" y="224.77" class="s secf num" text-anchor="middle">6</text>
+<text x="343.6" y="224.77" class="s secf num" text-anchor="middle">8</text>
+<text x="418" y="224.77" class="s secf num" text-anchor="middle">10 %</text>
+<polyline points="46,73.14 151.71,73.14" class="sec dash"/>
+<polyline points="64.6,89.91 69.02,89.45 73.44,88.9 77.85,88.29 82.27,87.62 86.69,86.9 91.11,86.13 95.52,85.31 99.94,84.47 104.36,83.59 108.78,82.69 113.19,81.77 117.61,80.82 122.03,79.86 126.45,78.89 130.86,77.9 135.28,76.91 139.7,75.91 144.11,74.89 148.53,73.88 152.95,72.86 157.37,71.84 161.78,70.81 166.2,69.78 170.62,68.75 175.04,67.72 179.46,66.7 183.87,65.67 188.29,64.64 192.71,63.62 197.12,62.59 201.54,61.57 205.96,60.55 210.38,59.54 214.79,58.53 219.21,57.52 223.63,56.51 228.05,55.51 232.46,54.51 236.88,53.52 241.3,52.53 245.72,51.55 250.13,50.57 254.55,49.6 258.97,48.63 263.39,47.66 267.8,46.7 272.22,45.75 276.64,44.8 281.06,43.85 285.48,42.91 289.89,41.98 294.31,41.05 298.73,40.13 303.15,39.21 307.56,38.3 311.98,37.4 316.4,36.5 320.81,35.6 325.23,34.71 329.65,33.83 334.07,32.95 338.49,32.08 342.9,31.22 347.32,30.36 351.74,29.5 356.16,28.66 360.57,27.81 364.99,26.98 369.41,26.15 373.82,25.32 378.24,24.5 382.66,23.69 387.08,22.88 391.5,22.08 395.91,21.28 400.33,20.49 404.75,19.71 409.17,18.93 413.58,18.16 418,17.39" class="s1 thick"/>
+<circle cx="151.71" cy="73.14" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="156.6" y="82.68" class="s" text-anchor="start">14.3 A</text>
+<text x="154.77" y="22.07" class="s secf" text-anchor="start">rated: 2.84 %</text>
+<polyline points="64.6,208.49 69.02,200.61 73.44,193.48 77.85,187.07 82.27,181.37 86.69,176.31 91.11,171.85 95.52,167.92 99.94,164.47 104.36,161.44 108.78,158.77 113.19,156.42 117.61,154.35 122.03,152.53 126.45,150.91 130.86,149.49 135.28,148.22 139.7,147.09 144.11,146.09 148.53,145.2 152.95,144.41 157.37,143.7 161.78,143.07 166.2,142.5 170.62,142 175.04,141.54 179.46,141.14 183.87,140.78 188.29,140.46 192.71,140.18 197.12,139.93 201.54,139.7 205.96,139.51 210.38,139.34 214.79,139.19 219.21,139.06 223.63,138.95 228.05,138.86 232.46,138.78 236.88,138.72 241.3,138.67 245.72,138.64 250.13,138.62 254.55,138.61 258.97,138.61 263.39,138.62 267.8,138.63 272.22,138.66 276.64,138.7 281.06,138.74 285.48,138.79 289.89,138.85 294.31,138.91 298.73,138.98 303.15,139.06 307.56,139.14 311.98,139.22 316.4,139.31 320.81,139.41 325.23,139.51 329.65,139.61 334.07,139.72 338.49,139.83 342.9,139.95 347.32,140.07 351.74,140.19 356.16,140.31 360.57,140.44 364.99,140.57 369.41,140.71 373.82,140.84 378.24,140.98 382.66,141.12 387.08,141.27 391.5,141.41 395.91,141.56 400.33,141.71 404.75,141.86 409.17,142.02 413.58,142.17 418,142.33" class="s2 thick"/>
+<polyline points="64.6,148.75 69.02,145.06 73.44,142.54 77.85,140.75 82.27,139.44 86.69,138.46 91.11,137.73 95.52,137.18 99.94,136.77 104.36,136.46 108.78,136.25 113.19,136.1 117.61,136.01 122.03,135.97 126.45,135.96 130.86,136 135.28,136.06 139.7,136.14 144.11,136.24 148.53,136.37 152.95,136.51 157.37,136.66 161.78,136.83 166.2,137.01 170.62,137.19 175.04,137.39 179.46,137.59 183.87,137.8 188.29,138.02 192.71,138.24 197.12,138.47 201.54,138.7 205.96,138.94 210.38,139.18 214.79,139.42 219.21,139.67 223.63,139.92 228.05,140.17 232.46,140.42 236.88,140.68 241.3,140.94 245.72,141.19 250.13,141.46 254.55,141.72 258.97,141.98 263.39,142.24 267.8,142.51 272.22,142.78 276.64,143.04 281.06,143.31 285.48,143.58 289.89,143.85 294.31,144.12 298.73,144.39 303.15,144.66 307.56,144.93 311.98,145.2 316.4,145.47 320.81,145.74 325.23,146.01 329.65,146.28 334.07,146.55 338.49,146.82 342.9,147.09 347.32,147.36 351.74,147.63 356.16,147.91 360.57,148.18 364.99,148.45 369.41,148.72 373.82,148.99 378.24,149.25 382.66,149.52 387.08,149.79 391.5,150.06 395.91,150.33 400.33,150.6 404.75,150.87 409.17,151.13 413.58,151.4 418,151.67" class="s3 thick"/>
+<circle cx="151.71" cy="144.62" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="151.71" cy="136.47" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="147.44" y="131.33" class="s" text-anchor="end">90.2 %</text>
+<text x="156.6" y="155.62" class="s" text-anchor="start">0.840</text>
+</g>
+<g transform="translate(0 274.99)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">stator current</text>
+<line x1="94.6" y1="15.62" x2="108.05" y2="15.62" class="s2 thick"/>
+<text x="111.72" y="17.97" class="s">power factor</text>
+<line x1="175" y1="15.62" x2="188.44" y2="15.62" class="s3 thick"/>
+<text x="192.11" y="17.97" class="s">efficiency (1 is 100 %)</text>
+<line x1="300.56" y1="15.62" x2="314" y2="15.62" class="sec dash thick"/>
+<text x="317.67" y="17.97" class="s">rated slip, rated current</text>
+<text x="6" y="31.53" class="s secf">At 1 % slip: 8.1 A, power factor 0.569. At 5 %: 22.3 A, efficiency 87.2 %.</text>
+</g>
+</svg>

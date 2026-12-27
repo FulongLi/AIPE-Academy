@@ -2117,6 +2117,212 @@
       "url": "/academy/foundations/dc-circuit-fundamentals-zh/"
     },
     {
+      "academic_references": [],
+      "concept": "dc-drive-with-cascaded-control",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_drive.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Draw the drive (chopper, machine, load and the two loops) and say why the current loop is the inner one",
+        "Tune the current controller on the armature circuit and the speed controller a decade below it on the inertia, and read both phase margins",
+        "Set the current limit with anti-windup, and follow a start and a load step"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "induction-machine-slip-and-equivalent-circuit"
+      ],
+      "prerequisites": [
+        "mechanical-load-and-four-quadrant-operation",
+        "cascaded-loops-limits-and-anti-windup",
+        "single-phase-inverter-and-pwm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9e054ee12c2c8466f7bba171f5d3915ad4132530fc4efa5e521d81b4d1a5c9c1",
+      "slug": "dc-drive-with-cascaded-control",
+      "source": "curriculum/machines-and-drives/drives-and-control/dc-drive-with-cascaded-control.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The DC drive: a current loop inside a speed loop",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "dc-drive-with-cascaded-control",
+        "zh-CN": "dc-drive-with-cascaded-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control/"
+    },
+    {
+      "academic_references": [],
+      "concept": "dc-drive-with-cascaded-control",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_drive.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "画出整套系统（斩波器、电机、负载和两个环路），并说明电流环为什么是内环",
+        "在电枢回路上整定电流控制器，在转动惯量上整定比它慢十倍频的转速控制器，并读出两个相位裕度",
+        "设置带抗饱和的电流限幅，并跟踪一次起动和一次负载阶跃"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "induction-machine-slip-and-equivalent-circuit-zh"
+      ],
+      "prerequisites": [
+        "mechanical-load-and-four-quadrant-operation-zh",
+        "cascaded-loops-limits-and-anti-windup-zh",
+        "single-phase-inverter-and-pwm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "768ddcd5cd758485235f3a954ede373b30f64d43285555db13cd99fb119726a1",
+      "slug": "dc-drive-with-cascaded-control-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/dc-drive-with-cascaded-control.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "直流调速系统：电流内环与转速外环",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dc-drive-with-cascaded-control",
+        "zh-CN": "dc-drive-with-cascaded-control-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "dc-machine-model-and-torque-speed-curve",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_machine.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write the equation of the armature circuit and predict speed, current and torque at a load from the voltage, the resistance and the machine constant",
+        "Draw the torque-speed line and move it with the armature voltage and with the field",
+        "Compute the electrical and the mechanical time constant of a start"
+      ],
+      "level": "undergraduate",
+      "module": "md.dc-machines",
+      "next": [
+        "mechanical-load-and-four-quadrant-operation"
+      ],
+      "prerequisites": [
+        "force-torque-and-back-emf",
+        "capacitors-inductors-and-rc-rl-transients"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "4c8b9ce3df29ceac121d34b35453614ba99f879a72017b91fe44e03fac4b02c0",
+      "slug": "dc-machine-model-and-torque-speed-curve",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/dc-machine-model-and-torque-speed-curve.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The DC machine: armature circuit and torque-speed line",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "dc-machine-model-and-torque-speed-curve",
+        "zh-CN": "dc-machine-model-and-torque-speed-curve-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/"
+    },
+    {
+      "academic_references": [
+        "mit-6-685-2013"
+      ],
+      "concept": "dc-machine-model-and-torque-speed-curve",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_dc_machine.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "写出电枢回路的方程，并由电压、电阻和电机常数预测带负载时的转速、电流和转矩",
+        "画出机械特性直线，并用电枢电压和励磁移动它",
+        "计算起动过程的电气时间常数和机械时间常数"
+      ],
+      "level": "undergraduate",
+      "module": "md.dc-machines",
+      "next": [
+        "mechanical-load-and-four-quadrant-operation-zh"
+      ],
+      "prerequisites": [
+        "force-torque-and-back-emf-zh",
+        "capacitors-inductors-and-rc-rl-transients-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "fbeead78135dab6bd12c713023ff8a05711ff62b368de65de19a1c3e44488c0c",
+      "slug": "dc-machine-model-and-torque-speed-curve-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/dc-machine-model-and-torque-speed-curve.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "直流电机：电枢回路与机械特性",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "dc-machine-model-and-torque-speed-curve",
+        "zh-CN": "dc-machine-model-and-torque-speed-curve-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023"
       ],
@@ -3625,6 +3831,110 @@
       "url": "/academy/foundations/foundations/"
     },
     {
+      "academic_references": [
+        "mit-6-691-2006"
+      ],
+      "concept": "frequency-control-and-droop",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_frequency.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain why frequency shows the balance of generation and load, and compute the first rate of change of frequency from the inertia",
+        "Compute the steady frequency deviation from the droop, say how two units with droop share a step, and simulate a load step with inertia, droop and a governor lag",
+        "Tell primary, secondary and tertiary control apart by what each does and how fast"
+      ],
+      "level": "undergraduate",
+      "module": "ps.grid-control",
+      "next": [
+        "grid-following-converter-and-pll"
+      ],
+      "prerequisites": [
+        "swing-equation-and-equal-area-criterion",
+        "feedback-loop-gain-and-stability-margins"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "06287b4da568ed959e9a0690128dd48d89f5cf05e0f962645e8df463135e2f80",
+      "slug": "frequency-control-and-droop",
+      "source": "curriculum/power-systems/dynamics-and-stability/frequency-control-and-droop.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Frequency control: inertia, droop and bringing the frequency back",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dynamics-and-stability",
+      "translation_status": "original",
+      "translations": {
+        "en": "frequency-control-and-droop",
+        "zh-CN": "frequency-control-and-droop-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/frequency-control-and-droop/"
+    },
+    {
+      "academic_references": [
+        "mit-6-691-2006"
+      ],
+      "concept": "frequency-control-and-droop",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_frequency.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释频率为什么反映发电与负载的平衡，并由惯量算出初始频率变化率",
+        "由下垂算出稳态频率偏差，说出两台带下垂的机组如何分担一次负载阶跃，并仿真带惯量、下垂和调速器滞后的负载阶跃",
+        "按各自的作用和快慢区分一次调频、二次调频和三次调频"
+      ],
+      "level": "undergraduate",
+      "module": "ps.grid-control",
+      "next": [
+        "grid-following-converter-and-pll-zh"
+      ],
+      "prerequisites": [
+        "swing-equation-and-equal-area-criterion-zh",
+        "feedback-loop-gain-and-stability-margins-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "37cd18c5afeb673b322cdc9b4e67550d58e569fe5c7a25997be9f386fe21c050",
+      "slug": "frequency-control-and-droop-zh",
+      "source": "curriculum/power-systems/dynamics-and-stability/frequency-control-and-droop.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "频率控制：惯量、下垂与频率恢复",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dynamics-and-stability",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "frequency-control-and-droop",
+        "zh-CN": "frequency-control-and-droop-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/frequency-control-and-droop-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "from-schematic-to-prototype",
       "covers": [],
@@ -3819,6 +4129,194 @@
       },
       "type": "lesson",
       "url": "/academy/power-electronics/gate-drive-requirements-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "grid-codes-and-fault-ride-through",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_ride_through.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "State the kinds of requirement a grid code makes and why each is made, without the numbers of any one code",
+        "Compute the voltage dip at the converter for a fault elsewhere in the network, and the reactive current the converter can add within its limit",
+        "Apply a characteristic of reactive power against voltage in a strong and in a weak connection, and explain riding through a fault"
+      ],
+      "level": "undergraduate",
+      "module": "ps.grid-converters",
+      "next": [],
+      "prerequisites": [
+        "grid-following-converter-and-pll",
+        "symmetrical-fault-currents"
+      ],
+      "references": [],
+      "sha256": "679acab580856e77a3de0b7779257a804eb36805918c797f4fbf1d81701ee43e",
+      "slug": "grid-codes-and-fault-ride-through",
+      "source": "curriculum/power-systems/modern-grids/grid-codes-and-fault-ride-through.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Grid codes, reactive support and fault ride-through",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modern-grids",
+      "translation_status": "original",
+      "translations": {
+        "en": "grid-codes-and-fault-ride-through",
+        "zh-CN": "grid-codes-and-fault-ride-through-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/grid-codes-and-fault-ride-through/"
+    },
+    {
+      "academic_references": [],
+      "concept": "grid-codes-and-fault-ride-through",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_ride_through.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说出并网导则提出的各类要求以及提出每类要求的原因，不引用任何一部导则的数值",
+        "计算电网别处发生故障时变换器处的电压跌落，以及变换器在其限值内能增加的无功电流",
+        "在强连接和弱连接中应用无功功率—电压特性，并解释故障穿越"
+      ],
+      "level": "undergraduate",
+      "module": "ps.grid-converters",
+      "next": [],
+      "prerequisites": [
+        "grid-following-converter-and-pll-zh",
+        "symmetrical-fault-currents-zh"
+      ],
+      "references": [],
+      "sha256": "adecef5441c687b67d6504915aa6852e8deceeaec0a24ecb6004bd70d160bcb0",
+      "slug": "grid-codes-and-fault-ride-through-zh",
+      "source": "curriculum/power-systems/modern-grids/grid-codes-and-fault-ride-through.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "并网导则、无功支撑与故障穿越",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modern-grids",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "grid-codes-and-fault-ride-through",
+        "zh-CN": "grid-codes-and-fault-ride-through-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/grid-codes-and-fault-ride-through-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "grid-following-converter-and-pll",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_pll.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how a phase-locked loop finds the grid angle by driving the q-axis voltage to zero, and tune it for a bandwidth",
+        "Set the d- and q-axis current references for a wanted P and Q and state the limit the current rating sets",
+        "Follow a phase jump of the grid through the loop, say what the converter injects meanwhile, and say why this converter needs a grid that others form"
+      ],
+      "level": "undergraduate",
+      "module": "ps.grid-converters",
+      "next": [
+        "grid-codes-and-fault-ride-through"
+      ],
+      "prerequisites": [
+        "dq-frame-and-current-loop",
+        "feedback-loop-gain-and-stability-margins"
+      ],
+      "references": [],
+      "sha256": "c28199428879a4efe4c939f0aaf5b465b340583751cbe1168dcb25d9a592cb74",
+      "slug": "grid-following-converter-and-pll",
+      "source": "curriculum/power-systems/modern-grids/grid-following-converter-and-pll.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The grid-following converter and its PLL",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modern-grids",
+      "translation_status": "original",
+      "translations": {
+        "en": "grid-following-converter-and-pll",
+        "zh-CN": "grid-following-converter-and-pll-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/grid-following-converter-and-pll/"
+    },
+    {
+      "academic_references": [],
+      "concept": "grid-following-converter-and-pll",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_pll.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释锁相环如何通过把 q 轴电压调到零来找到电网相角，并按带宽整定它",
+        "按所需的 P 和 Q 设定 d 轴和 q 轴电流给定值，并说出额定电流给出的限制",
+        "跟踪电网相位跳变在环路中的过程，说出变换器在此期间注入什么，并说出这种变换器为什么需要由别的电源构成的电网"
+      ],
+      "level": "undergraduate",
+      "module": "ps.grid-converters",
+      "next": [
+        "grid-codes-and-fault-ride-through-zh"
+      ],
+      "prerequisites": [
+        "dq-frame-and-current-loop-zh",
+        "feedback-loop-gain-and-stability-margins-zh"
+      ],
+      "references": [],
+      "sha256": "77e021a89b6f8fc567ba600df0c8db030eb45e4b7fe745dca559d46726c2c7f2",
+      "slug": "grid-following-converter-and-pll-zh",
+      "source": "curriculum/power-systems/modern-grids/grid-following-converter-and-pll.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "跟网型变换器及其锁相环",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "modern-grids",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "grid-following-converter-and-pll",
+        "zh-CN": "grid-following-converter-and-pll-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/grid-following-converter-and-pll-zh/"
     },
     {
       "academic_references": [],
@@ -4121,6 +4619,202 @@
       },
       "type": "lesson",
       "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-slip-and-equivalent-circuit",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_circuit.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain how the turning field induces the rotor currents and why torque needs slip",
+        "Build the per-phase equivalent circuit as a transformer whose secondary resistance depends on slip, and compute current, power factor, torque and efficiency at a slip",
+        "Follow the power from the terminals to the shaft, and read a nameplate against the circuit"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [
+        "induction-machine-torque-speed-and-starting"
+      ],
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field",
+        "transformer-tests-losses-and-regulation"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "eac3b141bb612e3dab3b029899944e31faf28ec97e4ceb466d001eb132248de9",
+      "slug": "induction-machine-slip-and-equivalent-circuit",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The induction machine: slip and the equivalent circuit",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "induction-machine-slip-and-equivalent-circuit",
+        "zh-CN": "induction-machine-slip-and-equivalent-circuit-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-slip-and-equivalent-circuit",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_circuit.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释旋转磁场怎样在转子中感应出电流，以及为什么有转差才有转矩",
+        "把每相等效电路画成一台副边电阻随转差率变化的变压器，并计算给定转差率下的电流、功率因数、转矩和效率",
+        "跟踪功率从端子到转轴的去向，并对照电路读懂铭牌"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [
+        "induction-machine-torque-speed-and-starting-zh"
+      ],
+      "prerequisites": [
+        "windings-mmf-and-the-rotating-field-zh",
+        "transformer-tests-losses-and-regulation-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "6df164929f45994deeb90ffb11f1bfcf19efddbf56a73861e62d9745f2e5d3c4",
+      "slug": "induction-machine-slip-and-equivalent-circuit-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "感应电机：转差率与等效电路",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "induction-machine-slip-and-equivalent-circuit",
+        "zh-CN": "induction-machine-slip-and-equivalent-circuit-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-torque-speed-and-starting",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_torque.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the torque-speed curve with a Thévenin equivalent, find the breakdown torque and its slip, and name the regions of the curve: motor, generator, brake",
+        "Compute the starting current and torque and compare the ways of starting",
+        "Say how the no-load test and the locked-rotor test give the parameters, as the two tests of the transformer do"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [],
+      "prerequisites": [
+        "induction-machine-slip-and-equivalent-circuit",
+        "circuit-analysis-methods"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b358219c544ca7d4c3331a6c9ba3af5cd39195d8cb0e11b11ed040b3bd5879ad",
+      "slug": "induction-machine-torque-speed-and-starting",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The torque-speed curve, starting and the two tests",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "original",
+      "translations": {
+        "en": "induction-machine-torque-speed-and-starting",
+        "zh-CN": "induction-machine-torque-speed-and-starting-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting/"
+    },
+    {
+      "academic_references": [],
+      "concept": "induction-machine-torque-speed-and-starting",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_induction_torque.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "用戴维南等效电路推导机械特性，求出最大转矩和临界转差率，并说出曲线的三个区域：电动机、发电机、制动",
+        "计算起动电流和起动转矩，比较各种起动方法",
+        "说明空载试验和堵转试验怎样给出参数，正如变压器的两项试验那样"
+      ],
+      "level": "undergraduate",
+      "module": "md.induction-machines",
+      "next": [],
+      "prerequisites": [
+        "induction-machine-slip-and-equivalent-circuit-zh",
+        "circuit-analysis-methods-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "08c4e70ee1632565141e19657283d57420b16c5f9ef45541d10cce9bafb8284a",
+      "slug": "induction-machine-torque-speed-and-starting-zh",
+      "source": "curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "机械特性、起动与两项试验",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dc-and-ac-machines",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "induction-machine-torque-speed-and-starting",
+        "zh-CN": "induction-machine-torque-speed-and-starting-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/"
     },
     {
       "academic_references": [
@@ -5379,6 +6073,106 @@
       "url": "/academy/foundations/measuring-voltage-current-and-time-zh/"
     },
     {
+      "academic_references": [],
+      "concept": "mechanical-load-and-four-quadrant-operation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_load_quadrants.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write the equation of motion of a drive and find the time it takes to change its speed",
+        "Describe the kinds of load torque, find the operating point where the two torque curves meet, and say whether it is stable",
+        "Identify the four quadrants with the direction of power in each, say where braking energy goes, and refer an inertia and a torque through a gear"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "dc-drive-with-cascaded-control"
+      ],
+      "prerequisites": [
+        "dc-machine-model-and-torque-speed-curve",
+        "rates-areas-and-first-order-equations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "dda5b0320e10b8f66936bb6a6a3ac1fedb8c7b3fcf33452b121c6778f25eb7ef",
+      "slug": "mechanical-load-and-four-quadrant-operation",
+      "source": "curriculum/machines-and-drives/drives-and-control/mechanical-load-and-four-quadrant-operation.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The mechanical side: load, inertia and four quadrants",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "mechanical-load-and-four-quadrant-operation",
+        "zh-CN": "mechanical-load-and-four-quadrant-operation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/"
+    },
+    {
+      "academic_references": [],
+      "concept": "mechanical-load-and-four-quadrant-operation",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_load_quadrants.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "写出传动系统的运动方程，求出转速变化所需的时间",
+        "说出负载转矩的几种类型，找到两条转矩曲线相交的工作点，并判断它是否稳定",
+        "认出四个象限和每个象限里功率的方向，说出制动能量的去向，并把转动惯量和转矩经齿轮折算到电机轴"
+      ],
+      "level": "undergraduate",
+      "module": "md.drive-systems",
+      "next": [
+        "dc-drive-with-cascaded-control-zh"
+      ],
+      "prerequisites": [
+        "dc-machine-model-and-torque-speed-curve-zh",
+        "rates-areas-and-first-order-equations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9d7d20a90b1ab47ef18128b9f87de457310bffab8805bc461176339fc53512d1",
+      "slug": "mechanical-load-and-four-quadrant-operation-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/mechanical-load-and-four-quadrant-operation.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "机械侧：负载、转动惯量与四象限运行",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "mechanical-load-and-four-quadrant-operation",
+        "zh-CN": "mechanical-load-and-four-quadrant-operation-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023"
       ],
@@ -5956,7 +6750,9 @@
       ],
       "level": "undergraduate",
       "module": "ps.protection",
-      "next": [],
+      "next": [
+        "swing-equation-and-equal-area-criterion"
+      ],
       "prerequisites": [
         "symmetrical-fault-currents",
         "unbalanced-faults"
@@ -5964,7 +6760,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "f530bcc74e7b8a1de9b85218619150c848228ad2c54e5d62c7bcbef7c8e7e8fc",
+      "sha256": "81885b1fc64b0671a57ea4971d3a2c423e17f709500ec598eb94b54e37f6be7a",
       "slug": "overcurrent-protection-and-coordination",
       "source": "curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.md",
       "sources_verification": "not-verified-online",
@@ -6006,7 +6802,9 @@
       ],
       "level": "undergraduate",
       "module": "ps.protection",
-      "next": [],
+      "next": [
+        "swing-equation-and-equal-area-criterion-zh"
+      ],
       "prerequisites": [
         "symmetrical-fault-currents-zh",
         "unbalanced-faults-zh"
@@ -6014,7 +6812,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "25798c8ee7c001064e9d252d16c1686ecfa47342a65b4c67df77a55b992c834b",
+      "sha256": "5ebb0a3fec4caa8a174d7bc5db71ff1aea957e411b21701531f3d5f003579bcf",
       "slug": "overcurrent-protection-and-coordination-zh",
       "source": "curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -8858,6 +9656,110 @@
     },
     {
       "academic_references": [
+        "mit-6-691-2006"
+      ],
+      "concept": "swing-equation-and-equal-area-criterion",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_swing.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Write the swing equation of one machine against a stiff grid and say what each term stands for",
+        "Find the steady power angle, the frequency of small swings about it, and the critical clearing angle and time of a fault with the equal-area criterion",
+        "Simulate the swing step by step and compare it with the criterion"
+      ],
+      "level": "undergraduate",
+      "module": "ps.stability",
+      "next": [
+        "voltage-stability-and-the-pv-curve"
+      ],
+      "prerequisites": [
+        "synchronous-generator-in-the-network",
+        "numerical-integration-of-circuit-equations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "ac382e266c7a79ea9d190dbd107c0d4425ad963a1c3a16c21815a385fa405de6",
+      "slug": "swing-equation-and-equal-area-criterion",
+      "source": "curriculum/power-systems/dynamics-and-stability/swing-equation-and-equal-area-criterion.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "The swing equation and the equal-area criterion",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dynamics-and-stability",
+      "translation_status": "original",
+      "translations": {
+        "en": "swing-equation-and-equal-area-criterion",
+        "zh-CN": "swing-equation-and-equal-area-criterion-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/swing-equation-and-equal-area-criterion/"
+    },
+    {
+      "academic_references": [
+        "mit-6-691-2006"
+      ],
+      "concept": "swing-equation-and-equal-area-criterion",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 60,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_swing.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "写出单机对无穷大电网的摇摆方程，并说出每一项代表什么",
+        "求出稳态功角和围绕它的小幅摇摆频率，并用等面积定则求出故障的极限切除角和极限切除时间",
+        "逐步仿真摇摆过程，并与等面积定则的结果比较"
+      ],
+      "level": "undergraduate",
+      "module": "ps.stability",
+      "next": [
+        "voltage-stability-and-the-pv-curve-zh"
+      ],
+      "prerequisites": [
+        "synchronous-generator-in-the-network-zh",
+        "numerical-integration-of-circuit-equations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "28f98e3e36e6fe5aa76bfcef213c8bb5930132e7cb3dd7a99245e2f6952b2596",
+      "slug": "swing-equation-and-equal-area-criterion-zh",
+      "source": "curriculum/power-systems/dynamics-and-stability/swing-equation-and-equal-area-criterion.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "摇摆方程与等面积定则",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dynamics-and-stability",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "swing-equation-and-equal-area-criterion",
+        "zh-CN": "swing-equation-and-equal-area-criterion-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/swing-equation-and-equal-area-criterion-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-622-2023"
       ],
       "concept": "switching-cells-and-steady-state-balance",
@@ -10943,6 +11845,110 @@
     },
     {
       "academic_references": [
+        "mit-6-691-2006"
+      ],
+      "concept": "voltage-stability-and-the-pv-curve",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_voltage_stability.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Derive the voltage at the end of a feeder as a function of the power delivered and draw the curve",
+        "Find the largest power a feeder can deliver at a given power factor and the voltage at which it does, and relate that limit to the short-circuit power of the bus",
+        "Explain what reactive support does to the limit, and what a constant-power load does beyond it"
+      ],
+      "level": "undergraduate",
+      "module": "ps.stability",
+      "next": [
+        "frequency-control-and-droop"
+      ],
+      "prerequisites": [
+        "newton-raphson-power-flow",
+        "symmetrical-fault-currents"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "9e1c42239b8178a441525a304e6cc9d0687a18abf09aa742e2f9e3b797dce29f",
+      "slug": "voltage-stability-and-the-pv-curve",
+      "source": "curriculum/power-systems/dynamics-and-stability/voltage-stability-and-the-pv-curve.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Voltage stability: how much power a feeder can deliver",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dynamics-and-stability",
+      "translation_status": "original",
+      "translations": {
+        "en": "voltage-stability-and-the-pv-curve",
+        "zh-CN": "voltage-stability-and-the-pv-curve-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/voltage-stability-and-the-pv-curve/"
+    },
+    {
+      "academic_references": [
+        "mit-6-691-2006"
+      ],
+      "concept": "voltage-stability-and-the-pv-curve",
+      "covers": [],
+      "domain": "power-systems",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/power-systems/ps_voltage_stability.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "推导馈线末端电压与输送功率的关系，并画出这条曲线",
+        "求出给定功率因数下馈线能输送的最大功率及对应的电压，并把这个极限与母线的短路容量联系起来",
+        "解释无功支撑对这个极限的作用，以及恒功率负载在越过极限后会怎样"
+      ],
+      "level": "undergraduate",
+      "module": "ps.stability",
+      "next": [
+        "frequency-control-and-droop-zh"
+      ],
+      "prerequisites": [
+        "newton-raphson-power-flow-zh",
+        "symmetrical-fault-currents-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "31fbfad2416c1480bdc7bb649fe7dfb3876d5ead3017bbd3b9b525e14c367d05",
+      "slug": "voltage-stability-and-the-pv-curve-zh",
+      "source": "curriculum/power-systems/dynamics-and-stability/voltage-stability-and-the-pv-curve.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电压稳定：一条馈线能输送多少功率",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "dynamics-and-stability",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "voltage-stability-and-the-pv-curve",
+        "zh-CN": "voltage-stability-and-the-pv-curve-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/power-systems/voltage-stability-and-the-pv-curve-zh/"
+    },
+    {
+      "academic_references": [
         "mit-22-081j-2010",
         "mit-8-21-2009"
       ],
@@ -11065,7 +12071,9 @@
       ],
       "level": "undergraduate",
       "module": "md.rotating-fields",
-      "next": [],
+      "next": [
+        "dc-machine-model-and-torque-speed-curve"
+      ],
       "prerequisites": [
         "three-phase-fundamentals",
         "magnetic-circuits-and-inductance",
@@ -11075,7 +12083,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "808fcaa631aec8d3214fa9a385fcd4320fa4acde099ae902046a1b2e5a4d66d5",
+      "sha256": "4546590104b580593c4b50b291e50cbab31e9efaf534f6bd97b04b0ece490007",
       "slug": "windings-mmf-and-the-rotating-field",
       "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md",
       "sources_verification": "not-verified-online",
@@ -11117,7 +12125,9 @@
       ],
       "level": "undergraduate",
       "module": "md.rotating-fields",
-      "next": [],
+      "next": [
+        "dc-machine-model-and-torque-speed-curve-zh"
+      ],
       "prerequisites": [
         "three-phase-fundamentals",
         "magnetic-circuits-and-inductance-zh",
@@ -11127,7 +12137,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "8dbcbbab6b51a5254ba5b93ad4b19599d641088d3e0da8e0dd972a02aa1ea674",
+      "sha256": "3eed3115179fd6f875002332c59bd0087e0a9a2cf9e33f1e94267d1dd41e7a13",
       "slug": "windings-mmf-and-the-rotating-field-zh",
       "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md",
       "sources_verification": "not-verified-online",

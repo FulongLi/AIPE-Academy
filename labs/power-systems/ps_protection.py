@@ -144,7 +144,7 @@ def scan(low: float, high: float, feeder_tms: float, incomer_tms: float, points:
     return best
 
 
-def analyse(feeder_time: float = nd.GRADING_MARGIN, cable_a_length: float = nd.CABLE_A_LENGTH, sweep: bool = True) -> dict:
+def analyse(feeder_time: float = nd.FEEDER_OPERATING_TIME, cable_a_length: float = nd.CABLE_A_LENGTH, sweep: bool = True) -> dict:
     finite("the operating time of the feeder relay", feeder_time, positive=True, most=10.0)
     finite("the length of cable A", cable_a_length, positive=True)
     amp = nd.i_base(nd.V_BASE_LV)

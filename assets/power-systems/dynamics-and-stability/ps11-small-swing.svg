@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 297.14" width="720" height="486.23" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Pushed a little off its steady angle, the rotor swings about it like a mass on a spring, about four times a second</title>
+<desc id="figure-desc">A cosine-shaped curve of the power angle against time over 0.6 seconds. It starts at 16.1 degrees, swings down to 6.1 degrees and back, about the steady angle of 11.1 degrees, which is a dashed line. One swing takes 0.248 seconds, a frequency of 4.03 hertz. Dots of the linear formula lie on the curve. The swing does not die out: the model has no damping.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Pushed a little off its steady angle, the rotor swings about it like a mass on a</text>
+<text x="6" y="23.83" class="t">spring, about four times a second</text>
+<text x="6" y="34.47" class="s secf">Power angle, in degrees, against time, in s, after a start 5° above the steady angle, without a fault:</text>
+<text x="6" y="45.1" class="s secf">stepped in time (line) and by the linear formula (dots). Calculated from assumed data, not measured</text>
+<g transform="translate(0 49.19)">
+<line x1="44" y1="179.53" x2="424" y2="179.53" class="grid thin"/>
+<text x="40.33" y="182.1" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="137.03" x2="424" y2="137.03" class="grid thin"/>
+<text x="40.33" y="139.6" class="s secf num" text-anchor="end">5</text>
+<line x1="44" y1="94.53" x2="424" y2="94.53" class="grid thin"/>
+<text x="40.33" y="97.1" class="s secf num" text-anchor="end">10</text>
+<line x1="44" y1="52.03" x2="424" y2="52.03" class="grid thin"/>
+<text x="40.33" y="54.6" class="s secf num" text-anchor="end">15</text>
+<line x1="44" y1="9.53" x2="424" y2="9.53" class="grid thin"/>
+<text x="40.33" y="12.1" class="s secf num" text-anchor="end">20°</text>
+<line x1="44" y1="179.53" x2="424" y2="179.53" class="zero thin"/>
+<text x="44" y="188.7" class="s secf num" text-anchor="middle">0</text>
+<text x="107.33" y="188.7" class="s secf num" text-anchor="middle">0.1</text>
+<text x="170.67" y="188.7" class="s secf num" text-anchor="middle">0.2</text>
+<text x="234" y="188.7" class="s secf num" text-anchor="middle">0.3</text>
+<text x="297.33" y="188.7" class="s secf num" text-anchor="middle">0.4</text>
+<text x="360.67" y="188.7" class="s secf num" text-anchor="middle">0.5</text>
+<text x="424" y="188.7" class="s secf num" text-anchor="middle">0.6 s</text>
+<line x1="44" y1="85.29" x2="424" y2="85.29" class="sec dash"/>
+<polyline points="44,42.79 46.53,43.01 49.07,43.65 51.6,44.72 54.13,46.2 56.67,48.08 59.2,50.33 61.73,52.94 64.27,55.88 66.8,59.12 69.33,62.63 71.87,66.37 74.4,70.3 76.93,74.38 79.47,78.58 82,82.84 84.53,87.13 87.07,91.41 89.6,95.61 92.13,99.72 94.67,103.67 97.2,107.43 99.73,110.97 102.27,114.24 104.8,117.22 107.33,119.86 109.87,122.15 112.4,124.06 114.93,125.56 117.47,126.65 120,127.32 122.53,127.55 125.07,127.34 127.6,126.7 130.13,125.63 132.67,124.15 135.2,122.26 137.73,120 140.27,117.37 142.8,114.41 145.33,111.16 147.87,107.63 150.4,103.88 152.93,99.94 155.47,95.84 158,91.64 160.53,87.37 163.07,83.08 165.6,78.81 168.13,74.61 170.67,70.52 173.2,66.58 175.73,62.83 178.27,59.31 180.8,56.05 183.33,53.1 185.87,50.47 188.4,48.19 190.93,46.29 193.47,44.79 196,43.7 198.53,43.03 201.07,42.79 203.6,42.98 206.13,43.6 208.67,44.65 211.2,46.11 213.73,47.96 216.27,50.2 218.8,52.79 221.33,55.71 223.87,58.94 226.4,62.43 228.93,66.16 231.47,70.08 234,74.16 236.53,78.35 239.07,82.61 241.6,86.9 244.13,91.17 246.67,95.38 249.2,99.49 251.73,103.46 254.27,107.23 256.8,110.78 259.33,114.07 261.87,117.06 264.4,119.72 266.93,122.03 269.47,123.96 272,125.49 274.53,126.61 277.07,127.29 279.6,127.55 282.13,127.37 284.67,126.75 287.2,125.7 289.73,124.24 292.27,122.38 294.8,120.13 297.33,117.52 299.87,114.59 302.4,111.34 304.93,107.84 307.47,104.09 310,100.16 312.53,96.07 315.07,91.87 317.6,87.61 320.13,83.32 322.67,79.05 325.2,74.84 327.73,70.74 330.27,66.79 332.8,63.03 335.33,59.5 337.87,56.23 340.4,53.25 342.93,50.6 345.47,48.31 348,46.39 350.53,44.86 353.07,43.75 355.6,43.05 358.13,42.79 360.67,42.96 363.2,43.56 365.73,44.58 368.27,46.01 370.8,47.85 373.33,50.06 375.87,52.64 378.4,55.54 380.93,58.75 383.47,62.23 386,65.95 388.53,69.86 391.07,73.93 393.6,78.11 396.13,82.37 398.67,86.66 401.2,90.94 403.73,95.15 406.27,99.27 408.8,103.24 411.33,107.03 413.87,110.59 416.4,113.9 418.93,116.9 421.47,119.59 424,121.91" class="s1 thick"/>
+<circle cx="44" cy="42.79" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="59.83" cy="51.03" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="75.67" cy="72.54" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="91.5" cy="99" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="107.33" cy="120.14" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="123.17" cy="127.78" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="139" cy="118.95" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="154.83" cy="97.07" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="170.67" cy="70.63" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="186.5" cy="49.87" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="202.33" cy="42.84" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="218.17" cy="52.26" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="234" cy="74.48" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="249.83" cy="100.89" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="265.67" cy="121.26" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="281.5" cy="127.68" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="297.33" cy="117.67" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="313.17" cy="95.12" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="329" cy="68.75" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="344.83" cy="48.79" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="360.67" cy="42.98" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="376.5" cy="53.57" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="392.33" cy="76.45" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="408.17" cy="102.76" r="1.59" class="s2f" style="stroke:none"/>
+<circle cx="424" cy="122.29" r="1.59" class="s2f" style="stroke:none"/>
+<line x1="44" y1="179.53" x2="424" y2="179.53" class="zero thin"/>
+</g>
+<g transform="translate(0 244.34)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s1 thick"/>
+<text x="23.11" y="23.1" class="s">stepped in time</text>
+<circle cx="102.01" cy="20.75" r="2.44" class="s2f" style="stroke:none"/>
+<text x="108.98" y="23.1" class="s">linear formula</text>
+<line x1="180.47" y1="20.75" x2="193.92" y2="20.75" class="sec dash thick"/>
+<text x="197.58" y="23.1" class="s">steady angle 11.1°</text>
+<text x="6" y="36.67" class="s secf">One swing takes 0.248 s: 4.03 Hz. Stepped, the period is 0.2482 s. No damping in the model, so the swing</text>
+<text x="6" y="47.3" class="s secf">goes on.</text>
+</g>
+</svg>

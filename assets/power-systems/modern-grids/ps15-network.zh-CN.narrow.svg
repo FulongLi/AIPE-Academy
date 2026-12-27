@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 633.38" width="290" height="417.46" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">相邻馈线上的故障留给变换器的是电压跌落，不是断电</title>
+<desc id="figure-desc">一幅自上而下的单线图。电网接到 11 kV 的母线 1，经变压器 T1 接到 400 V 的母线 2。电缆 A 从母线 2 通向母线 3，那里三相短路，电压为零。母线 2 保持 0.751 pu。电缆 B 从母线 2 通向母线 4，变换器保持并网，靠自身的电流把母线 4 维持在 0.756 pu。没有变换器时两条母线都只剩 0.748 pu。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">相邻馈线上的故障留给变换器的是电压跌落，不</text>
+<text x="6" y="51.28" class="t">是断电</text>
+<text x="6" y="75.48" class="s secf">母线 3 三相短路期间课程网络的单线图，标出变换器注</text>
+<text x="6" y="99.68" class="s secf">入电流时各 400 V 母线的电压（以额定电压为基准的标</text>
+<text x="6" y="123.88" class="s secf">幺值）。忽略负载，发电机组断开。由假设数据计算，不</text>
+<text x="6" y="148.08" class="s secf">是测量值</text>
+<g transform="translate(0 139.67)">
+<rect x="267.9" y="314.5" width="61.5" height="45" rx="6.07" class="accent f"/>
+<polyline points="178.65,67 178.65,97" class="ink"/>
+<polyline points="178.65,157 178.65,187" class="ink"/>
+<polyline points="118.65,187 118.65,217" class="ink"/>
+<polyline points="118.65,277 118.65,292" class="ink"/>
+<polyline points="118.65,292 118.65,322" class="ink"/>
+<polyline points="298.65,187 298.65,217" class="ink"/>
+<polyline points="298.65,277 298.65,292" class="ink"/>
+<polyline points="298.65,292 298.65,307" class="ink"/>
+<rect x="133.65" y="64.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="58.65" y="184.04" width="300" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="88.65" y="289.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="268.65" y="289.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 178.65 67 L 178.65 59.5" class="ink"/>
+<path d="M 193.65 59.5 L 163.65 59.5 L 163.65 29.5 L 193.65 29.5 Z" class="ink"/>
+<path d="M 193.65 44.5 L 178.65 59.5" class="ink"/>
+<path d="M 193.65 29.5 L 163.65 59.5" class="ink"/>
+<path d="M 178.65 29.5 L 163.65 44.5" class="ink"/>
+<path d="M 178.65 59.5 L 163.65 44.5" class="ink"/>
+<path d="M 193.65 59.5 L 163.65 29.5" class="ink"/>
+<path d="M 193.65 44.5 L 178.65 29.5" class="ink"/>
+<path d="M 197.4 115.75 C 197.4 126.1 189 134.5 178.65 134.5 C 168.3 134.5 159.9 126.1 159.9 115.75 C 159.9 105.4 168.3 97 178.65 97 C 189 97 197.4 105.4 197.4 115.75" class="ink"/>
+<path d="M 197.4 138.25 C 197.4 148.6 189 157 178.65 157 C 168.3 157 159.9 148.6 159.9 138.25 C 159.9 127.9 168.3 119.5 178.65 119.5 C 189 119.5 197.4 127.9 197.4 138.25" class="ink"/>
+<path d="M 178.65 102.7 L 184.95 113.5 L 172.35 113.5 Z" class="ink"/>
+<path d="M 178.65 142 L 178.65 148.3" class="ink"/>
+<path d="M 178.65 142 L 172.95 137.5" class="ink"/>
+<path d="M 178.65 142 L 184.35 137.5" class="ink"/>
+<path d="M 173.85 148.3 L 183.45 148.3" class="ink"/>
+<path d="M 175.65 150.55 L 181.65 150.55" class="ink"/>
+<path d="M 177.45 152.8 L 179.85 152.8" class="ink"/>
+<path d="M 118.65 217 L 118.65 228.25" class="ink"/>
+<path d="M 118.65 265.75 L 118.65 277" class="ink"/>
+<path d="M 112.65 228.25 L 124.65 228.25 L 124.65 265.75 L 112.65 265.75 Z" class="ink"/>
+<path d="M 111.15 329.5 L 126.15 329.5" class="ink"/>
+<path d="M 114.15 332.5 L 123.15 332.5" class="ink"/>
+<path d="M 117.15 335.5 L 120.15 335.5" class="ink"/>
+<path d="M 118.65 322 L 118.65 329.5" class="ink"/>
+<path d="M 298.65 217 L 298.65 228.25" class="ink"/>
+<path d="M 298.65 265.75 L 298.65 277" class="ink"/>
+<path d="M 292.65 228.25 L 304.65 228.25 L 304.65 265.75 L 292.65 265.75 Z" class="ink"/>
+<path d="M 298.65 307 L 298.65 310.75" class="ink"/>
+<path d="M 298.65 363.25 L 298.65 367" class="ink"/>
+<path d="M 272.4 310.75 L 324.9 310.75 L 324.9 363.25 L 272.4 363.25 Z" class="ink"/>
+<path d="M 272.4 310.75 L 324.9 363.25" class="ink"/>
+<text x="311.84" y="326.07" class="s" text-anchor="middle">3~</text>
+<text x="280.46" y="359.95" class="s" text-anchor="middle">=</text>
+<text x="154.65" y="54.51" class="" text-anchor="end">电网</text>
+<text x="231.15" y="62.83" class="" text-anchor="start">母线 1</text>
+<text x="231.15" y="83.69" class="secf" text-anchor="start">11 kV</text>
+<text x="206.4" y="133.26" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="208.65" y="211.19" class="" text-anchor="middle">母线 2</text>
+<text x="208.65" y="232.05" class="secf" text-anchor="middle">0.751 pu</text>
+<text x="103.65" y="253.26" class="" text-anchor="end">电缆 A</text>
+<text x="81.15" y="287.83" class="" text-anchor="end">母线 3</text>
+<text x="81.15" y="308.69" class="secf" text-anchor="end">0 pu</text>
+<text x="135.15" y="335.01" class="" text-anchor="start">短路</text>
+<text x="313.65" y="253.26" class="" text-anchor="start">电缆 B</text>
+<text x="336.15" y="287.83" class="" text-anchor="start">母线 4</text>
+<text x="336.15" y="308.69" class="secf" text-anchor="start">0.756 pu</text>
+<text x="333.9" y="347.83" class="" text-anchor="start">变换器</text>
+<text x="333.9" y="368.69" class="secf" text-anchor="start">保持并网</text>
+</g>
+<g transform="translate(0 523.31)">
+<text x="6" y="24.2" class="s secf">仅由电网供电时，母线 2 和母线 4 剩下 0.748 pu。变</text>
+<text x="6" y="48.4" class="s secf">换器随即提供额定电流 0.504 pu 的无功电流，并保持</text>
+<text x="6" y="72.6" class="s secf">0.90 pu 的有功电流：母线 2 升到 0.751 pu，母线 4</text>
+<text x="6" y="96.8" class="s secf">升到 0.756 pu，即图中标出的值。它的特性是假设的。</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 194.94" width="720" height="319" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The model that is simulated: the power balance turns the rotor, the droop answers the frequency, the governor answers late</title>
+<desc id="figure-desc">A block diagram from left to right. The power set-point enters a summing junction; a block for the governor lag follows and gives the mechanical power. At a second junction the load is subtracted. A block for the inertia turns the difference into the frequency deviation. The deviation returns through a block for the droop and is subtracted at the first junction.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The model that is simulated: the power balance turns the rotor, the droop answers</text>
+<text x="6" y="23.83" class="t">the frequency, the governor answers late</text>
+<text x="6" y="34.47" class="s secf">Block diagram of the load step: set-point, governor lag, load, inertia, and the droop on the way back.</text>
+<text x="6" y="45.1" class="s secf">Powers in W, frequency deviation in Hz. A model with assumed parameters, not a measured system</text>
+<g transform="translate(0 19.16)">
+<line x1="4" y1="72" x2="41.41" y2="72" class="ink"/>
+<polygon points="45.69,72 41.41,70.2 41.41,73.8" class="inkf" style="stroke:none"/>
+<text x="23.01" y="68.33" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">set</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="57.91" y1="72" x2="95.32" y2="72" class="ink"/>
+<polygon points="99.6,72 95.32,70.2 95.32,73.8" class="inkf" style="stroke:none"/>
+<line x1="199.16" y1="72" x2="236.57" y2="72" class="ink"/>
+<polygon points="240.84,72 236.57,70.2 236.57,73.8" class="inkf" style="stroke:none"/>
+<text x="218.17" y="68.33" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="253.07" y1="72" x2="290.47" y2="72" class="ink"/>
+<polygon points="294.75,72 290.47,70.2 290.47,73.8" class="inkf" style="stroke:none"/>
+<line x1="394.31" y1="72" x2="431.72" y2="72" class="ink"/>
+<polygon points="436,72 431.72,70.2 431.72,73.8" class="inkf" style="stroke:none"/>
+<text x="413.32" y="68.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">f</tspan></text>
+<circle cx="51.8" cy="72" r="6.11" class="ink white"/>
+<text x="43.24" y="79.7" class="s secf" text-anchor="end">+</text>
+<text x="54.85" y="85.08" class="s secf" text-anchor="start">−</text>
+<rect x="99.6" y="54.97" width="99.56" height="34.07" rx="3.06" class="neutral f"/>
+<text x="149.38" y="69.59" class="" text-anchor="middle">1/(1+s<tspan font-style="italic">T</tspan>)</text>
+<text x="149.38" y="79.49" class="s secf" text-anchor="middle">governor lag</text>
+<circle cx="246.95" cy="72" r="6.11" class="ink white"/>
+<text x="238.4" y="79.7" class="s secf" text-anchor="end">+</text>
+<text x="250.01" y="64.06" class="s secf" text-anchor="start">−</text>
+<rect x="294.75" y="54.97" width="99.56" height="34.07" rx="3.06" class="accent f"/>
+<text x="344.53" y="69.59" class="" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan>/(2<tspan font-style="italic">H</tspan><tspan font-style="italic">S</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan>s)</text>
+<text x="344.53" y="79.49" class="s secf" text-anchor="middle">inertia</text>
+<line x1="246.95" y1="45.19" x2="246.95" y2="61.61" class="ink"/>
+<polygon points="246.95,65.89 248.75,61.61 245.16,61.61" class="inkf" style="stroke:none"/>
+<text x="246.95" y="42.13" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">L</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="399.81" cy="72" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="399.81,72 399.81,115.85" class="ink"/>
+<line x1="399.81" y1="115.85" x2="249.09" y2="115.85" class="ink"/>
+<polygon points="244.81,115.85 249.09,117.64 249.09,114.05" class="inkf" style="stroke:none"/>
+<rect x="206.8" y="98.81" width="38.01" height="34.07" rx="3.06" class="neutral f"/>
+<text x="225.81" y="113.44" class="" text-anchor="middle"><tspan font-style="italic">K</tspan></text>
+<text x="225.81" y="123.34" class="s secf" text-anchor="middle">droop</text>
+<line x1="206.8" y1="115.85" x2="51.8" y2="115.85" class="ink"/>
+<line x1="51.8" y1="115.85" x2="51.8" y2="82.39" class="ink"/>
+<polygon points="51.8,78.11 50,82.39 53.59,82.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="142.42" class="s secf" text-anchor="middle">primary control</text>
+</g>
+<g transform="translate(0 168.18)">
+<text x="6" y="10.63" class="s secf">K = 24 kW/Hz, T = 0.5 s, H = 1.0 s on 60 kVA. Integrated by the fourth-order Runge-Kutta method with a</text>
+<text x="6" y="21.27" class="s secf">fixed step of 1 ms. No load damping, no limits.</text>
+</g>
+</svg>

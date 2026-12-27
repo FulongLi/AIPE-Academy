@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 700.32" width="290" height="461.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">同一条特性能把弱连接的电压抬高几个百分点，对强连接几乎不起作用</title>
+<desc id="figure-desc">一幅图：纵轴是无功功率的投入比例，从负一（全部吸收）到正一（全部发出），横轴是电压，从 0.92 到 1.08 标幺值。特性曲线在 0.95 以下为一，到 0.98 降为零，直到 1.02 保持为零，到 1.05 降为负一。一条随电压上升、在额定电压处到达一的虚线，是输出 10 kW 之外额定电流还容得下的比例。两条直线从零线上的 0.95 出发。强连接的直线几乎竖直，止于虚线，在 0.9518 pu 处，比例为 0.71，低于特性曲线。短路比为 5 的弱连接的直线向右倾斜，与特性曲线交于 0.9723 pu，比例为 0.26。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">同一条特性能把弱连接的电压抬高几个百分点，</text>
+<text x="6" y="51.28" class="t">对强连接几乎不起作用</text>
+<text x="6" y="75.48" class="s secf">投入比例随母线电压（pu）的变化，以额定电压下额定容</text>
+<text x="6" y="99.68" class="s secf">量剩下的无功功率（10 kW 之外的 4.84 kvar）为 1：</text>
+<text x="6" y="123.88" class="s secf">特性曲线、额定电流的限制，以及不发无功时母线电压为</text>
+<text x="6" y="148.08" class="s secf">0.95 pu 的两种连接各自的直线。特性是假设的，不是并</text>
+<text x="6" y="172.28" class="s secf">网导则的数值；一阶近似计算</text>
+<g transform="translate(0 183.36)">
+<rect x="197.5" y="20.03" width="93" height="190" class="accent" style="stroke:none"/>
+<line x1="58" y1="194.19" x2="430" y2="194.19" class="grid thin"/>
+<text x="48.9" y="200.04" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="115.03" x2="430" y2="115.03" class="grid thin"/>
+<text x="48.9" y="120.87" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="35.86" x2="430" y2="35.86" class="grid thin"/>
+<text x="48.9" y="41.7" class="s secf num" text-anchor="end">+1</text>
+<line x1="58" y1="115.03" x2="430" y2="115.03" class="zero thin"/>
+<line x1="127.75" y1="20.03" x2="127.75" y2="210.03" class="grid thin"/>
+<line x1="244" y1="20.03" x2="244" y2="210.03" class="grid thin"/>
+<line x1="360.25" y1="20.03" x2="360.25" y2="210.03" class="grid thin"/>
+<text x="127.75" y="230.89" class="s secf num" text-anchor="middle">0.95</text>
+<text x="197.5" y="230.89" class="s secf num" text-anchor="middle">0.98</text>
+<text x="290.5" y="230.89" class="s secf num" text-anchor="middle">1.02</text>
+<text x="360.25" y="230.89" class="s secf num" text-anchor="middle">1.05</text>
+<polyline points="58,80.38 62.65,78.67 67.3,77.03 71.95,75.45 76.6,73.94 81.25,72.47 85.9,71.05 90.55,69.67 95.2,68.33 99.85,67.03 104.5,65.76 109.15,64.51 113.8,63.29 118.45,62.1 123.1,60.94 127.75,59.79 132.4,58.67 137.05,57.56 141.7,56.47 146.35,55.41 151,54.35 155.65,53.32 160.3,52.3 164.95,51.29 169.6,50.3 174.25,49.32 178.9,48.35 183.55,47.39 188.2,46.45 192.85,45.52 197.5,44.59 202.15,43.68 206.8,42.78 211.45,41.88 216.1,41 220.75,40.12 225.4,39.25 230.05,38.39 234.7,37.54 239.35,36.7 244,35.86" class="sec dash"/>
+<polyline points="58,35.86 127.75,35.86 197.5,115.03 290.5,115.03 360.25,194.19 430,194.19" class="s3 thick"/>
+<polyline points="121.7,194.19 133.8,35.86" class="s1 thick"/>
+<circle cx="132.05" cy="58.75" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="58,142.27 330.44,35.86" class="s2 thick"/>
+<circle cx="179.64" cy="94.76" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="244" y="162.53" class="s secf" text-anchor="middle">死区</text>
+<text x="138.37" y="162.53" class="s" text-anchor="start">强</text>
+<text x="330.44" y="28.27" class="s" text-anchor="middle">弱，短路比 5</text>
+</g>
+<g transform="translate(0 429.19)">
+<line x1="6" y1="47.23" x2="39.38" y2="47.23" class="s3 thick"/>
+<text x="48.48" y="52.57" class="s">变换器的特性</text>
+<line x1="6" y1="73.1" x2="39.38" y2="73.1" class="sec dash thick"/>
+<text x="48.48" y="78.44" class="s">输出 10 kW 时额定电流的限制</text>
+<line x1="6" y1="98.97" x2="39.38" y2="98.97" class="s1 thick"/>
+<text x="48.48" y="104.31" class="s">强连接：母线 4，短路比 123</text>
+<line x1="6" y1="124.84" x2="39.38" y2="124.84" class="s2 thick"/>
+<text x="48.48" y="130.18" class="s">弱连接，短路比 5</text>
+<text x="6" y="161.06" class="s secf">按额定电压下的一阶规则，全部 4.84 kvar 会使强连接</text>
+<text x="6" y="185.26" class="s secf">的母线电压变化 0.26 %，使弱连接变化 8.7 %。稳定</text>
+<text x="6" y="209.46" class="s secf">点：强连接 0.9518 pu，3.44 kvar，比例 0.71，这是</text>
+<text x="6" y="233.66" class="s secf">额定电流在那里容得下的全部；弱连接 0.9723 pu，</text>
+<text x="6" y="257.86" class="s secf">1.24 kvar，比例 0.26。</text>
+</g>
+</svg>

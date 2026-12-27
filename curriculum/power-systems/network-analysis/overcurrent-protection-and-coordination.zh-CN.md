@@ -139,4 +139,4 @@ python labs/power-systems/ps_protection.py --cable-a-length 800 --no-sweep
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[不对称故障：单相接地、两相短路与两相接地](unbalanced-faults.zh-CN.md)。
+上一课：[不对称故障：单相接地、两相短路与两相接地](unbalanced-faults.zh-CN.md)。下一课：[摇摆方程与等面积定则](../dynamics-and-stability/swing-equation-and-equal-area-criterion.zh-CN.md)。
