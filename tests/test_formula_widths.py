@@ -100,14 +100,22 @@ def width(tex: str, display: bool = False, scale: float = 1.0) -> float:
                 operand = True
             elif name in ("\\text", "\\mathrm", "\\operatorname", "\\textrm", "\\mathbf", "\\mathit"):
                 inner, at = group(tex, at)
-                total += upright(inner, scale) if name in ("\\text", "\\textrm", "\\operatorname") else width(inner, display, scale)
+                if name in ("\\text", "\\textrm", "\\operatorname"):
+                    total += upright(inner, scale)
+                elif name == "\\mathbf" and inner.strip().isalnum():
+                    total += 1.15 * upright(inner.strip(), scale) + 0.1 * scale * sum(c.isupper() for c in inner)   # bold letters are wide
+                else:
+                    total += width(inner, display, scale)
                 operand = True
             elif name in WRAPPER:
                 inner, at = group(tex, at)
                 total += width(inner, display, scale) + {"\\sqrt": 0.85, "\\boxed": 0.7}.get(name, 0.0) * scale
                 operand = True
             elif name == "\\tag":
-                _, at = group(tex, at)                      # the number of an equation stands at the margin
+                # The number of an equation stands at the right margin of the same line, and the formula is centred, so
+                # the line has to hold the number's room on both sides: brackets, digits and the gap before them.
+                number, at = group(tex, at)
+                total += 2.0 * (1.34 + 0.5 * len(number.strip())) * scale
             elif name == "\\sum":
                 limits = 0.0
                 while at < len(tex) and tex[at] in "_^":  # in a display formula the limits stand under and over the sign
@@ -193,7 +201,10 @@ def _both(lesson: str, piece: str, em: float, why: str) -> dict:
 
 
 EXCEPTIONS: dict[tuple[str, str], tuple[float, str]] = {
-    ("curriculum/03-converters/buck-converter.md", r"\boxed{G_{vd}(s)"): (17.3, "a result in a box, which cannot be broken"),
+    ("curriculum/03-converters/buck-converter.md", r"\boxed{G_{vd}(s)"): (22.0, "a result in a box, which cannot be broken; with its equation number"),
+    ("curriculum/03-converters/buck-converter.md", r"\int_0^t\Delta i_{\mathrm{deficit}}"): (15.2, "one integral with its factor, beside its equation number"),
+    ("curriculum/03-converters/buck-converter.md", r"K\frac{(1+s/\omega_{z1})"): (17.3, "the compensator as one fraction, beside its equation number"),
+    ("curriculum/03-converters/buck-converter.md", r"\frac{K_iT_a}{2}\right)e[k-1]"): (15.3, "the last term of the control law, beside its equation number"),
     ("curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md", r"\begin{cases}"):
         (22.8, "three cases whose conditions are written in words"),
     **_both("machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting", r"R_r'/s}{\omega_s\left[", 17.0,

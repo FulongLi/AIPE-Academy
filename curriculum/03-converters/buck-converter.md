@@ -29,7 +29,10 @@ Here Q is normally a high-side MOSFET. The diode cathode faces the switching nod
 A lower voltage does not make the losses disappear. With efficiency defined as output power divided by input power,
 
 $$
-\eta=\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}},\qquad
+\eta=\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}
+$$
+
+$$
 I_{\mathrm{in}}=\frac{V_{\mathrm{out}}I_{\mathrm{out}}}{\eta V_{\mathrm{in}}}.
 \tag{1}
 $$
@@ -105,7 +108,10 @@ $$
 which simplifies to
 
 $$
-\boxed{V=D V_g},\qquad
+\boxed{V=D V_g}
+$$
+
+$$
 \boxed{D=\frac{V}{V_g}}.
 \tag{6}
 $$
@@ -172,7 +178,11 @@ $$
 The average inductor current equals the load current, 2.5 A, so
 
 $$
-I_{L,\mathrm{pk}}\approx I_L+\frac{\Delta i_{L,\mathrm{pp}}}{2}=2.70\ \mathrm{A},
+I_{L,\mathrm{pk}}\approx I_L+\frac{\Delta i_{L,\mathrm{pp}}}{2}
+$$
+
+$$
+{}=2.70\ \mathrm{A},
 \tag{10}
 $$
 
@@ -192,7 +202,11 @@ Choose saturation and thermal current ratings with allowance for tolerance, temp
 The ideal CCM boundary occurs at $$I_L=\Delta i_{L,\mathrm{pp}}/2$$. At the nominal point,
 
 $$
-I_{o,\mathrm{boundary}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{2}=0.20\ \mathrm{A}.
+I_{o,\mathrm{boundary}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{2}
+$$
+
+$$
+{}=0.20\ \mathrm{A}.
 \tag{12}
 $$
 
@@ -212,7 +226,11 @@ For 100 µF at the nominal point, this is approximately 5 mV. This is the capaci
 The capacitor RMS current is correspondingly small:
 
 $$
-I_{C,\mathrm{rms}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{\sqrt{12}}\approx0.12\ \mathrm{A}.
+I_{C,\mathrm{rms}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{\sqrt{12}}
+$$
+
+$$
+{}\approx0.12\ \mathrm{A}.
 \tag{14}
 $$
 
@@ -307,7 +325,11 @@ Here the variables represent cycle averages. The equations are still nonlinear b
 Write each variable as its operating point plus a small perturbation, such as $$d=D+\hat d$$ and $$v_o=V+\hat v_o$$. Removing the equilibrium terms and neglecting products of perturbations yields
 
 $$
-L\frac{d\hat i_L}{dt}=D\hat v_g+V_g\hat d-\hat v_o,
+L\frac{d\hat i_L}{dt}
+$$
+
+$$
+{}=D\hat v_g+V_g\hat d-\hat v_o,
 \tag{20}
 $$
 
@@ -333,7 +355,10 @@ The physical reason is structural. In a buck the inductor feeds the output in *e
 The plant is a clean second-order low-pass filter. Its natural frequency and quality factor are
 
 $$
-\omega_0=\frac{1}{\sqrt{LC}},\qquad
+\omega_0=\frac{1}{\sqrt{LC}}
+$$
+
+$$
 Q=R\sqrt{\frac{C}{L}}.
 \tag{23}
 $$
@@ -355,7 +380,11 @@ T(s)
 $$
 
 $$
-{}=G_c(s)G_{\mathrm{PWM}}(s)G_{vd}(s)H(s),
+{}=G_c(s)G_{\mathrm{PWM}}(s)
+$$
+
+$$
+{}\times G_{vd}(s)H(s),
 \tag{24}
 $$
 
@@ -427,7 +456,11 @@ A reference, output divider, error amplifier, compensation network, PWM comparat
 For a divider,
 
 $$
-V_{\mathrm{fb}}=V_o\frac{R_{\mathrm{bottom}}}{R_{\mathrm{top}}+R_{\mathrm{bottom}}}.
+V_{\mathrm{fb}}
+$$
+
+$$
+{}=V_o\frac{R_{\mathrm{bottom}}}{R_{\mathrm{top}}+R_{\mathrm{bottom}}}.
 \tag{28}
 $$
 
