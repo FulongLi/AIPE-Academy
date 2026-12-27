@@ -398,25 +398,29 @@
         {
           "id": "ps.per-unit",
           "lessons": [
-            "per-unit-network-and-single-line-diagram"
+            "per-unit-network-and-single-line-diagram",
+            "per-unit-network-and-single-line-diagram-zh"
           ]
         },
         {
           "id": "ps.components",
           "lessons": [
-            "lines-and-cables"
+            "lines-and-cables",
+            "lines-and-cables-zh"
           ]
         },
         {
           "id": "ps.transformers",
           "lessons": [
-            "three-phase-transformer-connections"
+            "three-phase-transformer-connections",
+            "three-phase-transformer-connections-zh"
           ]
         },
         {
           "id": "ps.machines",
           "lessons": [
-            "synchronous-generator-in-the-network"
+            "synchronous-generator-in-the-network",
+            "synchronous-generator-in-the-network-zh"
           ]
         },
         {
@@ -1747,52 +1751,6 @@
       "note": "Also builds on the power-electronics articles 'dab-converter-from-principles-to-control' and 'sst-dc-ac-output-stage'.",
       "source_path": "_posts/2026-09-10-modular-sst-system-integration.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "per-unit-network-and-single-line-diagram",
-      "kind": "planned",
-      "title": "The network in per unit: from single-line diagram to impedance diagram",
-      "module": "ps.per-unit",
-      "language": "en",
-      "learning_objective": "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.",
-      "prerequisites": [
-        "three-phase-fundamentals"
-      ]
-    },
-    {
-      "slug": "lines-and-cables",
-      "kind": "planned",
-      "title": "Lines and cables: resistance, reactance and voltage drop",
-      "module": "ps.components",
-      "language": "en",
-      "learning_objective": "Find the voltage drop and the loss of a feeder from the power it carries.",
-      "prerequisites": [
-        "per-unit-network-and-single-line-diagram"
-      ]
-    },
-    {
-      "slug": "three-phase-transformer-connections",
-      "kind": "planned",
-      "title": "Transformers in the network: connections, vector groups and taps",
-      "module": "ps.transformers",
-      "language": "en",
-      "learning_objective": "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.",
-      "prerequisites": [
-        "lines-and-cables",
-        "transformer-design-for-converters"
-      ]
-    },
-    {
-      "slug": "synchronous-generator-in-the-network",
-      "kind": "planned",
-      "title": "The synchronous generator in the network: a voltage behind a reactance",
-      "module": "ps.machines",
-      "language": "en",
-      "learning_objective": "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.",
-      "prerequisites": [
-        "per-unit-network-and-single-line-diagram",
-        "phasors-impedance-and-ac-power"
-      ]
     },
     {
       "slug": "power-flow-problem-and-bus-admittance",

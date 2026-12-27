@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 708.63" width="290" height="467.05" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">In this cable the active power moves the voltage; with the ratio reversed, the reactive power does</title>
+<desc id="figure-desc">Four stacked bars on a scale from 0 to 6 per cent, each made of the part from the active power and the part from the reactive power. The cable with the load as given: 3.20 % and 0.39 %. The cable with the reactive power compensated: 3.20 % alone, hardly less. The exchanged line with the load as given: 0.80 % and 1.55 %. The exchanged line compensated: 0.80 % alone, about a third of before.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">In this cable the active power moves</text>
+<text x="6" y="51.28" class="t">the voltage; with the ratio reversed,</text>
+<text x="6" y="76.92" class="t">the reactive power does</text>
+<text x="6" y="101.12" class="s secf">Loss of voltage for the same load over 400 m:</text>
+<text x="6" y="125.32" class="s secf">the cable (0.32 + j0.08 Ω/km) and a line with</text>
+<text x="6" y="149.52" class="s secf">the two values exchanged, a variation and not</text>
+<text x="6" y="173.72" class="s secf">part of the design. Calculated from assumed</text>
+<text x="6" y="197.92" class="s secf">data, not measured</text>
+<g transform="translate(0 205.66)">
+<line x1="58" y1="19.37" x2="58" y2="199.37" class="grid thin"/>
+<line x1="120" y1="19.37" x2="120" y2="199.37" class="grid thin"/>
+<line x1="182" y1="19.37" x2="182" y2="199.37" class="grid thin"/>
+<line x1="244" y1="19.37" x2="244" y2="199.37" class="grid thin"/>
+<line x1="306" y1="19.37" x2="306" y2="199.37" class="grid thin"/>
+<line x1="368" y1="19.37" x2="368" y2="199.37" class="grid thin"/>
+<line x1="430" y1="19.37" x2="430" y2="199.37" class="grid thin"/>
+<text x="58" y="220.23" class="s secf num" text-anchor="middle">0</text>
+<text x="120" y="220.23" class="s secf num" text-anchor="middle">1</text>
+<text x="182" y="220.23" class="s secf num" text-anchor="middle">2</text>
+<text x="244" y="220.23" class="s secf num" text-anchor="middle">3</text>
+<text x="306" y="220.23" class="s secf num" text-anchor="middle">4</text>
+<text x="368" y="220.23" class="s secf num" text-anchor="middle">5</text>
+<text x="438" y="220.23" class="s secf num" text-anchor="end">6 %</text>
+<line x1="58" y1="199.37" x2="430" y2="199.37" class="zero thin"/>
+<text x="58" y="40.06" class="s" text-anchor="start">this cable, load as given</text>
+<rect x="58.00" y="48.40" width="197.40" height="10.97" class="s1f" style="stroke:none"/>
+<rect x="256.40" y="48.40" width="23.02" height="10.97" class="s2f" style="stroke:none"/>
+<text x="289.53" y="59.72" class="s num" text-anchor="start">exact 3.59 %</text>
+<text x="58" y="84.06" class="s" text-anchor="start">this cable, compensated</text>
+<rect x="58.00" y="92.40" width="197.40" height="10.97" class="s1f" style="stroke:none"/>
+<text x="265.5" y="103.72" class="s num" text-anchor="start">exact 3.20 %</text>
+<text x="58" y="128.06" class="s" text-anchor="start">exchanged line, load as given</text>
+<rect x="58.00" y="136.40" width="48.60" height="10.97" class="s1f" style="stroke:none"/>
+<rect x="107.60" y="136.40" width="95.09" height="10.97" class="s2f" style="stroke:none"/>
+<text x="212.79" y="147.72" class="s num" text-anchor="start">exact 2.39 %</text>
+<text x="58" y="172.06" class="s" text-anchor="start">exchanged line, compensated</text>
+<rect x="58.00" y="180.40" width="48.60" height="10.97" class="s1f" style="stroke:none"/>
+<text x="116.7" y="191.72" class="s num" text-anchor="start">exact 0.85 %</text>
+</g>
+<g transform="translate(0 440.83)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="52.57" class="s">r p: from the active power</text>
+<rect x="6" y="65.59" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="78.44" class="s">x q: from the reactive power</text>
+<text x="6" y="109.32" class="s secf">The bars are the two terms of the</text>
+<text x="6" y="133.52" class="s secf">approximation; the exact loss of magnitude is</text>
+<text x="6" y="157.72" class="s secf">written beside each. Compensated: the</text>
+<text x="6" y="181.92" class="s secf">reactive power of the load is supplied at the</text>
+<text x="6" y="206.12" class="s secf">load. For the exchanged line the rule is less</text>
+<text x="6" y="230.32" class="s secf">exact: 2.35 % and 0.80 % against the exact</text>
+<text x="6" y="254.52" class="s secf">2.39 % and 0.85 %.</text>
+</g>
+</svg>

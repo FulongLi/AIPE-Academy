@@ -234,7 +234,9 @@ The plans themselves (`docs/course-plans/`) and the three running designs (`labs
 
 ## What changes for the website with the lessons of Power Systems
 
-One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+One paragraph per batch of lessons is added here as it is merged.
+
+**Batch 1.** Eight lesson pages are new under `/academy/power-systems/` (four English, four `-zh`), all `draft`, the Chinese editions `machine-translation`: `per-unit-network-and-single-line-diagram` (module `ps.per-unit`) and `lines-and-cables` (`ps.components`), with figures in `assets/academy/power-systems/ac-power-networks/*.svg` (prefixes `ps01-`, `ps02-`), and `three-phase-transformer-connections` (`ps.transformers`) and `synchronous-generator-in-the-network` (`ps.machines`), with figures in `assets/academy/power-systems/machines-and-transformers/*.svg` (prefixes `ps03-`, `ps04-`). Both folders are new, under a domain that had no figures before. One figure of each lesson is interactive: `ps01-shares`, `ps02-length`, `ps03-taps` and `ps04-phasor`. The four were `planned` entries of the map and are now lessons, so the map holds 47 planned entries. `next` of the reference lesson `three-phase-fundamentals` now names `per-unit-network-and-single-line-diagram`; the reference lesson is linked from the Chinese pages with the mark `（英文）`. Every figure is a calculation on the assumed course network and says so; no page should present one as a measurement.
 
 ## What changes for the website with the lessons of Electric Machines and Drives
 

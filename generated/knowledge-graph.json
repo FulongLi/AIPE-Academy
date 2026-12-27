@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 166,
+  "lesson_count": 174,
   "modules": [
     {
       "academic_references": [],
@@ -2492,6 +2492,8 @@
       "id": "ps.per-unit",
       "legacy": {},
       "lessons": [
+        "per-unit-network-and-single-line-diagram",
+        "per-unit-network-and-single-line-diagram-zh",
         "three-phase-fundamentals"
       ],
       "related": [
@@ -2533,14 +2535,17 @@
       "domain": "power-systems",
       "id": "ps.components",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "lines-and-cables",
+        "lines-and-cables-zh"
+      ],
       "related": [
         "ps.transformers"
       ],
       "requires": [
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Lines, cables, buses and loads; transmission and distribution structure and line models.",
         "zh": "线路、电缆、母线与负荷；输配电结构与线路模型。"
@@ -2577,7 +2582,10 @@
       "domain": "power-systems",
       "id": "ps.transformers",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "three-phase-transformer-connections",
+        "three-phase-transformer-connections-zh"
+      ],
       "related": [
         "md.transformers"
       ],
@@ -2587,7 +2595,7 @@
         "f.magnetism",
         "pe.isolated"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Power transformers as network components: three-phase connections and vector groups, per-unit equivalent circuits, tap changers.",
         "zh": "作为网络元件的电力变压器：三相接法与联结组别、标幺值等效电路、分接开关。"
@@ -2624,7 +2632,10 @@
       "domain": "power-systems",
       "id": "ps.machines",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "synchronous-generator-in-the-network",
+        "synchronous-generator-in-the-network-zh"
+      ],
       "related": [
         "re.wind",
         "md.synchronous-machines"
@@ -2633,7 +2644,7 @@
         "ps.transformers",
         "f.magnetism"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Synchronous generators and induction machines as seen by the network: machine models for power-flow, fault and stability studies.",
         "zh": "从电网角度看同步发电机与感应电机：用于潮流、故障与稳定性研究的电机模型。"

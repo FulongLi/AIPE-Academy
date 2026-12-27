@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 153,
+    "draft": 161,
     "external": 34,
     "outline": 8,
-    "planned": 48
+    "planned": 44
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -5243,8 +5243,9 @@
     {
       "counts": {
         "available": 1,
+        "draft": 8,
         "external": 4,
-        "planned": 20
+        "planned": 16
       },
       "domain": "power-systems",
       "modules": [
@@ -5294,18 +5295,52 @@
           "id": "ps.per-unit",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_per_unit.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram."
+                "Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers",
+                "Bring every element of a network to one common base and draw its per-unit impedance diagram",
+                "Find the impedance between the source and a bus, and say what a tap away from the nominal ratio leaves in the diagram"
               ],
               "prerequisites": [
                 "three-phase-fundamentals"
               ],
               "slug": "per-unit-network-and-single-line-diagram",
-              "title": "The network in per unit: from single-line diagram to impedance diagram"
+              "title": "The network in per unit: from single-line diagram to impedance diagram",
+              "translations": {
+                "zh-CN": "per-unit-network-and-single-line-diagram-zh"
+              },
+              "url": "/academy/power-systems/per-unit-network-and-single-line-diagram/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_per_unit.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器",
+                "把电网中每个元件换算到同一个公共基准，并画出标幺值阻抗图",
+                "求出电源与某条母线之间的阻抗，并说出分接头偏离额定变比时图中留下什么"
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals"
+              ],
+              "slug": "per-unit-network-and-single-line-diagram-zh",
+              "title": "标幺制下的电网：从单线图到阻抗图",
+              "translations": {
+                "en": "per-unit-network-and-single-line-diagram"
+              },
+              "url": "/academy/power-systems/per-unit-network-and-single-line-diagram-zh/"
             }
           ],
           "requires": [
@@ -5326,18 +5361,52 @@
           "id": "ps.components",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_lines.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Find the voltage drop and the loss of a feeder from the power it carries."
+                "Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out",
+                "Find the voltage drop and the loss of a feeder from the power it carries, from the phasor diagram and from the approximation r p + x q",
+                "Explain why the ratio of resistance to reactance decides whether active or reactive power moves the voltage, and check a feeder against its current rating and a voltage band"
               ],
               "prerequisites": [
                 "per-unit-network-and-single-line-diagram"
               ],
               "slug": "lines-and-cables",
-              "title": "Lines and cables: resistance, reactance and voltage drop"
+              "title": "Lines and cables: resistance, reactance and voltage drop",
+              "translations": {
+                "zh-CN": "lines-and-cables-zh"
+              },
+              "url": "/academy/power-systems/lines-and-cables/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_lines.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容",
+                "由馈线输送的功率求出电压降落和损耗：用相量图，也用近似式 r p + x q",
+                "解释电阻与电抗之比为什么决定了移动电压的是有功还是无功，并按载流量和电压允许范围校核馈线"
+              ],
+              "prerequisites": [
+                "per-unit-network-and-single-line-diagram-zh"
+              ],
+              "slug": "lines-and-cables-zh",
+              "title": "线路与电缆：电阻、电抗与电压降落",
+              "translations": {
+                "en": "lines-and-cables"
+              },
+              "url": "/academy/power-systems/lines-and-cables-zh/"
             }
           ],
           "requires": [
@@ -5358,19 +5427,54 @@
           "id": "ps.transformers",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_transformer.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap."
+                "Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11",
+                "Place a transformer in the per-unit network as r + jx, read what voltage it costs at a load, and choose a tap that brings a busbar back into the voltage band",
+                "Say which connections let zero-sequence current pass and what an earthed star point does"
               ],
               "prerequisites": [
                 "lines-and-cables",
                 "transformer-design-for-converters"
               ],
               "slug": "three-phase-transformer-connections",
-              "title": "Transformers in the network: connections, vector groups and taps"
+              "title": "Transformers in the network: connections, vector groups and taps",
+              "translations": {
+                "zh-CN": "three-phase-transformer-connections-zh"
+              },
+              "url": "/academy/power-systems/three-phase-transformer-connections/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_transformer.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别",
+                "把变压器以 r + jx 放进标幺值网络，读出它在负载处造成的电压损耗，并选择能把母线电压带回允许范围的分接头",
+                "说出哪些联结方式允许零序电流通过，以及星形中性点接地起什么作用"
+              ],
+              "prerequisites": [
+                "lines-and-cables-zh",
+                "transformer-design-for-converters-zh"
+              ],
+              "slug": "three-phase-transformer-connections-zh",
+              "title": "电网中的变压器：联结方式、联结组别与分接头",
+              "translations": {
+                "en": "three-phase-transformer-connections"
+              },
+              "url": "/academy/power-systems/three-phase-transformer-connections-zh/"
             }
           ],
           "requires": [
@@ -5394,19 +5498,54 @@
           "id": "ps.machines",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_generator.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance."
+                "Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q",
+                "Derive the power-angle relation and say what the prime mover and the excitation each control",
+                "Sketch the operating limits in the P-Q plane, and say which reactance stands for the machine in a fault study, a stability study and a steady-state study"
               ],
               "prerequisites": [
                 "per-unit-network-and-single-line-diagram",
                 "phasors-impedance-and-ac-power"
               ],
               "slug": "synchronous-generator-in-the-network",
-              "title": "The synchronous generator in the network: a voltage behind a reactance"
+              "title": "The synchronous generator in the network: a voltage behind a reactance",
+              "translations": {
+                "zh-CN": "synchronous-generator-in-the-network-zh"
+              },
+              "url": "/academy/power-systems/synchronous-generator-in-the-network/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 55,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/power-systems/ps_generator.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图",
+                "推导功角特性，并说出原动机和励磁各自控制什么",
+                "画出 P-Q 平面上的运行极限，并说出在短路计算、稳定计算和稳态计算中分别用哪个电抗代表这台电机"
+              ],
+              "prerequisites": [
+                "per-unit-network-and-single-line-diagram-zh",
+                "phasors-impedance-and-ac-power-zh"
+              ],
+              "slug": "synchronous-generator-in-the-network-zh",
+              "title": "电网中的同步发电机：电抗后的电动势",
+              "translations": {
+                "en": "synchronous-generator-in-the-network"
+              },
+              "url": "/academy/power-systems/synchronous-generator-in-the-network-zh/"
             }
           ],
           "requires": [

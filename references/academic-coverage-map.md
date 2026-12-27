@@ -62,10 +62,10 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Track | Module | AIPE status | AIPE lessons | MIT courses covering it | Prerequisite modules |
 | --- | --- | --- | --- | --- | --- |
 | AC Power Networks | `ps.three-phase` Three-phase systems | available | `three-phase-fundamentals` (available) | MIT 6.061 (core); MIT 6.622 (partial); MIT 6.691 (partial); MIT 6.334 (introductory) | `f.ac` |
-| AC Power Networks | `ps.per-unit` Per-unit system | available | `three-phase-fundamentals` (available) | MIT 6.061 (partial); MIT 6.685 (partial); MIT 6.691 (introductory) | `ps.three-phase` |
-| AC Power Networks | `ps.components` Power system components, transmission and distribution | planned | — | MIT 6.061 (core); MIT 6.691 (partial); MIT 22.081J (introductory); MIT 6.013 (introductory) | `ps.three-phase` |
-| Transformers and Electric Machines | `ps.transformers` Transformers in power networks | planned | — | MIT 6.061 (partial); MIT 6.334 (introductory); MIT 6.685 (introductory); MIT 6.691 (introductory); MIT 8.02 (introductory) | `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated` |
-| Transformers and Electric Machines | `ps.machines` Machines in power systems | planned | — | MIT 6.061 (core); MIT 6.685 (core); MIT 6.013 (partial); MIT 6.691 (partial); MIT 8.02 (introductory) | `ps.transformers`, `f.magnetism` |
+| AC Power Networks | `ps.per-unit` Per-unit system | available | `per-unit-network-and-single-line-diagram` (draft); `per-unit-network-and-single-line-diagram-zh` (draft); `three-phase-fundamentals` (available) | MIT 6.061 (partial); MIT 6.685 (partial); MIT 6.691 (introductory) | `ps.three-phase` |
+| AC Power Networks | `ps.components` Power system components, transmission and distribution | draft | `lines-and-cables` (draft); `lines-and-cables-zh` (draft) | MIT 6.061 (core); MIT 6.691 (partial); MIT 22.081J (introductory); MIT 6.013 (introductory) | `ps.three-phase` |
+| Transformers and Electric Machines | `ps.transformers` Transformers in power networks | draft | `three-phase-transformer-connections` (draft); `three-phase-transformer-connections-zh` (draft) | MIT 6.061 (partial); MIT 6.334 (introductory); MIT 6.685 (introductory); MIT 6.691 (introductory); MIT 8.02 (introductory) | `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated` |
+| Transformers and Electric Machines | `ps.machines` Machines in power systems | draft | `synchronous-generator-in-the-network` (draft); `synchronous-generator-in-the-network-zh` (draft) | MIT 6.061 (core); MIT 6.685 (core); MIT 6.013 (partial); MIT 6.691 (partial); MIT 8.02 (introductory) | `ps.transformers`, `f.magnetism` |
 | Power Flow, Faults and Protection | `ps.power-flow` Power flow | planned | — | MIT 6.691 (core); MIT 6.061 (partial) | `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra` |
 | Power Flow, Faults and Protection | `ps.faults` Fault analysis and symmetrical components | planned | — | MIT 6.061 (core); MIT 6.691 (core) | `ps.power-flow` |
 | Power Flow, Faults and Protection | `ps.protection` Protection and relaying | planned | — | MIT 6.691 (partial); MIT 6.061 (introductory) | `ps.faults` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 28 |
+| draft | 31 |
 | outline | 1 |
-| planned | 34 |
+| planned | 31 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.
