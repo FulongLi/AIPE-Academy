@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 563.91" width="290" height="371.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在这条电缆上，1 千瓦对电压的影响是 1 千乏的四倍：电压反映的是有功功率，而不是无功功率</title>
+<desc id="figure-desc">两条从原点出发的直线。较陡的一条是有功功率引起的电压升高，在变换器注入的 7.19 千瓦处为 0.29 %。较平的一条是同样数值的千乏引起的升高，在那里只有 0.07 %：四分之一，因为电缆的电阻是电抗的 4 倍。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在这条电缆上，1 千瓦对电压的影响是 1 千乏</text>
+<text x="6" y="51.28" class="t">的四倍：电压反映的是有功功率，而不是无功功</text>
+<text x="6" y="76.92" class="t">率</text>
+<text x="6" y="101.12" class="s secf">母线 4 相对母线 2 的电压升高（以 400 V 的百分数表</text>
+<text x="6" y="125.32" class="s secf">示）与变换器经电缆 B 注入的功率的关系：有功功率（</text>
+<text x="6" y="149.52" class="s secf">kW，即 r p 项），以及作为假想情况的无功功率（</text>
+<text x="6" y="173.72" class="s secf">kvar，即 x q 项）。由假设数据计算，不是测量值</text>
+<g transform="translate(0 188.74)">
+<line x1="58" y1="168" x2="428" y2="168" class="grid thin"/>
+<text x="48.9" y="173.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="132.44" x2="428" y2="132.44" class="grid thin"/>
+<text x="48.9" y="138.29" class="s secf num" text-anchor="end">0.1</text>
+<line x1="58" y1="96.89" x2="428" y2="96.89" class="grid thin"/>
+<text x="48.9" y="102.73" class="s secf num" text-anchor="end">0.2</text>
+<line x1="58" y1="61.33" x2="428" y2="61.33" class="grid thin"/>
+<text x="48.9" y="67.17" class="s secf num" text-anchor="end">0.3</text>
+<line x1="58" y1="25.78" x2="428" y2="25.78" class="grid thin"/>
+<text x="48.9" y="31.62" class="s secf num" text-anchor="end">0.4</text>
+<line x1="58" y1="168" x2="428" y2="168" class="zero thin"/>
+<line x1="324.18" y1="8" x2="324.18" y2="168" class="sec dash thin"/>
+<polyline points="58,168 428,25.78" class="s1 thick"/>
+<polyline points="58,168 428,132.44" class="s2 thick"/>
+<circle cx="324.18" cy="65.68" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="324.18" cy="142.42" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="312.04" y="56.58" class="s" text-anchor="end">0.29 %</text>
+<text x="312.04" y="131.8" class="s" text-anchor="end">0.07 %</text>
+<text x="58" y="188.86" class="s secf num" text-anchor="middle">0</text>
+<text x="132" y="188.86" class="s secf num" text-anchor="middle">2</text>
+<text x="206" y="188.86" class="s secf num" text-anchor="middle">4</text>
+<text x="280" y="188.86" class="s secf num" text-anchor="middle">6</text>
+<text x="354" y="188.86" class="s secf num" text-anchor="middle">8</text>
+<text x="428" y="188.86" class="s secf num" text-anchor="middle">10</text>
+<line x1="58" y1="168" x2="428" y2="168" class="zero thin"/>
+</g>
+<g transform="translate(0 388.74)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">有功功率：r p，r = 0.04 pu</text>
+<line x1="6" y1="53.07" x2="39.38" y2="53.07" class="s2 thick"/>
+<text x="48.48" y="58.41" class="s">无功功率：x q，x = 0.01 pu</text>
+<text x="6" y="89.29" class="s secf">图中标出变换器以单位功率因数注入的 7.19 kW，以及用</text>
+<text x="6" y="113.49" class="s secf">作比较的同样数值的 kvar。孤岛潮流给出的电压升高为</text>
+<text x="6" y="137.69" class="s secf">0.29 %。在电缆 A 上，负载的两项分别为 3.20 % 和</text>
+<text x="6" y="161.89" class="s secf">0.39 %。</text>
+</g>
+</svg>

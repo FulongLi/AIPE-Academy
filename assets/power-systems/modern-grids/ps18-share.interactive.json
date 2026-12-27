@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps18-share",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "converter-share",
+    "kind": "range",
+    "label": {
+      "en": "Share of the rating behind converters",
+      "zh-CN": "变换器占容量的比例"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "ps18-share.f01",
+      "number": 0,
+      "value": {
+        "en": "0 %",
+        "zh-CN": "0 %"
+      },
+      "alt": {
+        "en": "With 0 % of the rating behind converters the inertia constant of the island is 1.00 s, the frequency starts to fall at −4.17 Hz/s after the load step, and a fault at bus 2 draws 577 A.",
+        "zh-CN": "变换器占容量的 0 % 时，孤岛的惯性常数为 1.00 s，负载阶跃后频率起初以 −4.17 Hz/s 的速率下降，母线 2 短路时的电流为 577 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "1.00 s",
+            "zh-CN": "1.00 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−4.17 Hz/s",
+            "zh-CN": "−4.17 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "577 A",
+            "zh-CN": "577 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f02",
+      "number": 10,
+      "value": {
+        "en": "10 %",
+        "zh-CN": "10 %"
+      },
+      "alt": {
+        "en": "With 10 % of the rating behind converters the inertia constant of the island is 0.90 s, the frequency starts to fall at −4.63 Hz/s after the load step, and a fault at bus 2 draws 530 A.",
+        "zh-CN": "变换器占容量的 10 % 时，孤岛的惯性常数为 0.90 s，负载阶跃后频率起初以 −4.63 Hz/s 的速率下降，母线 2 短路时的电流为 530 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.90 s",
+            "zh-CN": "0.90 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−4.63 Hz/s",
+            "zh-CN": "−4.63 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "530 A",
+            "zh-CN": "530 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f03",
+      "number": 20,
+      "value": {
+        "en": "20 %",
+        "zh-CN": "20 %"
+      },
+      "alt": {
+        "en": "With 20 % of the rating behind converters the inertia constant of the island is 0.80 s, the frequency starts to fall at −5.21 Hz/s after the load step, and a fault at bus 2 draws 483 A.",
+        "zh-CN": "变换器占容量的 20 % 时，孤岛的惯性常数为 0.80 s，负载阶跃后频率起初以 −5.21 Hz/s 的速率下降，母线 2 短路时的电流为 483 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.80 s",
+            "zh-CN": "0.80 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−5.21 Hz/s",
+            "zh-CN": "−5.21 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "483 A",
+            "zh-CN": "483 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f04",
+      "number": 30,
+      "value": {
+        "en": "30 %",
+        "zh-CN": "30 %"
+      },
+      "alt": {
+        "en": "With 30 % of the rating behind converters the inertia constant of the island is 0.70 s, the frequency starts to fall at −5.95 Hz/s after the load step, and a fault at bus 2 draws 435 A.",
+        "zh-CN": "变换器占容量的 30 % 时，孤岛的惯性常数为 0.70 s，负载阶跃后频率起初以 −5.95 Hz/s 的速率下降，母线 2 短路时的电流为 435 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.70 s",
+            "zh-CN": "0.70 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−5.95 Hz/s",
+            "zh-CN": "−5.95 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "435 A",
+            "zh-CN": "435 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f05",
+      "number": 40,
+      "value": {
+        "en": "40 %",
+        "zh-CN": "40 %"
+      },
+      "alt": {
+        "en": "With 40 % of the rating behind converters the inertia constant of the island is 0.60 s, the frequency starts to fall at −6.94 Hz/s after the load step, and a fault at bus 2 draws 388 A.",
+        "zh-CN": "变换器占容量的 40 % 时，孤岛的惯性常数为 0.60 s，负载阶跃后频率起初以 −6.94 Hz/s 的速率下降，母线 2 短路时的电流为 388 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.60 s",
+            "zh-CN": "0.60 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−6.94 Hz/s",
+            "zh-CN": "−6.94 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "388 A",
+            "zh-CN": "388 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share",
+      "number": 50,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "With 50 % of the rating behind converters the inertia constant of the island is 0.50 s, the frequency starts to fall at −8.33 Hz/s after the load step, and a fault at bus 2 draws 341 A.",
+        "zh-CN": "变换器占容量的 50 % 时，孤岛的惯性常数为 0.50 s，负载阶跃后频率起初以 −8.33 Hz/s 的速率下降，母线 2 短路时的电流为 341 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.50 s",
+            "zh-CN": "0.50 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−8.33 Hz/s",
+            "zh-CN": "−8.33 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "341 A",
+            "zh-CN": "341 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f07",
+      "number": 60,
+      "value": {
+        "en": "60 %",
+        "zh-CN": "60 %"
+      },
+      "alt": {
+        "en": "With 60 % of the rating behind converters the inertia constant of the island is 0.40 s, the frequency starts to fall at −10.42 Hz/s after the load step, and a fault at bus 2 draws 293 A.",
+        "zh-CN": "变换器占容量的 60 % 时，孤岛的惯性常数为 0.40 s，负载阶跃后频率起初以 −10.42 Hz/s 的速率下降，母线 2 短路时的电流为 293 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.40 s",
+            "zh-CN": "0.40 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−10.42 Hz/s",
+            "zh-CN": "−10.42 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "293 A",
+            "zh-CN": "293 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f08",
+      "number": 70,
+      "value": {
+        "en": "70 %",
+        "zh-CN": "70 %"
+      },
+      "alt": {
+        "en": "With 70 % of the rating behind converters the inertia constant of the island is 0.30 s, the frequency starts to fall at −13.89 Hz/s after the load step, and a fault at bus 2 draws 246 A.",
+        "zh-CN": "变换器占容量的 70 % 时，孤岛的惯性常数为 0.30 s，负载阶跃后频率起初以 −13.89 Hz/s 的速率下降，母线 2 短路时的电流为 246 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.30 s",
+            "zh-CN": "0.30 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−13.89 Hz/s",
+            "zh-CN": "−13.89 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "246 A",
+            "zh-CN": "246 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f09",
+      "number": 80,
+      "value": {
+        "en": "80 %",
+        "zh-CN": "80 %"
+      },
+      "alt": {
+        "en": "With 80 % of the rating behind converters the inertia constant of the island is 0.20 s, the frequency starts to fall at −20.83 Hz/s after the load step, and a fault at bus 2 draws 199 A.",
+        "zh-CN": "变换器占容量的 80 % 时，孤岛的惯性常数为 0.20 s，负载阶跃后频率起初以 −20.83 Hz/s 的速率下降，母线 2 短路时的电流为 199 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.20 s",
+            "zh-CN": "0.20 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−20.83 Hz/s",
+            "zh-CN": "−20.83 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "199 A",
+            "zh-CN": "199 A"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps18-share.f10",
+      "number": 90,
+      "value": {
+        "en": "90 %",
+        "zh-CN": "90 %"
+      },
+      "alt": {
+        "en": "With 90 % of the rating behind converters the inertia constant of the island is 0.10 s, the frequency starts to fall at −41.67 Hz/s after the load step, and a fault at bus 2 draws 151 A.",
+        "zh-CN": "变换器占容量的 90 % 时，孤岛的惯性常数为 0.10 s，负载阶跃后频率起初以 −41.67 Hz/s 的速率下降，母线 2 短路时的电流为 151 A。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Inertia constant",
+            "zh-CN": "惯性常数"
+          },
+          "value": {
+            "en": "0.10 s",
+            "zh-CN": "0.10 s"
+          }
+        },
+        {
+          "label": {
+            "en": "First rate of change",
+            "zh-CN": "初始频率变化率"
+          },
+          "value": {
+            "en": "−41.67 Hz/s",
+            "zh-CN": "−41.67 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Fault current at bus 2",
+            "zh-CN": "母线 2 的短路电流"
+          },
+          "value": {
+            "en": "151 A",
+            "zh-CN": "151 A"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 177.22" width="720" height="290" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电网电抗削弱锁相环的环路，并加进第二条正反馈</title>
+<desc id="figure-desc">一幅自左向右的框图。刚性电源的相角进入求和点，在那里减去锁相环的相角。差值经过增益为 cos δ0 的方框，进入第二个求和点。PI 调节器把和变成频率修正量，积分器再把它变成锁相环的相角。相角回到第一个求和点。频率修正量还经过方框 L·i_d/V，以正号回到第二个求和点：这是一条正反馈。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电网电抗削弱锁相环的环路，并加进第二条正反馈</text>
+<text x="6" y="22.55" class="s secf">变换器经电网电感 L 注入有功电流 id 时锁相环的框图，针对工作点附近的小变化。模型采用理想电流源和未经滤波的测量；假设</text>
+<text x="6" y="33.18" class="s secf">数据，不是测量值</text>
+<g transform="translate(0 19.26)">
+<line x1="4" y1="40" x2="23.86" y2="40" class="ink"/>
+<polygon points="28.13,40 23.86,38.2 23.86,41.8" class="inkf" style="stroke:none"/>
+<text x="14.23" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="40.36" y1="40" x2="60.21" y2="40" class="ink"/>
+<polygon points="64.49,40 60.21,38.2 60.21,41.8" class="inkf" style="stroke:none"/>
+<line x1="124.14" y1="40" x2="144" y2="40" class="ink"/>
+<polygon points="148.28,40 144,38.2 144,41.8" class="inkf" style="stroke:none"/>
+<line x1="160.5" y1="40" x2="180.36" y2="40" class="ink"/>
+<polygon points="184.64,40 180.36,38.2 180.36,41.8" class="inkf" style="stroke:none"/>
+<text x="170.74" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="244.29" y1="40" x2="264.15" y2="40" class="ink"/>
+<polygon points="268.42,40 264.15,38.2 264.15,41.8" class="inkf" style="stroke:none"/>
+<line x1="328.08" y1="40" x2="347.93" y2="40" class="ink"/>
+<polygon points="352.21,40 347.93,38.2 347.93,41.8" class="inkf" style="stroke:none"/>
+<text x="338.31" y="36.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">ω</tspan></text>
+<line x1="411.87" y1="40" x2="431.72" y2="40" class="ink"/>
+<polygon points="436,40 431.72,38.2 431.72,41.8" class="inkf" style="stroke:none"/>
+<text x="422.1" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<circle cx="34.25" cy="40" r="6.11" class="ink white"/>
+<text x="25.69" y="47.7" class="s secf" text-anchor="end">+</text>
+<text x="37.3" y="53.08" class="s secf" text-anchor="start">−</text>
+<rect x="64.49" y="22.97" width="59.65" height="34.07" rx="3.06" class="neutral f"/>
+<text x="94.32" y="37.59" class="" text-anchor="middle"><tspan font-style="italic">E</tspan> cos <tspan font-style="italic">δ</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="94.32" y="47.49" class="s secf" text-anchor="middle">剩下的部分</text>
+<circle cx="154.39" cy="40" r="6.11" class="ink white"/>
+<text x="145.84" y="47.7" class="s secf" text-anchor="end">+</text>
+<text x="157.45" y="53.08" class="s secf" text-anchor="start">+</text>
+<rect x="184.64" y="22.97" width="59.65" height="34.07" rx="3.06" class="neutral f"/>
+<text x="214.46" y="37.59" class="" text-anchor="middle">1/<tspan font-style="italic">V</tspan></text>
+<text x="214.46" y="47.49" class="s secf" text-anchor="middle">额定值</text>
+<rect x="268.42" y="22.97" width="59.65" height="34.07" rx="3.06" class="accent f"/>
+<text x="298.25" y="37.59" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
+<text x="298.25" y="47.49" class="s secf" text-anchor="middle">PI</text>
+<rect x="352.21" y="22.97" width="59.65" height="34.07" rx="3.06" class="neutral f"/>
+<path d="M378.98 36.39 C379.23 37.73 381 37.86 381.37 35.53 L382.71 29.42 C383.08 27.1 384.85 27.22 385.09 28.57" class="ink"/>
+<text x="382.04" y="47.49" class="s secf" text-anchor="middle">积分成相角</text>
+<circle cx="340.14" cy="40" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="340.14,40 340.14,83.85" class="ink"/>
+<line x1="340.14" y1="83.85" x2="267.43" y2="83.85" class="ink"/>
+<polygon points="263.16,83.85 267.43,85.64 267.43,82.05" class="inkf" style="stroke:none"/>
+<rect x="231.38" y="66.81" width="31.78" height="34.07" rx="3.06" class="neutral f"/>
+<text x="247.27" y="81.44" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="247.27" y="91.34" class="s secf" text-anchor="middle">电网</text>
+<line x1="231.38" y1="83.85" x2="154.39" y2="83.85" class="ink"/>
+<line x1="154.39" y1="83.85" x2="154.39" y2="50.39" class="ink"/>
+<polygon points="154.39,46.11 152.59,50.39 156.19,50.39" class="inkf" style="stroke:none"/>
+<circle cx="417.37" cy="40" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="417.37,40 417.37,110.66 34.25,110.66" class="ink"/>
+<line x1="34.25" y1="110.66" x2="34.25" y2="50.39" class="ink"/>
+<polygon points="34.25,46.11 32.45,50.39 36.04,50.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="120.19" class="s secf" text-anchor="middle">锁相环坐标轴的相角</text>
+</g>
+<g transform="translate(0 146.06)">
+<text x="6" y="15.03" class="s secf">θg：刚性电源的相角，E 是它的相电压峰值。θ：锁相环的相角。δ0：并网点电压超前电源的角度。V：额定相电压峰值，这里等于</text>
+<text x="6" y="25.67" class="s secf">E。短路比 1.5、有功电流 0.9 pu 时：cos δ0 = 0.800；按设计的 Kp = 177.7 rad/s，Kp L id / V = 0.339。</text>
+</g>
+</svg>

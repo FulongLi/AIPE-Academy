@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 558.57" width="290" height="368.15" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">惯量和短路电流随变换器占比沿直线下降；初始频率变化率则越来越快地增大</title>
+<desc id="figure-desc">三幅上下排列的图，横轴都是变换器占比，在 40 % 处各有一个标记。惯性常数沿直线下降，标记处为 0.60 s。初始频率变化率沿一条越来越陡的曲线上升，标记处为 −6.94 Hz/s。短路电流沿直线下降，标记处为 388 A。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">惯量和短路电流随变换器占比沿直线下降；初始</text>
+<text x="6" y="51.28" class="t">频率变化率则越来越快地增大</text>
+<text x="6" y="75.48" class="s secf">横轴为变换器占容量的比例（%）：以 60 kVA 为基准的</text>
+<text x="6" y="99.68" class="s secf">惯性常数（s）、10 kW 阶跃后初始频率变化率的大小（</text>
+<text x="6" y="123.88" class="s secf">Hz/s，对数坐标），以及母线 2 的短路电流（A，有效</text>
+<text x="6" y="148.08" class="s secf">值，最初几个周波）。由假设数据计算，不是测量值</text>
+<g transform="translate(0 163.1)">
+<line x1="58" y1="70" x2="428" y2="70" class="grid thin"/>
+<text x="48.9" y="75.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="41.82" x2="428" y2="41.82" class="grid thin"/>
+<text x="48.9" y="47.66" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="13.64" x2="428" y2="13.64" class="grid thin"/>
+<text x="48.9" y="19.48" class="s secf num" text-anchor="end">1.0</text>
+<line x1="224.5" y1="8" x2="224.5" y2="70" class="sec dash thin"/>
+<polyline points="76.5,13.64 113.5,19.27 150.5,24.91 187.5,30.55 224.5,36.18 261.5,41.82 298.5,47.45 335.5,53.09 372.5,58.73 409.5,64.36" class="s1 thick"/>
+<circle cx="224.5" cy="36.18" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="70" x2="428" y2="70" class="zero thin"/>
+<line x1="58" y1="146.31" x2="428" y2="146.31" class="grid thin"/>
+<text x="48.9" y="152.15" class="s secf num" text-anchor="end">5</text>
+<line x1="58" y1="122.61" x2="428" y2="122.61" class="grid thin"/>
+<text x="48.9" y="128.45" class="s secf num" text-anchor="end">15</text>
+<line x1="58" y1="98.91" x2="428" y2="98.91" class="grid thin"/>
+<text x="48.9" y="104.75" class="s secf num" text-anchor="end">45</text>
+<line x1="224.5" y1="92" x2="224.5" y2="154" class="sec dash thin"/>
+<polyline points="76.5,150.24 113.5,147.97 150.5,145.43 187.5,142.55 224.5,139.22 261.5,135.29 298.5,130.47 335.5,124.27 372.5,115.52 409.5,100.57" class="s2 thick"/>
+<circle cx="224.5" cy="139.22" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="154" x2="428" y2="154" class="zero thin"/>
+<line x1="58" y1="238" x2="428" y2="238" class="grid thin"/>
+<text x="48.9" y="243.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="211.43" x2="428" y2="211.43" class="grid thin"/>
+<text x="48.9" y="217.27" class="s secf num" text-anchor="end">300</text>
+<line x1="58" y1="184.86" x2="428" y2="184.86" class="grid thin"/>
+<text x="48.9" y="190.7" class="s secf num" text-anchor="end">600</text>
+<line x1="224.5" y1="176" x2="224.5" y2="238" class="sec dash thin"/>
+<polyline points="76.5,186.86 113.5,191.06 150.5,195.25 187.5,199.44 224.5,203.64 261.5,207.83 298.5,212.02 335.5,216.22 372.5,220.41 409.5,224.6" class="s3 thick"/>
+<circle cx="224.5" cy="203.64" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="76.5" y="258.86" class="s secf num" text-anchor="middle">0</text>
+<text x="187.5" y="258.86" class="s secf num" text-anchor="middle">30</text>
+<text x="298.5" y="258.86" class="s secf num" text-anchor="middle">60</text>
+<text x="409.5" y="258.86" class="s secf num" text-anchor="middle">90 %</text>
+<line x1="58" y1="238" x2="428" y2="238" class="zero thin"/>
+<text x="6" y="288.07" class="num" text-anchor="start">变换器占 40 %：惯性常数 0.60 s</text>
+<text x="6" y="313.1" class="num" text-anchor="start">初始频率变化率：−6.94 Hz/s</text>
+<text x="6" y="338.14" class="num" text-anchor="start">母线 2 的短路电流：388 A</text>
+</g>
+<g transform="translate(0 511.92)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">惯性常数</text>
+<line x1="129.24" y1="25.54" x2="162.62" y2="25.54" class="s2 thick"/>
+<text x="171.72" y="30.88" class="s">初始频率变化率</text>
+<line x1="302.55" y1="25.54" x2="335.93" y2="25.54" class="s3 thick"/>
+<text x="345.03" y="30.88" class="s">短路电流</text>
+</g>
+</svg>

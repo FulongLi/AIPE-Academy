@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 589.98" width="290" height="388.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The control turns measured power into a frequency, and the frequency into the angle of the voltage source</title>
+<desc id="figure-desc">A block diagram from left to right. The power set-point enters a summing junction where the measured power is subtracted. A block for the droop and a block for the virtual inertia give the frequency deviation. An integrator turns it into the angle. On the way back a block is the voltage source with that angle feeding the load, and a block measures the power, which returns to the first junction.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The control turns measured power into</text>
+<text x="6" y="51.28" class="t">a frequency, and the frequency into</text>
+<text x="6" y="76.92" class="t">the angle of the voltage source</text>
+<text x="6" y="101.12" class="s secf">Block diagram of grid-forming control: droop,</text>
+<text x="6" y="125.32" class="s secf">virtual inertia as a first-order path, the</text>
+<text x="6" y="149.52" class="s secf">integrator to the angle, the voltage source,</text>
+<text x="6" y="173.72" class="s secf">and the measured power on the way back.</text>
+<text x="6" y="197.92" class="s secf">Powers in W, frequency in Hz. A model with</text>
+<text x="6" y="222.12" class="s secf">assumed parameters, not a measured system</text>
+<g transform="translate(0 190.85)">
+<line x1="26.84" y1="84" x2="65.21" y2="84" class="ink"/>
+<polygon points="75.83,84 65.21,79.54 65.21,88.46" class="inkf" style="stroke:none"/>
+<text x="46.78" y="74.9" class="s" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="0.28em" font-size="76%">set</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="100.11" y1="84" x2="104.66" y2="84" class="ink"/>
+<polygon points="115.28,84 104.66,79.54 104.66,88.46" class="inkf" style="stroke:none"/>
+<line x1="178.02" y1="84" x2="182.57" y2="84" class="ink"/>
+<polygon points="193.19,84 182.57,79.54 182.57,88.46" class="inkf" style="stroke:none"/>
+<line x1="272.95" y1="84" x2="292.3" y2="84" class="ink"/>
+<polygon points="302.92,84 292.3,79.54 292.3,88.46" class="inkf" style="stroke:none"/>
+<text x="283.38" y="74.9" class="s" text-anchor="middle">Δ<tspan font-style="italic">f</tspan></text>
+<line x1="385.85" y1="84" x2="402.54" y2="84" class="ink"/>
+<polygon points="413.16,84 402.54,79.54 402.54,88.46" class="inkf" style="stroke:none"/>
+<text x="394.95" y="74.9" class="s" text-anchor="middle">θ</text>
+<circle cx="87.97" cy="84" r="12.14" class="ink white"/>
+<text x="69.76" y="101.52" class="s secf" text-anchor="end">+</text>
+<text x="95.56" y="111.99" class="s secf" text-anchor="start">−</text>
+<rect x="115.28" y="52.37" width="62.74" height="63.27" rx="7.59" class="neutral f"/>
+<text x="146.65" y="78.08" class="" text-anchor="middle">1/<tspan font-style="italic">K</tspan></text>
+<text x="146.65" y="100.61" class="s secf" text-anchor="middle">droop</text>
+<rect x="193.19" y="52.37" width="79.76" height="63.27" rx="7.59" class="accent f"/>
+<text x="233.07" y="78.08" class="" text-anchor="middle">1/(1+sτ)</text>
+<text x="233.07" y="100.61" class="s secf" text-anchor="middle">inertia</text>
+<rect x="302.92" y="52.37" width="82.93" height="63.27" rx="7.59" class="neutral f"/>
+<path d="M336.8 79.94 C337.4 83.28 341.8 83.58 342.71 77.81 L346.05 62.64 C346.96 56.88 351.36 57.18 351.97 60.52" class="ink"/>
+<text x="344.38" y="100.61" class="s secf" text-anchor="middle">to angle</text>
+<circle cx="399.5" cy="84" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="399.5,84 399.5,171.54" class="ink"/>
+<line x1="399.5" y1="171.54" x2="370.58" y2="171.54" class="ink"/>
+<polygon points="359.96,171.54 370.58,176.01 370.58,167.08" class="inkf" style="stroke:none"/>
+<rect x="263.51" y="139.91" width="96.45" height="63.27" rx="7.59" class="neutral f"/>
+<text x="311.73" y="165.62" class="" text-anchor="middle"><tspan font-style="italic">E</tspan>∠θ</text>
+<text x="311.73" y="188.15" class="s secf" text-anchor="middle">source</text>
+<line x1="263.51" y1="171.54" x2="234.59" y2="171.54" class="ink"/>
+<polygon points="223.97,171.54 234.59,176.01 234.59,167.08" class="inkf" style="stroke:none"/>
+<rect x="127.51" y="139.91" width="96.45" height="63.27" rx="7.59" class="neutral f"/>
+<text x="175.74" y="165.62" class="" text-anchor="middle"><tspan font-style="italic">P</tspan></text>
+<text x="175.74" y="188.15" class="s secf" text-anchor="middle">measured</text>
+<line x1="127.51" y1="171.54" x2="87.97" y2="171.54" class="ink"/>
+<line x1="87.97" y1="171.54" x2="87.97" y2="106.76" class="ink"/>
+<polygon points="87.97,96.14 83.51,106.76 92.43,106.76" class="inkf" style="stroke:none"/>
+<text x="243.74" y="224.88" class="s secf" text-anchor="middle">the load decides the power</text>
+</g>
+<g transform="translate(0 431.5)">
+<text x="6" y="24.2" class="s secf">K = 5 kW/Hz from the droop of 4 %; τ =</text>
+<text x="6" y="48.4" class="s secf">2HS/(f0 K) = 178 ms for H = 2 s on 11.11 kVA.</text>
+<text x="6" y="72.6" class="s secf">Without virtual inertia τ is zero and the</text>
+<text x="6" y="96.8" class="s secf">block passes its input unchanged. θ is the</text>
+<text x="6" y="121" class="s secf">angle against an axis that turns at 50 Hz. No</text>
+<text x="6" y="145.2" class="s secf">current limit in this model.</text>
+</g>
+</svg>

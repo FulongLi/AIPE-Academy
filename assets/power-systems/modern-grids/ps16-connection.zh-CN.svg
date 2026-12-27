@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216.73" width="720" height="354.65" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在弱连接上，变换器自身的电流会改变它测得的电压</title>
+<desc id="figure-desc">一个自上而下的电路。1 标幺值的刚性电源经 0.667 pu, 9.6 欧 的电抗接到并网点。变换器在并网点处是一个电流源，注入 0.9 pu 的有功电流。并网点电压为 0.800 pu，低于电源电压。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">在弱连接上，变换器自身的电流会改变它测得的电压</text>
+<text x="6" y="22.55" class="s secf">课程网络的弱连接，取一相，以变换器额定容量 11.11 kVA 为基准的标幺值：图示为短路比 1.5。由假设数据计算，不是测量值</text>
+<g transform="translate(0 -5.41)">
+<rect x="227.84" y="134.5" width="33.8" height="39" rx="2.44" class="accent f"/>
+<polyline points="166.74,37 244.74,37 244.74,50" class="ink"/>
+<polyline points="244.74,102 244.74,115" class="ink"/>
+<polyline points="244.74,115 244.74,128" class="ink"/>
+<rect x="205.74" y="113.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 166.74 76 L 166.74 89" class="ink"/>
+<path d="M 179.74 63 C 179.74 70.18 173.92 76 166.74 76 C 159.57 76 153.74 70.18 153.74 63 C 153.74 55.82 159.57 50 166.74 50 C 173.92 50 179.74 55.82 179.74 63 Z" class="ink"/>
+<path d="M 166.74 37 L 166.74 50" class="ink"/>
+<path d="M 159.59 63 C 161.93 54.94 164.4 54.94 166.74 63 C 169.08 71.06 171.55 71.06 173.89 63" class="ink"/>
+<path d="M 160.24 95.5 L 173.24 95.5" class="ink"/>
+<path d="M 162.84 98.1 L 170.64 98.1" class="ink"/>
+<path d="M 165.44 100.7 L 168.04 100.7" class="ink"/>
+<path d="M 166.74 89 L 166.74 95.5" class="ink"/>
+<path d="M 244.74 86.4 C 246.12 86.4 247.45 86.95 248.42 87.92 C 249.4 88.9 249.94 90.22 249.94 91.6 C 249.94 92.98 249.4 94.3 248.42 95.28 C 247.45 96.25 246.12 96.8 244.74 96.8" class="ink"/>
+<path d="M 244.74 76 C 247.62 76 249.94 78.33 249.94 81.2 C 249.94 84.07 247.62 86.4 244.74 86.4" class="ink"/>
+<path d="M 244.74 65.6 C 247.62 65.6 249.94 67.93 249.94 70.8 C 249.94 73.67 247.62 76 244.74 76" class="ink"/>
+<path d="M 244.74 55.2 C 247.62 55.2 249.94 57.53 249.94 60.4 C 249.94 61.78 249.4 63.1 248.42 64.08 C 247.45 65.05 246.12 65.6 244.74 65.6" class="ink"/>
+<path d="M 244.74 102 L 244.74 96.8" class="ink"/>
+<path d="M 244.74 50 L 244.74 55.2" class="ink"/>
+<path d="M 244.74 167 L 244.74 180" class="ink"/>
+<path d="M 257.74 154 C 257.74 161.18 251.92 167 244.74 167 C 237.57 167 231.74 161.18 231.74 154 C 231.74 146.82 237.57 141 244.74 141 C 251.92 141 257.74 146.82 257.74 154 Z" class="ink"/>
+<path d="M 244.74 128 L 244.74 141" class="ink"/>
+<path d="M 244.74 161.8 L 244.74 150.1" class="ink"/>
+<path d="M 244.74 145.55 L 241.62 151.4 L 247.86 151.4 Z" class="inkf" style="stroke:none"/>
+<path d="M 238.24 186.5 L 251.24 186.5" class="ink"/>
+<path d="M 240.84 189.1 L 248.64 189.1" class="ink"/>
+<path d="M 243.44 191.7 L 246.04 191.7" class="ink"/>
+<path d="M 244.74 180 L 244.74 186.5" class="ink"/>
+<text x="145.94" y="61.01" class="" text-anchor="end">刚性电源</text>
+<text x="145.94" y="70.94" class="secf" text-anchor="end">1 pu</text>
+<text x="257.74" y="74.01" class="" text-anchor="start">电网电抗</text>
+<text x="257.74" y="83.94" class="secf" text-anchor="start">0.667 pu, 9.6 Ω</text>
+<text x="290.24" y="113.01" class="" text-anchor="start">并网点</text>
+<text x="290.24" y="122.94" class="secf" text-anchor="start">0.800 pu</text>
+<text x="265.54" y="152.01" class="" text-anchor="start">变换器</text>
+<text x="265.54" y="161.94" class="secf" text-anchor="start">0.9 pu</text>
+</g>
+<g transform="translate(0 189.96)">
+<text x="6" y="10.63" class="s secf">以变换器额定容量为基准的电抗标幺值：短路比的倒数。变换器 0.9 pu 的有功电流（有效值 14.4 A）在额定电压下对应</text>
+<text x="6" y="21.27" class="s secf">10 kW；在这里只送出 8.00 kW。</text>
+</g>
+</svg>

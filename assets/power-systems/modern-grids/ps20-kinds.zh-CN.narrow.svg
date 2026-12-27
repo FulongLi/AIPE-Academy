@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 581.95" width="290" height="383.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">微电网只有一个并网点，内部有四种角色：有的构网，有的馈电，有的储能，有的用电</title>
+<desc id="figure-desc">一幅自上而下的单线图。电网经过一台断路器（并网点）接到交流母线。交流母线上挂着标为“构网”的发电机组和标为“用电”的负载。一台变换器把交流母线与它下面的直流母线连接起来。直流母线上挂着标为“馈电”的光伏、标为“储能”的蓄电池和第二个负载。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">微电网只有一个并网点，内部有四种角色：有的</text>
+<text x="6" y="51.28" class="t">构网，有的馈电，有的储能，有的用电</text>
+<text x="6" y="75.48" class="s secf">混合微电网的单线图：一条交流母线和一条直流母线由一</text>
+<text x="6" y="99.68" class="s secf">台变换器连接。这是原理图，没有数值；光伏、蓄电池和</text>
+<text x="6" y="123.88" class="s secf">直流负载各自的变换器没有画出。不是测量值</text>
+<g transform="translate(0 116.97)">
+<polyline points="102,58 102,70" class="ink"/>
+<polyline points="102,118 102,130" class="ink"/>
+<polyline points="66,130 66,154" class="ink"/>
+<polyline points="126,130 126,154" class="ink"/>
+<polyline points="258,130 258,154" class="ink"/>
+<polyline points="258,202 258,298" class="ink"/>
+<polyline points="66,298 66,322" class="ink"/>
+<polyline points="162,298 162,322" class="ink"/>
+<polyline points="258,298 258,322" class="ink"/>
+<rect x="30" y="127.04" width="264" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="30" y="295.04" width="264" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 102 58 L 102 52" class="ink"/>
+<path d="M 114 52 L 90 52 L 90 28 L 114 28 Z" class="ink"/>
+<path d="M 114 40 L 102 52" class="ink"/>
+<path d="M 114 28 L 90 52" class="ink"/>
+<path d="M 102 28 L 90 40" class="ink"/>
+<path d="M 102 52 L 90 40" class="ink"/>
+<path d="M 114 52 L 90 28" class="ink"/>
+<path d="M 114 40 L 102 28" class="ink"/>
+<path d="M 102 70 L 102 86.8" class="ink"/>
+<path d="M 102 101.2 L 102 118" class="ink"/>
+<path d="M 94.8 86.8 L 109.2 86.8 L 109.2 101.2 L 94.8 101.2 Z" class="ink"/>
+<path d="M 66 154 L 66 157" class="ink"/>
+<path d="M 87 178 C 87 189.59 77.59 199 66 199 C 54.41 199 45 189.59 45 178 C 45 166.41 54.41 157 66 157 C 77.59 157 87 166.41 87 178" class="ink"/>
+<text x="66" y="184.01" class="s" text-anchor="middle">G</text>
+<path d="M 126 154 L 126 168.4" class="ink"/>
+<path d="M 126 178 L 122.16 168.4 L 129.84 168.4 Z" class="inkf" style="stroke:none"/>
+<path d="M 258 154 L 258 157" class="ink"/>
+<path d="M 258 199 L 258 202" class="ink"/>
+<path d="M 237 157 L 279 157 L 279 199 L 237 199 Z" class="ink"/>
+<path d="M 237 157 L 279 199" class="ink"/>
+<text x="266.6" y="171.66" class="s" text-anchor="middle">3~</text>
+<text x="244.4" y="196.36" class="s" text-anchor="middle">=</text>
+<path d="M 66 322 L 66 328" class="ink"/>
+<path d="M 66 364 L 66 370" class="ink"/>
+<path d="M 52.8 328 L 79.2 328 L 79.2 364 L 52.8 364 Z" class="ink"/>
+<path d="M 52.8 328 L 66 341.2 L 79.2 328" class="ink"/>
+<path d="M 52.8 348.4 L 79.2 348.4" class="ink"/>
+<path d="M 52.8 356.2 L 79.2 356.2" class="ink"/>
+<path d="M 66 348.4 L 66 364" class="ink"/>
+<path d="M 38.4 328.6 L 44.59 333.34" class="ink"/>
+<path d="M 48.6 336.4 L 43.37 334.94 L 45.82 331.73 Z" class="inkf" style="stroke:none"/>
+<path d="M 38.4 339.4 L 44.59 344.14" class="ink"/>
+<path d="M 48.6 347.2 L 43.37 345.74 L 45.82 342.53 Z" class="inkf" style="stroke:none"/>
+<path d="M 162 322 L 162 334" class="ink"/>
+<path d="M 162 358 L 162 370" class="ink"/>
+<path d="M 152.4 334 L 171.6 334" class="ink"/>
+<path d="M 157.2 338.8 L 166.8 338.8" class="ink"/>
+<path d="M 152.4 353.2 L 171.6 353.2" class="ink"/>
+<path d="M 157.2 358 L 166.8 358" class="ink"/>
+<path d="M 162 341.2 L 162 343.6" class="ink"/>
+<path d="M 162 345.4 L 162 347.8" class="ink"/>
+<path d="M 162 349.6 L 162 352" class="ink"/>
+<path d="M 258 322 L 258 336.4" class="ink"/>
+<path d="M 258 346 L 254.16 336.4 L 261.84 336.4 Z" class="inkf" style="stroke:none"/>
+<text x="82.8" y="49.26" class="" text-anchor="end">电网</text>
+<text x="116.4" y="100.26" class="" text-anchor="start">并网点</text>
+<text x="300" y="136.26" class="" text-anchor="start">交流母线</text>
+<text x="66" y="222.89" class="" text-anchor="middle">发电机组</text>
+<text x="66" y="243.75" class="secf" text-anchor="middle">构网</text>
+<text x="138" y="161.83" class="" text-anchor="start">负载</text>
+<text x="138" y="182.69" class="secf" text-anchor="start">用电</text>
+<text x="286.2" y="184.26" class="" text-anchor="start">变换器</text>
+<text x="300" y="304.26" class="" text-anchor="start">直流母线</text>
+<text x="86.4" y="341.83" class="" text-anchor="start">光伏</text>
+<text x="86.4" y="362.69" class="secf" text-anchor="start">馈电</text>
+<text x="178.8" y="341.83" class="" text-anchor="start">蓄电池</text>
+<text x="178.8" y="362.69" class="secf" text-anchor="start">储能</text>
+<text x="270" y="329.83" class="" text-anchor="start">负载</text>
+<text x="270" y="350.69" class="secf" text-anchor="start">用电</text>
+</g>
+<g transform="translate(0 496.08)">
+<text x="6" y="24.2" class="s secf">只有交流母线时是交流微电网，只有直流母线时是直流微</text>
+<text x="6" y="48.4" class="s secf">电网，两者都有时是混合微电网。母线 1 处断路器断开</text>
+<text x="6" y="72.6" class="s secf">的课程网络是一个交流微电网。</text>
+</g>
+</svg>

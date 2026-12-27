@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 722.41" width="290" height="476.14" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Reactive power supplied at the connection point lifts the voltage and moves the limit out</title>
+<desc id="figure-desc">A plot with three curves of voltage against injected power at a short-circuit ratio of 1.5. Without reactive power the curve starts at 1 per unit and turns back at 0.75 per unit of power, left of a dashed line at 0.9, the power of the design. With 0.3 per unit of reactive power the curve starts higher, passes through nominal voltage exactly on the dashed line and turns back at 1.01. With all the reactive power the rating leaves, 0.436 per unit, it starts higher still and turns back at 1.10.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Reactive power supplied at the</text>
+<text x="6" y="51.28" class="t">connection point lifts the voltage and</text>
+<text x="6" y="76.92" class="t">moves the limit out</text>
+<text x="6" y="101.12" class="s secf">Voltage at the connection point in pu of</text>
+<text x="6" y="125.32" class="s secf">nominal against the injected active power in</text>
+<text x="6" y="149.52" class="s secf">pu of the converter's rating, at a</text>
+<text x="6" y="173.72" class="s secf">short-circuit ratio of 1.5, for three values</text>
+<text x="6" y="197.92" class="s secf">of the reactive power the converter supplies</text>
+<text x="6" y="222.12" class="s secf">there. Calculated from assumed data, not</text>
+<text x="6" y="246.32" class="s secf">measured</text>
+<g transform="translate(0 261.34)">
+<line x1="58" y1="200.03" x2="430" y2="200.03" class="grid thin"/>
+<text x="48.9" y="205.87" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="135.74" x2="430" y2="135.74" class="grid thin"/>
+<text x="48.9" y="141.58" class="s secf num" text-anchor="end">0.5</text>
+<line x1="58" y1="71.46" x2="430" y2="71.46" class="grid thin"/>
+<text x="48.9" y="77.3" class="s secf num" text-anchor="end">1.0</text>
+<line x1="206.8" y1="20.03" x2="206.8" y2="200.03" class="grid thin"/>
+<line x1="355.6" y1="20.03" x2="355.6" y2="200.03" class="grid thin"/>
+<line x1="58" y1="200.03" x2="430" y2="200.03" class="zero thin"/>
+<text x="58" y="220.89" class="s secf num" text-anchor="middle">0</text>
+<text x="206.8" y="220.89" class="s secf num" text-anchor="middle">0.5</text>
+<text x="355.6" y="220.89" class="s secf num" text-anchor="middle">1 pu</text>
+<line x1="325.84" y1="20.03" x2="325.84" y2="200.03" class="sec dash"/>
+<polyline points="58,71.46 63.84,71.47 69.68,71.5 75.51,71.56 81.33,71.63 87.13,71.73 92.92,71.85 98.67,72 104.41,72.16 110.11,72.35 115.77,72.56 121.39,72.79 126.97,73.04 132.51,73.31 137.99,73.61 143.41,73.93 148.78,74.27 154.09,74.63 159.33,75.01 164.5,75.41 169.6,75.84 174.62,76.28 179.56,76.75 184.42,77.24 189.19,77.75 193.88,78.28 198.46,78.83 202.96,79.4 207.35,80 211.64,80.61 215.83,81.24 219.9,81.9 223.87,82.57 227.72,83.27 231.46,83.98 235.08,84.72 238.57,85.47 241.94,86.24 245.19,87.04 248.31,87.85 251.3,88.68 254.15,89.53 256.87,90.4 259.46,91.29 261.9,92.2 264.21,93.12 266.38,94.07 268.4,95.03 270.28,96.01 272.01,97.01 273.59,98.03 275.03,99.06 276.32,100.11 277.46,101.18 278.45,102.26 279.29,103.36 279.98,104.48 280.51,105.61 280.89,106.77 281.12,107.93 281.2,109.11 281.12,110.31 280.89,111.52 280.51,112.75 279.98,114 279.29,115.25 278.45,116.53 277.46,117.81 276.32,119.11 275.03,120.43 273.59,121.76 272.01,123.1 270.28,124.46 268.4,125.82 266.38,127.2 264.21,128.6 261.9,130 259.46,131.42 256.87,132.85 254.15,134.29 251.3,135.74 248.31,137.2 245.19,138.68 241.94,140.16 238.57,141.66 235.08,143.16 231.46,144.68 227.72,146.2 223.87,147.73 219.9,149.27 215.83,150.83 211.64,152.38 207.35,153.95 202.96,155.53 198.46,157.11 193.88,158.7 189.19,160.3 184.42,161.9 179.56,163.51 174.62,165.13 169.6,166.75 164.5,168.38 159.33,170.01 154.09,171.65 148.78,173.3 143.41,174.94 137.99,176.6 132.51,178.25 126.97,179.91 121.39,181.58 115.77,183.25 110.11,184.92 104.41,186.59 98.67,188.26 92.92,189.94 87.13,191.62 81.33,193.3 75.51,194.98 69.68,196.66 63.84,198.34 58,200.03" class="s1 thick"/>
+<circle cx="281.2" cy="109.11" r="6.83" class="s1"/>
+<polyline points="58,49.49 65.84,49.51 73.67,49.54 81.49,49.61 89.3,49.7 97.09,49.81 104.84,49.95 112.57,50.11 120.26,50.3 127.91,50.51 135.5,50.75 143.05,51.02 150.54,51.31 157.96,51.62 165.31,51.96 172.6,52.32 179.8,52.71 186.92,53.13 193.95,53.56 200.89,54.03 207.73,54.51 214.46,55.02 221.09,55.56 227.61,56.12 234.01,56.7 240.3,57.31 246.45,57.94 252.48,58.59 258.37,59.27 264.13,59.97 269.75,60.7 275.22,61.45 280.54,62.22 285.71,63.01 290.72,63.83 295.57,64.67 300.26,65.53 304.79,66.41 309.14,67.32 313.33,68.25 317.33,69.2 321.17,70.17 324.82,71.16 328.28,72.18 331.57,73.21 334.66,74.27 337.56,75.35 340.28,76.44 342.8,77.56 345.12,78.7 347.25,79.85 349.18,81.03 350.91,82.23 352.44,83.44 353.77,84.68 354.89,85.93 355.81,87.2 356.53,88.49 357.04,89.79 357.35,91.12 357.45,92.46 357.35,93.81 357.04,95.19 356.53,96.58 355.81,97.99 354.89,99.41 353.77,100.85 352.44,102.3 350.91,103.77 349.18,105.25 347.25,106.75 345.12,108.26 342.8,109.78 340.28,111.32 337.56,112.86 334.66,114.42 331.57,116 328.28,117.58 324.82,119.18 321.17,120.78 317.33,122.39 313.33,124.02 309.14,125.65 304.79,127.29 300.26,128.94 295.57,130.6 290.72,132.26 285.71,133.92 280.54,135.6 275.22,137.27 269.75,138.95 264.13,140.63 258.37,142.32 252.48,144 246.45,145.68 240.3,147.36 234.01,149.04 227.61,150.71 221.09,152.37 214.46,154.02 207.73,155.67 200.89,157.29 193.95,158.91 186.92,160.5 179.8,162.07 172.6,163.61 165.31,165.12 157.96,166.58 150.54,168.01 143.05,169.38 135.5,170.7 127.91,171.94 120.26,173.11 112.57,174.18 104.84,175.15 97.09,176 89.3,176.72 81.49,177.3 73.67,177.72 65.84,177.98 58,178.06" class="s2 thick"/>
+<circle cx="357.45" cy="92.46" r="6.83" class="s2"/>
+<polyline points="58,41.21 66.59,41.22 75.18,41.26 83.75,41.33 92.31,41.42 100.84,41.54 109.34,41.68 117.81,41.85 126.24,42.05 134.62,42.27 142.95,42.52 151.22,42.79 159.42,43.09 167.56,43.42 175.62,43.77 183.6,44.15 191.5,44.55 199.3,44.98 207.01,45.44 214.61,45.92 222.11,46.42 229.49,46.95 236.76,47.51 243.9,48.09 250.92,48.69 257.81,49.32 264.55,49.98 271.16,50.66 277.62,51.36 283.93,52.09 290.08,52.84 296.08,53.62 301.91,54.42 307.58,55.24 313.07,56.09 318.39,56.96 323.53,57.86 328.49,58.77 333.26,59.71 337.85,60.67 342.24,61.66 346.44,62.67 350.44,63.69 354.24,64.74 357.84,65.82 361.23,66.91 364.42,68.03 367.39,69.16 370.15,70.32 372.7,71.49 375.03,72.69 377.15,73.91 379.04,75.14 380.72,76.4 382.17,77.67 383.41,78.97 384.42,80.28 385.2,81.61 385.77,82.96 386.1,84.32 386.22,85.71 386.1,87.11 385.77,88.52 385.2,89.96 384.42,91.41 383.41,92.87 382.17,94.35 380.72,95.84 379.04,97.35 377.15,98.88 375.03,100.41 372.7,101.96 370.15,103.52 367.39,105.1 364.42,106.68 361.23,108.28 357.84,109.89 354.24,111.5 350.44,113.13 346.44,114.77 342.24,116.41 337.85,118.06 333.26,119.72 328.49,121.38 323.53,123.05 318.39,124.73 313.07,126.41 307.58,128.09 301.91,129.77 296.08,131.45 290.08,133.13 283.93,134.81 277.62,136.49 271.16,138.17 264.55,139.83 257.81,141.49 250.92,143.14 243.9,144.78 236.76,146.4 229.49,148.01 222.11,149.6 214.61,151.16 207.01,152.7 199.3,154.21 191.5,155.69 183.6,157.13 175.62,158.53 167.56,159.88 159.42,161.17 151.22,162.41 142.95,163.57 134.62,164.66 126.24,165.67 117.81,166.59 109.34,167.4 100.84,168.11 92.31,168.7 83.75,169.17 75.18,169.51 66.59,169.71 58,169.78" class="s3 thick"/>
+<circle cx="386.22" cy="85.71" r="6.83" class="s3"/>
+<circle cx="325.84" cy="71.46" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="11.68" class="s secf" text-anchor="start">voltage at the connection point</text>
+<text x="244" y="243.42" class="s secf" text-anchor="middle">injected active power</text>
+</g>
+<g transform="translate(0 519.71)">
+<line x1="6" y1="30.54" x2="39.38" y2="30.54" class="s1 thick"/>
+<text x="48.48" y="35.88" class="s">no reactive power</text>
+<line x1="221.37" y1="30.54" x2="254.75" y2="30.54" class="s2 thick"/>
+<text x="263.85" y="35.88" class="s">supplies 3.33 kvar</text>
+<line x1="6" y1="56.41" x2="39.38" y2="56.41" class="s3 thick"/>
+<text x="48.48" y="61.75" class="s">supplies 4.84 kvar</text>
+<line x1="230.71" y1="56.41" x2="264.09" y2="56.41" class="sec dash thick"/>
+<text x="273.2" y="61.75" class="s">10 kW, 0.9 pu</text>
+<text x="6" y="92.63" class="s secf">Rings: the limits, 0.75, 1.01 and 1.10 pu.</text>
+<text x="6" y="116.83" class="s secf">Dot: with 0.3 pu of reactive power,</text>
+<text x="6" y="141.03" class="s secf">3.33 kvar, the converter delivers 10 kW at</text>
+<text x="6" y="165.23" class="s secf">nominal voltage, with 0.949 pu of its rated</text>
+<text x="6" y="189.43" class="s secf">current.</text>
+</g>
+</svg>

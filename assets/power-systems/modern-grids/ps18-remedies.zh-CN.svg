@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216.8" width="720" height="354.77" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">补回随同步电机离开的东西有三种办法，没有哪一种能全部补回</title>
+<desc id="figure-desc">一张四行三列的图表。惯量：构网型变换器在自身限度内提供，同步调相机提供，快速备用不提供。短路电流：同上。阻抗后面的电压源：变换器和调相机提供，快速备用不提供。持续功率：变换器在自身限度内提供，调相机不提供，快速备用提供。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">补回随同步电机离开的东西有三种办法，没有哪一种能全部补回</text>
+<text x="6" y="22.55" class="s secf">构网型变换器、同步调相机和快速备用各自能给系统什么。这是原理图，没有假设数值；没有计算，也不是测量值</text>
+<g transform="translate(0 29.15)">
+<text x="107.2" y="9.53" class="s" text-anchor="middle">构网型</text>
+<text x="107.2" y="19.07" class="s" text-anchor="middle">变换器</text>
+<text x="238.72" y="9.53" class="s" text-anchor="middle">同步</text>
+<text x="238.72" y="19.07" class="s" text-anchor="middle">调相机</text>
+<text x="370.24" y="9.53" class="s" text-anchor="middle">快速</text>
+<text x="370.24" y="19.07" class="s" text-anchor="middle">备用</text>
+<line x1="6" y1="22.88" x2="436" y2="22.88" class="grid thin"/>
+<text x="6" y="37.36" class="s" text-anchor="start">惯量</text>
+<circle cx="107.2" cy="34.8" r="3.97" class="sec"/>
+<circle cx="107.2" cy="34.8" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.72" cy="34.8" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="370.24" cy="34.8" r="3.97" class="sec"/>
+<line x1="6" y1="46.71" x2="436" y2="46.71" class="grid thin"/>
+<text x="6" y="61.2" class="s" text-anchor="start">短路电流</text>
+<circle cx="107.2" cy="58.63" r="3.97" class="sec"/>
+<circle cx="107.2" cy="58.63" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.72" cy="58.63" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="370.24" cy="58.63" r="3.97" class="sec"/>
+<line x1="6" y1="70.55" x2="436" y2="70.55" class="grid thin"/>
+<text x="6" y="85.03" class="s" text-anchor="start">电压源</text>
+<circle cx="107.2" cy="82.46" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="238.72" cy="82.46" r="3.97" class="s1f" style="stroke:none"/>
+<circle cx="370.24" cy="82.46" r="3.97" class="sec"/>
+<line x1="6" y1="94.38" x2="436" y2="94.38" class="grid thin"/>
+<text x="6" y="108.86" class="s" text-anchor="start">持续功率</text>
+<circle cx="107.2" cy="106.3" r="3.97" class="sec"/>
+<circle cx="107.2" cy="106.3" r="1.99" class="s1f" style="stroke:none"/>
+<circle cx="238.72" cy="106.3" r="3.97" class="sec"/>
+<circle cx="370.24" cy="106.3" r="3.97" class="s1f" style="stroke:none"/>
+<line x1="6" y1="118.21" x2="436" y2="118.21" class="grid thin"/>
+<circle cx="9.97" cy="128.26" r="3.97" class="s1f" style="stroke:none"/>
+<text x="17.61" y="130.61" class="s secf" text-anchor="start">能提供</text>
+<circle cx="9.97" cy="140.18" r="3.97" class="sec"/>
+<circle cx="9.97" cy="140.18" r="1.99" class="s1f" style="stroke:none"/>
+<text x="17.61" y="142.52" class="s secf" text-anchor="start">在自身电流和能量的限度内提供</text>
+<circle cx="9.97" cy="152.09" r="3.97" class="sec"/>
+<text x="17.61" y="154.44" class="s secf" text-anchor="start">不提供</text>
+</g>
+<g transform="translate(0 190.04)">
+<text x="6" y="10.63" class="s secf">构网型变换器只在电流限值以内才是电压源，而且背后要有储能或备用功率才能提供能量。同步调相机是没有原动机的同步电机：它</text>
+<text x="6" y="21.27" class="s secf">的转子只能短时放出能量，不能持续提供功率。快速备用是跟随所测频率的功率：它在最初一瞬之后才到。</text>
+</g>
+</svg>

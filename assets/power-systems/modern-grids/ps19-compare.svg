@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 243.09" width="720" height="397.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At the peak of the AC voltage, DC loses as much in two conductors as AC in three; at twice the AC voltage it loses half</title>
+<desc id="figure-desc">Three horizontal bars on a scale from 0 to 50 watts. Three-phase AC at 400 volts: 14.43 amperes in each of three conductors, 40 watts, a drop of 0.40 %. DC at 566 volts, the peak of the AC voltage between two lines: 17.68 amperes in two conductors, 40 watts, 0.40 %. DC at 800 volts: 12.5 amperes, 20 watts, 0.20 %.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">At the peak of the AC voltage, DC loses as much in two conductors as AC in three;</text>
+<text x="6" y="23.83" class="t">at twice the AC voltage it loses half</text>
+<text x="6" y="34.47" class="s secf">Loss in W in the 200 m of cable B for 10 kW; each row also gives the current in a conductor and the</text>
+<text x="6" y="45.1" class="s secf">voltage drop in per cent of the nominal voltage. Calculated from assumed data, not measured</text>
+<g transform="translate(0 48.28)">
+<line x1="58" y1="10.27" x2="58" y2="130.07" class="grid thin"/>
+<line x1="132.4" y1="10.27" x2="132.4" y2="130.07" class="grid thin"/>
+<line x1="206.8" y1="10.27" x2="206.8" y2="130.07" class="grid thin"/>
+<line x1="281.2" y1="10.27" x2="281.2" y2="130.07" class="grid thin"/>
+<line x1="355.6" y1="10.27" x2="355.6" y2="130.07" class="grid thin"/>
+<line x1="430" y1="10.27" x2="430" y2="130.07" class="grid thin"/>
+<text x="58" y="139.23" class="s secf num" text-anchor="middle">0</text>
+<text x="132.4" y="139.23" class="s secf num" text-anchor="middle">10</text>
+<text x="206.8" y="139.23" class="s secf num" text-anchor="middle">20</text>
+<text x="281.2" y="139.23" class="s secf num" text-anchor="middle">30</text>
+<text x="355.6" y="139.23" class="s secf num" text-anchor="middle">40</text>
+<text x="434.4" y="139.23" class="s secf num" text-anchor="end">50 W</text>
+<line x1="58" y1="130.07" x2="430" y2="130.07" class="zero thin"/>
+<text x="60.44" y="19.43" class="s num" text-anchor="start">AC 400 V, 3 conductors: 14.43 A, 0.40 %</text>
+<rect x="58" y="22.73" width="297.6" height="14" rx="0" class="s1f" style="stroke:none"/>
+<text x="359.27" y="32.3" class="s num" text-anchor="start">40 W</text>
+<text x="60.44" y="59.37" class="s num" text-anchor="start">DC 566 V, 2 conductors: 17.68 A, 0.40 %</text>
+<rect x="58" y="62.67" width="297.6" height="14" rx="0" class="s2f" style="stroke:none"/>
+<text x="359.27" y="72.23" class="s num" text-anchor="start">40 W</text>
+<text x="60.44" y="99.3" class="s num" text-anchor="start">DC 800 V, 2 conductors: 12.5 A, 0.20 %</text>
+<rect x="58" y="102.6" width="148.8" height="14" rx="0" class="s2f" style="stroke:none"/>
+<text x="210.47" y="112.17" class="s num" text-anchor="start">20 W</text>
+</g>
+<g transform="translate(0 193.96)">
+<text x="6" y="22.37" class="s secf">566 V is the peak of 400 V RMS between two lines; 800 V is the DC link voltage of the design. The</text>
+<text x="6" y="33" class="s secf">percentage is the drop along the cable against the nominal voltage: phase voltage for AC, pole-to-pole</text>
+<text x="6" y="43.63" class="s secf">for DC.</text>
+</g>
+</svg>

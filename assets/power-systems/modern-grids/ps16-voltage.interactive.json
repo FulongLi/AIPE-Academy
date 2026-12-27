@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps16-voltage",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "short-circuit-ratio",
+    "kind": "range",
+    "label": {
+      "en": "Short-circuit ratio",
+      "zh-CN": "短路比"
+    }
+  },
+  "default": 0,
+  "steps": [
+    {
+      "frame": "ps16-voltage",
+      "number": 1.5,
+      "value": {
+        "en": "1.5",
+        "zh-CN": "1.5"
+      },
+      "alt": {
+        "en": "At a short-circuit ratio of 1.5 the reactance is 0.667 pu, 9.60 Ω and the power limit at unity power factor is 0.75 pu, 8.33 kW. With 0.9 pu of current the converter sees 0.800 pu and delivers 8.00 kW.",
+        "zh-CN": "短路比为 1.5 时，电抗为 0.667 pu, 9.60 Ω，单位功率因数下的功率极限为 0.75 pu, 8.33 kW。电流为 0.9 pu 时，变换器处的电压为 0.800 pu，送出 8.00 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance",
+            "zh-CN": "电抗"
+          },
+          "value": {
+            "en": "0.667 pu, 9.60 Ω",
+            "zh-CN": "0.667 pu, 9.60 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Power limit",
+            "zh-CN": "功率极限"
+          },
+          "value": {
+            "en": "0.75 pu, 8.33 kW",
+            "zh-CN": "0.75 pu, 8.33 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "At 0.9 pu of current",
+            "zh-CN": "电流为 0.9 pu 时"
+          },
+          "value": {
+            "en": "0.800 pu, 8.00 kW",
+            "zh-CN": "0.800 pu, 8.00 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps16-voltage.f02",
+      "number": 2.0,
+      "value": {
+        "en": "2",
+        "zh-CN": "2"
+      },
+      "alt": {
+        "en": "At a short-circuit ratio of 2 the reactance is 0.500 pu, 7.20 Ω and the power limit at unity power factor is 1.00 pu, 11.11 kW. With 0.9 pu of current the converter sees 0.893 pu and delivers 8.93 kW.",
+        "zh-CN": "短路比为 2 时，电抗为 0.500 pu, 7.20 Ω，单位功率因数下的功率极限为 1.00 pu, 11.11 kW。电流为 0.9 pu 时，变换器处的电压为 0.893 pu，送出 8.93 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance",
+            "zh-CN": "电抗"
+          },
+          "value": {
+            "en": "0.500 pu, 7.20 Ω",
+            "zh-CN": "0.500 pu, 7.20 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Power limit",
+            "zh-CN": "功率极限"
+          },
+          "value": {
+            "en": "1.00 pu, 11.11 kW",
+            "zh-CN": "1.00 pu, 11.11 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "At 0.9 pu of current",
+            "zh-CN": "电流为 0.9 pu 时"
+          },
+          "value": {
+            "en": "0.893 pu, 8.93 kW",
+            "zh-CN": "0.893 pu, 8.93 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps16-voltage.f03",
+      "number": 3.0,
+      "value": {
+        "en": "3",
+        "zh-CN": "3"
+      },
+      "alt": {
+        "en": "At a short-circuit ratio of 3 the reactance is 0.333 pu, 4.80 Ω and the power limit at unity power factor is 1.50 pu, 16.67 kW. With 0.9 pu of current the converter sees 0.954 pu and delivers 9.54 kW.",
+        "zh-CN": "短路比为 3 时，电抗为 0.333 pu, 4.80 Ω，单位功率因数下的功率极限为 1.50 pu, 16.67 kW。电流为 0.9 pu 时，变换器处的电压为 0.954 pu，送出 9.54 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance",
+            "zh-CN": "电抗"
+          },
+          "value": {
+            "en": "0.333 pu, 4.80 Ω",
+            "zh-CN": "0.333 pu, 4.80 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Power limit",
+            "zh-CN": "功率极限"
+          },
+          "value": {
+            "en": "1.50 pu, 16.67 kW",
+            "zh-CN": "1.50 pu, 16.67 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "At 0.9 pu of current",
+            "zh-CN": "电流为 0.9 pu 时"
+          },
+          "value": {
+            "en": "0.954 pu, 9.54 kW",
+            "zh-CN": "0.954 pu, 9.54 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps16-voltage.f04",
+      "number": 5.0,
+      "value": {
+        "en": "5",
+        "zh-CN": "5"
+      },
+      "alt": {
+        "en": "At a short-circuit ratio of 5 the reactance is 0.200 pu, 2.88 Ω and the power limit at unity power factor is 2.50 pu, 27.78 kW. With 0.9 pu of current the converter sees 0.984 pu and delivers 9.84 kW.",
+        "zh-CN": "短路比为 5 时，电抗为 0.200 pu, 2.88 Ω，单位功率因数下的功率极限为 2.50 pu, 27.78 kW。电流为 0.9 pu 时，变换器处的电压为 0.984 pu，送出 9.84 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance",
+            "zh-CN": "电抗"
+          },
+          "value": {
+            "en": "0.200 pu, 2.88 Ω",
+            "zh-CN": "0.200 pu, 2.88 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Power limit",
+            "zh-CN": "功率极限"
+          },
+          "value": {
+            "en": "2.50 pu, 27.78 kW",
+            "zh-CN": "2.50 pu, 27.78 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "At 0.9 pu of current",
+            "zh-CN": "电流为 0.9 pu 时"
+          },
+          "value": {
+            "en": "0.984 pu, 9.84 kW",
+            "zh-CN": "0.984 pu, 9.84 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps16-voltage.f05",
+      "number": 10.0,
+      "value": {
+        "en": "10",
+        "zh-CN": "10"
+      },
+      "alt": {
+        "en": "At a short-circuit ratio of 10 the reactance is 0.100 pu, 1.44 Ω and the power limit at unity power factor is 5.00 pu, 55.56 kW. With 0.9 pu of current the converter sees 0.996 pu and delivers 9.96 kW.",
+        "zh-CN": "短路比为 10 时，电抗为 0.100 pu, 1.44 Ω，单位功率因数下的功率极限为 5.00 pu, 55.56 kW。电流为 0.9 pu 时，变换器处的电压为 0.996 pu，送出 9.96 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance",
+            "zh-CN": "电抗"
+          },
+          "value": {
+            "en": "0.100 pu, 1.44 Ω",
+            "zh-CN": "0.100 pu, 1.44 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Power limit",
+            "zh-CN": "功率极限"
+          },
+          "value": {
+            "en": "5.00 pu, 55.56 kW",
+            "zh-CN": "5.00 pu, 55.56 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "At 0.9 pu of current",
+            "zh-CN": "电流为 0.9 pu 时"
+          },
+          "value": {
+            "en": "0.996 pu, 9.96 kW",
+            "zh-CN": "0.996 pu, 9.96 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps16-voltage.f06",
+      "number": 20.0,
+      "value": {
+        "en": "20",
+        "zh-CN": "20"
+      },
+      "alt": {
+        "en": "At a short-circuit ratio of 20 the reactance is 0.050 pu, 0.72 Ω and the power limit at unity power factor is 10.00 pu, 111.11 kW. With 0.9 pu of current the converter sees 0.999 pu and delivers 9.99 kW.",
+        "zh-CN": "短路比为 20 时，电抗为 0.050 pu, 0.72 Ω，单位功率因数下的功率极限为 10.00 pu, 111.11 kW。电流为 0.9 pu 时，变换器处的电压为 0.999 pu，送出 9.99 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Reactance",
+            "zh-CN": "电抗"
+          },
+          "value": {
+            "en": "0.050 pu, 0.72 Ω",
+            "zh-CN": "0.050 pu, 0.72 Ω"
+          }
+        },
+        {
+          "label": {
+            "en": "Power limit",
+            "zh-CN": "功率极限"
+          },
+          "value": {
+            "en": "10.00 pu, 111.11 kW",
+            "zh-CN": "10.00 pu, 111.11 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "At 0.9 pu of current",
+            "zh-CN": "电流为 0.9 pu 时"
+          },
+          "value": {
+            "en": "0.999 pu, 9.99 kW",
+            "zh-CN": "0.999 pu, 9.99 kW"
+          }
+        }
+      ]
+    }
+  ]
+}

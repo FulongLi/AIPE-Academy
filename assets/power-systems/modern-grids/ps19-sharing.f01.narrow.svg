@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 625.14" width="290" height="412.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">More droop brings the two currents together and lets the bus voltage sag: sharing is bought with voltage</title>
+<desc id="figure-desc">Two plots against the droop, one above the other, with a vertical marker at a droop of 1 %. Above, the currents of the two sources: far apart at a small droop and closer as the droop grows; at the marker they are 6.77 amperes for source 1 and 5.81 amperes for source 2, a sharing error of 7.69 %. Below, the bus voltage falls almost in a straight line as the droop grows; at the marker it is 794.8 V.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">More droop brings the two currents</text>
+<text x="6" y="51.28" class="t">together and lets the bus voltage sag:</text>
+<text x="6" y="76.92" class="t">sharing is bought with voltage</text>
+<text x="6" y="101.12" class="s secf">Above: current of each source in A; below:</text>
+<text x="6" y="125.32" class="s secf">bus voltage in V; both against the droop in</text>
+<text x="6" y="149.52" class="s secf">per cent, from 1 to 10: a variation, the</text>
+<text x="6" y="173.72" class="s secf">design has 5. A constant-power load of 10 kW.</text>
+<text x="6" y="197.92" class="s secf">Calculated from assumed data, not measured</text>
+<g transform="translate(0 212.94)">
+<line x1="58" y1="102.29" x2="428" y2="102.29" class="grid thin"/>
+<text x="48.9" y="108.13" class="s secf num" text-anchor="end">5.8</text>
+<line x1="58" y1="70.86" x2="428" y2="70.86" class="grid thin"/>
+<text x="48.9" y="76.7" class="s secf num" text-anchor="end">6.2</text>
+<line x1="58" y1="39.43" x2="428" y2="39.43" class="grid thin"/>
+<text x="48.9" y="45.27" class="s secf num" text-anchor="end">6.6</text>
+<line x1="58" y1="8" x2="428" y2="8" class="grid thin"/>
+<text x="48.9" y="13.84" class="s secf num" text-anchor="end">7.0</text>
+<line x1="58" y1="210.72" x2="428" y2="210.72" class="grid thin"/>
+<text x="48.9" y="216.56" class="s secf num" text-anchor="end">760</text>
+<line x1="58" y1="176.1" x2="428" y2="176.1" class="grid thin"/>
+<text x="48.9" y="181.95" class="s secf num" text-anchor="end">780</text>
+<line x1="58" y1="141.49" x2="428" y2="141.49" class="grid thin"/>
+<text x="48.9" y="147.33" class="s secf num" text-anchor="end">800</text>
+<line x1="76.5" y1="8" x2="76.5" y2="228.03" class="sec dash thin"/>
+<polyline points="76.5,63.71 80.2,63.46 83.9,63.21 87.6,62.95 91.3,62.7 95,62.44 98.7,62.19 102.4,61.93 106.1,61.67 109.8,61.42 113.5,61.16 117.2,60.9 120.9,60.64 124.6,60.38 128.3,60.12 132,59.86 135.7,59.6 139.4,59.34 143.1,59.08 146.8,58.82 150.5,58.55 154.2,58.29 157.9,58.03 161.6,57.76 165.3,57.5 169,57.23 172.7,56.97 176.4,56.7 180.1,56.43 183.8,56.17 187.5,55.9 191.2,55.63 194.9,55.36 198.6,55.09 202.3,54.82 206,54.55 209.7,54.27 213.4,54 217.1,53.73 220.8,53.46 224.5,53.18 228.2,52.91 231.9,52.63 235.6,52.35 239.3,52.08 243,51.8 246.7,51.52 250.4,51.24 254.1,50.97 257.8,50.69 261.5,50.41 265.2,50.12 268.9,49.84 272.6,49.56 276.3,49.28 280,48.99 283.7,48.71 287.4,48.43 291.1,48.14 294.8,47.85 298.5,47.57 302.2,47.28 305.9,46.99 309.6,46.7 313.3,46.41 317,46.12 320.7,45.83 324.4,45.54 328.1,45.25 331.8,44.96 335.5,44.66 339.2,44.37 342.9,44.07 346.6,43.78 350.3,43.48 354,43.18 357.7,42.89 361.4,42.59 365.1,42.29 368.8,41.99 372.5,41.69 376.2,41.39 379.9,41.09 383.6,40.78 387.3,40.48 391,40.18 394.7,39.87 398.4,39.57 402.1,39.26 405.8,38.95 409.5,38.64" class="s3"/>
+<polyline points="76.5,25.69 80.2,28.14 83.9,30.22 87.6,32.01 91.3,33.56 95,34.91 98.7,36.09 102.4,37.13 106.1,38.04 109.8,38.84 113.5,39.56 117.2,40.19 120.9,40.75 124.6,41.24 128.3,41.68 132,42.07 135.7,42.42 139.4,42.72 143.1,42.99 146.8,43.22 150.5,43.42 154.2,43.59 157.9,43.74 161.6,43.87 165.3,43.97 169,44.05 172.7,44.12 176.4,44.17 180.1,44.2 183.8,44.22 187.5,44.22 191.2,44.21 194.9,44.19 198.6,44.16 202.3,44.11 206,44.06 209.7,43.99 213.4,43.92 217.1,43.84 220.8,43.75 224.5,43.66 228.2,43.55 231.9,43.44 235.6,43.33 239.3,43.2 243,43.07 246.7,42.94 250.4,42.8 254.1,42.65 257.8,42.5 261.5,42.35 265.2,42.19 268.9,42.03 272.6,41.86 276.3,41.68 280,41.51 283.7,41.33 287.4,41.15 291.1,40.96 294.8,40.77 298.5,40.57 302.2,40.38 305.9,40.18 309.6,39.97 313.3,39.77 317,39.56 320.7,39.35 324.4,39.14 328.1,38.92 331.8,38.7 335.5,38.48 339.2,38.25 342.9,38.03 346.6,37.8 350.3,37.57 354,37.33 357.7,37.1 361.4,36.86 365.1,36.62 368.8,36.38 372.5,36.14 376.2,35.89 379.9,35.64 383.6,35.4 387.3,35.14 391,34.89 394.7,34.64 398.4,34.38 402.1,34.12 405.8,33.86 409.5,33.6" class="s1 thick"/>
+<polyline points="76.5,101.74 80.2,98.78 83.9,96.19 87.6,93.89 91.3,91.83 95,89.97 98.7,88.28 102.4,86.73 106.1,85.31 109.8,83.99 113.5,82.76 117.2,81.61 120.9,80.54 124.6,79.52 128.3,78.56 132,77.65 135.7,76.79 139.4,75.96 143.1,75.17 146.8,74.42 150.5,73.69 154.2,72.99 157.9,72.31 161.6,71.66 165.3,71.03 169,70.41 172.7,69.81 176.4,69.23 180.1,68.67 183.8,68.11 187.5,67.57 191.2,67.05 194.9,66.53 198.6,66.02 202.3,65.52 206,65.04 209.7,64.55 213.4,64.08 217.1,63.62 220.8,63.16 224.5,62.71 228.2,62.26 231.9,61.82 235.6,61.38 239.3,60.95 243,60.53 246.7,60.11 250.4,59.69 254.1,59.28 257.8,58.87 261.5,58.46 265.2,58.06 268.9,57.66 272.6,57.26 276.3,56.87 280,56.48 283.7,56.09 287.4,55.7 291.1,55.32 294.8,54.94 298.5,54.56 302.2,54.18 305.9,53.8 309.6,53.43 313.3,53.06 317,52.69 320.7,52.32 324.4,51.95 328.1,51.58 331.8,51.21 335.5,50.85 339.2,50.48 342.9,50.12 346.6,49.76 350.3,49.4 354,49.03 357.7,48.67 361.4,48.32 365.1,47.96 368.8,47.6 372.5,47.24 376.2,46.88 379.9,46.53 383.6,46.17 387.3,45.82 391,45.46 394.7,45.1 398.4,44.75 402.1,44.39 405.8,44.04 409.5,43.69" class="s2 thick"/>
+<circle cx="76.5" cy="25.69" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="76.5" cy="101.74" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<polyline points="76.5,150.49 80.2,151.2 83.9,151.91 87.6,152.61 91.3,153.32 95,154.03 98.7,154.73 102.4,155.44 106.1,156.15 109.8,156.86 113.5,157.57 117.2,158.28 120.9,158.99 124.6,159.7 128.3,160.41 132,161.13 135.7,161.84 139.4,162.56 143.1,163.27 146.8,163.99 150.5,164.7 154.2,165.42 157.9,166.14 161.6,166.86 165.3,167.58 169,168.3 172.7,169.02 176.4,169.74 180.1,170.46 183.8,171.19 187.5,171.91 191.2,172.64 194.9,173.36 198.6,174.09 202.3,174.81 206,175.54 209.7,176.27 213.4,177 217.1,177.73 220.8,178.46 224.5,179.2 228.2,179.93 231.9,180.66 235.6,181.4 239.3,182.13 243,182.87 246.7,183.6 250.4,184.34 254.1,185.08 257.8,185.82 261.5,186.56 265.2,187.3 268.9,188.04 272.6,188.79 276.3,189.53 280,190.27 283.7,191.02 287.4,191.77 291.1,192.51 294.8,193.26 298.5,194.01 302.2,194.76 305.9,195.51 309.6,196.26 313.3,197.01 317,197.77 320.7,198.52 324.4,199.28 328.1,200.03 331.8,200.79 335.5,201.55 339.2,202.31 342.9,203.07 346.6,203.83 350.3,204.59 354,205.35 357.7,206.11 361.4,206.88 365.1,207.64 368.8,208.41 372.5,209.18 376.2,209.94 379.9,210.71 383.6,211.48 387.3,212.25 391,213.02 394.7,213.8 398.4,214.57 402.1,215.34 405.8,216.12 409.5,216.9" class="s4 thick"/>
+<circle cx="76.5" cy="150.49" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="76.5" y="248.89" class="s secf num" text-anchor="middle">1</text>
+<text x="113.5" y="248.89" class="s secf num" text-anchor="middle">2</text>
+<text x="150.5" y="248.89" class="s secf num" text-anchor="middle">3</text>
+<text x="187.5" y="248.89" class="s secf num" text-anchor="middle">4</text>
+<text x="224.5" y="248.89" class="s secf num" text-anchor="middle">5</text>
+<text x="261.5" y="248.89" class="s secf num" text-anchor="middle">6</text>
+<text x="335.5" y="248.89" class="s secf num" text-anchor="middle">8</text>
+<text x="409.5" y="248.89" class="s secf num" text-anchor="middle">10 %</text>
+<line x1="58" y1="228.03" x2="428" y2="228.03" class="zero thin"/>
+<text x="6" y="278.1" class="num" text-anchor="start">droop 1 %: bus voltage 794.8 V</text>
+<text x="6" y="303.13" class="num" text-anchor="start">currents 6.77 A / 5.81 A: sharing error 7.69 %</text>
+</g>
+<g transform="translate(0 526.75)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">source 1, 200 m of cable</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="s2 thick"/>
+<text x="48.48" y="56.74" class="s">source 2, 400 m of cable</text>
+<line x1="286.79" y1="51.4" x2="320.17" y2="51.4" class="s3 thick"/>
+<text x="329.27" y="56.74" class="s">equal share</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="s4 thick"/>
+<text x="48.48" y="82.61" class="s">bus voltage</text>
+</g>
+</svg>

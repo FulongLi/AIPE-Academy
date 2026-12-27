@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 209.12" width="720" height="342.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The grid reactance weakens the loop of the PLL and adds a second, positive feedback</title>
+<desc id="figure-desc">A block diagram from left to right. The angle of the stiff source enters a summing junction, from which the angle of the PLL is subtracted. The difference passes a block with the gain cosine of delta zero and enters a second summing junction. A PI controller turns the sum into the frequency correction, which an integrator turns into the angle of the PLL. The angle returns to the first junction. The frequency correction also returns, through a block L times i d over V, to the second junction with a plus sign: a positive feedback.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The grid reactance weakens the loop of the PLL and adds a second, positive feedback</text>
+<text x="6" y="22.55" class="s secf">Block diagram of the PLL of a converter that injects the active current id through a grid inductance L,</text>
+<text x="6" y="33.18" class="s secf">for small changes about the operating point. A model with an ideal current source and an unfiltered</text>
+<text x="6" y="43.82" class="s secf">measurement; assumed data, not a measurement</text>
+<g transform="translate(0 29.9)">
+<line x1="4" y1="40" x2="21.45" y2="40" class="ink"/>
+<polygon points="25.73,40 21.45,38.2 21.45,41.8" class="inkf" style="stroke:none"/>
+<text x="13.03" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">g</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="37.95" y1="40" x2="55.4" y2="40" class="ink"/>
+<polygon points="59.67,40 55.4,38.2 55.4,41.8" class="inkf" style="stroke:none"/>
+<line x1="123.54" y1="40" x2="140.99" y2="40" class="ink"/>
+<polygon points="145.27,40 140.99,38.2 140.99,41.8" class="inkf" style="stroke:none"/>
+<line x1="157.49" y1="40" x2="174.94" y2="40" class="ink"/>
+<polygon points="179.22,40 174.94,38.2 174.94,41.8" class="inkf" style="stroke:none"/>
+<text x="166.52" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="243.08" y1="40" x2="260.53" y2="40" class="ink"/>
+<polygon points="264.81,40 260.53,38.2 260.53,41.8" class="inkf" style="stroke:none"/>
+<line x1="328.68" y1="40" x2="346.13" y2="40" class="ink"/>
+<polygon points="350.41,40 346.13,38.2 346.13,41.8" class="inkf" style="stroke:none"/>
+<text x="337.71" y="36.33" class="s" text-anchor="middle">Δ<tspan font-style="italic">ω</tspan></text>
+<line x1="414.27" y1="40" x2="431.72" y2="40" class="ink"/>
+<polygon points="436,40 431.72,38.2 431.72,41.8" class="inkf" style="stroke:none"/>
+<text x="423.3" y="36.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<circle cx="31.84" cy="40" r="6.11" class="ink white"/>
+<text x="23.28" y="47.7" class="s secf" text-anchor="end">+</text>
+<text x="34.89" y="53.08" class="s secf" text-anchor="start">−</text>
+<rect x="59.67" y="22.97" width="63.87" height="34.07" rx="3.06" class="neutral f"/>
+<text x="91.61" y="37.59" class="" text-anchor="middle"><tspan font-style="italic">E</tspan> cos <tspan font-style="italic">δ</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="91.61" y="47.49" class="s secf" text-anchor="middle">what is left</text>
+<circle cx="151.38" cy="40" r="6.11" class="ink white"/>
+<text x="142.82" y="47.7" class="s secf" text-anchor="end">+</text>
+<text x="154.43" y="53.08" class="s secf" text-anchor="start">+</text>
+<rect x="179.22" y="22.97" width="63.87" height="34.07" rx="3.06" class="neutral f"/>
+<text x="211.15" y="37.59" class="" text-anchor="middle">1/<tspan font-style="italic">V</tspan></text>
+<text x="211.15" y="47.49" class="s secf" text-anchor="middle">nominal</text>
+<rect x="264.81" y="22.97" width="63.87" height="34.07" rx="3.06" class="accent f"/>
+<text x="296.75" y="37.59" class="" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">i</tspan><tspan dy="-0.21em">&#8203;</tspan>/<tspan font-style="italic">s</tspan></text>
+<text x="296.75" y="47.49" class="s secf" text-anchor="middle">PI</text>
+<rect x="350.41" y="22.97" width="63.87" height="34.07" rx="3.06" class="neutral f"/>
+<path d="M379.28 36.39 C379.53 37.73 381.3 37.86 381.67 35.53 L383.01 29.42 C383.38 27.1 385.15 27.22 385.4 28.57" class="ink"/>
+<text x="382.34" y="47.49" class="s secf" text-anchor="middle">to angle</text>
+<circle cx="339.54" cy="40" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="339.54,40 339.54,83.85" class="ink"/>
+<line x1="339.54" y1="83.85" x2="265.74" y2="83.85" class="ink"/>
+<polygon points="261.46,83.85 265.74,85.64 265.74,82.05" class="inkf" style="stroke:none"/>
+<rect x="229.46" y="66.81" width="32" height="34.07" rx="3.06" class="neutral f"/>
+<text x="245.46" y="81.44" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="245.46" y="91.34" class="s secf" text-anchor="middle">grid</text>
+<line x1="229.46" y1="83.85" x2="151.38" y2="83.85" class="ink"/>
+<line x1="151.38" y1="83.85" x2="151.38" y2="50.39" class="ink"/>
+<polygon points="151.38,46.11 149.58,50.39 153.18,50.39" class="inkf" style="stroke:none"/>
+<circle cx="419.77" cy="40" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="419.77,40 419.77,110.66 31.84,110.66" class="ink"/>
+<line x1="31.84" y1="110.66" x2="31.84" y2="50.39" class="ink"/>
+<polygon points="31.84,46.11 30.04,50.39 33.63,50.39" class="inkf" style="stroke:none"/>
+<text x="225.81" y="120.19" class="s secf" text-anchor="middle">the angle of the PLL's axes</text>
+</g>
+<g transform="translate(0 156.69)">
+<text x="6" y="15.03" class="s secf">θg: angle of the stiff source, E its peak phase voltage. θ: angle of the PLL. δ0: angle of the</text>
+<text x="6" y="25.67" class="s secf">connection-point voltage ahead of the source. V: nominal peak phase voltage, here equal to E. At a</text>
+<text x="6" y="36.3" class="s secf">short-circuit ratio of 1.5 with 0.9 pu of active current: cos δ0 = 0.800; Kp L id / V = 0.339 with the</text>
+<text x="6" y="46.93" class="s secf">design's Kp = 177.7 rad/s.</text>
+</g>
+</svg>

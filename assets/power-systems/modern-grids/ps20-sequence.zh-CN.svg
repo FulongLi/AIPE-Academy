@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 252.57" width="720" height="413.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">离网和并网的五个阶段：失去电网，下垂接住负载，二次控制恢复频率，然后断路器才合上</title>
+<desc id="figure-desc">一条经过五个编号阶段的频率曲线。第 1 阶段它保持在 50 赫兹。断路器断开处频率下降，第 2 阶段保持在 48.56 赫兹。第 3 阶段频率回升，第 4 阶段又保持在 50 赫兹；断路器合上处开始第 5 阶段，仍是 50 赫兹。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">离网和并网的五个阶段：失去电网，下垂接住负载，二次控制恢复频率，然后断路器才合上</text>
+<text x="6" y="22.55" class="s secf">五个阶段中母线 2 的频率（Hz）。各段的数值由假设数据计算；时间轴没有刻度，各段之间的变化只是示意，没有仿真。不是测量</text>
+<text x="6" y="33.18" class="s secf">值</text>
+<g transform="translate(0 38.63)">
+<line x1="44" y1="124.67" x2="428" y2="124.67" class="grid thin"/>
+<text x="40.33" y="127.23" class="s secf num" text-anchor="end">48.5</text>
+<line x1="44" y1="96.89" x2="428" y2="96.89" class="grid thin"/>
+<text x="40.33" y="99.46" class="s secf num" text-anchor="end">49.0</text>
+<line x1="44" y1="69.11" x2="428" y2="69.11" class="grid thin"/>
+<text x="40.33" y="71.68" class="s secf num" text-anchor="end">49.5</text>
+<line x1="44" y1="41.33" x2="428" y2="41.33" class="grid thin"/>
+<text x="40.33" y="43.9" class="s secf num" text-anchor="end">50.0 Hz</text>
+<line x1="120.8" y1="8" x2="120.8" y2="158" class="sec dash thin"/>
+<line x1="358.88" y1="8" x2="358.88" y2="158" class="sec dash thin"/>
+<line x1="220.64" y1="8" x2="220.64" y2="158" class="grid thin"/>
+<line x1="274.4" y1="8" x2="274.4" y2="158" class="grid thin"/>
+<polyline points="44,41.33 120.8,41.33" class="s1 thick"/>
+<polyline points="136.16,121.27 220.64,121.27" class="s1 thick"/>
+<polyline points="274.4,41.33 428,41.33" class="s1 thick"/>
+<polyline points="120.8,41.33 136.16,121.27" class="s1 dash"/>
+<polyline points="220.64,121.27 274.4,41.33" class="s1 dash"/>
+<text x="82.4" y="153.72" class="" text-anchor="middle">1</text>
+<text x="170.72" y="153.72" class="" text-anchor="middle">2</text>
+<text x="247.52" y="153.72" class="" text-anchor="middle">3</text>
+<text x="316.64" y="153.72" class="" text-anchor="middle">4</text>
+<text x="393.44" y="153.72" class="" text-anchor="middle">5</text>
+<text x="178.4" y="116.38" class="s" text-anchor="middle">48.56 Hz</text>
+<text x="123.86" y="16.56" class="s" text-anchor="start">断开</text>
+<text x="361.94" y="16.56" class="s" text-anchor="start">合上</text>
+<text x="236" y="167.17" class="s secf num" text-anchor="middle">时间（无刻度）</text>
+<line x1="44" y1="158" x2="428" y2="158" class="zero thin"/>
+</g>
+<g transform="translate(0 212.24)">
+<text x="6" y="13.57" class="s secf">1 并网：电网保持 50 Hz，按这样的下垂线，负载由电网承担。2 检测到失去电网，母线 1 处的断路器断开：两个电源在</text>
+<text x="6" y="24.2" class="s secf">48.56 Hz 接住负载。3 二次控制把两条下垂线都抬高 1.44 Hz。4 在 50 Hz 下，使孤岛与电网的电压、频率和相角一致。5 断</text>
+<text x="6" y="34.83" class="s secf">路器合上。</text>
+</g>
+</svg>

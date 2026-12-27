@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 221.35" width="720" height="362.2" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The island keeps its rating and its load; a share of the rating moves from the machine to converters</title>
+<desc id="figure-desc">A single-line diagram. From the busbar of bus 2 at 400 volts hang three things: a synchronous machine with the share one minus s of the 60 kilovolt-amperes, a converter with the share s, and the load of 30 kW with its step of 10 kW.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The island keeps its rating and its load; a share of the rating moves from the</text>
+<text x="6" y="23.83" class="t">machine to converters</text>
+<text x="6" y="34.47" class="s secf">Single-line diagram of the island at bus 2: the rating of 60 kVA divided between synchronous machine and</text>
+<text x="6" y="45.1" class="s secf">grid-following converters by the share s. A model with assumed parameters; it describes no real system</text>
+<g transform="translate(0 14.08)">
+<polyline points="112.68,50 112.68,89" class="ink"/>
+<polyline points="203.68,50 203.68,76" class="ink"/>
+<rect x="60.68" y="48.62" width="286" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 112.68 89 L 112.68 92.25" class="ink"/>
+<path d="M 135.43 115 C 135.43 127.56 125.24 137.75 112.68 137.75 C 100.12 137.75 89.93 127.56 89.93 115 C 89.93 102.44 100.12 92.25 112.68 92.25 C 125.24 92.25 135.43 102.44 135.43 115" class="ink"/>
+<text x="112.68" y="117.64" class="s" text-anchor="middle">G</text>
+<path d="M 203.68 76 L 203.68 79.25" class="ink"/>
+<path d="M 203.68 124.75 L 203.68 128" class="ink"/>
+<path d="M 180.93 79.25 L 226.43 79.25 L 226.43 124.75 L 180.93 124.75 Z" class="ink"/>
+<path d="M 180.93 79.25 L 226.43 124.75" class="ink"/>
+<text x="219.28" y="87.39" class="s" text-anchor="middle">3~</text>
+<text x="185.88" y="121.89" class="s" text-anchor="middle">=</text>
+<path d="M 294.68 50 L 294.68 65.6" class="ink"/>
+<path d="M 294.68 76 L 290.52 65.6 L 298.84 65.6 Z" class="inkf" style="stroke:none"/>
+<text x="353.18" y="48.01" class="" text-anchor="start">bus 2</text>
+<text x="353.18" y="57.94" class="secf" text-anchor="start">400 V</text>
+<text x="112.68" y="153.49" class="" text-anchor="middle">machines</text>
+<text x="112.68" y="163.43" class="secf" text-anchor="middle">(1 − <tspan font-style="italic">s</tspan>) × 60 kVA</text>
+<text x="203.68" y="143.74" class="" text-anchor="middle">converters</text>
+<text x="203.68" y="153.68" class="secf" text-anchor="middle"><tspan font-style="italic">s</tspan> × 60 kVA</text>
+<text x="294.68" y="91.74" class="" text-anchor="middle">load</text>
+<text x="294.68" y="101.67" class="secf" text-anchor="middle">30 kW + 10 kW</text>
+</g>
+<g transform="translate(0 183.95)">
+<text x="6" y="10.63" class="s secf">For the whole 60 kVA: as machine an inertia constant of 1.0 s and 577 A into a fault at bus 2; as</text>
+<text x="6" y="21.27" class="s secf">converters no inertia and 103.9 A, the assumed limit of 1.2 times the rated 86.6 A. Each kind gives its</text>
+<text x="6" y="31.9" class="s secf">share of these.</text>
+</g>
+</svg>

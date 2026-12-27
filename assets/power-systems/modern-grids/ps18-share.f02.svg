@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 374.18" width="720" height="612.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Inertia and fault current fall in a straight line with the share of converters; the first rate of change of frequency grows ever faster</title>
+<desc id="figure-desc">Three plots one above the other against the share of converters, each with a marker at 10 %. The inertia constant falls in a straight line; at the marker it is 0.90 s. The first rate of change of frequency rises along a curve that grows steeper; at the marker it is −4.63 Hz/s. The fault current falls in a straight line; at the marker it is 530 A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Inertia and fault current fall in a straight line with the share of converters; the</text>
+<text x="6" y="23.83" class="t">first rate of change of frequency grows ever faster</text>
+<text x="6" y="34.47" class="s secf">Against the share of the rating behind converters in %: the inertia constant in s on 60 kVA, the first</text>
+<text x="6" y="45.1" class="s secf">rate of change of frequency after a step of 10 kW in Hz/s as a magnitude on a logarithmic scale, and the</text>
+<text x="6" y="55.73" class="s secf">fault current at bus 2 in A (RMS, first cycles). Calculated from assumed data, not measured</text>
+<g transform="translate(0 62.33)">
+<line x1="44" y1="70" x2="428" y2="70" class="grid thin"/>
+<text x="40.33" y="72.57" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="41.82" x2="428" y2="41.82" class="grid thin"/>
+<text x="40.33" y="44.38" class="s secf num" text-anchor="end">0.5</text>
+<line x1="44" y1="13.64" x2="428" y2="13.64" class="grid thin"/>
+<text x="40.33" y="16.2" class="s secf num" text-anchor="end">1.0 s</text>
+<line x1="101.6" y1="8" x2="101.6" y2="70" class="sec dash thin"/>
+<polyline points="63.2,13.64 101.6,19.27 140,24.91 178.4,30.55 216.8,36.18 255.2,41.82 293.6,47.45 332,53.09 370.4,58.73 408.8,64.36" class="s1 thick"/>
+<circle cx="101.6" cy="19.27" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="70" x2="428" y2="70" class="zero thin"/>
+<line x1="44" y1="146.31" x2="428" y2="146.31" class="grid thin"/>
+<text x="40.33" y="148.87" class="s secf num" text-anchor="end">5</text>
+<line x1="44" y1="122.61" x2="428" y2="122.61" class="grid thin"/>
+<text x="40.33" y="125.18" class="s secf num" text-anchor="end">15</text>
+<line x1="44" y1="98.91" x2="428" y2="98.91" class="grid thin"/>
+<text x="40.33" y="101.48" class="s secf num" text-anchor="end">45 Hz/s</text>
+<line x1="101.6" y1="92" x2="101.6" y2="154" class="sec dash thin"/>
+<polyline points="63.2,150.24 101.6,147.97 140,145.43 178.4,142.55 216.8,139.22 255.2,135.29 293.6,130.47 332,124.27 370.4,115.52 408.8,100.57" class="s2 thick"/>
+<circle cx="101.6" cy="147.97" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="154" x2="428" y2="154" class="zero thin"/>
+<line x1="44" y1="238" x2="428" y2="238" class="grid thin"/>
+<text x="40.33" y="240.57" class="s secf num" text-anchor="end">0</text>
+<line x1="44" y1="211.43" x2="428" y2="211.43" class="grid thin"/>
+<text x="40.33" y="214" class="s secf num" text-anchor="end">300</text>
+<line x1="44" y1="184.86" x2="428" y2="184.86" class="grid thin"/>
+<text x="40.33" y="187.42" class="s secf num" text-anchor="end">600 A</text>
+<line x1="101.6" y1="176" x2="101.6" y2="238" class="sec dash thin"/>
+<polyline points="63.2,186.86 101.6,191.06 140,195.25 178.4,199.44 216.8,203.64 255.2,207.83 293.6,212.02 332,216.22 370.4,220.41 408.8,224.6" class="s3 thick"/>
+<circle cx="101.6" cy="191.06" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="63.2" y="247.17" class="s secf num" text-anchor="middle">0</text>
+<text x="178.4" y="247.17" class="s secf num" text-anchor="middle">30</text>
+<text x="293.6" y="247.17" class="s secf num" text-anchor="middle">60</text>
+<text x="408.8" y="247.17" class="s secf num" text-anchor="middle">90 %</text>
+<line x1="44" y1="238" x2="428" y2="238" class="zero thin"/>
+<text x="6" y="260.67" class="num" text-anchor="start">converters 10 %: inertia constant 0.90 s</text>
+<text x="6" y="272.59" class="num" text-anchor="start">first rate of change: −4.63 Hz/s</text>
+<text x="6" y="284.51" class="num" text-anchor="start">fault current at bus 2: 530 A</text>
+</g>
+<g transform="translate(0 354.02)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">inertia constant</text>
+<line x1="102.82" y1="11.22" x2="116.26" y2="11.22" class="s2 thick"/>
+<text x="119.93" y="13.57" class="s">first rate of change of frequency</text>
+<line x1="269.45" y1="11.22" x2="282.89" y2="11.22" class="s3 thick"/>
+<text x="286.56" y="13.57" class="s">fault current</text>
+</g>
+</svg>

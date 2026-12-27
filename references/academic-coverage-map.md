@@ -71,10 +71,10 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Power Flow, Faults and Protection | `ps.protection` Protection and relaying | draft | `overcurrent-protection-and-coordination` (draft); `overcurrent-protection-and-coordination-zh` (draft) | MIT 6.691 (partial); MIT 6.061 (introductory) | `ps.faults` |
 | Stability, Dynamics and Grid Control | `ps.stability` Power system stability and dynamics | draft | `swing-equation-and-equal-area-criterion` (draft); `swing-equation-and-equal-area-criterion-zh` (draft); `voltage-stability-and-the-pv-curve` (draft); `voltage-stability-and-the-pv-curve-zh` (draft) | MIT 6.691 (core); MIT 6.685 (introductory) | `ps.power-flow`, `pe.modelling` |
 | Stability, Dynamics and Grid Control | `ps.grid-control` Grid operation and control | draft | `frequency-control-and-droop` (draft); `frequency-control-and-droop-zh` (draft) | MIT 6.691 (core); MIT 15.031J (introductory); MIT 22.081J (introductory) | `ps.stability` |
-| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `grid-codes-and-fault-ride-through` (draft); `grid-codes-and-fault-ride-through-zh` (draft); `grid-following-converter-and-pll` (draft); `grid-following-converter-and-pll-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
-| Modern and Converter-Dominated Grids | `ps.converter-dominated` Converter-dominated power systems | planned | — | — | `ps.grid-converters`, `ps.stability` |
-| Modern and Converter-Dominated Grids | `ps.dc-grids` AC and DC power networks | planned | — | MIT 6.061 (introductory) | `ps.grid-converters` |
-| Modern and Converter-Dominated Grids | `ps.microgrids` Microgrids | planned | — | — | `ps.grid-converters`, `ps.power-flow` |
+| Modern and Converter-Dominated Grids | `ps.grid-converters` Grid-connected converters | draft | `dq-frame-and-current-loop` (draft); `dq-frame-and-current-loop-zh` (draft); `grid-codes-and-fault-ride-through` (draft); `grid-codes-and-fault-ride-through-zh` (draft); `grid-following-converter-and-pll` (draft); `grid-following-converter-and-pll-zh` (draft); `grid-forming-converters` (draft); `grid-forming-converters-zh` (draft); `weak-grids-and-short-circuit-ratio` (draft); `weak-grids-and-short-circuit-ratio-zh` (draft) | MIT 6.302 (introductory) | `pe.control`, `ps.three-phase` |
+| Modern and Converter-Dominated Grids | `ps.converter-dominated` Converter-dominated power systems | draft | `low-inertia-systems` (draft); `low-inertia-systems-zh` (draft) | — | `ps.grid-converters`, `ps.stability` |
+| Modern and Converter-Dominated Grids | `ps.dc-grids` AC and DC power networks | draft | `hvdc-and-dc-distribution` (draft); `hvdc-and-dc-distribution-zh` (draft) | MIT 6.061 (introductory) | `ps.grid-converters` |
+| Modern and Converter-Dominated Grids | `ps.microgrids` Microgrids | draft | `microgrid-structure-and-droop-control` (draft); `microgrid-structure-and-droop-control-zh` (draft) | — | `ps.grid-converters`, `ps.power-flow` |
 | Modern and Converter-Dominated Grids | `ps.sst` Solid-state transformers | planned | — | — | `pe.isolated`, `ps.grid-converters` |
 
 ### Renewable Energy
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 42 |
+| draft | 45 |
 | outline | 1 |
-| planned | 20 |
+| planned | 17 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.
