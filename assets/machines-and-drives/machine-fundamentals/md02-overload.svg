@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 306.93" width="720" height="502.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The harder the overload, the sooner the winding is as warm as the rating allows: the copper loss grows with the square of the current</title>
+<desc id="figure-desc">Drawn for an overload of 1.5 times the rated current, 24.0 A. Four lines of text give the current, the copper loss of 864 W, the rise the winding would settle at, 225 %, and the time the overload may last, 5.1 min. Below, a plot: the rise starts at 64 % and climbs along an exponential curve; a dot marks where it crosses the dashed line of 100 %, after 5.1 min. Beyond the dot the curve continues dashed, as it would if the overload went on; the plot ends at 180 %, and a dashed curve that climbs higher leaves it at the top.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The harder the overload, the sooner the winding is as warm as the rating allows:</text>
+<text x="6" y="23.83" class="t">the copper loss grows with the square of the current</text>
+<text x="6" y="34.47" class="s secf">Temperature rise of the winding in % of the rise of continuous rated operation, against time in min;</text>
+<text x="6" y="45.1" class="s secf">before the overload the machine carried 80 % of its rated current; time constant 20 min</text>
+<g transform="translate(0 51.7)">
+<text x="6" y="7.15" class="" text-anchor="start">Current: 1.5 × rated = 24.0 A</text>
+<text x="6" y="19.07" class="" text-anchor="start">Copper loss: 864 W</text>
+<text x="6" y="30.98" class="" text-anchor="start">Would settle at: 225 %</text>
+<text x="6" y="42.9" class="" text-anchor="start">May last: 5.1 min</text>
+<line x1="46" y1="202.07" x2="418" y2="202.07" class="grid thin"/>
+<text x="42.33" y="204.63" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="150.87" x2="418" y2="150.87" class="grid thin"/>
+<text x="42.33" y="153.43" class="s secf num" text-anchor="end">64 %</text>
+<line x1="46" y1="122.07" x2="418" y2="122.07" class="grid thin"/>
+<text x="42.33" y="124.63" class="s secf num" text-anchor="end">100 %</text>
+<line x1="46" y1="58.07" x2="418" y2="58.07" class="grid thin"/>
+<text x="42.33" y="60.63" class="s secf num" text-anchor="end">180 %</text>
+<line x1="46" y1="202.07" x2="418" y2="202.07" class="zero thin"/>
+<line x1="123.5" y1="58.07" x2="123.5" y2="202.07" class="grid thin"/>
+<line x1="201" y1="58.07" x2="201" y2="202.07" class="grid thin"/>
+<line x1="278.5" y1="58.07" x2="278.5" y2="202.07" class="grid thin"/>
+<line x1="356" y1="58.07" x2="356" y2="202.07" class="grid thin"/>
+<text x="46" y="211.23" class="s secf num" text-anchor="middle">0</text>
+<text x="123.5" y="211.23" class="s secf num" text-anchor="middle">5</text>
+<text x="201" y="211.23" class="s secf num" text-anchor="middle">10</text>
+<text x="278.5" y="211.23" class="s secf num" text-anchor="middle">15</text>
+<text x="356" y="211.23" class="s secf num" text-anchor="middle">20 min</text>
+<line x1="46" y1="122.07" x2="418" y2="122.07" class="sec dash"/>
+<polyline points="124.46,122.07 129.35,120.5 134.24,118.96 139.14,117.44 144.03,115.95 148.92,114.48 153.81,113.03 158.7,111.61 163.6,110.21 168.49,108.83 173.38,107.47 178.27,106.13 183.17,104.81 188.06,103.52 192.95,102.24 197.84,100.99 202.74,99.75 207.63,98.54 212.52,97.34 217.41,96.16 222.31,95 227.2,93.86 232.09,92.73 236.98,91.63 241.87,90.54 246.77,89.47 251.66,88.41 256.55,87.37 261.44,86.35 266.34,85.34 271.23,84.35 276.12,83.38 281.01,82.42 285.91,81.47 290.8,80.54 295.69,79.63 300.58,78.72 305.48,77.84 310.37,76.96 315.26,76.1 320.15,75.26 325.05,74.43 329.94,73.61 334.83,72.8 339.72,72 344.61,71.22 349.51,70.45 354.4,69.69 359.29,68.95 364.18,68.22 369.08,67.49 373.97,66.78 378.86,66.08 383.75,65.39 388.65,64.71 393.54,64.05 398.43,63.39 403.32,62.74 408.22,62.1 413.11,61.48 418,60.86" class="s2 dash"/>
+<polyline points="46,150.87 47.31,150.32 48.62,149.78 49.92,149.25 51.23,148.71 52.54,148.18 53.85,147.65 55.15,147.12 56.46,146.59 57.77,146.07 59.08,145.55 60.38,145.03 61.69,144.51 63,143.99 64.31,143.48 65.61,142.97 66.92,142.46 68.23,141.95 69.54,141.45 70.85,140.95 72.15,140.45 73.46,139.95 74.77,139.45 76.08,138.96 77.38,138.47 78.69,137.98 80,137.49 81.31,137 82.61,136.52 83.92,136.04 85.23,135.56 86.54,135.08 87.84,134.6 89.15,134.13 90.46,133.66 91.77,133.19 93.07,132.72 94.38,132.25 95.69,131.79 97,131.33 98.31,130.87 99.61,130.41 100.92,129.96 102.23,129.5 103.54,129.05 104.84,128.6 106.15,128.15 107.46,127.7 108.77,127.26 110.07,126.82 111.38,126.38 112.69,125.94 114,125.5 115.3,125.06 116.61,124.63 117.92,124.2 119.23,123.77 120.54,123.34 121.84,122.91 123.15,122.49 124.46,122.07" class="s1 thick"/>
+<line x1="124.46" y1="122.07" x2="124.46" y2="202.07" class="sec dash thin"/>
+<circle cx="46" cy="150.87" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="124.46" cy="122.07" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="129.35" y="133.07" class="s num" text-anchor="start">5.1 min</text>
+</g>
+<g transform="translate(0 269.9)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">during the overload</text>
+<line x1="115.14" y1="15.62" x2="128.58" y2="15.62" class="s2 dash thick"/>
+<text x="132.25" y="17.97" class="s">if it went on</text>
+<line x1="199.64" y1="15.62" x2="213.08" y2="15.62" class="sec dash thick"/>
+<text x="216.75" y="17.97" class="s">the rating allows</text>
+<text x="6" y="31.53" class="s secf">The plot ends at 180 %: a dashed curve that climbs higher leaves it at the top.</text>
+</g>
+</svg>

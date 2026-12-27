@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "md04-field",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "electrical-angle",
+    "kind": "range",
+    "label": {
+      "en": "Instant within one period",
+      "zh-CN": "一个周期内的时刻"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "md04-field.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0°",
+        "zh-CN": "0°"
+      },
+      "alt": {
+        "en": "At omega t = 0° the currents of the three phases are +1.00, −0.50 and −0.50 of their peak. The sum of the three waves has the size 1.50 and its peak is at 0° round the air gap.",
+        "zh-CN": "ωt = 0° 时，三相电流分别是峰值的 +1.00、−0.50 和 −0.50。三个波之和的幅值为 1.50，峰值位于气隙圆周的 0° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "+1.00",
+            "zh-CN": "+1.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "0°",
+            "zh-CN": "0°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f02",
+      "number": 30.0,
+      "value": {
+        "en": "30°",
+        "zh-CN": "30°"
+      },
+      "alt": {
+        "en": "At omega t = 30° the currents of the three phases are +0.87, 0.00 and −0.87 of their peak. The sum of the three waves has the size 1.50 and its peak is at 30° round the air gap.",
+        "zh-CN": "ωt = 30° 时，三相电流分别是峰值的 +0.87、0.00 和 −0.87。三个波之和的幅值为 1.50，峰值位于气隙圆周的 30° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "+0.87",
+            "zh-CN": "+0.87"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "30°",
+            "zh-CN": "30°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field",
+      "number": 60.0,
+      "value": {
+        "en": "60°",
+        "zh-CN": "60°"
+      },
+      "alt": {
+        "en": "At omega t = 60° the currents of the three phases are +0.50, +0.50 and −1.00 of their peak. The sum of the three waves has the size 1.50 and its peak is at 60° round the air gap.",
+        "zh-CN": "ωt = 60° 时，三相电流分别是峰值的 +0.50、+0.50 和 −1.00。三个波之和的幅值为 1.50，峰值位于气隙圆周的 60° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "+0.50",
+            "zh-CN": "+0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "60°",
+            "zh-CN": "60°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f04",
+      "number": 90.0,
+      "value": {
+        "en": "90°",
+        "zh-CN": "90°"
+      },
+      "alt": {
+        "en": "At omega t = 90° the currents of the three phases are 0.00, +0.87 and −0.87 of their peak. The sum of the three waves has the size 1.50 and its peak is at 90° round the air gap.",
+        "zh-CN": "ωt = 90° 时，三相电流分别是峰值的 0.00、+0.87 和 −0.87。三个波之和的幅值为 1.50，峰值位于气隙圆周的 90° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "0.00",
+            "zh-CN": "0.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "90°",
+            "zh-CN": "90°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f05",
+      "number": 120.0,
+      "value": {
+        "en": "120°",
+        "zh-CN": "120°"
+      },
+      "alt": {
+        "en": "At omega t = 120° the currents of the three phases are −0.50, +1.00 and −0.50 of their peak. The sum of the three waves has the size 1.50 and its peak is at 120° round the air gap.",
+        "zh-CN": "ωt = 120° 时，三相电流分别是峰值的 −0.50、+1.00 和 −0.50。三个波之和的幅值为 1.50，峰值位于气隙圆周的 120° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "−0.50",
+            "zh-CN": "−0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "120°",
+            "zh-CN": "120°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f06",
+      "number": 150.0,
+      "value": {
+        "en": "150°",
+        "zh-CN": "150°"
+      },
+      "alt": {
+        "en": "At omega t = 150° the currents of the three phases are −0.87, +0.87 and 0.00 of their peak. The sum of the three waves has the size 1.50 and its peak is at 150° round the air gap.",
+        "zh-CN": "ωt = 150° 时，三相电流分别是峰值的 −0.87、+0.87 和 0.00。三个波之和的幅值为 1.50，峰值位于气隙圆周的 150° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "−0.87",
+            "zh-CN": "−0.87"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "150°",
+            "zh-CN": "150°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f07",
+      "number": 180.0,
+      "value": {
+        "en": "180°",
+        "zh-CN": "180°"
+      },
+      "alt": {
+        "en": "At omega t = 180° the currents of the three phases are −1.00, +0.50 and +0.50 of their peak. The sum of the three waves has the size 1.50 and its peak is at 180° round the air gap.",
+        "zh-CN": "ωt = 180° 时，三相电流分别是峰值的 −1.00、+0.50 和 +0.50。三个波之和的幅值为 1.50，峰值位于气隙圆周的 180° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "−1.00",
+            "zh-CN": "−1.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "180°",
+            "zh-CN": "180°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f08",
+      "number": 210.0,
+      "value": {
+        "en": "210°",
+        "zh-CN": "210°"
+      },
+      "alt": {
+        "en": "At omega t = 210° the currents of the three phases are −0.87, 0.00 and +0.87 of their peak. The sum of the three waves has the size 1.50 and its peak is at 210° round the air gap.",
+        "zh-CN": "ωt = 210° 时，三相电流分别是峰值的 −0.87、0.00 和 +0.87。三个波之和的幅值为 1.50，峰值位于气隙圆周的 210° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "−0.87",
+            "zh-CN": "−0.87"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "210°",
+            "zh-CN": "210°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f09",
+      "number": 240.0,
+      "value": {
+        "en": "240°",
+        "zh-CN": "240°"
+      },
+      "alt": {
+        "en": "At omega t = 240° the currents of the three phases are −0.50, −0.50 and +1.00 of their peak. The sum of the three waves has the size 1.50 and its peak is at 240° round the air gap.",
+        "zh-CN": "ωt = 240° 时，三相电流分别是峰值的 −0.50、−0.50 和 +1.00。三个波之和的幅值为 1.50，峰值位于气隙圆周的 240° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "−0.50",
+            "zh-CN": "−0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "240°",
+            "zh-CN": "240°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f10",
+      "number": 270.0,
+      "value": {
+        "en": "270°",
+        "zh-CN": "270°"
+      },
+      "alt": {
+        "en": "At omega t = 270° the currents of the three phases are 0.00, −0.87 and +0.87 of their peak. The sum of the three waves has the size 1.50 and its peak is at 270° round the air gap.",
+        "zh-CN": "ωt = 270° 时，三相电流分别是峰值的 0.00、−0.87 和 +0.87。三个波之和的幅值为 1.50，峰值位于气隙圆周的 270° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "0.00",
+            "zh-CN": "0.00"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "270°",
+            "zh-CN": "270°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f11",
+      "number": 300.0,
+      "value": {
+        "en": "300°",
+        "zh-CN": "300°"
+      },
+      "alt": {
+        "en": "At omega t = 300° the currents of the three phases are +0.50, −1.00 and +0.50 of their peak. The sum of the three waves has the size 1.50 and its peak is at 300° round the air gap.",
+        "zh-CN": "ωt = 300° 时，三相电流分别是峰值的 +0.50、−1.00 和 +0.50。三个波之和的幅值为 1.50，峰值位于气隙圆周的 300° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "+0.50",
+            "zh-CN": "+0.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "300°",
+            "zh-CN": "300°"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md04-field.f12",
+      "number": 330.0,
+      "value": {
+        "en": "330°",
+        "zh-CN": "330°"
+      },
+      "alt": {
+        "en": "At omega t = 330° the currents of the three phases are +0.87, −0.87 and 0.00 of their peak. The sum of the three waves has the size 1.50 and its peak is at 330° round the air gap.",
+        "zh-CN": "ωt = 330° 时，三相电流分别是峰值的 +0.87、−0.87 和 0.00。三个波之和的幅值为 1.50，峰值位于气隙圆周的 330° 处。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Current of phase a, of its peak",
+            "zh-CN": "a 相电流（以峰值为 1）"
+          },
+          "value": {
+            "en": "+0.87",
+            "zh-CN": "+0.87"
+          }
+        },
+        {
+          "label": {
+            "en": "Size of the sum",
+            "zh-CN": "合成磁动势的幅值"
+          },
+          "value": {
+            "en": "1.50",
+            "zh-CN": "1.50"
+          }
+        },
+        {
+          "label": {
+            "en": "Peak of the sum at",
+            "zh-CN": "合成磁动势峰值的位置"
+          },
+          "value": {
+            "en": "330°",
+            "zh-CN": "330°"
+          }
+        }
+      ]
+    }
+  ]
+}

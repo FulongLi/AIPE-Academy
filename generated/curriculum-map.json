@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 161,
+    "draft": 169,
     "external": 34,
     "outline": 8,
-    "planned": 44
+    "planned": 40
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6111,7 +6111,8 @@
     },
     {
       "counts": {
-        "planned": 16
+        "draft": 8,
+        "planned": 12
       },
       "domain": "machines-and-drives",
       "modules": [
@@ -6120,34 +6121,104 @@
           "id": "md.electromechanics",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_force_torque.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance."
+                "Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number",
+                "Tell a motor from a generator by the direction of the power",
+                "Compute the torque of an inductance that changes with angle"
               ],
               "prerequisites": [
                 "fields-flux-and-induction",
                 "magnetic-circuits-and-inductance"
               ],
               "slug": "force-torque-and-back-emf",
-              "title": "Force, torque and back-EMF: one coil in a field"
+              "title": "Force, torque and back-EMF: one coil in a field",
+              "translations": {
+                "zh-CN": "force-torque-and-back-emf-zh"
+              },
+              "url": "/academy/machines-and-drives/force-torque-and-back-emf/"
             },
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_force_torque.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数",
+                "根据功率的方向区分电动机和发电机",
+                "计算电感随角度变化时产生的转矩"
+              ],
+              "prerequisites": [
+                "fields-flux-and-induction-zh",
+                "magnetic-circuits-and-inductance-zh"
+              ],
+              "slug": "force-torque-and-back-emf-zh",
+              "title": "力、转矩与反电动势：磁场中的一个线圈",
+              "translations": {
+                "en": "force-torque-and-back-emf"
+              },
+              "url": "/academy/machines-and-drives/force-torque-and-back-emf-zh/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_losses_ratings.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Separate the losses of a machine and say what its ratings limit."
+                "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
+                "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
+                "Compute from a thermal time constant how long an overload may last"
               ],
               "prerequisites": [
                 "force-torque-and-back-emf",
                 "thermal-networks-and-heatsink-selection"
               ],
               "slug": "losses-efficiency-and-ratings-of-machines",
-              "title": "Losses, efficiency and ratings: what a nameplate promises"
+              "title": "Losses, efficiency and ratings: what a nameplate promises",
+              "translations": {
+                "zh-CN": "losses-efficiency-and-ratings-of-machines-zh"
+              },
+              "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_losses_ratings.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
+                "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
+                "根据热时间常数计算过载可以持续多久"
+              ],
+              "prerequisites": [
+                "force-torque-and-back-emf-zh",
+                "thermal-networks-and-heatsink-selection-zh"
+              ],
+              "slug": "losses-efficiency-and-ratings-of-machines-zh",
+              "title": "损耗、效率与额定值：铭牌承诺了什么",
+              "translations": {
+                "en": "losses-efficiency-and-ratings-of-machines"
+              },
+              "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/"
             }
           ],
           "requires": [
@@ -6168,19 +6239,54 @@
           "id": "md.transformers",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_transformer_tests.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation."
+                "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
+                "Compute the efficiency against the load and find the load of best efficiency",
+                "Compute the voltage regulation at a power factor"
               ],
               "prerequisites": [
                 "transformer-design-for-converters",
                 "phasors-impedance-and-ac-power"
               ],
               "slug": "transformer-tests-losses-and-regulation",
-              "title": "The power transformer: tests, losses and regulation"
+              "title": "The power transformer: tests, losses and regulation",
+              "translations": {
+                "zh-CN": "transformer-tests-losses-and-regulation-zh"
+              },
+              "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_transformer_tests.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
+                "计算效率随负载的变化，找出效率最高的负载",
+                "计算给定功率因数下的电压调整率"
+              ],
+              "prerequisites": [
+                "transformer-design-for-converters-zh",
+                "phasors-impedance-and-ac-power-zh"
+              ],
+              "slug": "transformer-tests-losses-and-regulation-zh",
+              "title": "电力变压器：试验、损耗与电压调整率",
+              "translations": {
+                "en": "transformer-tests-losses-and-regulation"
+              },
+              "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/"
             }
           ],
           "requires": [
@@ -6202,12 +6308,18 @@
           "id": "md.rotating-fields",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_rotating_field.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed."
+                "Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental",
+                "Show that three windings 120° apart with balanced currents make a field of constant size that turns, and relate it to the space vector of the inverter lessons",
+                "Compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases"
               ],
               "prerequisites": [
                 "three-phase-fundamentals",
@@ -6216,7 +6328,38 @@
                 "two-level-inverter-switching-states"
               ],
               "slug": "windings-mmf-and-the-rotating-field",
-              "title": "Windings and the rotating field"
+              "title": "Windings and the rotating field",
+              "translations": {
+                "zh-CN": "windings-mmf-and-the-rotating-field-zh"
+              },
+              "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 45,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/machines-and-drives/md_rotating_field.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "画出一相绕组沿气隙圆周的磁动势，并指出它的基波",
+                "说明相隔 120° 的三个绕组通入对称电流后，合成一个大小不变的旋转磁场，并把它与逆变器各课的空间矢量联系起来",
+                "由频率和极对数计算同步转速，并通过对调两相使磁场反转"
+              ],
+              "prerequisites": [
+                "three-phase-fundamentals",
+                "magnetic-circuits-and-inductance-zh",
+                "force-torque-and-back-emf-zh",
+                "two-level-inverter-switching-states-zh"
+              ],
+              "slug": "windings-mmf-and-the-rotating-field-zh",
+              "title": "绕组与旋转磁场",
+              "translations": {
+                "en": "windings-mmf-and-the-rotating-field"
+              },
+              "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/"
             }
           ],
           "requires": [

@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 174,
+  "lesson_count": 182,
   "modules": [
     {
       "academic_references": [],
@@ -3454,14 +3454,19 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.electromechanics",
-      "lessons": [],
+      "lessons": [
+        "force-torque-and-back-emf",
+        "force-torque-and-back-emf-zh",
+        "losses-efficiency-and-ratings-of-machines",
+        "losses-efficiency-and-ratings-of-machines-zh"
+      ],
       "related": [
         "f.electromagnetism"
       ],
       "requires": [
         "f.magnetism"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.",
         "zh": "磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。"
@@ -3476,7 +3481,10 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.transformers",
-      "lessons": [],
+      "lessons": [
+        "transformer-tests-losses-and-regulation",
+        "transformer-tests-losses-and-regulation-zh"
+      ],
       "related": [
         "ps.transformers",
         "pe.magnetics"
@@ -3485,7 +3493,7 @@
         "f.magnetism",
         "f.ac"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.",
         "zh": "理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。"
@@ -3500,13 +3508,16 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.rotating-fields",
-      "lessons": [],
+      "lessons": [
+        "windings-mmf-and-the-rotating-field",
+        "windings-mmf-and-the-rotating-field-zh"
+      ],
       "related": [],
       "requires": [
         "md.electromechanics",
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.",
         "zh": "分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。"

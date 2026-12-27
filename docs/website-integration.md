@@ -240,7 +240,9 @@ One paragraph per batch of lessons is added here as it is merged.
 
 ## What changes for the website with the lessons of Electric Machines and Drives
 
-One paragraph per batch of lessons is added here as it is merged. No lesson of the plan is written yet.
+One paragraph per batch of lessons is added here as it is merged.
+
+**Batch 1.** Eight lesson pages are new under `/academy/machines-and-drives/` (four English, four `-zh`), all `draft`, the Chinese editions `machine-translation`: `force-torque-and-back-emf` and `losses-efficiency-and-ratings-of-machines` (module `md.electromechanics`), `transformer-tests-losses-and-regulation` (module `md.transformers`) and `windings-mmf-and-the-rotating-field` (module `md.rotating-fields`). Their sources are in the new folder `curriculum/machines-and-drives/machine-fundamentals/`, and their figures arrive as `assets/academy/machines-and-drives/machine-fundamentals/*.svg` (prefixes `md01-` to `md04-`). One figure of each lesson is interactive, with frames and a manifest as described below: `md01-angle`, `md02-overload`, `md03-load` and `md04-field`. The four were `planned` entries of the map and are now lessons; they are the first lessons of the subject, so the course has a first page (`force-torque-and-back-emf`, which has no "Previous") and ends, for now, at `windings-mmf-and-the-rotating-field`, which has no `next`. Every number of these pages is computed from the course drive (`labs/machines-and-drives/drive_design.py`), whose parameters are assumed: no page should present them as measurements or as data of a product.
 
 ## What changes for the website with the lessons of Renewable Energy
 

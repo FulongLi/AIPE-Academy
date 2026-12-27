@@ -352,3 +352,23 @@ The Chinese edition uses these words for these terms, in every lesson and every 
 | permanent-magnet synchronous machine | 永磁同步电机 |
 | induction machine (also 异步电机) | 感应电机 |
 | nameplate | 铭牌 |
+| course drive; course network | 课程传动系统；课程电网 |
+| air gap | 气隙 |
+| brush | 电刷 |
+| motor; generator | 电动机；发电机 |
+| stator; rotor | 定子；转子 |
+| copper loss; iron loss, core loss | 铜耗；铁耗 |
+| no-load loss; load loss | 空载损耗；负载损耗 |
+| excitation (field) | 励磁 |
+| temperature rise | 温升 |
+| thermal time constant | 热时间常数 |
+| overload | 过载 |
+| insulation class; duty type | 绝缘等级；工作制 |
+| magnetising reactance | 励磁电抗 |
+| refer (to a winding) | 折算 |
+| per unit | 标幺值 |
+| lagging; leading | 滞后；超前 |
+| fundamental; harmonic | 基波；谐波 |
+| pulsating field | 脉振磁场 |
+| space vector | 空间矢量 |
+| electrical angle | 电角度 |

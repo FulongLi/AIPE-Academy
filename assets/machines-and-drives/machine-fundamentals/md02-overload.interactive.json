@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "md02-overload",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "overload-current",
+    "kind": "range",
+    "label": {
+      "en": "Overload current",
+      "zh-CN": "过载电流"
+    }
+  },
+  "default": 2,
+  "steps": [
+    {
+      "frame": "md02-overload.f01",
+      "number": 1.1,
+      "value": {
+        "en": "1.1 × rated",
+        "zh-CN": "额定值的 1.1 倍"
+      },
+      "alt": {
+        "en": "At 1.1 times the rated current, 17.6 A, the armature copper loss is 465 W. The winding would settle at 121 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 20.0 min.",
+        "zh-CN": "电流为额定值的 1.1 倍，即 17.6 A 时，电枢铜耗为 465 W。绕组最终会稳定在额定值允许温升的 121 %；从 64 % 开始，经过 20.0 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "465 W",
+            "zh-CN": "465 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "121 %",
+            "zh-CN": "121 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "20.0 min",
+            "zh-CN": "20.0 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload.f02",
+      "number": 1.3,
+      "value": {
+        "en": "1.3 × rated",
+        "zh-CN": "额定值的 1.3 倍"
+      },
+      "alt": {
+        "en": "At 1.3 times the rated current, 20.8 A, the armature copper loss is 649 W. The winding would settle at 169 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 8.4 min.",
+        "zh-CN": "电流为额定值的 1.3 倍，即 20.8 A 时，电枢铜耗为 649 W。绕组最终会稳定在额定值允许温升的 169 %；从 64 % 开始，经过 8.4 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "649 W",
+            "zh-CN": "649 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "169 %",
+            "zh-CN": "169 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "8.4 min",
+            "zh-CN": "8.4 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 × rated",
+        "zh-CN": "额定值的 1.5 倍"
+      },
+      "alt": {
+        "en": "At 1.5 times the rated current, 24.0 A, the armature copper loss is 864 W. The winding would settle at 225 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 5.1 min.",
+        "zh-CN": "电流为额定值的 1.5 倍，即 24.0 A 时，电枢铜耗为 864 W。绕组最终会稳定在额定值允许温升的 225 %；从 64 % 开始，经过 5.1 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "864 W",
+            "zh-CN": "864 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "225 %",
+            "zh-CN": "225 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "5.1 min",
+            "zh-CN": "5.1 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload.f04",
+      "number": 1.7,
+      "value": {
+        "en": "1.7 × rated",
+        "zh-CN": "额定值的 1.7 倍"
+      },
+      "alt": {
+        "en": "At 1.7 times the rated current, 27.2 A, the armature copper loss is 1110 W. The winding would settle at 289 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 3.5 min.",
+        "zh-CN": "电流为额定值的 1.7 倍，即 27.2 A 时，电枢铜耗为 1110 W。绕组最终会稳定在额定值允许温升的 289 %；从 64 % 开始，经过 3.5 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "1110 W",
+            "zh-CN": "1110 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "289 %",
+            "zh-CN": "289 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "3.5 min",
+            "zh-CN": "3.5 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload.f05",
+      "number": 1.9,
+      "value": {
+        "en": "1.9 × rated",
+        "zh-CN": "额定值的 1.9 倍"
+      },
+      "alt": {
+        "en": "At 1.9 times the rated current, 30.4 A, the armature copper loss is 1386 W. The winding would settle at 361 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 2.6 min.",
+        "zh-CN": "电流为额定值的 1.9 倍，即 30.4 A 时，电枢铜耗为 1386 W。绕组最终会稳定在额定值允许温升的 361 %；从 64 % 开始，经过 2.6 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "1386 W",
+            "zh-CN": "1386 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "361 %",
+            "zh-CN": "361 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "2.6 min",
+            "zh-CN": "2.6 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload.f06",
+      "number": 2.1,
+      "value": {
+        "en": "2.1 × rated",
+        "zh-CN": "额定值的 2.1 倍"
+      },
+      "alt": {
+        "en": "At 2.1 times the rated current, 33.6 A, the armature copper loss is 1693 W. The winding would settle at 441 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 2.0 min.",
+        "zh-CN": "电流为额定值的 2.1 倍，即 33.6 A 时，电枢铜耗为 1693 W。绕组最终会稳定在额定值允许温升的 441 %；从 64 % 开始，经过 2.0 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "1693 W",
+            "zh-CN": "1693 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "441 %",
+            "zh-CN": "441 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "2.0 min",
+            "zh-CN": "2.0 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload.f07",
+      "number": 2.3,
+      "value": {
+        "en": "2.3 × rated",
+        "zh-CN": "额定值的 2.3 倍"
+      },
+      "alt": {
+        "en": "At 2.3 times the rated current, 36.8 A, the armature copper loss is 2031 W. The winding would settle at 529 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 1.6 min.",
+        "zh-CN": "电流为额定值的 2.3 倍，即 36.8 A 时，电枢铜耗为 2031 W。绕组最终会稳定在额定值允许温升的 529 %；从 64 % 开始，经过 1.6 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "2031 W",
+            "zh-CN": "2031 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "529 %",
+            "zh-CN": "529 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "1.6 min",
+            "zh-CN": "1.6 min"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md02-overload.f08",
+      "number": 2.5,
+      "value": {
+        "en": "2.5 × rated",
+        "zh-CN": "额定值的 2.5 倍"
+      },
+      "alt": {
+        "en": "At 2.5 times the rated current, 40.0 A, the armature copper loss is 2400 W. The winding would settle at 625 % of the rise the rating allows; starting from 64 %, it reaches 100 % after 1.3 min.",
+        "zh-CN": "电流为额定值的 2.5 倍，即 40.0 A 时，电枢铜耗为 2400 W。绕组最终会稳定在额定值允许温升的 625 %；从 64 % 开始，经过 1.3 min 达到 100 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Copper loss in the armature",
+            "zh-CN": "电枢铜耗"
+          },
+          "value": {
+            "en": "2400 W",
+            "zh-CN": "2400 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Rise the winding would settle at",
+            "zh-CN": "绕组最终会稳定到的温升"
+          },
+          "value": {
+            "en": "625 %",
+            "zh-CN": "625 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Time the overload may last",
+            "zh-CN": "过载可以持续的时间"
+          },
+          "value": {
+            "en": "1.3 min",
+            "zh-CN": "1.3 min"
+          }
+        }
+      ]
+    }
+  ]
+}
