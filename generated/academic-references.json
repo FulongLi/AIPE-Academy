@@ -84,7 +84,14 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
+        "battery-models-and-state-of-charge",
+        "battery-models-and-state-of-charge-zh",
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "level": [
         "Graduate"
       ],
@@ -1545,7 +1552,9 @@
       ],
       "lessons": [
         "energy-power-and-conversion-efficiency",
-        "energy-power-and-conversion-efficiency-zh"
+        "energy-power-and-conversion-efficiency-zh",
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
       ],
       "level": [
         "Undergraduate",
@@ -3540,6 +3549,8 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
         "boost-converter-fundamentals",
         "boost-converter-fundamentals-zh",
         "buck-boost-converter-fundamentals",

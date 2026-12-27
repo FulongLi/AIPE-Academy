@@ -151,28 +151,28 @@ def ocv_step(soc: float) -> dict:
 def fig_soc() -> Figure:
     s = data()["state_of_charge"]
     pieces = s["pieces_of_the_open_circuit_voltage"]
+    offset, error = v(s["current_sensor_offset"]), 1e3 * v(s["cell_voltage_error"])
     small = size("small")
     fig = Figure(110.0 + small * 2.6 + 110.0 + 16.0,
                  T("Counting charge drifts with time; reading the voltage at rest is exact only where the curve is steep",
                    "计数电荷会随时间漂移；静置时读电压只有在曲线陡的地方才准"),
-                 T("Above: error of the counted state of charge in % for 1 A of sensor offset. Below: error in % for 1 mV of cell voltage, piece by piece",
-                   "上：电流传感器每偏差 1 A 时，计数所得荷电状态的误差（%）。下：单体电压每误差 1 mV 时的误差（%），按曲线分段"),
-                 T(f"Two plots. Above, a straight line of error against time that reaches {100 * v(s['drift_per_ampere_of_offset_in_a_day']):.0f} per cent after 24 hours. "
+                 T(f"Error of the state of charge in %. Above: counted, with a sensor offset of {offset:.1f} A. Below: read at rest with {error:.0f} mV of error, piece by piece",
+                   f"荷电状态的误差（%）。上：计数电荷，电流传感器偏差 {offset:.1f} A。下：静置读电压，电压误差 {error:.0f} mV，按曲线分段"),
+                 T(f"Two plots. Above, a straight line of error against time that reaches {100 * v(s['drift_in_a_day']):.1f} per cent after 24 hours. "
                    "Below, six bars, one for each piece of the open-circuit voltage curve: " + ", ".join(
-                       f"{100 * v(r['from']):.0f} to {100 * v(r['to']):.0f} per cent: {100 * v(r['state_of_charge_per_millivolt']):.3g}" for r in pieces) + ".",
-                   f"两幅图。上图是误差随时间变化的直线，24 小时后达到 {100 * v(s['drift_per_ampere_of_offset_in_a_day']):.0f} %。下图有六根柱，对应开路电压曲线的各段："
-                   + "，".join(f"{100 * v(r['from']):.0f} % 到 {100 * v(r['to']):.0f} %：{100 * v(r['state_of_charge_per_millivolt']):.3g}" for r in pieces) + "。"))
-    top = Plot(fig, 40, 14, 380, 96, (0.0, 24.0), (0.0, 50.0))
-    top.grid([10.0, 20.0, 30.0, 40.0, 50.0], ["10", "20", "30", "40", unit("50", "%")])
+                       f"{100 * v(r['from']):.0f} to {100 * v(r['to']):.0f} per cent: {100 * v(r['error_for_the_voltage_error_of_the_design']):.3g}" for r in pieces) + ".",
+                   f"两幅图。上图是误差随时间变化的直线，24 小时后达到 {100 * v(s['drift_in_a_day']):.1f} %。下图有六根柱，对应开路电压曲线的各段："
+                   + "，".join(f"{100 * v(r['from']):.0f} % 到 {100 * v(r['to']):.0f} %：{100 * v(r['error_for_the_voltage_error_of_the_design']):.3g}" for r in pieces) + "。"))
+    top = Plot(fig, 40, 14, 380, 96, (0.0, 24.0), (0.0, 5.5))
+    top.grid([1.0, 2.0, 3.0, 4.0, 5.0], ["1", "2", "3", "4", unit("5", "%")])
     top.xaxis()
-    day = 100 * v(s["drift_per_ampere_of_offset_in_a_day"])
-    top.curve([(0.0, 0.0), (24.0, day)], "s2 thick")
+    top.curve([(0.0, 0.0), (24.0, 100 * v(s["drift_in_a_day"]))], "s2 thick")
     top.xticks([0.0, 6.0, 12.0, 18.0, 24.0], ["0", "6", "12", "18", "24 h"])
-    low = Plot(fig, 40, 14 + 96 + small * 2.6, 380, 96, (0.0, 100.0), (0.0, 1.1))
-    low.grid([0.25, 0.5, 0.75, 1.0], ["0.25", "0.5", "0.75", unit("1", "%")])
+    low = Plot(fig, 40, 14 + 96 + small * 2.6, 380, 96, (0.0, 100.0), (0.0, 5.5))
+    low.grid([1.0, 2.0, 3.0, 4.0, 5.0], ["1", "2", "3", "4", unit("5", "%")])
     low.xaxis()
     for r in pieces:
-        a, b, value = 100 * v(r["from"]), 100 * v(r["to"]), 100 * v(r["state_of_charge_per_millivolt"])
+        a, b, value = 100 * v(r["from"]), 100 * v(r["to"]), 100 * v(r["error_for_the_voltage_error_of_the_design"])
         fig.add(f'<rect x="{low.px(a) + 1.5:.2f}" y="{low.py(value):.2f}" width="{low.px(b) - low.px(a) - 3.0:.2f}" height="{max(low.py(0.0) - low.py(value), 0.6):.2f}" class="{BATTERY}f" style="stroke:none"/>')
         where, anchor = (low.px(a) + 1.5, "start") if a == 0.0 else (low.px(b) - 1.5, "end") if b == 100.0 else (low.px(0.5 * (a + b)), "middle")
         fig.text(where, low.py(value) - 4.0, f"{value:.2g}", "s num", anchor)

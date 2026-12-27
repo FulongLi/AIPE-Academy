@@ -68,6 +68,8 @@ $$
 
 这是套在内环外面的外环，与[级联环路、限幅与抗积分饱和](../../power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md)里的结构相同。电站的直流母线储存 320 J，只够额定功率用 32 ms，所以这个环没有时间可以浪费。
 
+电站把这个环的穿越频率定在 50 Hz，比里面电流环的穿越频率低一个十倍频程。所有数值均为假设。
+
 ## 逆变器还要做什么
 
 ![一幅单线图：从直流母线经逆变器、滤波器和断路器到电网；控制器取得电流和电压，给出开关信号和给断路器的指令](../../../assets/renewable-energy/solar-photovoltaics/re05-duties.zh-CN.svg)

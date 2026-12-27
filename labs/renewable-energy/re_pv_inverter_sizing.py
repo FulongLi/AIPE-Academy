@@ -142,7 +142,8 @@ def dc_link() -> dict:
             "voltage_slope_for_one_kilowatt": q(1e3 / (c * bus), "V/s"), "voltage_slope_for_rated_power": q(power / (c * bus), "V/s"),
             "phase_voltage_peak": q(plant.INVERTER.source_peak, "V"), "active_current_peak_at_rated_power": q(active, "A"),
             "active_current_per_kilowatt": q(active / (power / 1e3), "A/kW"), "current_peak_of_the_design": q(plant.INVERTER.current_peak, "A"),
-            "power_factor_of_the_design": q(plant.INVERTER.power_factor, "1")}
+            "power_factor_of_the_design": q(plant.INVERTER.power_factor, "1"),
+            "voltage_loop_crossover": q(plant.DC_LINK_LOOP_CROSSOVER, "Hz"), "switching_frequency": q(plant.INVERTER.f_sw, "Hz")}
 
 
 def analyse(count: int = plant.PV_STRINGS) -> dict:

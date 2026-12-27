@@ -42,7 +42,7 @@ class InverterArchitectures(LessonChecks, unittest.TestCase):
             kwh(v(two["energy_to_the_network"])), kw(v(three["rated_power"]), 1), f(v(three["ratio_to_the_inverter"]), 2),
             kw(v(three["peak_at_the_dc_bus"])), kw(v(three["limit_at_the_dc_bus"])), kwh(v(three["energy_clipped"])),
             f(v(three["hours_of_clipping"]), 1, "h"), f(100 * v(three["share_clipped"]), 1, "%"), kwh(v(three["energy_to_the_network"])),
-            f(v(link["voltage"]), 0, "V"), f(v(link["energy"]), 0, "J"), f(1e3 * v(link["time_the_energy_lasts_at_rated_power"]), 0, "ms"),
+            f(v(link["voltage"]), 0, "V"), f(v(link["energy"]), 0, "J"), f(v(link["voltage_loop_crossover"]), 0, "Hz"), f(1e3 * v(link["time_the_energy_lasts_at_rated_power"]), 0, "ms"),
             f(v(a["shade"]), 0, "W/m²"), kw(v(a["module"]["power"])), kw(v(a["string"]["power"])), kw(v(a["central"]["power"])),
             f(a["module"]["trackers"], 0), f(v(two["open_circuit_voltage_cold"]), 0, "V"),
         ]

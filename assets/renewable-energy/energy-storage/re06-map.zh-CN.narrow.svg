@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 461.25" width="290" height="304" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">各类储能最大的差别在于能用多久：从几秒到几个月</title>
+<desc id="figure-desc">一幅图：横轴是持续时间，从百分之一秒到一千万秒；纵轴是功率，从一百瓦到一吉瓦。五个带编号的方框自左向右排列：1 电容器，1 s 到 100 s；2 飞轮，10 s 到 1000 s；3 电池，1000 s 到 10^5 s；4 抽水蓄能，10^4 s 到 10^5 s；5 氢，10^5 s 到 10^7 s。两个圆点表示电站自己的两个储能：最左边是直流母线，方框 3 里面是电池。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">各类储能最大的差别在于能用多久：从几秒到几</text>
+<text x="6" y="51.28" class="t">个月</text>
+<text x="6" y="75.48" class="s secf">功率与该功率下持续时间的关系，两轴均为对数坐标；数</text>
+<text x="6" y="99.68" class="s secf">量级，为假设值。斜线：能量相等</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="176.86" x2="420" y2="176.86" class="grid thin"/>
+<text x="54" y="182.7" class="s secf num" text-anchor="end">1 kW</text>
+<line x1="58" y1="95.43" x2="420" y2="95.43" class="grid thin"/>
+<text x="54" y="101.27" class="s secf num" text-anchor="end">1 MW</text>
+<line x1="58" y1="14" x2="420" y2="14" class="grid thin"/>
+<text x="54" y="19.84" class="s secf num" text-anchor="end">1 GW</text>
+<line x1="58" y1="14" x2="58" y2="204" class="grid thin"/>
+<line x1="98.22" y1="14" x2="98.22" y2="204" class="grid thin"/>
+<line x1="138.44" y1="14" x2="138.44" y2="204" class="grid thin"/>
+<line x1="178.67" y1="14" x2="178.67" y2="204" class="grid thin"/>
+<line x1="218.89" y1="14" x2="218.89" y2="204" class="grid thin"/>
+<line x1="259.11" y1="14" x2="259.11" y2="204" class="grid thin"/>
+<line x1="299.33" y1="14" x2="299.33" y2="204" class="grid thin"/>
+<line x1="339.56" y1="14" x2="339.56" y2="204" class="grid thin"/>
+<line x1="379.78" y1="14" x2="379.78" y2="204" class="grid thin"/>
+<line x1="420" y1="14" x2="420" y2="204" class="grid thin"/>
+<line x1="58" y1="204" x2="420" y2="204" class="zero thin"/>
+<polyline points="58,26.04 321.71,204" class="sec dash"/>
+<polyline points="160.82,14 420,188.9" class="sec dash"/>
+<polyline points="281.49,14 420,107.47" class="sec dash"/>
+<rect x="138.44" y="95.43" width="80.44" height="81.43" rx="2" class="o s1 thick"/>
+<text x="146.79" y="168.51" class="s num" text-anchor="start">1</text>
+<rect x="178.67" y="68.29" width="80.44" height="81.43" rx="2" class="o s2 thick"/>
+<text x="250.77" y="88.31" class="s num" text-anchor="end">2</text>
+<rect x="259.11" y="41.14" width="80.44" height="135.71" rx="2" class="o s3 thick"/>
+<text x="267.46" y="168.51" class="s num" text-anchor="start">3</text>
+<rect x="299.33" y="14.00" width="40.22" height="54.29" rx="2" class="o s4 thick"/>
+<text x="331.21" y="34.03" class="s num" text-anchor="end">4</text>
+<rect x="339.56" y="14.00" width="80.44" height="81.43" rx="2" class="o s1 thick"/>
+<text x="411.66" y="87.08" class="s num" text-anchor="end">5</text>
+<circle cx="78.32" cy="149.71" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="289.7" cy="149.43" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="58" y="224.86" class="s secf num" text-anchor="middle">0.01 s</text>
+<text x="138.44" y="224.86" class="s secf num" text-anchor="middle">1 s</text>
+<text x="218.89" y="224.86" class="s secf num" text-anchor="middle">100 s</text>
+<text x="299.33" y="224.86" class="s secf num" text-anchor="middle">10⁴ s</text>
+<text x="379.78" y="224.86" class="s secf num" text-anchor="middle">10⁶ s</text>
+</g>
+<g transform="translate(0 354.51)">
+<rect x="6" y="26.37" width="15.02" height="15.02" rx="3.03" class="s1 f"/>
+<text x="30.12" y="39.22" class="s">1 电容器</text>
+<rect x="112.89" y="26.37" width="15.02" height="15.02" rx="3.03" class="s2 f"/>
+<text x="137.01" y="39.22" class="s">2 飞轮</text>
+<rect x="203.08" y="26.37" width="15.02" height="15.02" rx="3.03" class="s3 f"/>
+<text x="227.21" y="39.22" class="s">3 电池</text>
+<rect x="293.28" y="26.37" width="15.02" height="15.02" rx="3.03" class="s4 f"/>
+<text x="317.4" y="39.22" class="s">4 抽水蓄能</text>
+<rect x="6" y="52.24" width="15.02" height="15.02" rx="3.03" class="s1 f"/>
+<text x="30.12" y="65.09" class="s">5 氢</text>
+<circle cx="87.02" cy="59.75" r="6.07" class="inkf" style="stroke:none"/>
+<text x="103.63" y="65.09" class="s">电站的直流母线</text>
+<circle cx="241.97" cy="59.75" r="6.07" class="s4f" style="stroke:none"/>
+<text x="258.58" y="65.09" class="s">电站的电池</text>
+<line x1="6" y1="85.62" x2="39.38" y2="85.62" class="sec dash thick"/>
+<text x="48.48" y="90.96" class="s">1 kWh、1 MWh、1 GWh</text>
+</g>
+</svg>

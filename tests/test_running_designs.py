@@ -291,6 +291,36 @@ class TheCoursePlant(unittest.TestCase):
         with self.assertRaises(ValueError):
             plant.open_circuit_voltage(1.2)
 
+    def test_what_the_battery_lessons_measure_with(self):
+        # Counted charge drifts with the offset of the current sensor; the open-circuit voltage corrects it only as well
+        # as the curve is steep: the same error of the voltage is a large error of the state of charge where it is flat.
+        self.assertEqual((plant.CURRENT_SENSOR_OFFSET, plant.CELL_VOLTAGE_ERROR), (0.1, 5.0e-3))
+        self.assertAlmostEqual(plant.CURRENT_SENSOR_OFFSET * 24.0 / plant.CELL_CAPACITY, 0.048)      # of the capacity, in a day
+        slope = {low: (plant.open_circuit_voltage(high) - plant.open_circuit_voltage(low)) / (high - low) for low, high in ((0.0, 0.1), (0.2, 0.5))}
+        self.assertAlmostEqual(plant.CELL_VOLTAGE_ERROR / slope[0.0], 0.00125)
+        self.assertAlmostEqual(plant.CELL_VOLTAGE_ERROR / slope[0.2], 0.03)
+
+    def test_the_kinds_of_storage_are_orders_of_magnitude(self):
+        kinds = [kind for kind, *_ in plant.STORAGE_KINDS]
+        self.assertEqual(kinds, ["capacitor", "flywheel", "battery", "pumped hydro", "hydrogen"])
+        for kind, shortest, longest, smallest, largest in plant.STORAGE_KINDS:
+            for value in (shortest, longest, smallest, largest):
+                self.assertAlmostEqual(math.log10(value), round(math.log10(value)), msg=f"{kind}: {value} is no power of ten")
+            self.assertLess(shortest, longest, kind)
+            self.assertLess(smallest, largest, kind)
+        # The kinds are in the order of how long they last, and the battery of the plant lies within its kind.
+        self.assertEqual([row[1] for row in plant.STORAGE_KINDS], sorted(row[1] for row in plant.STORAGE_KINDS))
+        _, shortest, longest, smallest, largest = plant.STORAGE_KINDS[2]
+        pack = plant.battery()
+        self.assertTrue(shortest < 3600.0 * pack["usable_energy"] / pack["power"] < longest)
+        self.assertTrue(smallest < pack["power"] < largest)
+        self.assertEqual((plant.decade(1e3, "W"), plant.decade(1e8, "W"), plant.decade(1e2, "s"), plant.decade(1e5, "s")), ("1 kW", "100 MW", "100 s", "10^5 s"))
+        self.assertTrue(any("orders of magnitude" in line for line in plant.ASSUMED))
+
+    def test_the_voltage_loop_of_the_dc_link_is_a_decade_below_the_current_loop(self):
+        self.assertAlmostEqual(plant.DC_LINK_LOOP_CROSSOVER, drive.CURRENT_LOOP_CROSSOVER / 10.0)
+        self.assertAlmostEqual(plant.DC_LINK_LOOP_CROSSOVER, 50.25)
+
     def test_the_wind_turbine(self):
         self.assertAlmostEqual(plant.swept_area(), 16.62, places=2)
         self.assertAlmostEqual(plant.rated_wind_speed(), 10.91, places=2)

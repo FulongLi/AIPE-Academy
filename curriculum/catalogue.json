@@ -2507,7 +2507,9 @@
       "dq-frame-and-current-loop",
       "cascaded-loops-limits-and-anti-windup"
     ],
-    "next": [],
+    "next": [
+      "storage-technologies-and-sizing"
+    ],
     "learning_objectives": [
       "Compare central, string and module-level conversion by what each tracks and what shade costs in each",
       "Size an array against an inverter: voltage window, current, the ratio of the two ratings and clipping",
@@ -2553,7 +2555,9 @@
       "dq-frame-and-current-loop-zh",
       "cascaded-loops-limits-and-anti-windup-zh"
     ],
-    "next": [],
+    "next": [
+      "storage-technologies-and-sizing-zh"
+    ],
     "learning_objectives": [
       "比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少",
       "按逆变器配置阵列：电压窗口、电流、两个额定功率之比和限功率",
@@ -2570,6 +2574,276 @@
       "labs/renewable-energy/re_pv_inverter_sizing.py"
     ],
     "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Storage: energy, power and how often",
+    "slug": "storage-technologies-and-sizing",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.storage",
+    "concept": "storage-technologies-and-sizing",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.md",
+    "language": "en",
+    "prerequisites": [
+      "energy-power-and-conversion-efficiency",
+      "steady-state-equivalent-circuit-and-efficiency"
+    ],
+    "next": [
+      "battery-models-and-state-of-charge"
+    ],
+    "learning_objectives": [
+      "Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration",
+      "Size a store for a duty: moving the surplus of a day into the evening",
+      "Compute the round-trip efficiency of the battery path of a plant, link by link"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_storage_sizing.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "储能：能量、功率与循环次数",
+    "slug": "storage-technologies-and-sizing-zh",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.storage",
+    "concept": "storage-technologies-and-sizing",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "energy-power-and-conversion-efficiency-zh",
+      "steady-state-equivalent-circuit-and-efficiency-zh"
+    ],
+    "next": [
+      "battery-models-and-state-of-charge-zh"
+    ],
+    "learning_objectives": [
+      "用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上",
+      "为一项任务确定储能的大小：把一天的富余电能搬到晚上",
+      "逐个环节计算电站电池通路的往返效率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_storage_sizing.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
+    "slug": "battery-models-and-state-of-charge",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-models-and-state-of-charge",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.md",
+    "language": "en",
+    "prerequisites": [
+      "storage-technologies-and-sizing",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "battery-management-and-charging"
+    ],
+    "learning_objectives": [
+      "Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for",
+      "Compute the terminal voltage through a current pulse, read the three parameters back from it, and compute heat and efficiency at a current",
+      "Estimate the state of charge by counting charge, explain why that drifts, and correct it at rest with the open-circuit voltage"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_model.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "把电池看成电路：开路电压、内阻与荷电状态",
+    "slug": "battery-models-and-state-of-charge-zh",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-models-and-state-of-charge",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "storage-technologies-and-sizing-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "battery-management-and-charging-zh"
+    ],
+    "learning_objectives": [
+      "用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么",
+      "计算电流脉冲过程中的端电压，从中读回三个参数，并计算给定电流下的发热和效率",
+      "用计数电荷的办法估计荷电状态，解释它为什么会漂移，并在静置时用开路电压修正"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_model.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Battery management: limits, balancing and charging",
+    "slug": "battery-management-and-charging",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-management-and-charging",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.md",
+    "language": "en",
+    "prerequisites": [
+      "battery-models-and-state-of-charge",
+      "cascaded-loops-limits-and-anti-windup"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "State what a battery management system watches and what it does at a limit",
+      "Follow a full charge at constant current and then constant voltage, and compute how long each phase lasts",
+      "Explain why cells in series drift apart, compute how long passive balancing takes, and describe how the converter carries out the charge"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_charging.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电池管理：限值、均衡与充电",
+    "slug": "battery-management-and-charging-zh",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-management-and-charging",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "battery-models-and-state-of-charge-zh",
+      "cascaded-loops-limits-and-anti-windup-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出电池管理系统监视什么，以及到了限值时它做什么",
+      "跟随一次先恒流、后恒压的完整充电，并计算每个阶段持续多久",
+      "解释串联的单体为什么会逐渐分化，计算被动均衡需要多长时间，并说明变换器怎样执行充电"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_charging.py"
+    ],
+    "estimated_time": 45,
     "tools": [
       {
         "id": "python",
