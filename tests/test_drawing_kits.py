@@ -374,10 +374,12 @@ class BlockDiagramRules(unittest.TestCase):
             bd.draw_block(0.0, 80.0, 60.0, {"glyph": "delay", "sub": "one line"})
 
     def test_a_local_return_runs_above_the_line_and_a_group_is_outlined(self):
-        for edition in ("wide", "narrow"):
+        # On a phone the return and its block need more room above the line, and the name of the group stands between
+        # the two uprights of the return, which are closer there.
+        for edition, y, group in (("wide", 80, "digital controller"), ("narrow", 180, "controller")):
             lib.set_edition(edition)
             fig = figure()
-            bd = BlockDiagram(fig, y=80)
+            bd = BlockDiagram(fig, y=y)
             bd.signal("r")
             error = bd.sum(below=MINUS)
             windup = bd.sum(above=MINUS)
@@ -388,11 +390,11 @@ class BlockDiagramRules(unittest.TestCase):
             bd.signal("y")
             bd.feedback(to=windup, take=limiter, level=0, via=[("K", None)], label="anti-windup")
             bd.feedback(to=error, via=[("H(s)", "sensor")])
-            bd.group(windup, limiter, "digital controller")
+            bd.group(windup, limiter, group)
             bd.draw()
             svg = fig.render()
             self.assertEqual(svg.count('class="sec dash o"'), 1, edition)
-            for word in ("anti-windup", "digital controller", "sensor"):
+            for word in ("anti-windup", group, "sensor"):
                 self.assertIn(word, svg, edition)
             self.assertEqual(fig.grows, True)
         lib.set_edition("wide")
@@ -474,6 +476,66 @@ def frame(test: unittest.TestCase, fig: Figure, edition: str) -> str:
         test.assertGreaterEqual(left, 0.0, f"{body!r} begins outside the canvas ({edition})")
         test.assertLessEqual(left + width, lib.WIDTH, f"{body!r} ends outside the canvas ({edition})")
     return svg
+
+
+# ---- what stands where in a block diagram, read from the drawing itself
+def drawing(svg: str) -> str:
+    """What stands in the drawing area of a figure, without its title."""
+    return svg.split('<g transform="translate(0 ', 1)[1].split("</g>", 1)[0]
+
+
+def boxes(svg: str) -> list[tuple]:
+    """The blocks of a block diagram as (left, top, right, bottom)."""
+    found = re.findall(r'<rect x="([0-9.-]+)" y="([0-9.-]+)" width="([0-9.]+)" height="([0-9.]+)" rx="[0-9.]+" class="(?:neutral|accent) f"/>', drawing(svg))
+    return [(x, y, x + w, y + h) for x, y, w, h in (tuple(map(float, rect)) for rect in found)]
+
+
+def strokes(svg: str) -> list[tuple]:
+    """Every straight piece of a line as (left, top, right, bottom): the arrows, the returns, the links."""
+    body, out = drawing(svg), []
+    for piece in re.findall(r'<line x1="([0-9.-]+)" y1="([0-9.-]+)" x2="([0-9.-]+)" y2="([0-9.-]+)" class="ink"/>', body):
+        out.append(tuple(map(float, piece)))
+    for points in re.findall(r'<polyline points="([^"]+)" class="ink"/>', body):
+        corners = [tuple(map(float, point.split(","))) for point in points.split()]
+        out += [first + second for first, second in zip(corners, corners[1:])]
+    return [(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)) for x1, y1, x2, y2 in out]
+
+
+def names(svg: str) -> dict[str, tuple]:
+    """The names and labels of a block diagram, each with the box its text takes: everything written outside a block
+    but the signs of the junctions."""
+    import block_kit
+
+    out, blocks = {}, boxes(svg)
+    for x, y, anchor, body in re.findall(r'<text x="([0-9.-]+)" y="([0-9.-]+)" class="[^"]*" text-anchor="(\w+)">(.*?)</text>', drawing(svg)):
+        x, y = float(x), float(y)
+        if body in ("+", MINUS) or any(box[0] < x < box[2] and box[1] < y < box[3] for box in blocks):
+            continue
+        width = block_kit.text_width(body, "small")
+        left = x - {"start": 0.0, "middle": width / 2, "end": width}[anchor]
+        out[lib.plain_length(body)] = (left, y - lib.size("small") * 0.8, left + width, y + lib.size("small") * 0.25)
+    return out
+
+
+def meet(first: tuple, second: tuple, by: float = 0.5) -> bool:
+    """Whether two boxes, or a box and a line, share more than their edges."""
+    return first[0] < second[2] - by and second[0] < first[2] - by and first[1] < second[3] - by and second[1] < first[3] - by
+
+
+def lies_on_nothing(test: unittest.TestCase, svg: str, where: object) -> None:
+    """No two blocks intersect, no line passes through a block, and no name stands on a block, a line or another name."""
+    blocks, lines, labels = boxes(svg), strokes(svg), names(svg)
+    lines = [line for line in lines if not any(box[0] <= line[0] and line[2] <= box[2] and box[1] <= line[1] and line[3] <= box[3] for box in blocks)]  # not a glyph
+    for k, box in enumerate(blocks):
+        for other in blocks[k + 1:]:
+            test.assertFalse(meet(box, other), f"two blocks intersect: {box} and {other} ({where})")
+        for line in lines:
+            test.assertFalse(meet(box, line), f"the line {line} passes through the block {box} ({where})")
+    for name, box in labels.items():
+        for other in blocks + lines:
+            test.assertFalse(meet(box, other), f"{name!r} stands on {other} ({where})")
+        for other, taken in labels.items():
+            test.assertFalse(other != name and meet(box, taken), f"{name!r} stands on {other!r} ({where})")
 
 
 class SingleLineSymbols(unittest.TestCase):
@@ -1004,6 +1066,403 @@ class TwoChannels(unittest.TestCase):
         self.assertIn(" C", seen["integrator"])
 
 
+# ---- returns with blocks on lanes of their own, and signals injected into two channels
+class Returns(unittest.TestCase):
+    def setUp(self):
+        lib.set_edition("wide")
+
+    def tearDown(self):
+        lib.set_edition("wide")
+
+    @staticmethod
+    def nested(fig: Figure, inner: tuple | list | None = ("Hi", "sensor"), outer: tuple | None = ("Ho", "sensor"), levels: tuple = (1, 2), take: bool = True,
+               to_outer: bool = False, names: tuple = ("inner loop", "outer loop"), blocks: tuple = ("PI", "PI", "G1", "G2"), y: float = 40) -> BlockDiagram:
+        """An outer loop round an inner loop, speed control round current control; `inner` and `outer` are the blocks in their returns."""
+        bd = BlockDiagram(fig, y=y)
+        bd.signal("r")
+        first = bd.sum(below=MINUS)
+        bd.block(blocks[0], "speed")
+        second = bd.sum(below=MINUS)
+        bd.block(blocks[1], "current")
+        stage = bd.block(blocks[2], "winding")
+        bd.block(blocks[3], "load")
+        bd.signal("y")
+        bd.feedback(to=first if to_outer else second, take=stage if take else None, via=[inner] if isinstance(inner, tuple) else inner or [], label=names[0],
+                    level=levels[0])
+        bd.feedback(to=first, via=[outer] if outer else [], label=names[1], level=levels[1])
+        return bd
+
+    def test_two_returns_with_a_block_each_have_lanes_of_their_own_under_the_line(self):
+        for inner, outer in ((("Hi", "sensor"), ("Ho", "sensor")), (("Hi", "sensor"), None), (None, ("Ho", "sensor")), (None, None)):
+            with self.subTest(inner=inner, outer=outer):
+                fig = figure()
+                bd = self.nested(fig, inner, outer)
+                bd.draw()
+                svg = frame(self, fig, "wide")
+                lies_on_nothing(self, svg, (inner, outer))
+                blocks = boxes(svg)
+                self.assertEqual(len(blocks), 4 + bool(inner) + bool(outer))
+                self.assertEqual(len({box[1] for box in blocks[:4]}), 1)                      # the forward path on one line,
+                self.assertEqual(len({box[1] for box in blocks}), 1 + bool(inner) + bool(outer))  # each return with blocks on a line of its own under it
+                labels = names(svg)
+                lanes = sorted(line[1] for line in strokes(svg) if line[1] == line[3] and line[1] > blocks[0][3])
+                self.assertGreater(lanes[-1], labels["inner loop"][3])                        # the outer return passes under the name of the inner one,
+                self.assertGreater(labels["outer loop"][1], lanes[-1])                        # and its own name stands under it
+                if inner:
+                    self.assertGreater(lanes[-1] - (bd.height / 2 if outer else 0.0), blocks[4][3])  # and under the block of the inner one
+
+    def test_two_returns_with_a_block_each_have_lanes_of_their_own_beside_a_path_that_runs_top_to_bottom(self):
+        lib.set_edition("narrow")
+        for inner, outer in ((("Hi", "sensor"), ("Ho", "sensor")), (("Hi", "sensor"), None), (None, ("Ho", "sensor")), (None, None)):
+            with self.subTest(inner=inner, outer=outer):
+                fig = figure()
+                self.nested(fig, inner, outer).draw()
+                svg = frame(self, fig, "narrow")
+                lies_on_nothing(self, svg, (inner, outer))
+                blocks = boxes(svg)
+                self.assertEqual(len({box[0] for box in blocks[:4]}), 1)                      # the forward path in one column,
+                column = blocks[0][0]
+                beside = sorted(blocks[4:])
+                self.assertEqual(len(beside), bool(inner) + bool(outer))
+                for box in beside:
+                    self.assertLess(box[2], column - lib.units(17.9))                         # the blocks of the returns at its left, clear of it,
+                for left, right in zip(beside, beside[1:]):
+                    self.assertGreaterEqual(right[0] - left[2], lib.units(11.9))              # and clear of each other
+                uprights = sorted({line[0] for line in strokes(svg) if line[0] == line[2] and line[0] < column})
+                self.assertEqual(len(uprights), 2)                                            # two lanes, the outer loop outermost
+                if inner and not outer:  # the report: the block of the inner return lay across the lane of the outer one, 16 pixels beside it
+                    self.assertGreaterEqual(beside[0][0] - uprights[0], lib.units(11.9))
+                if not inner and not outer:
+                    self.assertAlmostEqual(uprights[1] - uprights[0], lib.units(16.0), places=1)  # two plain lines stay as they were
+
+    def test_a_lane_is_as_wide_as_the_blocks_of_its_return(self):
+        lib.set_edition("narrow")
+        apart = []
+        for title in ("H", "H(s) + N(s)"):
+            fig = figure()
+            self.nested(fig, (title, None), (title, None)).draw()
+            beside = sorted(boxes(frame(self, fig, "narrow"))[4:])
+            apart.append((beside[1][0] + beside[1][2]) / 2 - (beside[0][0] + beside[0][2]) / 2)
+            self.assertAlmostEqual(apart[-1], beside[0][2] - beside[0][0] + lib.units(12.0), places=1)  # the width of a block and twelve pixels
+        self.assertGreater(apart[1], apart[0] + lib.units(30.0))
+
+    def test_three_levels_and_two_blocks_on_one_return_are_laid_out(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            bd = BlockDiagram(fig, y=40)
+            bd.signal("r")
+            position = bd.sum(below=MINUS)
+            bd.block("C3", "position")
+            speed = bd.sum(below=MINUS)
+            bd.block("C2", "speed")
+            current = bd.sum(below=MINUS)
+            winding = bd.block("C1", "current")
+            mechanics = bd.block("G2", "load")
+            bd.block("1/s", "angle")
+            bd.signal("y")
+            bd.feedback(to=current, take=winding, via=[("H1", None)], label="current")
+            bd.feedback(to=speed, take=mechanics, level=2, label="speed")
+            bd.feedback(to=position, level=3, via=[("H3", None), ("F3", None)], label="position")
+            bd.draw()
+            svg = frame(self, fig, edition)
+            lies_on_nothing(self, svg, edition)
+            self.assertEqual(len(boxes(svg)), 5 + 3, edition)
+
+    def test_returns_that_would_cross_or_share_a_junction_are_refused(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            for build, pattern in ((dict(levels=(2, 1)), "the return of level 1 'outer loop' and the return of level 2 'inner loop' would cross or lie on each other: .* "
+                                                         "the one that reaches round the other takes the higher level.*change a level, take a return elsewhere or split the diagram"),
+                                   (dict(levels=(1, 1)), "the return of level 1 'inner loop' and the return of level 1 'outer loop' would cross or lie on each other"),
+                                   (dict(to_outer=True), "the return of level 1 'inner loop' and the return of level 2 'outer loop' enter the same summing junction "
+                                                         "from the same side; give each a junction of its own"),
+                                   (dict(names=(None, None), levels=(2, 1)), "the return of level 1 with the block 'Ho' and the return of level 2 with the block 'Hi' would cross"),
+                                   (dict(names=(None, None), levels=(2, 1), inner=None, outer=None),
+                                    "the return of level 1 from the output and the return of level 2 taken after the block 'G1' would cross")):
+                with self.subTest(edition=edition, build=build):
+                    with self.assertRaisesRegex(ValueError, pattern):
+                        self.nested(figure(), **build).draw()
+
+    def test_returns_that_do_not_fit_are_refused_with_what_to_do(self):
+        # Under the line: the inner return has room for one block between its take-off point and its junction, not for two wide ones.
+        with self.assertRaisesRegex(ValueError, "the blocks of a feedback path do not fit under the forward path: the return of level 1 'inner loop' has 1 on its way "
+                                                "back and room for fewer .*; shorten their texts, drop a block or let the return reach round more of the path"):
+            self.nested(figure(), inner=("a current sensor with an anti-aliasing filter and a delay", "H(s)")).draw()
+        # The name of the inner return is longer than the outer return is wide.
+        with self.assertRaisesRegex(ValueError, "the name of the return of level 1 'the inner loop, .*' would lie on the return of level 2 'outer loop'; "
+                                                "shorten a text, drop a block from a return, take the return elsewhere or split the diagram"):
+            self.nested(figure(), names=("the inner loop, which measures the current of the winding with a sensor, and then filters it", "outer loop")).draw()
+        with self.assertRaisesRegex(ValueError, "the name of the return of level 2 'the outer loop, .*' is wider than the figure; shorten it"):
+            self.nested(figure(), names=("inner loop", "the outer loop, which measures the speed of the shaft with an encoder, filters it and delays it by a sample")).draw()
+        # Beside a path that runs top to bottom a phone has room for two lanes with short blocks, not with wide ones; the wide edition draws the same diagram.
+        wide = dict(inner=("current sensor", "and filter"), outer=("speed sensor", "and filter"), blocks=("PI", "PI", "G1", "one more block"))
+        self.nested(figure(), **wide).draw()
+        lib.set_edition("narrow")
+        with self.assertRaisesRegex(ValueError, "the return of level 1 'inner loop' and the return of level 2 'outer loop' do not both fit beside the forward path on a "
+                                                r"phone, each on a lane of its own: they and the path need [0-9]+ of the 285 pixels there are; shorten the texts of "
+                                                "their blocks or of the path, drop a block from a return or split the diagram"):
+            self.nested(figure(), **wide).draw()
+        # The same with a block on the inner return only: its lane and the plain lane of the outer return are named.
+        with self.assertRaisesRegex(ValueError, "the return of level 1 with the block 'current sensor and anti-aliasing filter' and the return of level 2 from the output "
+                                                "do not both fit beside the forward path on a phone"):
+            self.nested(figure(), inner=("current sensor and anti-aliasing filter", "H(s)"), outer=None, names=(None, None)).draw()
+        with self.assertRaisesRegex(ValueError, "the blocks of a feedback path do not fit beside the forward path: the return of level 1 'inner loop' has 3 on its way "
+                                                "back and room for fewer .*; drop a block or let the return reach round more of the path"):
+            self.nested(figure(), inner=[("Hi", "sensor"), ("F", None), ("D", None)], outer=None).draw()
+
+    def test_what_a_return_brings_is_checked_against_what_stands_there(self):
+        """The record behind the promise: were a lane ever laid across another, the drawing would be refused."""
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            bd = self.nested(figure(), ("Hi", "sensor"), None)
+            bd.draw()
+            block = next(mark for mark in bd.marks if mark[0] == "box" and mark[2] == "the block 'Hi' of the return of level 1 'inner loop'")
+            bd.check_marks()
+            bd.mark("line", ("return", 1), "the return of level 2 'outer loop'", (block[3] + block[5]) / 2, block[4] - 20.0, (block[3] + block[5]) / 2, block[6] + 20.0)
+            with self.assertRaisesRegex(ValueError, "the block 'Hi' of the return of level 1 'inner loop' would lie on the return of level 2 'outer loop'; "
+                                                    "shorten a text, drop a block from a return, take the return elsewhere or split the diagram"):
+                bd.check_marks()
+
+    def test_two_returns_taken_at_one_place_part_at_a_dot(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            self.nested(fig, take=False).draw()
+            svg = frame(self, fig, edition)
+            lies_on_nothing(self, svg, edition)
+            dots = re.findall(r'<circle cx="([0-9.]+)" cy="([0-9.]+)" r="[0-9.]+" class="inkf" style="stroke:none"/>', svg)
+            self.assertEqual(len(dots), 3, edition)
+            self.assertEqual(len(set(dots)), 2, edition)  # both leave the line at one dot; the inner return leaves the outer at a second
+
+    def test_a_return_is_taken_after_the_block_it_names_not_after_one_that_looks_the_same(self):
+        lib.set_edition("narrow")
+        fig = figure()
+        bd = BlockDiagram(fig, y=40)
+        bd.signal("r")
+        error = bd.sum(below=MINUS)
+        for _ in range(3):
+            bd.block("a long name", "G(s)")
+        second = bd.block("a long name", "G(s)")
+        bd.block("a long name", "G(s)")
+        bd.signal("y")
+        bd.feedback(to=error, take=second)
+        bd.draw()
+        blocks = boxes(fig.render())
+        dot = float(re.search(r'<circle cx="[0-9.]+" cy="([0-9.]+)" r="[0-9.]+" class="inkf" style="stroke:none"/>', fig.render()).group(1))
+        self.assertTrue(blocks[3][3] < dot < blocks[4][1])
+
+    def test_a_name_keeps_clear_of_a_local_return_and_of_the_outline_of_a_group(self):
+        def windup(fig: Figure, y: float, group: str = "controller", path: tuple = ("PWM", "plant")) -> BlockDiagram:
+            bd = BlockDiagram(fig, y=y)
+            bd.signal("r")
+            error = bd.sum(below=MINUS)
+            bd.signal("e")
+            windup = bd.sum(above=MINUS)
+            bd.block("PI")
+            limiter = bd.block(glyph="saturation", sub="limit")
+            bd.signal("u")
+            for title in path:
+                bd.block(title)
+            bd.signal("y")
+            bd.feedback(to=windup, take=limiter, level=0, label="anti-windup")
+            bd.feedback(to=error)
+            bd.group(windup, limiter, group)
+            return bd
+
+        for edition, path in (("wide", ("PWM", "plant")), ("narrow", ("PWM", "plant")), ("narrow", ("a longer block", "another long one"))):
+            lib.set_edition(edition)
+            fig = figure()
+            windup(fig, 150, path=path).draw()
+            svg = frame(self, fig, edition)
+            lies_on_nothing(self, svg, (edition, path))
+            outline = tuple(map(float, re.search(r'<rect x="([0-9.-]+)" y="([0-9.-]+)" width="([0-9.]+)" height="([0-9.]+)" rx="[0-9.]+" class="sec dash o"/>', svg).groups()))
+            edges = [(outline[0], outline[1], outline[0], outline[1] + outline[3]), (outline[0] + outline[2], outline[1], outline[0] + outline[2], outline[1] + outline[3]),
+                     (outline[0], outline[1], outline[0] + outline[2], outline[1]), (outline[0], outline[1] + outline[3], outline[0] + outline[2], outline[1] + outline[3])]
+            for name, box in names(svg).items():
+                for edge in edges:
+                    self.assertFalse(meet(box, edge), f"{name!r} stands on the outline of the group ({edition}, {path})")
+        lib.set_edition("wide")
+        with self.assertRaisesRegex(ValueError, "the name of the group 'a digital controller .*' would lie on the local return 'anti-windup'"):
+            windup(figure(), 150, "a digital controller with a name longer than its outline is wide").draw()
+
+    def test_a_diagram_that_reaches_into_the_title_or_out_of_a_fixed_canvas_is_refused(self):
+        def local(fig: Figure, y: float) -> BlockDiagram:
+            bd = BlockDiagram(fig, y=y)
+            bd.signal("r")
+            error = bd.sum(above=MINUS)
+            block = bd.block("G")
+            bd.signal("y")
+            bd.feedback(to=error, take=block, level=0, via=[("H", "sensor")], label="measured")
+            return bd
+
+        local(figure(), 100).draw()
+        with self.assertRaisesRegex(ValueError, r"the diagram reaches [0-9.]+ units above its drawing area, into the title; give it y=[0-9]+ or more"):
+            local(figure(), 40).draw()
+        fig = figure(fixed=True)
+        fig.height = 60.0
+        with self.assertRaisesRegex(ValueError, r"a fixed canvas of 60 units, and this diagram reaches [0-9.]+; give the frames more height"):
+            self.nested(fig).draw()
+
+    def test_the_name_of_a_return_under_a_path_that_runs_top_to_bottom_fits_a_phone(self):
+        lib.set_edition("narrow")
+        fig = figure()
+        bd = self.nested(fig, names=("anti-windup", "outer loop"))
+        bd.draw()
+        self.assertLess(names(fig.render())["anti-windup"][2], lib.WIDTH)
+        with self.assertRaisesRegex(ValueError, "the name of the return of level 1 'the inner loop .*' is wider than a phone, where it stands on one line under the diagram"):
+            self.nested(figure(), names=("the inner loop measures the current of the winding with a sensor", "outer loop")).draw()
+
+
+class Injected(unittest.TestCase):
+    def setUp(self):
+        lib.set_edition("wide")
+
+    def tearDown(self):
+        lib.set_edition("wide")
+
+    @staticmethod
+    def pair(fig: Figure, upper: str | None = "ff d", lower: str | None = "ff q", y: float | None = None, below: str | None = "+") -> dict:
+        """Two channels with a second summing junction each, where a link enters from the other channel and a signal from outside."""
+        d = BlockDiagram(fig, y=y or (110 if lib.EDITION == "narrow" else 70))
+        q = d.channel()
+        out = {"d": d, "q": q}
+        d.signal("r")
+        out["error_d"] = d.sum(above=MINUS)
+        d.block("PI")
+        out["sum_d"] = d.sum(above="+", below="+")
+        out["plant_d"] = d.block("G")
+        d.signal("i")
+        q.signal("q")
+        out["error_q"] = q.sum(below=MINUS)
+        q.block("PI")
+        out["sum_q"] = q.sum(above=MINUS, below=below)
+        out["plant_q"] = q.block("G")
+        q.signal("u")
+        d.feedback(to=out["error_d"], take=out["plant_d"], level=0)
+        q.feedback(to=out["error_q"])
+        d.link(out["plant_d"], out["sum_q"], "wL")
+        q.link(out["plant_q"], out["sum_d"], "wL")
+        if upper:
+            d.inject(out["sum_d"], upper)
+        if lower:
+            q.inject(out["sum_q"], lower)
+        return out
+
+    @staticmethod
+    def level(svg: str, low: float, high: float) -> float:
+        """The height of the one level line between two heights: the lane of a return."""
+        found = {line[1] for line in strokes(svg) if line[1] == line[3] and low < line[1] < high}
+        assert len(found) == 1, found
+        return found.pop()
+
+    def test_a_signal_is_injected_into_each_of_two_channels_from_its_free_side(self):
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            plain = self.pair(figure(), None, None)
+            plain["d"].draw()
+            for upper, lower in (("ff d", "ff q"), ("ff d", None), (None, "ff q")):
+                with self.subTest(edition=edition, upper=upper, lower=lower):
+                    fig = figure()
+                    made = self.pair(fig, upper, lower)
+                    d, q = made["d"], made["q"]
+                    d.draw()
+                    svg = frame(self, fig, edition)
+                    lies_on_nothing(self, svg, (edition, upper, lower))
+                    labels, lines = names(svg), strokes(svg)
+                    self.assertEqual(q.y - d.y, plain["q"].y - plain["d"].y)                       # the room between the channels stays that of the links
+                    above, under = self.level(svg, 0.0, d.y - d.height / 2), self.level(svg, q.y + q.height / 2, 1e6)
+                    off = lib.size("small") + lib.units(10.0)
+                    self.assertAlmostEqual(d.y - above, d.height / 2 + lib.units(18.0) + (off if upper else 0.0), places=1)  # a return stands off for what enters under it
+                    self.assertAlmostEqual(under - q.y, q.height / 2 + lib.units(18.0) + (off if lower else 0.0), places=1)
+                    x = BlockDiagram.centre(made["sum_d"])
+                    upright = [line for line in lines if abs(line[0] - x) < 0.01 and abs(line[2] - x) < 0.01]
+                    if upper:  # from above: an arrow between the return and the junction, its name over it and under the return
+                        self.assertTrue(any(above < line[1] and line[3] < d.y for line in upright))
+                        self.assertLess(labels[upper][0], x)
+                        self.assertGreater(labels[upper][2], x)
+                        self.assertGreater(labels[upper][1], above + lib.units(4.0))
+                        self.assertLess(labels[upper][3], d.y - d.radius)
+                    if lower:  # from below: the mirror image
+                        self.assertTrue(any(q.y < line[1] and line[3] < under for line in upright))
+                        self.assertLess(labels[lower][0], x)
+                        self.assertGreater(labels[lower][2], x)
+                        self.assertGreater(labels[lower][1], q.y + q.radius)
+                        self.assertLess(labels[lower][3], under - lib.units(4.0))
+
+    def test_a_signal_that_finds_no_free_side_is_refused(self):
+        def upper(made):
+            made["d"].inject(made["error_d"], "ff")
+
+        def lower(made):
+            made["error_q"]["signs"]["above"] = "+"
+            made["q"].inject(made["error_q"], "ff")
+
+        def facing(made):
+            made["q"].injections[0]["to"] = made["error_q"]
+            made["error_q"]["signs"]["below"] = None
+            made["q"].loops.clear()
+
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            for build, pattern in ((upper, "the injected signal 'ff' and the local return taken after the block 'G' enter the same summing junction from above, "
+                                           "and no other side is free; give the signal a summing junction of its own"),
+                                   (lower, "the injected signal 'ff' and the return of level 1 from the output enter the same summing junction from below, "
+                                           "and no other side is free; give the signal a summing junction of its own"),
+                                   (facing, "the lower one no signal from above: the room between them belongs to the links; a signal injected into the lower channel "
+                                            "enters a summing junction that has a sign for what comes from below")):
+                with self.subTest(edition=edition, build=build.__name__):
+                    made = self.pair(figure())
+                    build(made)
+                    with self.assertRaisesRegex(ValueError, pattern):
+                        made["d"].draw()
+        long = "a feed-forward term with a very long name indeed"
+        lib.set_edition("wide")
+        self.pair(figure(), long, None)["d"].draw()                                               # 720 pixels have room for it between the two ends of the return,
+        lib.set_edition("narrow")
+        with self.assertRaisesRegex(ValueError, f"the name of the injected signal '{long}' is longer than the room between the returns beside it; shorten it"):
+            self.pair(figure(), long, None)["d"].draw()                                           # a phone has not
+        with self.assertRaisesRegex(ValueError, r"the diagram reaches [0-9.]+ units above its drawing area, into the title; give it y=[0-9]+ or more"):
+            self.pair(figure(), y=58)["d"].draw()                                                 # the return of the upper channel stands off into the title
+
+    def test_in_one_channel_a_signal_is_injected_under_a_local_return(self):
+        def windup(fig: Figure, name: str = "ff", into: str = "inside") -> BlockDiagram:
+            bd = BlockDiagram(fig, y=150)
+            bd.signal("r")
+            error = bd.sum(below=MINUS)
+            windup = bd.sum(above=MINUS)
+            bd.block("PI", "controller")
+            inside = bd.sum(above="+")
+            limiter = bd.block(glyph="saturation", sub="limit")
+            bd.block("G(s)", "a longer plant")
+            bd.signal("y")
+            bd.feedback(to=windup, take=limiter, level=0, via=[("K", None)], label="anti-windup")
+            bd.feedback(to=error)
+            bd.inject({"inside": inside, "windup": windup}[into], name)
+            return bd
+
+        for edition in ("wide", "narrow"):
+            lib.set_edition(edition)
+            fig = figure()
+            windup(fig).draw()
+            svg = frame(self, fig, edition)
+            lies_on_nothing(self, svg, edition)
+            blocks, label = boxes(svg), names(svg)["ff"]
+            if edition == "wide":
+                block = min(blocks, key=lambda box: box[1])                                         # the block of the return, above the line
+                self.assertEqual(len({box[1] for box in blocks} - {block[1]}), 1)                   # on one line: the name under that block
+                self.assertGreater(label[1], block[3] + lib.units(4.0))
+            else:
+                block = max(blocks, key=lambda box: box[0])                                         # the block of the return, at the right of the path
+                self.assertEqual(len({box[0] for box in blocks} - {block[0]}), 1)                   # top to bottom: the name between the path and that block
+                self.assertLess(label[2], block[0] - lib.units(4.0))
+            with self.assertRaisesRegex(ValueError, "the injected signal 'ff' and the local return 'anti-windup' enter the same summing junction from above"):
+                windup(figure(), into="windup").draw()
+        lib.set_edition("narrow")
+        with self.assertRaisesRegex(ValueError, "too wide for a phone even top to bottom"):
+            windup(figure(), "a feed-forward term with a long name").draw()
+
+
 # ---- acceptance drawings: what lessons on power systems, machines and drives, and renewable energy will draw.
 # They are fixtures of this test, not figures of a lesson: nothing is written under assets/.
 OMEGA_L = "\u03c9" + sym("L")
@@ -1214,8 +1673,108 @@ def glyph_row() -> Figure:
     return fig
 
 
+def cascade() -> Figure:
+    """An inner loop inside an outer loop, with a block in each return: speed control round current control."""
+    fig = Figure(230, T("Speed control round current control: each loop returns through its own sensor, the inner loop inside the outer",
+                        "\u8f6c\u901f\u63a7\u5236\u5957\u7740\u7535\u6d41\u63a7\u5236\uff1a\u6bcf\u4e2a\u73af\u8def\u7ecf\u81ea\u5df1\u7684\u4f20\u611f\u5668\u8fd4\u56de\uff0c\u5185\u73af\u5728\u5916\u73af\u4e4b\u5185"),
+                 T("Block diagram of a cascaded control; the current loop is the inner one", "\u7ea7\u8054\u63a7\u5236\u7684\u6846\u56fe\uff1b\u7535\u6d41\u73af\u662f\u5185\u73af"),
+                 T("A block diagram. The speed reference enters a summing junction; a PI speed controller gives the current reference, which "
+                   "enters a second summing junction; a PI current controller and the winding follow, and the current of the winding drives "
+                   "the mechanical part, which gives the speed. The current returns through a sensor block to the second junction. The speed "
+                   "returns through a sensor block of its own, one lane further out, to the first junction.",
+                   "\u4e00\u5e45\u6846\u56fe\u3002\u8f6c\u901f\u7ed9\u5b9a\u8fdb\u5165\u6c42\u548c\u70b9\uff1b\u8f6c\u901f PI \u63a7\u5236\u5668\u7ed9\u51fa\u7535\u6d41\u7ed9\u5b9a\uff0c\u7535\u6d41\u7ed9\u5b9a\u8fdb\u5165\u7b2c\u4e8c\u4e2a\u6c42\u548c\u70b9\uff1b\u968f\u540e\u662f\u7535\u6d41 PI \u63a7\u5236\u5668\u548c\u7ed5\u7ec4\uff0c"
+                   "\u7ed5\u7ec4\u7535\u6d41\u9a71\u52a8\u673a\u68b0\u90e8\u5206\uff0c\u5f97\u5230\u8f6c\u901f\u3002\u7535\u6d41\u7ecf\u4e00\u4e2a\u4f20\u611f\u5668\u65b9\u6846\u8fd4\u56de\u7b2c\u4e8c\u4e2a\u6c42\u548c\u70b9\u3002\u8f6c\u901f\u7ecf\u5b83\u81ea\u5df1\u7684\u4f20\u611f\u5668\u65b9\u6846\uff0c"
+                   "\u5728\u66f4\u5916\u9762\u7684\u4e00\u6761\u901a\u9053\u4e0a\u8fd4\u56de\u7b2c\u4e00\u4e2a\u6c42\u548c\u70b9\u3002"))
+    bd = BlockDiagram(fig, y=40)
+    bd.signal(sym("\u03c9", "", "*"))
+    outer = bd.sum(below=MINUS)
+    bd.block("PI", T("speed", "\u8f6c\u901f"))
+    bd.signal(sym("i", "", "*"))
+    inner = bd.sum(below=MINUS)
+    bd.block("PI", T("current", "\u7535\u6d41"))
+    winding = bd.block("1/(R + sL)", T("winding", "\u7ed5\u7ec4"))
+    bd.signal(sym("i"))
+    bd.block("k/(Js)", T("mechanics", "\u673a\u68b0\u90e8\u5206"))
+    bd.signal(sym("\u03c9"))
+    bd.feedback(to=inner, take=winding, via=[(sym("H", "i"), T("sensor", "\u4f20\u611f\u5668"))], label=T("current loop", "\u7535\u6d41\u73af"))
+    bd.feedback(to=outer, level=2, via=[(sym("H", "\u03c9"), T("sensor", "\u4f20\u611f\u5668"))], label=T("speed loop", "\u8f6c\u901f\u73af"))
+    bd.draw()
+    return fig
+
+
+def inner_sensor() -> Figure:
+    """A block on the inner return only, beside the plain return of the outer loop: voltage control round current control."""
+    fig = Figure(230, T("Only the inner return carries a block: it stands on a lane of its own, clear of the return of the outer loop",
+                        "\u53ea\u6709\u5185\u73af\u7684\u8fd4\u56de\u901a\u8def\u5e26\u65b9\u6846\uff1a\u5b83\u5728\u81ea\u5df1\u7684\u901a\u9053\u4e0a\uff0c\u4e0d\u78b0\u5916\u73af\u7684\u8fd4\u56de\u7ebf"),
+                 T("Block diagram of voltage control round current control", "\u7535\u538b\u63a7\u5236\u5957\u7740\u7535\u6d41\u63a7\u5236\u7684\u6846\u56fe"),
+                 T("A block diagram. The voltage reference enters a summing junction; a PI voltage controller gives the current reference, "
+                   "which enters a second summing junction; a PI current controller and the converter follow, whose inductor current feeds "
+                   "the load, giving the output voltage. The inductor current returns through a sensing block to the second junction. The "
+                   "output voltage returns on a lane of its own, without a block, to the first junction.",
+                   "\u4e00\u5e45\u6846\u56fe\u3002\u7535\u538b\u7ed9\u5b9a\u8fdb\u5165\u6c42\u548c\u70b9\uff1b\u7535\u538b PI \u63a7\u5236\u5668\u7ed9\u51fa\u7535\u6d41\u7ed9\u5b9a\uff0c\u7535\u6d41\u7ed9\u5b9a\u8fdb\u5165\u7b2c\u4e8c\u4e2a\u6c42\u548c\u70b9\uff1b\u968f\u540e\u662f\u7535\u6d41 PI \u63a7\u5236\u5668\u548c\u53d8\u6362\u5668\uff0c"
+                   "\u53d8\u6362\u5668\u7684\u7535\u611f\u7535\u6d41\u6d41\u5165\u8d1f\u8f7d\uff0c\u5f97\u5230\u8f93\u51fa\u7535\u538b\u3002\u7535\u611f\u7535\u6d41\u7ecf\u4e00\u4e2a\u68c0\u6d4b\u65b9\u6846\u8fd4\u56de\u7b2c\u4e8c\u4e2a\u6c42\u548c\u70b9\u3002"
+                   "\u8f93\u51fa\u7535\u538b\u4e0d\u7ecf\u65b9\u6846\uff0c\u5728\u5b83\u81ea\u5df1\u7684\u901a\u9053\u4e0a\u8fd4\u56de\u7b2c\u4e00\u4e2a\u6c42\u548c\u70b9\u3002"))
+    bd = BlockDiagram(fig, y=40)
+    bd.signal(sym("v", "ref"))
+    outer = bd.sum(below=MINUS)
+    bd.block("PI", T("voltage", "\u7535\u538b"))
+    bd.signal(sym("i", "ref"))
+    inner = bd.sum(below=MINUS)
+    bd.block("PI", T("current", "\u7535\u6d41"))
+    stage = bd.block(sym("G", "id"), T("converter", "\u53d8\u6362\u5668"))
+    bd.signal(sym("i", "L"))
+    bd.block(sym("Z"), T("load", "\u8d1f\u8f7d"))
+    bd.signal(sym("v", "out"))
+    bd.feedback(to=inner, take=stage, via=[(sym("R", "s"), T("sensing", "\u68c0\u6d4b"))], label=T("inductor current", "\u7535\u611f\u7535\u6d41"))
+    bd.feedback(to=outer, level=2, label=T("output voltage", "\u8f93\u51fa\u7535\u538b"))
+    bd.draw()
+    return fig
+
+
+def feed_forward() -> Figure:
+    """Two channels, each with a signal injected from its free side: the grid voltage in the d and the q axis."""
+    fig = Figure(260, T("A disturbance enters each axis from its free side: the grid voltage, from above in the d axis and from below in the q axis",
+                        "\u6270\u52a8\u4ece\u6bcf\u4e2a\u8f74\u7a7a\u7740\u7684\u4e00\u4fa7\u8fdb\u5165\uff1a\u7535\u7f51\u7535\u538b\u5728 d \u8f74\u4ece\u4e0a\u65b9\u8fdb\u5165\uff0c\u5728 q \u8f74\u4ece\u4e0b\u65b9\u8fdb\u5165"),
+                 T("Block diagram of the current control in the d axis (above) and the q axis (below)", "d \u8f74\uff08\u4e0a\uff09\u548c q \u8f74\uff08\u4e0b\uff09\u7535\u6d41\u63a7\u5236\u7684\u6846\u56fe"),
+                 T("A block diagram with two channels, the d axis above the q axis. In each, the current reference enters a summing "
+                   "junction, a PI controller follows, then the inverter, which both channels pass, a second summing junction and the "
+                   "winding, whose current returns to the first junction: above the line in the d axis, below it in the q axis. Between "
+                   "the channels two links cross: the current of each axis, times the angular frequency and the inductance, enters the "
+                   "second junction of the other axis. The grid voltage of each axis enters the same junction from the outer side: from "
+                   "above in the d axis, under the return, and from below in the q axis, above the return.",
+                   "\u4e00\u5e45\u6709\u4e24\u4e2a\u901a\u9053\u7684\u6846\u56fe\uff0cd \u8f74\u5728\u4e0a\uff0cq \u8f74\u5728\u4e0b\u3002\u6bcf\u4e2a\u901a\u9053\u4e2d\uff0c\u7535\u6d41\u7ed9\u5b9a\u8fdb\u5165\u6c42\u548c\u70b9\uff0c\u968f\u540e\u662f PI \u63a7\u5236\u5668\uff0c\u63a5\u7740\u662f\u4e24\u4e2a\u901a\u9053\u5171\u7528\u7684\u9006\u53d8\u5668\u3001"
+                   "\u7b2c\u4e8c\u4e2a\u6c42\u548c\u70b9\u548c\u7ed5\u7ec4\uff0c\u7ed5\u7ec4\u7535\u6d41\u8fd4\u56de\u7b2c\u4e00\u4e2a\u6c42\u548c\u70b9\uff1ad \u8f74\u7684\u8fd4\u56de\u7ebf\u5728\u4e3b\u7ebf\u4e0a\u65b9\uff0cq \u8f74\u7684\u5728\u4e0b\u65b9\u3002\u4e24\u4e2a\u901a\u9053\u4e4b\u95f4\u6709\u4e24\u6761\u4ea4\u53c9\u7684\u8fde\u7ebf\uff1a"
+                   "\u6bcf\u4e2a\u8f74\u7684\u7535\u6d41\u4e58\u4ee5\u89d2\u9891\u7387\u548c\u7535\u611f\uff0c\u8fdb\u5165\u53e6\u4e00\u4e2a\u8f74\u7684\u7b2c\u4e8c\u4e2a\u6c42\u548c\u70b9\u3002\u6bcf\u4e2a\u8f74\u7684\u7535\u7f51\u7535\u538b\u4ece\u5916\u4fa7\u8fdb\u5165\u540c\u4e00\u4e2a\u6c42\u548c\u70b9\uff1a"
+                   "d \u8f74\u4ece\u4e0a\u65b9\u8fdb\u5165\uff0c\u4f4d\u4e8e\u8fd4\u56de\u7ebf\u4e4b\u4e0b\uff1bq \u8f74\u4ece\u4e0b\u65b9\u8fdb\u5165\uff0c\u4f4d\u4e8e\u8fd4\u56de\u7ebf\u4e4b\u4e0a\u3002"))
+    d = BlockDiagram(fig, y=96)  # room above the line for the return of the upper channel and what enters under it
+    q = d.channel()
+    d.signal(sym("i", "d", "*"))
+    error_d = d.sum(above=MINUS)
+    d.block("PI")
+    inverter = d.block("PWM", T("inverter", "\u9006\u53d8\u5668"))
+    coupled_d = d.sum(above=MINUS, below="+")
+    winding_d = d.block("1/(R + sL)", T("winding", "\u7ed5\u7ec4"))
+    d.signal(sym("i", "d"))
+    q.signal(sym("i", "q", "*"))
+    error_q = q.sum(below=MINUS)
+    q.block("PI")
+    q.share(inverter)
+    coupled_q = q.sum(above=MINUS, below=MINUS)
+    winding_q = q.block("1/(R + sL)", T("winding", "\u7ed5\u7ec4"))
+    q.signal(sym("i", "q"))
+    d.feedback(to=error_d, take=winding_d, level=0)
+    q.feedback(to=error_q)
+    d.link(winding_d, coupled_q, OMEGA_L)
+    q.link(winding_q, coupled_d, OMEGA_L)
+    d.inject(coupled_d, sym("v", "d"))
+    q.inject(coupled_q, sym("v", "q"))
+    d.draw()
+    return fig
+
+
 ACCEPTANCE = {"single-line-network": course_network, "drive": drive, "dc-machine": dc_machine, "plant-on-a-dc-bus": plant,
-              "generator-phasors": generator_phasors, "two-channels": two_channels, "new-glyphs": glyph_row}
+              "generator-phasors": generator_phasors, "two-channels": two_channels, "new-glyphs": glyph_row,
+              "cascade": cascade, "inner-sensor": inner_sensor, "feed-forward": feed_forward}
 
 
 class Acceptance(unittest.TestCase):
@@ -1232,6 +1791,29 @@ class Acceptance(unittest.TestCase):
                         lib.set_edition(edition)
                         svg = frame(self, draw(), edition)
                         self.assertEqual(bool(re.search("[\u4e00-\u9fff]", svg)), language == "zh-CN")
+
+    def test_the_block_diagrams_among_the_acceptance_drawings_lie_on_nothing(self):
+        held = {"two-channels": 5, "new-glyphs": 5, "cascade": 4 + 2, "inner-sensor": 4 + 1, "feed-forward": 5}  # blocks: those of the path and those of the returns
+        for name, count in held.items():
+            for language in ("en", "zh-CN"):
+                for edition in ("wide", "narrow"):
+                    with self.subTest(name=name, language=language, edition=edition):
+                        tools.LANG = language
+                        lib.set_edition(edition)
+                        svg = ACCEPTANCE[name]().render()
+                        lies_on_nothing(self, svg, (name, language, edition))
+                        blocks = boxes(svg)
+                        self.assertEqual(len(blocks), count)
+                        if name in ("cascade", "inner-sensor"):  # left to right at 720 pixels, top to bottom on a phone, the returns beside the path
+                            self.assertEqual(len({box[edition == "narrow"] for box in blocks[:4]}), 4)
+                            self.assertEqual(len({box[edition == "wide"] for box in blocks[:4]}), 1)
+                            for box in blocks[4:]:
+                                self.assertTrue(box[1] > blocks[0][3] if edition == "wide" else box[2] < blocks[0][0])
+                        if name == "feed-forward":
+                            labels, rows = names(svg), sorted({box[1] for box in blocks})
+                            upper, lower = (labels[lib.plain_length(sym("v", axis))] for axis in "dq")
+                            self.assertLess(upper[3], rows[0])           # into the upper channel from above its blocks,
+                            self.assertGreater(lower[1], blocks[-1][3])  # into the lower channel from below them
 
     def test_the_acceptance_drawings_hold_what_they_were_asked_to_hold(self):
         def kit(draw) -> Schematic:
