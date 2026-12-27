@@ -32,9 +32,9 @@ follow the [shared skill](../skills/aipe-academy/SKILL.md) and the
 | Power Electronics, buck-boost converter | `power-electronics/dc-dc-conversion/` | One picture-first lesson in English and Chinese (draft): [buck-boost converter fundamentals](power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md) |
 | Power Electronics, flyback, dual active bridge, soft switching and LLC | `power-electronics/isolated-and-resonant/` | Four picture-first lessons in English and Chinese (draft): [flyback converter fundamentals](power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md), [dual active bridge fundamentals](power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md), [soft switching, ZVS and ZCS](power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md) and [the LLC gain curve](power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.md) |
 | Power Electronics, picture-first modules | `power-electronics/losses-and-thermal/` | Switching losses and efficiency (two lessons) and Thermal management (three lessons) in English and Chinese (draft), starting with [estimating conduction and switching loss](power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md) |
-| Power Systems | `power-systems/` | [Three-phase system fundamentals](power-systems/ac-power-networks/three-phase-fundamentals.md) (reference lesson); the picture-first lessons of the course are being written from its [plan](../docs/course-plans/power-systems.md) |
-| Electric Machines and Drives | `machines-and-drives/` | no reference lesson; the picture-first lessons of the course are being written from its [plan](../docs/course-plans/machines-and-drives.md) |
-| Renewable Energy | `renewable-energy/` | [Solar PV fundamentals](renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) (reference lesson); the picture-first lessons of the course are being written from its [plan](../docs/course-plans/renewable-energy.md) |
+| Power Systems | `power-systems/` | [Three-phase system fundamentals](power-systems/ac-power-networks/three-phase-fundamentals.md) (reference lesson), then twenty picture-first lessons in English and Chinese (draft), from [the network in per unit](power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md) to microgrids; their plan is in [docs/course-plans/](../docs/course-plans/power-systems.md) |
+| Electric Machines and Drives | `machines-and-drives/` | Sixteen picture-first lessons in English and Chinese (draft), from [force, torque and back-EMF](machines-and-drives/machine-fundamentals/force-torque-and-back-emf.md) to field-oriented control; no reference lesson; their plan is in [docs/course-plans/](../docs/course-plans/machines-and-drives.md) |
+| Renewable Energy | `renewable-energy/` | [Solar PV fundamentals](renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md) (reference lesson), then fifteen picture-first lessons in English and Chinese (draft), from [energy, power and conversion efficiency](renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.md) to a design study; their plan is in [docs/course-plans/](../docs/course-plans/renewable-energy.md) |
 
 Lesson URLs on the website are `/academy/<domain>/<slug>/` and never depend on
 these folders, so v0.1 files stay where they are. New lessons go into
@@ -51,9 +51,9 @@ the stages below group its modules in that order. The folders of v0.1 keep
 their names and their outlines, which were written for the earlier grouping;
 where a folder and the map differ, the map decides. Lessons that were thought of but are
 not planned for now are kept in [docs/roadmap.md](../docs/roadmap.md). The courses in Power
-Systems, Electric Machines and Drives and Renewable Energy are planned lesson by lesson and are being
-written batch by batch; their plans are in [docs/course-plans/](../docs/course-plans/README.md), and the
-[curriculum map](../generated/curriculum-map.md) says which of those lessons are written.
+Systems, Electric Machines and Drives and Renewable Energy were planned lesson by lesson and are written;
+their plans, in [docs/course-plans/](../docs/course-plans/README.md), now record what each lesson teaches
+and the running design it computes with.
 
 1. [Orientation](00-orientation/README.md): understand what power electronics is and why it matters.
 2. [Foundations](01-foundations/README.md): build the electrical, mathematical and measurement intuition needed for the field (F00–F09), introduced as tasks require them.

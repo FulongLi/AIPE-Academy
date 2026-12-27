@@ -771,37 +771,79 @@
         {
           "id": "three-phase",
           "lesson_status": {
+            "per-unit-network-and-single-line-diagram": "draft",
+            "per-unit-network-and-single-line-diagram-zh": "draft",
             "three-phase-fundamentals": "available"
           },
           "lessons": [
-            "three-phase-fundamentals"
+            "three-phase-fundamentals",
+            "per-unit-network-and-single-line-diagram",
+            "per-unit-network-and-single-line-diagram-zh"
           ],
           "modules": [
             "ps.three-phase",
             "ps.per-unit"
           ],
           "title": {
-            "en": "Three-phase systems and per-unit",
-            "zh": "三相系统与标幺值"
+            "en": "Three-phase systems and the network in per unit",
+            "zh": "三相系统与标幺制网络"
           }
         },
         {
           "id": "transformers",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "lines-and-cables": "draft",
+            "lines-and-cables-zh": "draft",
+            "three-phase-transformer-connections": "draft",
+            "three-phase-transformer-connections-zh": "draft"
+          },
+          "lessons": [
+            "lines-and-cables",
+            "lines-and-cables-zh",
+            "three-phase-transformer-connections",
+            "three-phase-transformer-connections-zh"
+          ],
           "modules": [
-            "ps.transformers",
-            "ps.components"
+            "ps.components",
+            "ps.transformers"
           ],
           "title": {
-            "en": "Transformers and components",
-            "zh": "变压器与元件"
+            "en": "Lines, cables and transformers",
+            "zh": "线路、电缆与变压器"
+          }
+        },
+        {
+          "id": "machines",
+          "lesson_status": {
+            "synchronous-generator-in-the-network": "draft",
+            "synchronous-generator-in-the-network-zh": "draft"
+          },
+          "lessons": [
+            "synchronous-generator-in-the-network",
+            "synchronous-generator-in-the-network-zh"
+          ],
+          "modules": [
+            "ps.machines"
+          ],
+          "title": {
+            "en": "The synchronous generator",
+            "zh": "同步发电机"
           }
         },
         {
           "id": "power-flow",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "newton-raphson-power-flow": "draft",
+            "newton-raphson-power-flow-zh": "draft",
+            "power-flow-problem-and-bus-admittance": "draft",
+            "power-flow-problem-and-bus-admittance-zh": "draft"
+          },
+          "lessons": [
+            "power-flow-problem-and-bus-admittance",
+            "power-flow-problem-and-bus-admittance-zh",
+            "newton-raphson-power-flow",
+            "newton-raphson-power-flow-zh"
+          ],
           "modules": [
             "ps.power-flow"
           ],
@@ -811,21 +853,27 @@
           }
         },
         {
-          "id": "machines",
-          "lesson_status": {},
-          "lessons": [],
-          "modules": [
-            "ps.machines"
-          ],
-          "title": {
-            "en": "Electric machines",
-            "zh": "电机"
-          }
-        },
-        {
           "id": "faults",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "overcurrent-protection-and-coordination": "draft",
+            "overcurrent-protection-and-coordination-zh": "draft",
+            "symmetrical-components": "draft",
+            "symmetrical-components-zh": "draft",
+            "symmetrical-fault-currents": "draft",
+            "symmetrical-fault-currents-zh": "draft",
+            "unbalanced-faults": "draft",
+            "unbalanced-faults-zh": "draft"
+          },
+          "lessons": [
+            "symmetrical-fault-currents",
+            "symmetrical-fault-currents-zh",
+            "symmetrical-components",
+            "symmetrical-components-zh",
+            "unbalanced-faults",
+            "unbalanced-faults-zh",
+            "overcurrent-protection-and-coordination",
+            "overcurrent-protection-and-coordination-zh"
+          ],
           "modules": [
             "ps.faults",
             "ps.protection"
@@ -837,25 +885,80 @@
         },
         {
           "id": "stability",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "frequency-control-and-droop": "draft",
+            "frequency-control-and-droop-zh": "draft",
+            "swing-equation-and-equal-area-criterion": "draft",
+            "swing-equation-and-equal-area-criterion-zh": "draft",
+            "voltage-stability-and-the-pv-curve": "draft",
+            "voltage-stability-and-the-pv-curve-zh": "draft"
+          },
+          "lessons": [
+            "swing-equation-and-equal-area-criterion",
+            "swing-equation-and-equal-area-criterion-zh",
+            "voltage-stability-and-the-pv-curve",
+            "voltage-stability-and-the-pv-curve-zh",
+            "frequency-control-and-droop",
+            "frequency-control-and-droop-zh"
+          ],
           "modules": [
             "ps.stability",
-            "ps.grid-control",
+            "ps.grid-control"
+          ],
+          "title": {
+            "en": "Stability and frequency control",
+            "zh": "稳定性与频率控制"
+          }
+        },
+        {
+          "id": "converters-in-the-grid",
+          "lesson_status": {
+            "grid-codes-and-fault-ride-through": "draft",
+            "grid-codes-and-fault-ride-through-zh": "draft",
+            "grid-following-converter-and-pll": "draft",
+            "grid-following-converter-and-pll-zh": "draft",
+            "grid-forming-converters": "draft",
+            "grid-forming-converters-zh": "draft",
+            "hvdc-and-dc-distribution": "draft",
+            "hvdc-and-dc-distribution-zh": "draft",
+            "low-inertia-systems": "draft",
+            "low-inertia-systems-zh": "draft",
+            "microgrid-structure-and-droop-control": "draft",
+            "microgrid-structure-and-droop-control-zh": "draft",
+            "weak-grids-and-short-circuit-ratio": "draft",
+            "weak-grids-and-short-circuit-ratio-zh": "draft"
+          },
+          "lessons": [
+            "grid-following-converter-and-pll",
+            "grid-following-converter-and-pll-zh",
+            "grid-codes-and-fault-ride-through",
+            "grid-codes-and-fault-ride-through-zh",
+            "weak-grids-and-short-circuit-ratio",
+            "weak-grids-and-short-circuit-ratio-zh",
+            "grid-forming-converters",
+            "grid-forming-converters-zh",
+            "low-inertia-systems",
+            "low-inertia-systems-zh",
+            "hvdc-and-dc-distribution",
+            "hvdc-and-dc-distribution-zh",
+            "microgrid-structure-and-droop-control",
+            "microgrid-structure-and-droop-control-zh"
+          ],
+          "modules": [
             "ps.grid-converters",
             "ps.converter-dominated",
             "ps.dc-grids",
             "ps.microgrids"
           ],
           "title": {
-            "en": "Stability and modern grids",
-            "zh": "稳定性与现代电网"
+            "en": "Converters in the grid",
+            "zh": "电网中的变换器"
           }
         }
       ],
       "summary": {
-        "en": "Electrical circuits → AC and three-phase systems → transformers → per-unit → power flow → machines → faults and protection → stability and grid control.",
-        "zh": "电路 → 交流与三相系统 → 变压器 → 标幺值 → 潮流 → 电机 → 故障与保护 → 稳定性与电网控制。"
+        "en": "AC circuits → three-phase systems and the network in per unit → lines, cables and transformers → the synchronous generator → power flow → faults and protection → stability and frequency control → converters in the grid, from the PLL to microgrids.",
+        "zh": "交流电路 → 三相系统与标幺制网络 → 线路、电缆与变压器 → 同步发电机 → 潮流 → 故障与保护 → 稳定性与频率控制 → 电网中的变换器（从锁相环到微电网）。"
       },
       "title": {
         "en": "Power systems: from AC circuits to the grid",
@@ -869,8 +972,14 @@
       "stages": [
         {
           "id": "conversion",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "energy-power-and-conversion-efficiency": "draft",
+            "energy-power-and-conversion-efficiency-zh": "draft"
+          },
+          "lessons": [
+            "energy-power-and-conversion-efficiency",
+            "energy-power-and-conversion-efficiency-zh"
+          ],
           "modules": [
             "re.conversion"
           ],
@@ -882,24 +991,55 @@
         {
           "id": "pv",
           "lesson_status": {
-            "solar-pv-fundamentals": "available"
+            "maximum-power-point-tracking": "draft",
+            "maximum-power-point-tracking-zh": "draft",
+            "pv-inverter-architectures": "draft",
+            "pv-inverter-architectures-zh": "draft",
+            "pv-modules-strings-and-partial-shading": "draft",
+            "pv-modules-strings-and-partial-shading-zh": "draft",
+            "solar-pv-fundamentals": "available",
+            "solar-resource-and-array-yield": "draft",
+            "solar-resource-and-array-yield-zh": "draft"
           },
           "lessons": [
-            "solar-pv-fundamentals"
+            "solar-pv-fundamentals",
+            "pv-modules-strings-and-partial-shading",
+            "pv-modules-strings-and-partial-shading-zh",
+            "maximum-power-point-tracking",
+            "maximum-power-point-tracking-zh",
+            "solar-resource-and-array-yield",
+            "solar-resource-and-array-yield-zh",
+            "pv-inverter-architectures",
+            "pv-inverter-architectures-zh"
           ],
           "modules": [
             "re.pv",
-            "re.mppt"
+            "re.mppt",
+            "re.pv-systems"
           ],
           "title": {
-            "en": "Solar PV fundamentals",
-            "zh": "光伏基础"
+            "en": "Solar photovoltaics",
+            "zh": "光伏"
           }
         },
         {
           "id": "storage",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "battery-management-and-charging": "draft",
+            "battery-management-and-charging-zh": "draft",
+            "battery-models-and-state-of-charge": "draft",
+            "battery-models-and-state-of-charge-zh": "draft",
+            "storage-technologies-and-sizing": "draft",
+            "storage-technologies-and-sizing-zh": "draft"
+          },
+          "lessons": [
+            "storage-technologies-and-sizing",
+            "storage-technologies-and-sizing-zh",
+            "battery-models-and-state-of-charge",
+            "battery-models-and-state-of-charge-zh",
+            "battery-management-and-charging",
+            "battery-management-and-charging-zh"
+          ],
           "modules": [
             "re.storage",
             "re.batteries"
@@ -911,8 +1051,18 @@
         },
         {
           "id": "wind",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "wind-generator-and-converter-concepts": "draft",
+            "wind-generator-and-converter-concepts-zh": "draft",
+            "wind-turbine-power-and-control-regions": "draft",
+            "wind-turbine-power-and-control-regions-zh": "draft"
+          },
+          "lessons": [
+            "wind-turbine-power-and-control-regions",
+            "wind-turbine-power-and-control-regions-zh",
+            "wind-generator-and-converter-concepts",
+            "wind-generator-and-converter-concepts-zh"
+          ],
           "modules": [
             "re.wind"
           ],
@@ -923,24 +1073,45 @@
         },
         {
           "id": "integration",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "hosting-capacity-and-voltage-rise": "draft",
+            "hosting-capacity-and-voltage-rise-zh": "draft",
+            "pv-storage-hybrid-system": "draft",
+            "pv-storage-hybrid-system-zh": "draft",
+            "renewable-system-design-study": "draft",
+            "renewable-system-design-study-zh": "draft",
+            "rule-based-and-optimal-dispatch": "draft",
+            "rule-based-and-optimal-dispatch-zh": "draft",
+            "variability-ramps-and-smoothing": "draft",
+            "variability-ramps-and-smoothing-zh": "draft"
+          },
+          "lessons": [
+            "hosting-capacity-and-voltage-rise",
+            "hosting-capacity-and-voltage-rise-zh",
+            "variability-ramps-and-smoothing",
+            "variability-ramps-and-smoothing-zh",
+            "pv-storage-hybrid-system",
+            "pv-storage-hybrid-system-zh",
+            "rule-based-and-optimal-dispatch",
+            "rule-based-and-optimal-dispatch-zh",
+            "renewable-system-design-study",
+            "renewable-system-design-study-zh"
+          ],
           "modules": [
-            "re.pv-systems",
             "re.integration",
             "re.hybrid-systems",
             "re.energy-management",
             "re.system-design"
           ],
           "title": {
-            "en": "Grid integration and system design",
-            "zh": "并网与系统设计"
+            "en": "Grid integration, energy management and system design",
+            "zh": "并网、能量管理与系统设计"
           }
         }
       ],
       "summary": {
-        "en": "Energy conversion → solar PV fundamentals → MPPT → storage → wind → grid integration and system design.",
-        "zh": "能量转换 → 光伏基础 → MPPT → 储能 → 风能 → 并网与系统设计。"
+        "en": "Energy and conversion efficiency → photovoltaics from the cell to the array on its inverter → storage and batteries → wind → what a feeder can take, the hybrid plant, its dispatch and a design study.",
+        "zh": "能量与转换效率 → 光伏（从电池到接入逆变器的阵列）→ 储能与电池 → 风能 → 馈线承载力、混合电站、调度与设计研究。"
       },
       "title": {
         "en": "Renewable energy: from the solar cell to the grid",
@@ -954,8 +1125,26 @@
       "stages": [
         {
           "id": "fundamentals",
-          "lesson_status": {},
-          "lessons": [],
+          "lesson_status": {
+            "force-torque-and-back-emf": "draft",
+            "force-torque-and-back-emf-zh": "draft",
+            "losses-efficiency-and-ratings-of-machines": "draft",
+            "losses-efficiency-and-ratings-of-machines-zh": "draft",
+            "transformer-tests-losses-and-regulation": "draft",
+            "transformer-tests-losses-and-regulation-zh": "draft",
+            "windings-mmf-and-the-rotating-field": "draft",
+            "windings-mmf-and-the-rotating-field-zh": "draft"
+          },
+          "lessons": [
+            "force-torque-and-back-emf",
+            "force-torque-and-back-emf-zh",
+            "losses-efficiency-and-ratings-of-machines",
+            "losses-efficiency-and-ratings-of-machines-zh",
+            "transformer-tests-losses-and-regulation",
+            "transformer-tests-losses-and-regulation-zh",
+            "windings-mmf-and-the-rotating-field",
+            "windings-mmf-and-the-rotating-field-zh"
+          ],
           "modules": [
             "md.electromechanics",
             "md.transformers",
@@ -967,39 +1156,117 @@
           }
         },
         {
-          "id": "machines",
-          "lesson_status": {},
-          "lessons": [],
+          "id": "dc-machines-and-drives",
+          "lesson_status": {
+            "dc-drive-with-cascaded-control": "draft",
+            "dc-drive-with-cascaded-control-zh": "draft",
+            "dc-machine-model-and-torque-speed-curve": "draft",
+            "dc-machine-model-and-torque-speed-curve-zh": "draft",
+            "mechanical-load-and-four-quadrant-operation": "draft",
+            "mechanical-load-and-four-quadrant-operation-zh": "draft"
+          },
+          "lessons": [
+            "dc-machine-model-and-torque-speed-curve",
+            "dc-machine-model-and-torque-speed-curve-zh",
+            "mechanical-load-and-four-quadrant-operation",
+            "mechanical-load-and-four-quadrant-operation-zh",
+            "dc-drive-with-cascaded-control",
+            "dc-drive-with-cascaded-control-zh"
+          ],
           "modules": [
             "md.dc-machines",
+            "md.drive-systems"
+          ],
+          "title": {
+            "en": "The DC machine and its drive",
+            "zh": "直流电机及其调速系统"
+          }
+        },
+        {
+          "id": "induction-machines",
+          "lesson_status": {
+            "induction-machine-slip-and-equivalent-circuit": "draft",
+            "induction-machine-slip-and-equivalent-circuit-zh": "draft",
+            "induction-machine-torque-speed-and-starting": "draft",
+            "induction-machine-torque-speed-and-starting-zh": "draft",
+            "volts-per-hertz-control": "draft",
+            "volts-per-hertz-control-zh": "draft"
+          },
+          "lessons": [
+            "induction-machine-slip-and-equivalent-circuit",
+            "induction-machine-slip-and-equivalent-circuit-zh",
+            "induction-machine-torque-speed-and-starting",
+            "induction-machine-torque-speed-and-starting-zh",
+            "volts-per-hertz-control",
+            "volts-per-hertz-control-zh"
+          ],
+          "modules": [
             "md.induction-machines",
+            "md.scalar-control"
+          ],
+          "title": {
+            "en": "The induction machine and scalar control",
+            "zh": "感应电机与标量控制"
+          }
+        },
+        {
+          "id": "synchronous-machines",
+          "lesson_status": {
+            "pmsm-construction-flux-and-back-emf": "draft",
+            "pmsm-construction-flux-and-back-emf-zh": "draft",
+            "synchronous-machine-field-and-reluctance-torque": "draft",
+            "synchronous-machine-field-and-reluctance-torque-zh": "draft"
+          },
+          "lessons": [
+            "synchronous-machine-field-and-reluctance-torque",
+            "synchronous-machine-field-and-reluctance-torque-zh",
+            "pmsm-construction-flux-and-back-emf",
+            "pmsm-construction-flux-and-back-emf-zh"
+          ],
+          "modules": [
             "md.synchronous-machines",
             "md.pmsm"
           ],
           "title": {
-            "en": "Machines",
-            "zh": "电机"
+            "en": "Synchronous and permanent-magnet machines",
+            "zh": "同步电机与永磁同步电机"
           }
         },
         {
-          "id": "drives",
-          "lesson_status": {},
-          "lessons": [],
+          "id": "vector-control",
+          "lesson_status": {
+            "field-oriented-control-of-induction-machines": "draft",
+            "field-oriented-control-of-induction-machines-zh": "draft",
+            "field-oriented-control-of-pmsm": "draft",
+            "field-oriented-control-of-pmsm-zh": "draft",
+            "mtpa-and-field-weakening": "draft",
+            "mtpa-and-field-weakening-zh": "draft",
+            "space-vectors-and-machine-dq-equations": "draft",
+            "space-vectors-and-machine-dq-equations-zh": "draft"
+          },
+          "lessons": [
+            "space-vectors-and-machine-dq-equations",
+            "space-vectors-and-machine-dq-equations-zh",
+            "field-oriented-control-of-pmsm",
+            "field-oriented-control-of-pmsm-zh",
+            "mtpa-and-field-weakening",
+            "mtpa-and-field-weakening-zh",
+            "field-oriented-control-of-induction-machines",
+            "field-oriented-control-of-induction-machines-zh"
+          ],
           "modules": [
-            "md.drive-systems",
-            "md.scalar-control",
             "md.machine-dq-models",
             "md.foc"
           ],
           "title": {
-            "en": "Drives",
-            "zh": "驱动"
+            "en": "Machine dq models and field-oriented control",
+            "zh": "电机 dq 模型与磁场定向控制"
           }
         }
       ],
       "summary": {
-        "en": "From electromechanical conversion through the main machine types to field-oriented control.",
-        "zh": "从机电能量转换出发，经过主要电机类型，到磁场定向控制。"
+        "en": "From force, torque and back-EMF through the DC machine and its drive, the induction machine and the synchronous and permanent-magnet machines to field-oriented control.",
+        "zh": "从力、转矩与反电动势出发，经过直流电机及其调速系统、感应电机、同步电机与永磁同步电机，到磁场定向控制。"
       },
       "title": {
         "en": "Machines and drives introduction",

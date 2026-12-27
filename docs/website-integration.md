@@ -270,6 +270,14 @@ One paragraph per batch of lessons is added here as it is merged.
 
 **The last lesson.** Two lesson pages are new (one English, one `-zh`), `draft`, the Chinese edition `machine-translation`: `wind-generator-and-converter-concepts` (module `re.wind`), with figures in `assets/academy/renewable-energy/wind-energy/*.svg` (prefix `re10-`) and one interactive figure of kind `range`, `re10-split` (wind speed, nine steps from 4 m/s to 12 m/s, default 8 m/s). With it the fifteen lessons of the course are written and the map holds no planned entry of Renewable Energy.
 
+## What changes for the website with the close of the three courses
+
+No page, address, figure or manifest is new or gone beyond what the three sections above list batch by batch. In all: 102 lesson pages (51 English, 51 `-zh`) under `/academy/power-systems/`, `/academy/machines-and-drives/` and `/academy/renewable-energy/`, every lesson `draft`, every Chinese edition `machine-translation`, and 51 interactive figures, one in each lesson.
+
+- **`generated/curriculum-map.json`.** The map holds no planned entry. The three subjects keep `plan: active`.
+- **`generated/knowledge-graph.json`, the learning paths.** The paths `power-systems-intro`, `machines-and-drives-intro` and `renewable-energy-intro` keep their ids. Their stages are now consecutive pieces of the map's order, and `lessons` of a stage lists the lessons of its modules in that order, both editions; before, most of these lists were empty. Stage ids that changed: in `power-systems-intro` the stage `machines` stands before `power-flow`, `stability` holds stability and frequency control only, and a new stage `converters-in-the-grid` follows it; in `machines-and-drives-intro` the stages `machines` and `drives` are replaced by `dc-machines-and-drives`, `induction-machines`, `synchronous-machines` and `vector-control`; in `renewable-energy-intro` the module `re.pv-systems` moved from the stage `integration` to the stage `pv`. A page that shows a path by its stages needs no change; a page that names a stage id does.
+- **Interactive manifests.** A step's `number` now has six significant digits at most (see Manifest below). Thirteen numbers in six manifests of Foundations, Power Electronics and Power Systems changed in their last digits with that rule; no frame, text or order of steps changed.
+
 ## Interactive figures
 
 Some figures of a picture-first lesson can be stepped through on the website: one parameter, a few steps, and a complete picture for each step. The rule is **frames, not data**. This repository draws every step as a finished static SVG in the shared figure style, with the axes and the layout held still so that only the content moves. The website draws nothing and computes nothing: its viewer exchanges the picture and shows the texts of the step.
