@@ -183,13 +183,11 @@ class PmsmConstructionFluxAndBackEmf(LessonChecks, unittest.TestCase):
         self.assertTrue(any("assumed" in line for line in lab.analyse()["assumptions"]))
         # Lessons that do not exist yet are not announced.
         both = self.text() + self.text(language="zh-CN")
-        for word in ("field weakening", "maximum torque per ampere", "next lesson", "弱磁控制", "最大转矩电流比", "下一课"):
+        for word in ("field weakening", "maximum torque per ampere", "弱磁控制", "最大转矩电流比"):
             self.assertFalse(word in both, word)
-        # The last lesson of the course for now: a Previous and no Next.
-        self.assertTrue(self.text().rstrip().endswith(
-            "Previous: [The synchronous machine: a rotor locked to the field](synchronous-machine-field-and-reluctance-torque.md)."))
-        self.assertTrue(self.text(language="zh-CN").rstrip().endswith(
-            "上一课：[同步电机：与旋转磁场同步的转子](synchronous-machine-field-and-reluctance-torque.zh-CN.md)。"))
+        # The foot names the previous lesson (the reading order itself is held by tests/test_reading_order.py).
+        self.assertIn("Previous: [The synchronous machine: a rotor locked to the field](synchronous-machine-field-and-reluctance-torque.md).", self.text())
+        self.assertIn("上一课：[同步电机：与旋转磁场同步的转子](synchronous-machine-field-and-reluctance-torque.zh-CN.md)。", self.text(language="zh-CN"))
 
     def test_every_frame_of_the_speed_shows_what_the_lab_computes(self):
         d = lab.analyse()

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 469.79" width="290" height="309.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The position sensor on the shaft tells the controller where the flux of the magnets points</title>
+<desc id="figure-desc">A diagram. A block for the inverter at the top left is joined by one line, which stands for the three phases, to a machine drawn as a circle. The shaft of the machine, a double line, leads to the left to a block for the position sensor and to the right to a block for the fan. A block for the controller lies below. Three arrows show the signals: the phase currents from the line down to the controller, the rotor angle from the position sensor down to the controller, and the switching signals from the controller up to the inverter. A note says that the electrical angle is 4 times the angle of the shaft.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The position sensor on the shaft tells</text>
+<text x="6" y="51.28" class="t">the controller where the flux of the</text>
+<text x="6" y="76.92" class="t">magnets points</text>
+<text x="6" y="101.12" class="s secf">The permanent-magnet machine of the course</text>
+<text x="6" y="125.32" class="s secf">drive on the inverter with its 800 V DC link;</text>
+<text x="6" y="149.52" class="s secf">one line stands for the three phases; all</text>
+<text x="6" y="173.72" class="s secf">values assumed</text>
+<g transform="translate(0 174.81)">
+<rect x="28.75" y="20" width="105" height="60" rx="6.07" class="neutral f"/>
+<text x="81.25" y="45.41" class="s" text-anchor="middle">inverter</text>
+<text x="81.25" y="66.27" class="s secf" text-anchor="middle">800 V</text>
+<rect x="186.25" y="65" width="75" height="30" rx="6.07" class="neutral f"/>
+<text x="223.75" y="85.84" class="s" text-anchor="middle">sensor</text>
+<rect x="351.25" y="65" width="60" height="30" rx="6.07" class="neutral f"/>
+<text x="381.25" y="85.84" class="s" text-anchor="middle">fan</text>
+<rect x="28.75" y="155" width="232.5" height="45" rx="6.07" class="neutral f"/>
+<text x="145" y="183.34" class="s" text-anchor="middle">controller</text>
+<polyline points="133.75,50 306.25,50" class="ink"/>
+<line x1="261.25" y1="77.75" x2="280" y2="77.75" class="ink"/>
+<line x1="261.25" y1="82.25" x2="280" y2="82.25" class="ink"/>
+<line x1="332.5" y1="77.75" x2="351.25" y2="77.75" class="ink"/>
+<line x1="332.5" y1="82.25" x2="351.25" y2="82.25" class="ink"/>
+<path d="M 306.25 50 L 306.25 53.75" class="ink"/>
+<path d="M 332.5 80 C 332.5 94.49 320.74 106.25 306.25 106.25 C 291.76 106.25 280 94.49 280 80 C 280 65.51 291.76 53.75 306.25 53.75 C 320.74 53.75 332.5 65.51 332.5 80" class="ink"/>
+<text x="306.25" y="76.83" class="s" text-anchor="middle">PM</text>
+<text x="306.25" y="95.19" class="s" text-anchor="middle">3~</text>
+<line x1="148.75" y1="54.5" x2="148.75" y2="144.38" class="s2"/>
+<polygon points="148.75,155 153.21,144.38 144.29,144.38" class="s2f" style="stroke:none"/>
+<line x1="223.75" y1="95" x2="223.75" y2="144.38" class="s3"/>
+<polygon points="223.75,155 228.21,144.38 219.29,144.38" class="s3f" style="stroke:none"/>
+<line x1="81.25" y1="155" x2="81.25" y2="90.62" class="s4"/>
+<polygon points="81.25,80 76.79,90.62 85.71,90.62" class="s4f" style="stroke:none"/>
+<text x="154" y="126.01" class="s secf" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">abc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="229" y="131.26" class="s secf" text-anchor="start"><tspan font-style="italic">θ</tspan></text>
+<text x="86.5" y="123.76" class="s secf" text-anchor="start">PWM</text>
+</g>
+<g transform="translate(0 383.92)">
+<text x="6" y="24.2" class="s secf">The sensor measures the angle of the shaft;</text>
+<text x="6" y="48.4" class="s secf">the machine has 4 pole pairs, so the</text>
+<text x="6" y="72.6" class="s secf">electrical angle θ is 4 times that angle.</text>
+</g>
+</svg>

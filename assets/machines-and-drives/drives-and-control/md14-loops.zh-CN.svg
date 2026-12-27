@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186.76" width="720" height="305.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每个控制器都把转速带进本轴的那一项加回去，于是各自只看到一个电阻和一个电感</title>
+<desc id="figure-desc">一幅有上下两行的框图。上面一行：d 轴电流给定进入求和点，误差经过 PI 控制器，第二个求和点加上一项，代表电机 d 轴的方框 1/(R + sL d) 给出 d 轴电流，它从这一行的上方返回第一个求和点。进入第二个求和点的是带负号的 ω 乘 L q 乘 q 轴电流，来自下面一行。下面一行是 q 轴，结构相同，方框为 1/(R + sL q)；进入它第二个求和点的是带正号的 ω 乘以 L d 乘 d 轴电流与磁链 ψ 之和，来自上面一行。q 轴电流从这一行的下方返回。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每个控制器都把转速带进本轴的那一项加回去，于是各自只看到一个电阻和一个电感</text>
+<text x="6" y="22.55" class="s secf">两个电流环的框图：上面是 d 轴，下面是 q 轴；电机本身在两轴之间的耦合没有画出</text>
+<g transform="translate(0 -2.37)">
+<line x1="4" y1="62" x2="44.28" y2="62" class="ink"/>
+<polygon points="48.56,62 44.28,60.2 44.28,63.8" class="inkf" style="stroke:none"/>
+<text x="24.44" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="60.78" y1="62" x2="101.06" y2="62" class="ink"/>
+<polygon points="105.33,62 101.06,60.2 101.06,63.8" class="inkf" style="stroke:none"/>
+<line x1="197.72" y1="62" x2="238" y2="62" class="ink"/>
+<polygon points="242.28,62 238,60.2 238,63.8" class="inkf" style="stroke:none"/>
+<line x1="254.5" y1="62" x2="294.78" y2="62" class="ink"/>
+<polygon points="299.06,62 294.78,60.2 294.78,63.8" class="inkf" style="stroke:none"/>
+<line x1="391.44" y1="62" x2="431.72" y2="62" class="ink"/>
+<polygon points="436,62 431.72,60.2 431.72,63.8" class="inkf" style="stroke:none"/>
+<text x="430.5" y="58.33" class="s" text-anchor="end"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="54.67" cy="62" r="6.11" class="ink white"/>
+<text x="46.11" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="57.72" y="54.06" class="s secf" text-anchor="start">−</text>
+<rect x="105.33" y="44.97" width="92.39" height="34.07" rx="3.06" class="neutral f"/>
+<text x="151.53" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="151.53" y="69.49" class="s secf" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p,d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="248.39" cy="62" r="6.11" class="ink white"/>
+<text x="239.83" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="251.44" y="75.08" class="s secf" text-anchor="start">−</text>
+<rect x="299.06" y="44.97" width="92.39" height="34.07" rx="3.06" class="neutral f"/>
+<text x="345.25" y="59.59" class="" text-anchor="middle">1/(<tspan font-style="italic">R</tspan> + s<tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan>)</text>
+<text x="345.25" y="69.49" class="s secf" text-anchor="middle">d 轴</text>
+<circle cx="396.94" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="396.94,62 396.94,33.97 54.67,33.97" class="ink"/>
+<line x1="54.67" y1="33.97" x2="54.67" y2="51.61" class="ink"/>
+<polygon points="54.67,55.89 56.46,51.61 52.87,51.61" class="inkf" style="stroke:none"/>
+<line x1="4" y1="141.29" x2="44.28" y2="141.29" class="ink"/>
+<polygon points="48.56,141.29 44.28,139.5 44.28,143.09" class="inkf" style="stroke:none"/>
+<text x="24.44" y="137.62" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="60.78" y1="141.29" x2="101.06" y2="141.29" class="ink"/>
+<polygon points="105.33,141.29 101.06,139.5 101.06,143.09" class="inkf" style="stroke:none"/>
+<line x1="197.72" y1="141.29" x2="238" y2="141.29" class="ink"/>
+<polygon points="242.28,141.29 238,139.5 238,143.09" class="inkf" style="stroke:none"/>
+<line x1="254.5" y1="141.29" x2="294.78" y2="141.29" class="ink"/>
+<polygon points="299.06,141.29 294.78,139.5 294.78,143.09" class="inkf" style="stroke:none"/>
+<line x1="391.44" y1="141.29" x2="431.72" y2="141.29" class="ink"/>
+<polygon points="436,141.29 431.72,139.5 431.72,143.09" class="inkf" style="stroke:none"/>
+<text x="430.5" y="137.62" class="s" text-anchor="end"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="54.67" cy="141.29" r="6.11" class="ink white"/>
+<text x="46.11" y="148.99" class="s secf" text-anchor="end">+</text>
+<text x="57.72" y="154.37" class="s secf" text-anchor="start">−</text>
+<rect x="105.33" y="124.26" width="92.39" height="34.07" rx="3.06" class="neutral f"/>
+<text x="151.53" y="138.88" class="" text-anchor="middle">PI</text>
+<text x="151.53" y="148.78" class="s secf" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="76%">p,q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="248.39" cy="141.29" r="6.11" class="ink white"/>
+<text x="239.83" y="148.99" class="s secf" text-anchor="end">+</text>
+<text x="251.44" y="133.35" class="s secf" text-anchor="start">+</text>
+<rect x="299.06" y="124.26" width="92.39" height="34.07" rx="3.06" class="neutral f"/>
+<text x="345.25" y="138.88" class="" text-anchor="middle">1/(<tspan font-style="italic">R</tspan> + s<tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan>)</text>
+<text x="345.25" y="148.78" class="s secf" text-anchor="middle">q 轴</text>
+<circle cx="396.94" cy="141.29" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="396.94,141.29 396.94,169.33 54.67,169.33" class="ink"/>
+<line x1="54.67" y1="169.33" x2="54.67" y2="151.68" class="ink"/>
+<polygon points="54.67,147.4 52.87,151.68 56.46,151.68" class="inkf" style="stroke:none"/>
+<circle cx="402.44" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="402.44,62 402.44,107.76 248.39,107.76" class="ink"/>
+<line x1="248.39" y1="107.76" x2="248.39" y2="130.9" class="ink"/>
+<polygon points="248.39,135.18 250.19,130.9 246.59,130.9" class="inkf" style="stroke:none"/>
+<text x="325.42" y="116.56" class="s secf" text-anchor="middle"><tspan font-style="italic">ω</tspan>(<tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">ψ</tspan>)</text>
+<circle cx="407.94" cy="141.29" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="407.94,141.29 407.94,95.53 248.39,95.53" class="ink"/>
+<line x1="248.39" y1="95.53" x2="248.39" y2="72.39" class="ink"/>
+<polygon points="248.39,68.11 246.59,72.39 250.19,72.39" class="inkf" style="stroke:none"/>
+<text x="328.17" y="91.5" class="s secf" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 170.62)">
+<text x="6" y="10.63" class="s secf">含 ψ 的一项是反电动势。电机本身以相反的符号把两轴耦合起来；加上去的这几项把它抵消。</text>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 580.88" width="290" height="382.85" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">在 MTPA 曲线上，恒转矩曲线离原点最近</title>
+<desc id="figure-desc">电流平面的上半部分，放大显示。半径 22.68 A 的半圆是电流极限。两条恒转矩曲线从右上向左下延伸：一条对应 30 N m，另一条对应 36.0 N m，后者与圆只相切于一点。一条曲线从原点出发，上升时向左偏离 q 轴，终止于该切点：这就是 MTPA 曲线。圆点标出它与 30 N m 曲线的交点（电流为 19.18 A），以及 q 轴上的两个点：30 N m 对应的 20.00 A，和只能给出 34.0 N m 的极限电流 22.68 A。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">在 MTPA 曲线上，恒转矩曲线离原点最近</text>
+<text x="6" y="49.84" class="s secf">电流平面，峰值，单位 A：电流极限、两条恒转矩曲线和</text>
+<text x="6" y="74.04" class="s secf">最大转矩电流比（MTPA）曲线</text>
+<g transform="translate(0 89.06)">
+<line x1="58" y1="299.78" x2="428" y2="299.78" class="grid thin"/>
+<text x="48.9" y="305.62" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="197" x2="428" y2="197" class="grid thin"/>
+<text x="48.9" y="202.84" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="94.22" x2="428" y2="94.22" class="grid thin"/>
+<text x="48.9" y="100.06" class="s secf num" text-anchor="end">20 A</text>
+<line x1="58" y1="299.78" x2="428" y2="299.78" class="zero thin"/>
+<line x1="58" y1="12" x2="58" y2="299.78" class="grid thin"/>
+<line x1="160.78" y1="12" x2="160.78" y2="299.78" class="grid thin"/>
+<line x1="263.56" y1="12" x2="263.56" y2="299.78" class="grid thin"/>
+<line x1="366.33" y1="12" x2="366.33" y2="299.78" class="zero thin"/>
+<text x="58" y="320.64" class="s secf num" text-anchor="middle">−30</text>
+<text x="160.78" y="320.64" class="s secf num" text-anchor="middle">−20</text>
+<text x="263.56" y="320.64" class="s secf num" text-anchor="middle">−10</text>
+<text x="366.33" y="320.64" class="s secf num" text-anchor="middle">0 A</text>
+<text x="373.92" y="28.69" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="423.45" y="291.43" class="s" text-anchor="end"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="428,75.01 426.67,74.62 414.8,71.77 402.8,69.54 390.7,67.95 378.53,66.99 366.33,66.67 354.13,66.99 341.97,67.95 329.87,69.54 317.87,71.77 306,74.62 294.3,78.08 282.8,82.16 271.52,86.83 260.51,92.08 249.78,97.9 239.38,104.28 229.32,111.19 219.64,118.62 210.36,126.55 201.5,134.95 193.1,143.8 185.18,153.08 177.75,162.76 170.84,172.82 164.46,183.23 158.64,193.95 153.38,204.97 148.71,216.24 144.64,227.74 141.17,239.45 138.32,251.31 136.1,263.31 134.51,275.41 133.55,287.58 133.23,299.78" class="s1 thick"/>
+<polyline points="58,160.89 67.25,159.52 76.5,158.13 85.75,156.71 95,155.26 104.25,153.79 113.5,152.28 122.75,150.74 132,149.17 141.25,147.56 150.5,145.92 159.75,144.24 169,142.53 178.25,140.78 187.5,138.99 196.75,137.15 206,135.28 215.25,133.36 224.5,131.4 233.75,129.39 243,127.33 252.25,125.22 261.5,123.06 270.75,120.85 280,118.58 289.25,116.25 298.5,113.86 307.75,111.4 317,108.88 326.25,106.3 335.5,103.64 344.75,100.9 354,98.09 363.25,95.2 372.5,92.23 381.75,89.17 391,86.01 400.25,82.76 409.5,79.41 418.75,75.96 428,72.39" class="s3"/>
+<text x="62.55" y="182.59" class="s" text-anchor="start">30 N m</text>
+<polyline points="58,133.17 67.25,131.54 76.5,129.87 85.75,128.16 95,126.43 104.25,124.65 113.5,122.84 122.75,121 132,119.11 141.25,117.18 150.5,115.21 159.75,113.2 169,111.15 178.25,109.05 187.5,106.9 196.75,104.7 206,102.45 215.25,100.15 224.5,97.8 233.75,95.39 243,92.92 252.25,90.39 261.5,87.8 270.75,85.14 280,82.41 289.25,79.62 298.5,76.75 307.75,73.81 317,70.79 326.25,67.68 335.5,64.49 344.75,61.22 354,57.85 363.25,54.38 372.5,50.81 381.75,47.14 391,43.35 400.25,39.46 409.5,35.44 418.75,31.29 428,27.02" class="s3"/>
+<text x="62.55" y="116.48" class="s" text-anchor="start">36.0 N m</text>
+<polyline points="366.33,299.78 366.19,290.07 365.75,280.36 365.02,270.67 364,261 362.7,251.35 361.13,241.73 359.29,232.15 357.19,222.62 354.85,213.12 352.26,203.68 349.45,194.28 346.42,184.94 343.18,175.65 339.75,166.42 336.13,157.25 332.34,148.14 328.38,139.08 324.26,130.09 320,121.15 315.6,112.27 311.08,103.44 306.43,94.67 301.67,85.95 296.8,77.29" class="s4 thick"/>
+<circle cx="366.33" cy="94.22" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="366.33" cy="66.67" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="314.27" cy="109.63" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="296.8" cy="77.29" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="339.71" y="207.28" class="s" text-anchor="end">MTPA</text>
+</g>
+<g transform="translate(0 419.06)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">电流极限</text>
+<line x1="129.24" y1="35.55" x2="162.62" y2="35.55" class="s3 thick"/>
+<text x="171.72" y="40.89" class="s">恒转矩</text>
+<line x1="235.79" y1="35.55" x2="269.17" y2="35.55" class="s4 thick"/>
+<text x="278.28" y="40.89" class="s">MTPA</text>
+<text x="6" y="71.77" class="s secf">30 N m：在 q 轴上需要 20.00 A，在 MTPA 曲线上需</text>
+<text x="6" y="95.97" class="s secf">要 19.18 A。</text>
+<text x="6" y="124.34" class="s secf">22.68 A 时：在 q 轴上为 34.0 N m，在 MTPA 曲线上</text>
+<text x="6" y="148.54" class="s secf">为 36.0 N m。</text>
+</g>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "figure": "md13-plane",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "speed",
+    "kind": "range",
+    "label": {
+      "en": "Speed",
+      "zh-CN": "转速"
+    }
+  },
+  "default": 6,
+  "steps": [
+    {
+      "frame": "md13-plane.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 rpm",
+        "zh-CN": "0 rpm"
+      },
+      "alt": {
+        "en": "At 0 rpm the resistive drop is 10 V, the back-EMF 0 V and the cross-coupling 0 V. The voltage is 0 V on the d axis and 10 V on the q axis, 10.0 V in all, which is 2.2 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 0 rpm 时，电阻压降为 10 V，反电动势为 0 V，交叉耦合项为 0 V。电压在 d 轴上为 0 V，在 q 轴上为 10 V，合计 10.0 V，是逆变器所能给出的 461.9 V 的 2.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "0 V",
+            "zh-CN": "0 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "10 V",
+            "zh-CN": "10 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "10.0 V",
+            "zh-CN": "10.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md13-plane.f02",
+      "number": 500.0,
+      "value": {
+        "en": "500 rpm",
+        "zh-CN": "500 rpm"
+      },
+      "alt": {
+        "en": "At 500 rpm the resistive drop is 10 V, the back-EMF 52 V and the cross-coupling −42 V. The voltage is −42 V on the d axis and 62 V on the q axis, 75.1 V in all, which is 16.3 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 500 rpm 时，电阻压降为 10 V，反电动势为 52 V，交叉耦合项为 −42 V。电压在 d 轴上为 −42 V，在 q 轴上为 62 V，合计 75.1 V，是逆变器所能给出的 461.9 V 的 16.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "−42 V",
+            "zh-CN": "−42 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "62 V",
+            "zh-CN": "62 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "75.1 V",
+            "zh-CN": "75.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md13-plane.f03",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 rpm",
+        "zh-CN": "1000 rpm"
+      },
+      "alt": {
+        "en": "At 1000 rpm the resistive drop is 10 V, the back-EMF 105 V and the cross-coupling −84 V. The voltage is −84 V on the d axis and 115 V on the q axis, 142.1 V in all, which is 30.8 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 1000 rpm 时，电阻压降为 10 V，反电动势为 105 V，交叉耦合项为 −84 V。电压在 d 轴上为 −84 V，在 q 轴上为 115 V，合计 142.1 V，是逆变器所能给出的 461.9 V 的 30.8 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "−84 V",
+            "zh-CN": "−84 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "115 V",
+            "zh-CN": "115 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "142.1 V",
+            "zh-CN": "142.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md13-plane.f04",
+      "number": 1500.0,
+      "value": {
+        "en": "1500 rpm",
+        "zh-CN": "1500 rpm"
+      },
+      "alt": {
+        "en": "At 1500 rpm the resistive drop is 10 V, the back-EMF 157 V and the cross-coupling −126 V. The voltage is −126 V on the d axis and 167 V on the q axis, 209.1 V in all, which is 45.3 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 1500 rpm 时，电阻压降为 10 V，反电动势为 157 V，交叉耦合项为 −126 V。电压在 d 轴上为 −126 V，在 q 轴上为 167 V，合计 209.1 V，是逆变器所能给出的 461.9 V 的 45.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "−126 V",
+            "zh-CN": "−126 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "167 V",
+            "zh-CN": "167 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "209.1 V",
+            "zh-CN": "209.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md13-plane.f05",
+      "number": 2000.0,
+      "value": {
+        "en": "2000 rpm",
+        "zh-CN": "2000 rpm"
+      },
+      "alt": {
+        "en": "At 2000 rpm the resistive drop is 10 V, the back-EMF 209 V and the cross-coupling −168 V. The voltage is −168 V on the d axis and 219 V on the q axis, 276.1 V in all, which is 59.8 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 2000 rpm 时，电阻压降为 10 V，反电动势为 209 V，交叉耦合项为 −168 V。电压在 d 轴上为 −168 V，在 q 轴上为 219 V，合计 276.1 V，是逆变器所能给出的 461.9 V 的 59.8 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "−168 V",
+            "zh-CN": "−168 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "219 V",
+            "zh-CN": "219 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "276.1 V",
+            "zh-CN": "276.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md13-plane.f06",
+      "number": 2500.0,
+      "value": {
+        "en": "2500 rpm",
+        "zh-CN": "2500 rpm"
+      },
+      "alt": {
+        "en": "At 2500 rpm the resistive drop is 10 V, the back-EMF 262 V and the cross-coupling −209 V. The voltage is −209 V on the d axis and 272 V on the q axis, 343.1 V in all, which is 74.3 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 2500 rpm 时，电阻压降为 10 V，反电动势为 262 V，交叉耦合项为 −209 V。电压在 d 轴上为 −209 V，在 q 轴上为 272 V，合计 343.1 V，是逆变器所能给出的 461.9 V 的 74.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "−209 V",
+            "zh-CN": "−209 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "272 V",
+            "zh-CN": "272 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "343.1 V",
+            "zh-CN": "343.1 V"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md13-plane",
+      "number": 3000.0,
+      "value": {
+        "en": "3000 rpm",
+        "zh-CN": "3000 rpm"
+      },
+      "alt": {
+        "en": "At 3000 rpm the resistive drop is 10 V, the back-EMF 314 V and the cross-coupling −251 V. The voltage is −251 V on the d axis and 324 V on the q axis, 410.2 V in all, which is 88.8 % of the 461.9 V the inverter can give.",
+        "zh-CN": "转速为 3000 rpm 时，电阻压降为 10 V，反电动势为 314 V，交叉耦合项为 −251 V。电压在 d 轴上为 −251 V，在 q 轴上为 324 V，合计 410.2 V，是逆变器所能给出的 461.9 V 的 88.8 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Voltage on the d axis",
+            "zh-CN": "d 轴电压"
+          },
+          "value": {
+            "en": "−251 V",
+            "zh-CN": "−251 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage on the q axis",
+            "zh-CN": "q 轴电压"
+          },
+          "value": {
+            "en": "324 V",
+            "zh-CN": "324 V"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage in all",
+            "zh-CN": "合计电压"
+          },
+          "value": {
+            "en": "410.2 V",
+            "zh-CN": "410.2 V"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3118,6 +3118,202 @@
       "url": "/academy/foundations/feedback-loop-gain-and-stability-margins-zh/"
     },
     {
+      "academic_references": [],
+      "concept": "field-oriented-control-of-induction-machines",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_foc_induction.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Explain why the controller must compute where the rotor flux is, and how it does so from the two current references and the rotor angle",
+        "Compute the flux current, the torque current and the slip frequency that keeps the orientation",
+        "Show what a wrong rotor time constant does to flux and torque, and compare field orientation with volts-per-hertz control and direct with indirect orientation"
+      ],
+      "level": "undergraduate",
+      "module": "md.foc",
+      "next": [],
+      "prerequisites": [
+        "field-oriented-control-of-pmsm",
+        "volts-per-hertz-control"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "aa3661abf14e280c8da84facd0a69370e1830ae03b88183968690e401eb648a0",
+      "slug": "field-oriented-control-of-induction-machines",
+      "source": "curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-induction-machines.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Field-oriented control of the induction machine",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "field-oriented-control-of-induction-machines",
+        "zh-CN": "field-oriented-control-of-induction-machines-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/field-oriented-control-of-induction-machines/"
+    },
+    {
+      "academic_references": [],
+      "concept": "field-oriented-control-of-induction-machines",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_foc_induction.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "解释控制器为什么必须计算转子磁链的位置，以及它怎样用两个电流给定和转子角度算出这个位置",
+        "计算励磁电流、转矩电流和保持定向所需的转差频率",
+        "说明转子时间常数不准对磁链和转矩的影响，并比较磁场定向与恒压频比控制、直接定向与间接定向"
+      ],
+      "level": "undergraduate",
+      "module": "md.foc",
+      "next": [],
+      "prerequisites": [
+        "field-oriented-control-of-pmsm-zh",
+        "volts-per-hertz-control-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "aa5b2aabfe02c26e6a0a964062ac1bb765861751327fd3dc9715290cd07b7352",
+      "slug": "field-oriented-control-of-induction-machines-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-induction-machines.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "感应电机的磁场定向控制",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "field-oriented-control-of-induction-machines",
+        "zh-CN": "field-oriented-control-of-induction-machines-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/field-oriented-control-of-induction-machines-zh/"
+    },
+    {
+      "academic_references": [],
+      "concept": "field-oriented-control-of-pmsm",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_foc_pmsm.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Draw the structure: rotor angle, transforms, two current loops with decoupling, modulator and speed loop",
+        "Tune the current controllers and the speed controller a decade below, add decoupling and back-EMF feed-forward, and set the torque limit with anti-windup",
+        "Simulate a start and a torque step, and read the two currents"
+      ],
+      "level": "undergraduate",
+      "module": "md.foc",
+      "next": [
+        "mtpa-and-field-weakening"
+      ],
+      "prerequisites": [
+        "space-vectors-and-machine-dq-equations",
+        "dc-drive-with-cascaded-control"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "006294bb7f6a3804416326b5f8d6abea2b13a2a13db9d28c764b4b9f6b89b30b",
+      "slug": "field-oriented-control-of-pmsm",
+      "source": "curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-pmsm.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Field-oriented control of the permanent-magnet machine",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "field-oriented-control-of-pmsm",
+        "zh-CN": "field-oriented-control-of-pmsm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/field-oriented-control-of-pmsm/"
+    },
+    {
+      "academic_references": [],
+      "concept": "field-oriented-control-of-pmsm",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_foc_pmsm.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "画出结构：转子角度、变换、带解耦的两个电流环、调制器和转速环",
+        "整定电流控制器和比它们慢十倍频的转速控制器，加上解耦和反电动势前馈，并设置带抗饱和的转矩限幅",
+        "仿真一次起动和一次转矩阶跃，并读出两个电流"
+      ],
+      "level": "undergraduate",
+      "module": "md.foc",
+      "next": [
+        "mtpa-and-field-weakening-zh"
+      ],
+      "prerequisites": [
+        "space-vectors-and-machine-dq-equations-zh",
+        "dc-drive-with-cascaded-control-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "209dcdc656eef8591140d0612e62df750799d5d5e1d91f538723f79fa88537b3",
+      "slug": "field-oriented-control-of-pmsm-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-pmsm.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "永磁同步电机的磁场定向控制",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "field-oriented-control-of-pmsm",
+        "zh-CN": "field-oriented-control-of-pmsm-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/field-oriented-control-of-pmsm-zh/"
+    },
+    {
       "academic_references": [
         "mit-8-02-2007",
         "mit-6-013-2005"
@@ -5359,6 +5555,104 @@
       "url": "/academy/power-electronics/mosfet-and-igbt-structure-zh/"
     },
     {
+      "academic_references": [],
+      "concept": "mtpa-and-field-weakening",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_mtpa_field_weakening.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Draw the current limit and the voltage limit in the plane of the two currents, and say how the voltage limit shrinks with speed",
+        "Find the current angle of most torque per ampere (MTPA) and what it gains over a current on the q axis alone",
+        "Find the base speed, the current references above it and the largest torque at a speed, and state the risk if the inverter stops switching at high speed"
+      ],
+      "level": "undergraduate",
+      "module": "md.foc",
+      "next": [
+        "field-oriented-control-of-induction-machines"
+      ],
+      "prerequisites": [
+        "field-oriented-control-of-pmsm"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "cd9eadd6bf1f492463ae96a8d268d4a07ee15831a89412dea046438405c066ef",
+      "slug": "mtpa-and-field-weakening",
+      "source": "curriculum/machines-and-drives/drives-and-control/mtpa-and-field-weakening.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "More torque per ampere, more speed per volt: MTPA and field weakening",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "mtpa-and-field-weakening",
+        "zh-CN": "mtpa-and-field-weakening-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/mtpa-and-field-weakening/"
+    },
+    {
+      "academic_references": [],
+      "concept": "mtpa-and-field-weakening",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_mtpa_field_weakening.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "在电流平面上画出电流极限和电压极限，并说明电压极限怎样随转速收缩",
+        "求出最大转矩电流比（MTPA）对应的电流角，以及它比只用 q 轴电流多得到多少转矩",
+        "求出基速、高于基速时的电流给定和某一转速下的最大转矩，并说出逆变器在高速时停止开关的风险"
+      ],
+      "level": "undergraduate",
+      "module": "md.foc",
+      "next": [
+        "field-oriented-control-of-induction-machines-zh"
+      ],
+      "prerequisites": [
+        "field-oriented-control-of-pmsm-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "a5129913194ec3230501596b2eaafe759606b6b8b590c1dab42d60d147804c88",
+      "slug": "mtpa-and-field-weakening-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/mtpa-and-field-weakening.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "最大转矩电流比与弱磁控制",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "mtpa-and-field-weakening",
+        "zh-CN": "mtpa-and-field-weakening-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/mtpa-and-field-weakening-zh/"
+    },
+    {
       "academic_references": [
         "mit-6-622-2023"
       ],
@@ -6030,7 +6324,9 @@
       ],
       "level": "undergraduate",
       "module": "md.pmsm",
-      "next": [],
+      "next": [
+        "space-vectors-and-machine-dq-equations"
+      ],
       "prerequisites": [
         "synchronous-machine-field-and-reluctance-torque",
         "third-harmonic-injection-and-svm",
@@ -6039,7 +6335,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "2249ffd22f3605b7df686d692ef0e842af2bdf58177f68754424352f7aaeab35",
+      "sha256": "eb37b4d0157ae93b839bad6649503091b312bc65f7e5917a388cdc2f1ce2a9c2",
       "slug": "pmsm-construction-flux-and-back-emf",
       "source": "curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.md",
       "sources_verification": "not-verified-online",
@@ -6081,7 +6377,9 @@
       ],
       "level": "undergraduate",
       "module": "md.pmsm",
-      "next": [],
+      "next": [
+        "space-vectors-and-machine-dq-equations-zh"
+      ],
       "prerequisites": [
         "synchronous-machine-field-and-reluctance-torque-zh",
         "third-harmonic-injection-and-svm-zh",
@@ -6090,7 +6388,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "6edccf96733ecd0801198829703ff30e7f78c4a80412a5c6c848579d22f99568",
+      "sha256": "4f1469b595bb18ad81677129d48b12bc197a0b4d51993d2d498653544a5a2102",
       "slug": "pmsm-construction-flux-and-back-emf-zh",
       "source": "curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -7567,6 +7865,106 @@
       },
       "type": "lesson",
       "url": "/academy/renewable-energy/solar-pv-fundamentals/"
+    },
+    {
+      "academic_references": [],
+      "concept": "space-vectors-and-machine-dq-equations",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_machine_dq.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Apply the transform of the inverter lessons to a machine, with the rotor angle and a stated convention",
+        "Write the dq voltage equations of the permanent-magnet machine, name their three kinds of term, and split the torque into the torque of the magnets and the reluctance torque",
+        "Say what changes for the induction machine: no magnet stands behind its flux, a stator current builds it, and the flux follows that current with the rotor time constant"
+      ],
+      "level": "undergraduate",
+      "module": "md.machine-dq-models",
+      "next": [
+        "field-oriented-control-of-pmsm"
+      ],
+      "prerequisites": [
+        "pmsm-construction-flux-and-back-emf",
+        "induction-machine-slip-and-equivalent-circuit"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "af5a7136405761ac30016c865364e03279e16cc6886e1c8ea7b1b094632f4ebb",
+      "slug": "space-vectors-and-machine-dq-equations",
+      "source": "curriculum/machines-and-drives/drives-and-control/space-vectors-and-machine-dq-equations.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "dq models of AC machines: the machine as two DC circuits",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "original",
+      "translations": {
+        "en": "space-vectors-and-machine-dq-equations",
+        "zh-CN": "space-vectors-and-machine-dq-equations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/space-vectors-and-machine-dq-equations/"
+    },
+    {
+      "academic_references": [],
+      "concept": "space-vectors-and-machine-dq-equations",
+      "covers": [],
+      "domain": "machines-and-drives",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/machines-and-drives/md_machine_dq.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把逆变器各课的变换用到电机上，采用转子角，并说明所用的惯例",
+        "写出永磁同步电机的 dq 电压方程，说出其中三类项，并把转矩分成永磁转矩和磁阻转矩",
+        "说明感应电机有什么不同：它的磁链背后没有永磁体，要靠定子电流来建立，而且磁链按转子时间常数跟随这个电流"
+      ],
+      "level": "undergraduate",
+      "module": "md.machine-dq-models",
+      "next": [
+        "field-oriented-control-of-pmsm-zh"
+      ],
+      "prerequisites": [
+        "pmsm-construction-flux-and-back-emf-zh",
+        "induction-machine-slip-and-equivalent-circuit-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "4caeec221d6f0bbdabee96be5e81433f79480d24c4522e34d01008ef0cde6733",
+      "slug": "space-vectors-and-machine-dq-equations-zh",
+      "source": "curriculum/machines-and-drives/drives-and-control/space-vectors-and-machine-dq-equations.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "交流电机的 dq 模型：把电机看成两个直流回路",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "drives-and-control",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "space-vectors-and-machine-dq-equations",
+        "zh-CN": "space-vectors-and-machine-dq-equations-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/"
     },
     {
       "academic_references": [

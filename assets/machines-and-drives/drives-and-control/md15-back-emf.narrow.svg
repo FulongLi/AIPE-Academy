@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 530.21" width="290" height="349.46" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">At high speed the d-axis current hides a back-EMF far above the DC link</title>
+<desc id="figure-desc">A straight line through the origin: the line-to-line peak of the back-EMF against the speed from 0 to 10000 rpm. A dashed level line marks the DC-link voltage of 800 V. The straight line crosses it at 4411 rpm, marked by a dot. A second dot at 9000 rpm lies at 1632 V, 2.04 times the DC-link voltage. The area between the straight line and the dashed line, right of the crossing, is shaded.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">At high speed the d-axis current hides</text>
+<text x="6" y="51.28" class="t">a back-EMF far above the DC link</text>
+<text x="6" y="75.48" class="s secf">Line-to-line peak of the back-EMF in V</text>
+<text x="6" y="99.68" class="s secf">against the speed in rpm; dashed: the DC-link</text>
+<text x="6" y="123.88" class="s secf">voltage, which is also the largest</text>
+<text x="6" y="148.08" class="s secf">line-to-line peak the inverter can set</text>
+<g transform="translate(0 163.1)">
+<polygon points="216.78,123 216.78,123 418,29.22 418,123" class="t2" style="stroke:none"/>
+<line x1="58" y1="197" x2="418" y2="197" class="grid thin"/>
+<text x="48.9" y="202.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="150.75" x2="418" y2="150.75" class="grid thin"/>
+<text x="48.9" y="156.59" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="104.5" x2="418" y2="104.5" class="grid thin"/>
+<text x="48.9" y="110.34" class="s secf num" text-anchor="end">1000</text>
+<line x1="58" y1="58.25" x2="418" y2="58.25" class="grid thin"/>
+<text x="48.9" y="64.09" class="s secf num" text-anchor="end">1500</text>
+<line x1="58" y1="12" x2="418" y2="12" class="grid thin"/>
+<text x="48.9" y="17.84" class="s secf num" text-anchor="end">2000</text>
+<line x1="58" y1="197" x2="418" y2="197" class="zero thin"/>
+<line x1="58" y1="12" x2="58" y2="197" class="grid thin"/>
+<line x1="148" y1="12" x2="148" y2="197" class="grid thin"/>
+<line x1="238" y1="12" x2="238" y2="197" class="grid thin"/>
+<line x1="328" y1="12" x2="328" y2="197" class="grid thin"/>
+<line x1="418" y1="12" x2="418" y2="197" class="grid thin"/>
+<text x="58" y="217.86" class="s secf num" text-anchor="middle">0</text>
+<text x="148" y="217.86" class="s secf num" text-anchor="middle"></text>
+<text x="238" y="217.86" class="s secf num" text-anchor="middle">5000</text>
+<text x="328" y="217.86" class="s secf num" text-anchor="middle"></text>
+<text x="428.01" y="217.86" class="s secf num" text-anchor="end">10000 rpm</text>
+<line x1="58" y1="123" x2="418" y2="123" class="sec dash"/>
+<text x="64.07" y="115.49" class="s secf" text-anchor="start">800 V</text>
+<polyline points="58,197 418,29.22" class="s1 thick"/>
+<circle cx="216.78" cy="123" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="382" cy="46" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="369.86" y="40.99" class="s" text-anchor="end">1632 V</text>
+<text x="225.89" y="146.37" class="s" text-anchor="start">4411 rpm</text>
+</g>
+<g transform="translate(0 395.1)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">back-EMF, line-to-line peak</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="sec dash thick"/>
+<text x="48.48" y="66.76" class="s">DC link, 800 V</text>
+<text x="6" y="97.63" class="s secf">At 9000 rpm: 1632 V, 2.04 times the DC-link</text>
+<text x="6" y="121.83" class="s secf">voltage.</text>
+</g>
+</svg>

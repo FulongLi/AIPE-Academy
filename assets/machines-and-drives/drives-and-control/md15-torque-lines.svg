@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 413.52" width="720" height="676.67" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">On the MTPA curve a line of constant torque comes closest to the origin</title>
+<desc id="figure-desc">The upper half of the current plane, enlarged. A half circle of radius 22.68 A is the current limit. Two lines of constant torque run from the upper right down to the left: one for 30 N m and one for 36.0 N m, which touches the circle in one point. A curve starts at the origin, leaves the q axis to the left as it rises and ends in that point: the MTPA curve. Dots mark where it crosses the line of 30 N m, at a current of 19.18 A, and the two points on the q axis that the lines pass through: 20.00 A for 30 N m and the limit of 22.68 A, which gives only 34.0 N m.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">On the MTPA curve a line of constant torque comes closest to the origin</text>
+<text x="6" y="22.55" class="s secf">Plane of the two currents, peak values in A: the current limit, two lines of constant torque and the</text>
+<text x="6" y="33.18" class="s secf">curve of most torque per ampere (MTPA)</text>
+<g transform="translate(0 34.63)">
+<line x1="40" y1="313.78" x2="428" y2="313.78" class="grid thin"/>
+<text x="36.33" y="316.34" class="s secf num" text-anchor="end">0</text>
+<line x1="40" y1="206" x2="428" y2="206" class="grid thin"/>
+<text x="36.33" y="208.57" class="s secf num" text-anchor="end">10</text>
+<line x1="40" y1="98.22" x2="428" y2="98.22" class="grid thin"/>
+<text x="36.33" y="100.79" class="s secf num" text-anchor="end">20 A</text>
+<line x1="40" y1="313.78" x2="428" y2="313.78" class="zero thin"/>
+<line x1="40" y1="12" x2="40" y2="313.78" class="grid thin"/>
+<line x1="147.78" y1="12" x2="147.78" y2="313.78" class="grid thin"/>
+<line x1="255.56" y1="12" x2="255.56" y2="313.78" class="grid thin"/>
+<line x1="363.33" y1="12" x2="363.33" y2="313.78" class="zero thin"/>
+<text x="40" y="322.94" class="s secf num" text-anchor="middle">−30</text>
+<text x="147.78" y="322.94" class="s secf num" text-anchor="middle">−20</text>
+<text x="255.56" y="322.94" class="s secf num" text-anchor="middle">−10</text>
+<text x="363.33" y="322.94" class="s secf num" text-anchor="middle">0 A</text>
+<text x="366.39" y="19.33" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="426.17" y="310.11" class="s" text-anchor="end"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="428,78.08 426.6,77.66 414.16,74.67 401.57,72.34 388.88,70.67 376.13,69.67 363.33,69.33 350.54,69.67 337.78,70.67 325.09,72.34 312.51,74.67 300.07,77.66 287.8,81.3 275.73,85.57 263.91,90.47 252.36,95.98 241.11,102.08 230.2,108.77 219.65,116.02 209.5,123.81 199.77,132.12 190.48,140.93 181.68,150.21 173.36,159.94 165.57,170.1 158.32,180.64 151.64,191.56 145.53,202.8 140.02,214.35 135.12,226.18 130.85,238.24 127.22,250.51 124.23,262.95 121.9,275.54 120.23,288.23 119.22,300.98 118.89,313.78" class="s1 thick"/>
+<polyline points="40,168.13 49.7,166.7 59.4,165.24 69.1,163.75 78.8,162.23 88.5,160.68 98.2,159.1 107.9,157.49 117.6,155.84 127.3,154.15 137,152.43 146.7,150.68 156.4,148.88 166.1,147.04 175.8,145.16 185.5,143.24 195.2,141.28 204.9,139.27 214.6,137.21 224.3,135.1 234,132.94 243.7,130.73 253.4,128.47 263.1,126.14 272.8,123.76 282.5,121.32 292.2,118.81 301.9,116.24 311.6,113.6 321.3,110.88 331,108.09 340.7,105.23 350.4,102.28 360.1,99.25 369.8,96.13 379.5,92.92 389.2,89.61 398.9,86.21 408.6,82.69 418.3,79.07 428,75.33" class="s3"/>
+<text x="41.83" y="177.67" class="s" text-anchor="start">30 N m</text>
+<polyline points="40,139.07 49.7,137.35 59.4,135.6 69.1,133.81 78.8,131.99 88.5,130.13 98.2,128.24 107.9,126.3 117.6,124.32 127.3,122.3 137,120.24 146.7,118.13 156.4,115.97 166.1,113.77 175.8,111.52 185.5,109.21 195.2,106.85 204.9,104.44 214.6,101.97 224.3,99.44 234,96.85 243.7,94.2 253.4,91.48 263.1,88.7 272.8,85.84 282.5,82.91 292.2,79.9 301.9,76.82 311.6,73.65 321.3,70.39 331,67.05 340.7,63.61 350.4,60.08 360.1,56.44 369.8,52.7 379.5,48.85 389.2,44.88 398.9,40.79 408.6,36.58 418.3,32.23 428,27.75" class="s3"/>
+<text x="41.83" y="131.73" class="s" text-anchor="start">36.0 N m</text>
+<polyline points="363.33,313.78 363.18,303.59 362.72,293.42 361.95,283.25 360.89,273.11 359.53,262.99 357.88,252.91 355.95,242.86 353.75,232.86 351.29,222.91 348.58,213 345.63,203.15 342.45,193.35 339.06,183.61 335.46,173.94 331.66,164.32 327.68,154.76 323.53,145.27 319.22,135.83 314.75,126.46 310.13,117.14 305.39,107.89 300.51,98.69 295.52,89.55 290.41,80.46" class="s4 thick"/>
+<circle cx="363.33" cy="98.22" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="363.33" cy="69.33" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="308.74" cy="114.38" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="290.41" cy="80.46" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="339.33" y="216.78" class="s" text-anchor="end">MTPA</text>
+</g>
+<g transform="translate(0 364.02)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">current limit</text>
+<line x1="90.5" y1="15.62" x2="103.94" y2="15.62" class="s3 thick"/>
+<text x="107.61" y="17.97" class="s">constant torque</text>
+<line x1="183.21" y1="15.62" x2="196.65" y2="15.62" class="s4 thick"/>
+<text x="200.32" y="17.97" class="s">MTPA</text>
+<text x="6" y="31.53" class="s secf">30 N m: 20.00 A on the q axis, 19.18 A on the MTPA curve.</text>
+<text x="6" y="44" class="s secf">At 22.68 A: 34.0 N m on the q axis, 36.0 N m on the MTPA curve.</text>
+</g>
+</svg>

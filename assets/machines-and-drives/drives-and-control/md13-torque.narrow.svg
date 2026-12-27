@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 581.5" width="290" height="383.26" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The magnets give a torque that depends on the q-axis current alone; a d-axis current against them adds a reluctance torque</title>
+<desc id="figure-desc">Three lines against the d-axis current from −10 A to 10 A. The torque of the magnets is level at 30.0 N m. The reluctance torque is a straight line through zero: 4.8 N m at −10 A and the same size with the other sign at the other end. Their sum falls from 34.8 N m at −10 A through 30.0 N m at zero. Dots mark those two points.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The magnets give a torque that depends</text>
+<text x="6" y="51.28" class="t">on the q-axis current alone; a d-axis</text>
+<text x="6" y="76.92" class="t">current against them adds a reluctance</text>
+<text x="6" y="102.57" class="t">torque</text>
+<text x="6" y="126.77" class="s secf">The permanent-magnet machine of the course</text>
+<text x="6" y="150.97" class="s secf">drive at a q-axis current of 20 A peak:</text>
+<text x="6" y="175.17" class="s secf">torque in N m against the d-axis current in A</text>
+<text x="6" y="199.37" class="s secf">peak; all values assumed</text>
+<g transform="translate(0 214.39)">
+<line x1="58" y1="204" x2="418" y2="204" class="grid thin"/>
+<text x="48.9" y="209.84" class="s secf num" text-anchor="end">−10</text>
+<line x1="58" y1="166" x2="418" y2="166" class="grid thin"/>
+<text x="48.9" y="171.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="128" x2="418" y2="128" class="grid thin"/>
+<text x="48.9" y="133.84" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="90" x2="418" y2="90" class="grid thin"/>
+<text x="48.9" y="95.84" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="52" x2="418" y2="52" class="grid thin"/>
+<text x="48.9" y="57.84" class="s secf num" text-anchor="end">30</text>
+<line x1="58" y1="14" x2="418" y2="14" class="grid thin"/>
+<text x="48.9" y="19.84" class="s secf num" text-anchor="end">40</text>
+<line x1="58" y1="166" x2="418" y2="166" class="zero thin"/>
+<line x1="58" y1="14" x2="58" y2="204" class="grid thin"/>
+<line x1="148" y1="14" x2="148" y2="204" class="grid thin"/>
+<line x1="238" y1="14" x2="238" y2="204" class="zero thin"/>
+<line x1="328" y1="14" x2="328" y2="204" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="204" class="grid thin"/>
+<text x="58" y="224.86" class="s secf num" text-anchor="middle">−10</text>
+<text x="148" y="224.86" class="s secf num" text-anchor="middle">−5</text>
+<text x="238" y="224.86" class="s secf num" text-anchor="middle">0</text>
+<text x="328" y="224.86" class="s secf num" text-anchor="middle">5</text>
+<text x="418" y="224.86" class="s secf num" text-anchor="middle">10 A</text>
+<polyline points="58,52 67,52 76,52 85,52 94,52 103,52 112,52 121,52 130,52 139,52 148,52 157,52 166,52 175,52 184,52 193,52 202,52 211,52 220,52 229,52 238,52 247,52 256,52 265,52 274,52 283,52 292,52 301,52 310,52 319,52 328,52 337,52 346,52 355,52 364,52 373,52 382,52 391,52 400,52 409,52 418,52" class="s1 thick"/>
+<polyline points="58,147.76 67,148.67 76,149.58 85,150.5 94,151.41 103,152.32 112,153.23 121,154.14 130,155.06 139,155.97 148,156.88 157,157.79 166,158.7 175,159.62 184,160.53 193,161.44 202,162.35 211,163.26 220,164.18 229,165.09 238,166 247,166.91 256,167.82 265,168.74 274,169.65 283,170.56 292,171.47 301,172.38 310,173.3 319,174.21 328,175.12 337,176.03 346,176.94 355,177.86 364,178.77 373,179.68 382,180.59 391,181.5 400,182.42 409,183.33 418,184.24" class="s2 thick"/>
+<polyline points="58,33.76 67,34.67 76,35.58 85,36.5 94,37.41 103,38.32 112,39.23 121,40.14 130,41.06 139,41.97 148,42.88 157,43.79 166,44.7 175,45.62 184,46.53 193,47.44 202,48.35 211,49.26 220,50.18 229,51.09 238,52 247,52.91 256,53.82 265,54.74 274,55.65 283,56.56 292,57.47 301,58.38 310,59.3 319,60.21 328,61.12 337,62.03 346,62.94 355,63.86 364,64.77 373,65.68 382,66.59 391,67.5 400,68.42 409,69.33 418,70.24" class="ink thick"/>
+<circle cx="238" cy="52" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="58" cy="33.76" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="58" cy="147.76" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="250.14" y="39.86" class="s" text-anchor="start">30.0 N m</text>
+<text x="71.66" y="26.17" class="s" text-anchor="start">34.8 N m</text>
+<text x="71.66" y="137.14" class="s" text-anchor="start">4.8 N m</text>
+</g>
+<g transform="translate(0 446.39)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">torque of the magnets</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s2 thick"/>
+<text x="48.48" y="66.76" class="s">reluctance torque</text>
+<line x1="221.37" y1="61.42" x2="254.75" y2="61.42" class="ink thick"/>
+<text x="263.85" y="66.76" class="s">their sum</text>
+<text x="6" y="97.63" class="s secf">At −10 A on d and 20 A on q the machine</text>
+<text x="6" y="121.83" class="s secf">carries 22.4 A peak.</text>
+</g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 801.86" width="290" height="528.5" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The speed terms grow with the speed and carry the voltage towards the circle of the inverter</title>
+<desc id="figure-desc">Drawn at 1000 rpm, 66.7 Hz. A plane with the d-axis voltage to the right and the q-axis voltage upwards, to one scale. From the origin three arrows follow one another: the resistive drop of 10 V up the q axis, the back-EMF of 105 V further up, and the cross-coupling of −84 V to the left. A dark arrow from the origin to the end of the chain is the voltage: −84 V on d and 115 V on q, 142.1 V in all. A dashed quarter circle of radius 461.9 V is the largest voltage the inverter can give; the voltage is 30.8 % of it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The speed terms grow with the speed</text>
+<text x="6" y="51.28" class="t">and carry the voltage towards the</text>
+<text x="6" y="76.92" class="t">circle of the inverter</text>
+<text x="6" y="101.12" class="s secf">The permanent-magnet machine of the course</text>
+<text x="6" y="125.32" class="s secf">drive at 30 N m with no d-axis current: the</text>
+<text x="6" y="149.52" class="s secf">voltage in the dq plane, in V peak, built</text>
+<text x="6" y="173.72" class="s secf">from its terms; all values assumed</text>
+<g transform="translate(0 188.74)">
+<line x1="58" y1="322" x2="430" y2="322" class="grid thin"/>
+<text x="48.9" y="327.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="198" x2="430" y2="198" class="grid thin"/>
+<text x="48.9" y="203.84" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="74" x2="430" y2="74" class="grid thin"/>
+<text x="48.9" y="79.84" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="322" x2="430" y2="322" class="zero thin"/>
+<line x1="120" y1="12" x2="120" y2="353" class="grid thin"/>
+<line x1="244" y1="12" x2="244" y2="353" class="grid thin"/>
+<line x1="368" y1="12" x2="368" y2="353" class="zero thin"/>
+<text x="120" y="373.86" class="s secf num" text-anchor="middle">−400</text>
+<text x="244" y="373.86" class="s secf num" text-anchor="middle">−200</text>
+<text x="368" y="373.86" class="s secf num" text-anchor="middle">0</text>
+<text x="425.45" y="338.69" class="s secf" text-anchor="end">d</text>
+<text x="375.59" y="27.02" class="s secf" text-anchor="start">q</text>
+<polyline points="368,35.63 358.01,35.81 348.02,36.33 338.07,37.2 328.15,38.42 318.27,39.98 308.46,41.89 298.72,44.14 289.07,46.73 279.51,49.65 270.06,52.9 260.73,56.49 251.52,60.39 242.47,64.62 233.56,69.15 224.82,74 216.25,79.15 207.87,84.59 199.68,90.33 191.7,96.34 183.93,102.63 176.38,109.19 169.07,116.01 162.01,123.07 155.19,130.38 148.63,137.93 142.34,145.7 136.33,153.68 130.59,161.87 125.15,170.25 120,178.82 115.15,187.56 110.62,196.47 106.39,205.52 102.49,214.73 98.9,224.06 95.65,233.51 92.73,243.07 90.14,252.72 87.89,262.46 85.98,272.27 84.42,282.15 83.2,292.07 82.33,302.02 81.81,312.01 81.63,322" class="sec dash"/>
+<text x="62.55" y="27.02" class="s secf" text-anchor="start">limit: 461.9 V</text>
+<line x1="368" y1="322" x2="322.32" y2="259.45" class="ink thick"/>
+<polygon points="316.06,250.87 318.72,262.08 325.92,256.82" class="inkf" style="stroke:none"/>
+<line x1="368" y1="322" x2="368" y2="320.14" class="s1 thick"/>
+<polygon points="368,315.8 366.18,320.14 369.82,320.14" class="s1f" style="stroke:none"/>
+<line x1="368" y1="315.8" x2="368" y2="261.49" class="s2 thick"/>
+<polygon points="368,250.87 363.54,261.49 372.46,261.49" class="s2f" style="stroke:none"/>
+<line x1="368" y1="250.87" x2="326.68" y2="250.87" class="s3 thick"/>
+<polygon points="316.06,250.87 326.68,255.33 326.68,246.41" class="s3f" style="stroke:none"/>
+<text x="377.1" y="318.97" class="s" text-anchor="start">10 V</text>
+<text x="377.1" y="265.89" class="s" text-anchor="start">105 V</text>
+<text x="358.9" y="241.77" class="s" text-anchor="end">−84 V</text>
+<text x="8" y="406.41" class="" text-anchor="start">Speed: 1000 rpm</text>
+<text x="228" y="406.41" class="" text-anchor="start">Frequency: 66.7 Hz</text>
+<text x="8" y="431.44" class="" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = −84 V</text>
+<text x="228" y="431.44" class="" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 115 V</text>
+<text x="8" y="456.48" class="" text-anchor="start">In all: 142.1 V</text>
+<text x="228" y="456.48" class="" text-anchor="start">30.8 % of the limit</text>
+</g>
+<g transform="translate(0 657.57)">
+<line x1="6" y1="20.53" x2="39.38" y2="20.53" class="s1 thick"/>
+<text x="48.48" y="25.87" class="s"><tspan font-style="italic">R</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="90.52" y1="20.53" x2="123.9" y2="20.53" class="s2 thick"/>
+<text x="133" y="25.87" class="s"><tspan font-style="italic">ω</tspan><tspan font-style="italic">ψ</tspan></text>
+<line x1="165.7" y1="20.53" x2="199.08" y2="20.53" class="s3 thick"/>
+<text x="208.18" y="25.87" class="s">−<tspan font-style="italic">ω</tspan><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="278.26" y1="20.53" x2="311.64" y2="20.53" class="ink thick"/>
+<text x="320.74" y="25.87" class="s">voltage</text>
+<line x1="6" y1="46.4" x2="39.38" y2="46.4" class="sec dash thick"/>
+<text x="48.48" y="51.74" class="s">limit of the inverter</text>
+<text x="6" y="82.61" class="s secf">At every speed the resistive drop is 10 V:</text>
+<text x="6" y="106.81" class="s secf">the torque, and with it the current, is the</text>
+<text x="6" y="131.01" class="s secf">same.</text>
+</g>
+</svg>

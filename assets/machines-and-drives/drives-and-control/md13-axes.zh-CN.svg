@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 242.18" width="720" height="396.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">绕组静止不动；d、q 轴固定在转子上，随永磁体一起旋转</title>
+<desc id="figure-desc">沿转轴方向看的示意图：定子画成圆环，上面有三个绕组，它们的轴线 a、b、c 是从圆心出发的虚线，彼此相隔三分之一周。α 轴与 a 重合，β 轴超前它四分之一周。里面的转子上有两块突出显示的永磁体，一个 N 极，一个 S 极。从圆心穿过 N 极的紫色箭头是 d 轴；一段圆弧标出 a 轴与 d 轴之间 50° 的转子角。超前 d 轴四分之一周的深色箭头是 q 轴。弯箭头表示转子逆时针旋转。此刻三相电流为 a −15.3 A,  b +18.8 A,  c −3.5 A：电流流向读者的各边聚在一起，定子电流的磁场因此指向 q 轴，即 140°。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">绕组静止不动；d、q 轴固定在转子上，随永磁体一起旋转</text>
+<text x="6" y="22.55" class="s secf">沿转轴方向看定子和转子，转子角 50°，额定点；圆点表示此刻电流流向读者，叉号表示流离读者</text>
+<g transform="translate(0 9.08)">
+<circle cx="116" cy="114" r="74" class="ink thin"/>
+<circle cx="116" cy="114" r="53.28" class="ink thin"/>
+<circle cx="116" cy="114" r="47.36" class="neutral f"/>
+<line x1="116" y1="114" x2="197.4" y2="114" class="s1 thin dash"/>
+<circle cx="116" cy="50.36" r="6.29" class="s1 white"/>
+<line x1="112.23" y1="46.59" x2="119.77" y2="54.13" class="s1"/>
+<line x1="112.23" y1="54.13" x2="119.77" y2="46.59" class="s1"/>
+<circle cx="116" cy="177.64" r="6.29" class="s1 white"/>
+<circle cx="116" cy="177.64" r="2.26" class="s1f" style="stroke:none"/>
+<line x1="116" y1="114" x2="75.3" y2="43.51" class="s2 thin dash"/>
+<circle cx="60.89" cy="145.82" r="6.29" class="s2 white"/>
+<circle cx="60.89" cy="145.82" r="2.26" class="s2f" style="stroke:none"/>
+<circle cx="171.11" cy="82.18" r="6.29" class="s2 white"/>
+<line x1="167.34" y1="78.41" x2="174.89" y2="85.95" class="s2"/>
+<line x1="167.34" y1="85.95" x2="174.89" y2="78.41" class="s2"/>
+<line x1="116" y1="114" x2="75.3" y2="184.49" class="s3 thin dash"/>
+<circle cx="171.11" cy="145.82" r="6.29" class="s3 white"/>
+<line x1="167.34" y1="142.05" x2="174.89" y2="149.59" class="s3"/>
+<line x1="167.34" y1="149.59" x2="174.89" y2="142.05" class="s3"/>
+<circle cx="60.89" cy="82.18" r="6.29" class="s3 white"/>
+<circle cx="60.89" cy="82.18" r="2.26" class="s3f" style="stroke:none"/>
+<polygon points="160.37,115.55 160.26,110.52 159.58,105.53 158.35,100.65 156.56,95.94 154.26,91.47 151.46,87.28 148.21,83.44 144.54,79.99 140.51,76.98 136.16,74.44 131.55,72.41 126.74,70.92 121.8,69.98 116.77,69.61 111.74,69.8 106.77,70.57 109.23,82.15 112.88,81.59 116.57,81.44 120.25,81.72 123.88,82.41 127.4,83.5 130.78,84.99 133.97,86.85 136.93,89.06 139.62,91.59 142,94.4 144.05,97.47 145.75,100.76 147.05,104.21 147.96,107.79 148.46,111.45 148.54,115.14" class="accent f"/>
+<polygon points="71.63,112.45 71.74,117.48 72.42,122.47 73.65,127.35 75.44,132.06 77.74,136.53 80.54,140.72 83.79,144.56 87.46,148.01 91.49,151.02 95.84,153.56 100.45,155.59 105.26,157.08 110.2,158.02 115.23,158.39 120.26,158.2 125.23,157.43 122.77,145.85 119.12,146.41 115.43,146.56 111.75,146.28 108.12,145.59 104.6,144.5 101.22,143.01 98.03,141.15 95.07,138.94 92.38,136.41 90,133.6 87.95,130.53 86.25,127.24 84.95,123.79 84.04,120.21 83.54,116.55 83.46,112.86" class="accent f"/>
+<text x="127.89" y="79.97" class="s" text-anchor="middle">N</text>
+<text x="104.11" y="153.16" class="s" text-anchor="middle">S</text>
+<line x1="116" y1="114" x2="116" y2="32.6" class="sec thin dash"/>
+<text x="199.84" y="116.57" class="s" text-anchor="start">a, α</text>
+<text x="72.55" y="41.31" class="s" text-anchor="middle">b</text>
+<text x="72.55" y="191.82" class="s" text-anchor="middle">c</text>
+<text x="116" y="29.67" class="s" text-anchor="middle">β</text>
+<polyline points="133.76,114 133.71,112.71 133.57,111.43 133.34,110.16 133.01,108.91 132.6,107.68 132.1,106.49 131.51,105.34 130.84,104.24 130.09,103.19 129.27,102.19 128.37,101.26 127.42,100.4" class="ink thin"/>
+<text x="138.13" y="106.25" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="116" y1="114" x2="142.74" y2="82.13" class="s4 thick"/>
+<polygon points="145.49,78.85 141.37,80.98 144.12,83.29" class="s4f" style="stroke:none"/>
+<line x1="116" y1="114" x2="84.13" y2="87.26" class="ink thick"/>
+<polygon points="80.85,84.51 82.98,88.63 85.29,85.88" class="inkf" style="stroke:none"/>
+<text x="157.37" y="85.39" class="s" text-anchor="middle">d</text>
+<text x="69.05" y="94.68" class="s" text-anchor="middle">q</text>
+<polyline points="37.82,68.86 34.76,74.61 32.14,80.57 29.95,86.7 28.2,92.98 26.92,99.36 26.09,105.82 25.74,112.32 25.85,118.83 26.43,125.32 27.48,131.74 28.99,138.08 30.95,144.28 33.36,150.34 36.19,156.2 39.44,161.84" class="ink thin"/>
+<line x1="38.61" y1="160.5" x2="40.94" y2="164.01" class="ink thin"/>
+<polygon points="42.96,167.07 42.22,163.16 39.65,164.86" class="inkf" style="stroke:none"/>
+<text x="244" y="40" class="" text-anchor="start">a、b、c：绕组的轴线</text>
+<text x="244" y="50.33" class="s secf" text-anchor="start">α 与 a 重合，β 超前四分之一周</text>
+<text x="244" y="65.42" class="" text-anchor="start">d：在永磁体的磁链方向上</text>
+<text x="244" y="75.75" class="s secf" text-anchor="start">q：超前 d 四分之一周</text>
+<text x="244" y="90.84" class="" text-anchor="start">转子角（a 到 d）：此处为 50°</text>
+<text x="244" y="101.17" class="s secf" text-anchor="start">电角度：机械角度的 4 倍</text>
+<text x="244" y="116.27" class="" text-anchor="start">此刻各相电流：</text>
+<text x="244" y="126.59" class="s secf" text-anchor="start">a −15.3 A,  b +18.8 A,  c −3.5 A</text>
+<text x="244" y="141.69" class="" text-anchor="start">它们的磁场指向 q 轴</text>
+<text x="244" y="152.02" class="s secf" text-anchor="start">即 140°：电流全在 q 轴上，20 A</text>
+</g>
+<g transform="translate(0 207.35)">
+<line x1="6" y1="13.42" x2="19.44" y2="13.42" class="s4 thick"/>
+<text x="23.11" y="15.77" class="s">d 轴</text>
+<line x1="52.66" y1="13.42" x2="66.1" y2="13.42" class="ink thick"/>
+<text x="69.77" y="15.77" class="s">q 轴</text>
+<rect x="99.32" y="10.12" width="6.6" height="6.6" rx="1.22" class="accent f"/>
+<text x="109.58" y="15.77" class="s">永磁体</text>
+<text x="6" y="29.33" class="s secf">图中按一对极画出；电机有 4 对极，因此图中的角度都是电角度。弯箭头表示转子的转向。</text>
+</g>
+</svg>

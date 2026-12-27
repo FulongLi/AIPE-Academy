@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 638.38" width="290" height="420.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Above the base speed the point of largest torque slides along the current limit</title>
+<desc id="figure-desc">Drawn for 3500 rpm. Lines of text give the largest torque, 36.0 N m, the power, 13.2 kW, and the two currents, −6.77 A, 21.65 A. In the plane a half circle of radius 22.68 A is the current limit and a curve round −41.7 A on the d axis is the voltage limit of this speed. A dashed curve from the origin to the circle is the MTPA curve. A dot on the circle marks the pair with the largest torque: it is the end of the MTPA curve, and the voltage limit passes outside it.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Above the base speed the point of</text>
+<text x="6" y="51.28" class="t">largest torque slides along the</text>
+<text x="6" y="76.92" class="t">current limit</text>
+<text x="6" y="101.12" class="s secf">Plane of the two currents at one speed, peak</text>
+<text x="6" y="125.32" class="s secf">values in A: the current limit, the voltage</text>
+<text x="6" y="149.52" class="s secf">limit of that speed and the pair with the</text>
+<text x="6" y="173.72" class="s secf">largest torque</text>
+<g transform="translate(0 188.74)">
+<text x="8" y="28.03" class="" text-anchor="start">Speed: 3500 rpm</text>
+<text x="8" y="53.06" class="" text-anchor="start">Largest torque: 36.0 N m</text>
+<text x="8" y="78.1" class="" text-anchor="start">Power: 13.2 kW</text>
+<text x="8" y="103.13" class="" text-anchor="start">Currents (d, q): −6.77 A, 21.65 A</text>
+<line x1="58" y1="333.72" x2="428" y2="333.72" class="grid thin"/>
+<text x="48.9" y="339.56" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="230.94" x2="428" y2="230.94" class="grid thin"/>
+<text x="48.9" y="236.78" class="s secf num" text-anchor="end">20</text>
+<line x1="58" y1="128.17" x2="428" y2="128.17" class="grid thin"/>
+<text x="48.9" y="134.01" class="s secf num" text-anchor="end">40 A</text>
+<line x1="58" y1="333.72" x2="428" y2="333.72" class="zero thin"/>
+<line x1="99.11" y1="128.17" x2="99.11" y2="333.72" class="grid thin"/>
+<line x1="201.89" y1="128.17" x2="201.89" y2="333.72" class="grid thin"/>
+<line x1="304.67" y1="128.17" x2="304.67" y2="333.72" class="zero thin"/>
+<line x1="407.44" y1="128.17" x2="407.44" y2="333.72" class="grid thin"/>
+<text x="99.11" y="354.58" class="s secf num" text-anchor="middle">−40</text>
+<text x="201.89" y="354.58" class="s secf num" text-anchor="middle">−20</text>
+<text x="304.67" y="354.58" class="s secf num" text-anchor="middle">0</text>
+<text x="407.44" y="354.58" class="s secf num" text-anchor="middle">20 A</text>
+<text x="312.25" y="144.86" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="61.03" y="325.38" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="360.36,333.72 359.21,321.99 356.66,310.44 352.79,299.2 347.7,288.38 341.53,278.08 334.44,268.37 326.59,259.3 318.13,250.89 309.22,243.14 299.99,236.05 290.57,229.6 281.05,223.74 271.51,218.44 262.02,213.66 252.62,209.36 243.36,205.49 234.26,202.03 225.34,198.93 216.6,196.16 208.05,193.68 199.69,191.48 191.51,189.52 183.52,187.79 175.68,186.26 168.01,184.91 160.49,183.74 153.09,182.72 145.82,181.85 138.66,181.11 131.6,180.5 124.62,180.01 117.71,179.64 110.87,179.38 104.06,179.22 97.29,179.16 90.55,179.21 83.81,179.36 77.06,179.61 70.3,179.96 63.52,180.42 58,180.88" class="s2 thick"/>
+<polyline points="421.22,333.72 421.06,327.62 420.58,321.54 419.78,315.49 418.67,309.49 417.25,303.56 415.51,297.7 413.48,291.95 411.14,286.31 408.52,280.81 405.6,275.44 402.42,270.24 398.96,265.21 395.24,260.37 391.28,255.73 387.08,251.31 382.66,247.11 378.02,243.14 373.17,239.43 368.15,235.97 362.94,232.78 357.58,229.87 352.07,227.25 346.44,224.91 340.68,222.87 334.83,221.14 328.9,219.72 322.9,218.6 316.85,217.81 310.77,217.33 304.67,217.17 298.57,217.33 292.48,217.81 286.43,218.6 280.43,219.72 274.5,221.14 268.65,222.87 262.9,224.91 257.26,227.25 251.75,229.87 246.39,232.78 241.19,235.97 236.16,239.43 231.32,243.14 226.68,247.11 222.25,251.31 218.05,255.73 214.09,260.37 210.37,265.21 206.92,270.24 203.73,275.44 200.82,280.81 198.19,286.31 195.86,291.95 193.82,297.7 192.09,303.56 190.66,309.49 189.55,315.49 188.75,321.54 188.27,327.62 188.11,333.72" class="s1 thick"/>
+<polyline points="304.67,333.72 304.59,328.87 304.37,324.01 304.01,319.17 303.5,314.33 302.85,309.51 302.07,304.7 301.15,299.91 300.1,295.14 298.92,290.39 297.63,285.67 296.23,280.97 294.71,276.3 293.09,271.66 291.37,267.04 289.57,262.46 287.67,257.9 285.69,253.37 283.63,248.88 281.5,244.41 279.3,239.96 277.04,235.55 274.71,231.17 272.33,226.81 269.9,222.48" class="s4 dash"/>
+<circle cx="90.55" cy="333.72" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="269.88" cy="222.48" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 555.85)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">current limit</text>
+<line x1="183.98" y1="35.55" x2="217.36" y2="35.55" class="s2 thick"/>
+<text x="226.47" y="40.89" class="s">voltage limit</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s4 dash thick"/>
+<text x="48.48" y="66.76" class="s">MTPA</text>
+<circle cx="107.38" cy="61.42" r="6.07" class="inkf" style="stroke:none"/>
+<text x="123.99" y="66.76" class="s">largest torque</text>
+</g>
+</svg>

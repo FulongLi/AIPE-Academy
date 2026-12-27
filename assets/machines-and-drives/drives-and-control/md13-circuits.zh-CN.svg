@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 327.31" width="720" height="535.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从转子上看，电机是两个电压、电流都恒定的回路，由转速把它们联系在一起</title>
+<desc id="figure-desc">上下两个电路。上面是 d 轴：两个端子之间的电压为 v d，其后串联电阻 R 和电感 L d，再接一只把回路闭合的受控电压源。它的电压是 ω 乘 L q 乘 i q，额定点为 251 V，正号在下端：它与电流同向。下面是 q 轴：电阻 R 和电感 L q 串联后接一只正号在上端的受控电压源，其电压是 ω 乘以 L d i d 与永磁体磁链之和，额定点就是 314 V 的反电动势。几行文字给出 R 为 0.50 Ω，L d 为 6 mH，L q 为 10 mH，磁链为 0.25 Wb。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">从转子上看，电机是两个电压、电流都恒定的回路，由转速把它们联系在一起</text>
+<text x="6" y="22.55" class="s secf">课程传动系统的永磁同步电机，30 N m、3000 rpm：上为 d 轴回路，下为 q 轴回路；数值为峰值，全部为假设值</text>
+<g transform="translate(0 2.31)">
+<rect x="302.03" y="75.5" width="33.8" height="39" rx="2.44" class="accent f"/>
+<rect x="302.03" y="218.5" width="33.8" height="39" rx="2.44" class="accent f"/>
+<polyline points="87.79,56 136.93,56" class="ink"/>
+<polyline points="188.93,56 214.93,56" class="ink"/>
+<polyline points="266.93,56 318.93,56 318.93,69" class="ink"/>
+<polyline points="318.93,121 318.93,134 87.79,134" class="ink"/>
+<polyline points="87.79,199 136.93,199" class="ink"/>
+<polyline points="188.93,199 214.93,199" class="ink"/>
+<polyline points="266.93,199 318.93,199 318.93,212" class="ink"/>
+<polyline points="318.93,264 318.93,277 87.79,277" class="ink"/>
+<path d="M 188.93 56 L 175.93 56" class="ink"/>
+<path d="M 149.93 56 L 136.93 56" class="ink"/>
+<path d="M 162.93 62.5 L 149.93 62.5 L 149.93 49.5 L 175.93 49.5 L 175.93 62.5 L 162.93 62.5" class="ink"/>
+<path d="M 251.33 56 C 251.33 54.62 251.88 53.3 252.85 52.32 C 253.83 51.35 255.15 50.8 256.53 50.8 C 257.91 50.8 259.23 51.35 260.21 52.32 C 261.18 53.3 261.73 54.62 261.73 56" class="ink"/>
+<path d="M 240.93 56 C 240.93 53.13 243.26 50.8 246.13 50.8 C 249 50.8 251.33 53.13 251.33 56" class="ink"/>
+<path d="M 230.53 56 C 230.53 53.13 232.86 50.8 235.73 50.8 C 238.6 50.8 240.93 53.13 240.93 56" class="ink"/>
+<path d="M 220.13 56 C 220.13 53.13 222.46 50.8 225.33 50.8 C 226.71 50.8 228.03 51.35 229.01 52.32 C 229.98 53.3 230.53 54.62 230.53 56" class="ink"/>
+<path d="M 266.93 56 L 261.73 56" class="ink"/>
+<path d="M 214.93 56 L 220.13 56" class="ink"/>
+<path d="M 318.93 121 L 318.93 108" class="ink"/>
+<path d="M 318.93 82 L 318.93 69" class="ink"/>
+<path d="M 318.93 108 L 305.93 95 L 318.93 82 L 331.93 95 Z" class="ink"/>
+<path d="M 322.18 100.2 L 315.68 100.2" class="ink"/>
+<path d="M 318.93 103.45 L 318.93 96.95" class="ink"/>
+<path d="M 322.18 89.8 L 315.68 89.8" class="ink"/>
+<path d="M 188.93 199 L 175.93 199" class="ink"/>
+<path d="M 149.93 199 L 136.93 199" class="ink"/>
+<path d="M 162.93 205.5 L 149.93 205.5 L 149.93 192.5 L 175.93 192.5 L 175.93 205.5 L 162.93 205.5" class="ink"/>
+<path d="M 251.33 199 C 251.33 197.62 251.88 196.3 252.85 195.32 C 253.83 194.35 255.15 193.8 256.53 193.8 C 257.91 193.8 259.23 194.35 260.21 195.32 C 261.18 196.3 261.73 197.62 261.73 199" class="ink"/>
+<path d="M 240.93 199 C 240.93 196.13 243.26 193.8 246.13 193.8 C 249 193.8 251.33 196.13 251.33 199" class="ink"/>
+<path d="M 230.53 199 C 230.53 196.13 232.86 193.8 235.73 193.8 C 238.6 193.8 240.93 196.13 240.93 199" class="ink"/>
+<path d="M 220.13 199 C 220.13 196.13 222.46 193.8 225.33 193.8 C 226.71 193.8 228.03 194.35 229.01 195.32 C 229.98 196.3 230.53 197.62 230.53 199" class="ink"/>
+<path d="M 266.93 199 L 261.73 199" class="ink"/>
+<path d="M 214.93 199 L 220.13 199" class="ink"/>
+<path d="M 318.93 212 L 318.93 225" class="ink"/>
+<path d="M 318.93 251 L 318.93 264" class="ink"/>
+<path d="M 318.93 225 L 331.93 238 L 318.93 251 L 305.93 238 Z" class="ink"/>
+<path d="M 315.68 232.8 L 322.18 232.8" class="ink"/>
+<path d="M 318.93 229.55 L 318.93 236.05" class="ink"/>
+<path d="M 315.68 243.2 L 322.18 243.2" class="ink"/>
+<line x1="97.93" y1="43" x2="126.15" y2="43" class="s2 thick"/>
+<polygon points="130.43,43 126.15,41.2 126.15,44.8" class="s2f" style="stroke:none"/>
+<line x1="97.93" y1="186" x2="126.15" y2="186" class="s2 thick"/>
+<polygon points="130.43,186 126.15,184.2 126.15,187.8" class="s2f" style="stroke:none"/>
+<line x1="65.43" y1="134" x2="65.43" y2="60.28" class="sec"/>
+<polygon points="65.43,56 63.63,60.28 67.23,60.28" class="secf" style="stroke:none"/>
+<line x1="84.93" y1="134" x2="65.43" y2="134" class="sec dot"/>
+<line x1="84.93" y1="56" x2="65.43" y2="56" class="sec dot"/>
+<line x1="65.43" y1="277" x2="65.43" y2="203.28" class="sec"/>
+<polygon points="65.43,199 63.63,203.28 67.23,203.28" class="secf" style="stroke:none"/>
+<line x1="84.93" y1="277" x2="65.43" y2="277" class="sec dot"/>
+<line x1="84.93" y1="199" x2="65.43" y2="199" class="sec dot"/>
+<circle cx="84.93" cy="56" r="2.86" class="ink white"/>
+<circle cx="84.93" cy="134" r="2.86" class="ink white"/>
+<circle cx="84.93" cy="199" r="2.86" class="ink white"/>
+<circle cx="84.93" cy="277" r="2.86" class="ink white"/>
+<text x="162.93" y="39.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="240.93" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="339.73" y="97.98" class="" text-anchor="start"><tspan font-style="italic">ω</tspan><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="114.18" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="60.23" y="97.98" class="" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="162.93" y="182.71" class="" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="240.93" y="184.01" class="" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="339.73" y="240.98" class="" text-anchor="start"><tspan font-style="italic">ω</tspan>(<tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> + <tspan font-style="italic">ψ</tspan>)</text>
+<text x="114.18" y="179.62" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="60.23" y="240.98" class="" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="290.51" class="" text-anchor="start"><tspan font-style="italic">R</tspan> = 0.50 Ω, <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan> = 6 mH, <tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 10 mH, <tspan font-style="italic">ψ</tspan> = 0.25 Wb</text>
+<text x="6" y="302.42" class="" text-anchor="start">额定点：<tspan font-style="italic">ω</tspan><tspan font-style="italic">L</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan> = 251 V, <tspan font-style="italic">ω</tspan><tspan font-style="italic">ψ</tspan> = 314 V</text>
+</g>
+<g transform="translate(0 311.18)">
+<text x="6" y="10.63" class="s secf">电动机惯例。d 轴回路中电源的正号在下端：这里的速度电压与电流同向。</text>
+</g>
+</svg>

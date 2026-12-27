@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 132.46" width="720" height="216.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">With the rotor angle the drive is the cascade of the DC drive: speed, then current, then voltage</title>
+<desc id="figure-desc">A block diagram. On one line from left to right: the speed reference enters a summing junction, the error goes through the speed PI controller and a limiter, whose output is the reference of the q-axis current. A second summing junction compares the references with the two measured currents; a block with the two current PI controllers and the decoupling gives the two voltage commands; a block turns them from dq into the three phase quantities with the rotor angle; the inverter with its modulator applies them to the machine, whose output is the rotor angle and the speed. The currents return from the output of the inverter to the second junction; the speed, one level lower, returns to the first. A note says that the measured phase currents are turned into dq with the same angle on their way back, and that the reference of the d-axis current is zero.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">With the rotor angle the drive is the cascade of the DC drive: speed, then current,</text>
+<text x="6" y="23.83" class="t">then voltage</text>
+<text x="6" y="34.47" class="s secf">Block diagram of field-oriented control; the reference of the q-axis current is held within ±22.7 A peak</text>
+<g transform="translate(0 -9.45)">
+<line x1="23" y1="70" x2="49.13" y2="70" class="ink"/>
+<polygon points="53.41,70 49.13,68.2 49.13,71.8" class="inkf" style="stroke:none"/>
+<text x="36.37" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="63.19" y1="70" x2="67.47" y2="70" class="ink"/>
+<polygon points="71.74,70 67.47,68.2 67.47,71.8" class="inkf" style="stroke:none"/>
+<line x1="108.41" y1="70" x2="112.69" y2="70" class="ink"/>
+<polygon points="116.97,70 112.69,68.2 112.69,71.8" class="inkf" style="stroke:none"/>
+<line x1="153.63" y1="70" x2="175.66" y2="70" class="ink"/>
+<polygon points="179.94,70 175.66,68.2 175.66,71.8" class="inkf" style="stroke:none"/>
+<text x="164.95" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q,ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="189.71" y1="70" x2="193.99" y2="70" class="ink"/>
+<polygon points="198.27,70 193.99,68.2 193.99,71.8" class="inkf" style="stroke:none"/>
+<line x1="234.94" y1="70" x2="239.21" y2="70" class="ink"/>
+<polygon points="243.49,70 239.21,68.2 239.21,71.8" class="inkf" style="stroke:none"/>
+<line x1="287.49" y1="70" x2="291.77" y2="70" class="ink"/>
+<polygon points="296.05,70 291.77,68.2 291.77,71.8" class="inkf" style="stroke:none"/>
+<line x1="340.05" y1="70" x2="344.32" y2="70" class="ink"/>
+<polygon points="348.6,70 344.32,68.2 344.32,71.8" class="inkf" style="stroke:none"/>
+<line x1="392.6" y1="70" x2="412.72" y2="70" class="ink"/>
+<polygon points="417,70 412.72,68.2 412.72,71.8" class="inkf" style="stroke:none"/>
+<text x="402.97" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan>, <tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">m</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="58.3" cy="70" r="4.89" class="ink white"/>
+<text x="50.97" y="77.7" class="s secf" text-anchor="end">+</text>
+<text x="61.36" y="81.86" class="s secf" text-anchor="start">−</text>
+<rect x="71.74" y="52.97" width="36.67" height="34.07" rx="3.06" class="neutral f"/>
+<text x="90.08" y="67.59" class="" text-anchor="middle">PI</text>
+<text x="90.08" y="77.49" class="s secf" text-anchor="middle">speed</text>
+<rect x="116.97" y="52.97" width="36.67" height="34.07" rx="3.06" class="accent f"/>
+<polyline points="127.36,66.15 131.63,66.15 138.97,58.81 143.24,58.81" class="ink"/>
+<text x="135.3" y="77.49" class="s secf" text-anchor="middle">limit</text>
+<circle cx="184.82" cy="70" r="4.89" class="ink white"/>
+<text x="177.49" y="77.7" class="s secf" text-anchor="end">+</text>
+<text x="187.88" y="81.86" class="s secf" text-anchor="start">−</text>
+<rect x="198.27" y="52.97" width="36.67" height="34.07" rx="3.06" class="neutral f"/>
+<text x="216.6" y="67.59" class="" text-anchor="middle">2 × PI</text>
+<text x="216.6" y="77.49" class="s secf" text-anchor="middle">d, q</text>
+<rect x="243.49" y="52.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="265.49" y="67.59" class="" text-anchor="middle">dq → abc</text>
+<text x="265.49" y="77.49" class="s secf" text-anchor="middle">with <tspan font-style="italic">θ</tspan></text>
+<rect x="296.05" y="52.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<polyline points="310.1,66.15 315.6,58.81 315.6,66.15 321.1,58.81 321.1,66.15 325.99,59.61" class="ink"/>
+<text x="318.05" y="77.49" class="s secf" text-anchor="middle">inverter</text>
+<rect x="348.6" y="52.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="370.6" y="67.59" class="" text-anchor="middle">PM</text>
+<text x="370.6" y="77.49" class="s secf" text-anchor="middle">machine</text>
+<circle cx="344.32" cy="70" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="344.32,70 344.32,98.03 184.82,98.03" class="ink"/>
+<line x1="184.82" y1="98.03" x2="184.82" y2="79.17" class="ink"/>
+<polygon points="184.82,74.89 183.03,79.17 186.62,79.17" class="inkf" style="stroke:none"/>
+<circle cx="398.1" cy="70" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="398.1,70 398.1,111.48 58.3,111.48" class="ink"/>
+<line x1="58.3" y1="111.48" x2="58.3" y2="79.17" class="ink"/>
+<polygon points="58.3,74.89 56.5,79.17 60.1,79.17" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 105.69)">
+<text x="6" y="10.63" class="s secf">On their way back the measured phase currents are turned into dq with the same angle θ, which the</text>
+<text x="6" y="21.27" class="s secf">position sensor gives. The reference of the d-axis current is zero in this lesson.</text>
+</g>
+</svg>

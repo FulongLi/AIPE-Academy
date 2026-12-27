@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 241.11" width="720" height="394.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">感应电机里没有永磁体维持磁链：磁链由电流建立，而且跟得很慢</title>
+<desc id="figure-desc">时间跨度为 1.12 s 的曲线图。虚线在零时刻从 0 跳到 1：这是定子的 d 轴电流。曲线是转子磁链，从零上升并逐渐贴近 1：经过一个转子时间常数 0.224 s 时达到 63.2 %，0.672 s 时达到 95.0 %。圆点标出这两个时刻。图下的说明给出这个坐标系中的额定点：d 轴电流 8.9 A、q 轴电流 17.8 A（峰值），对应磁链 0.963 Wb、转矩 49.6 N m；以及各个频率：坐标系 50 Hz，其中转子 48.58 Hz，转差 1.42 Hz。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">感应电机里没有永磁体维持磁链：磁链由电流建立，而且跟得很慢</text>
+<text x="6" y="22.55" class="s secf">课程传动系统的感应电机：d 轴电流阶跃之后的转子磁链，以终值为 1，随时间（s）的变化；全部为假设值</text>
+<g transform="translate(0 21.99)">
+<line x1="46" y1="154" x2="418" y2="154" class="grid thin"/>
+<text x="42.33" y="156.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="95.67" x2="418" y2="95.67" class="grid thin"/>
+<text x="42.33" y="98.23" class="s secf num" text-anchor="end">0.5</text>
+<line x1="46" y1="37.33" x2="418" y2="37.33" class="grid thin"/>
+<text x="42.33" y="39.9" class="s secf num" text-anchor="end">1</text>
+<line x1="46" y1="154" x2="418" y2="154" class="zero thin"/>
+<line x1="53.29" y1="14" x2="53.29" y2="154" class="grid thin"/>
+<line x1="126.24" y1="14" x2="126.24" y2="154" class="grid thin"/>
+<line x1="199.18" y1="14" x2="199.18" y2="154" class="grid thin"/>
+<line x1="272.12" y1="14" x2="272.12" y2="154" class="grid thin"/>
+<line x1="345.06" y1="14" x2="345.06" y2="154" class="grid thin"/>
+<line x1="418" y1="14" x2="418" y2="154" class="grid thin"/>
+<text x="53.29" y="163.17" class="s secf num" text-anchor="middle">0</text>
+<text x="126.24" y="163.17" class="s secf num" text-anchor="middle">0.224</text>
+<text x="199.18" y="163.17" class="s secf num" text-anchor="middle">0.448</text>
+<text x="272.12" y="163.17" class="s secf num" text-anchor="middle">0.672</text>
+<text x="345.06" y="163.17" class="s secf num" text-anchor="middle">0.896</text>
+<text x="418" y="163.17" class="s secf num" text-anchor="middle">1.12 s</text>
+<polyline points="46,154 53.29,154 53.29,37.33 418,37.33" class="sec dash"/>
+<polyline points="53.29,154 56.94,148.31 60.59,142.9 64.24,137.75 67.88,132.85 71.53,128.19 75.18,123.76 78.82,119.55 82.47,115.54 86.12,111.72 89.76,108.1 93.41,104.64 97.06,101.36 100.71,98.24 104.35,95.27 108,92.44 111.65,89.76 115.29,87.2 118.94,84.77 122.59,82.45 126.24,80.25 129.88,78.16 133.53,76.17 137.18,74.27 140.82,72.47 144.47,70.76 148.12,69.13 151.76,67.58 155.41,66.1 159.06,64.7 162.71,63.37 166.35,62.1 170,60.89 173.65,59.74 177.29,58.65 180.94,57.61 184.59,56.62 188.24,55.68 191.88,54.78 195.53,53.93 199.18,53.12 202.82,52.35 206.47,51.62 210.12,50.92 213.76,50.26 217.41,49.63 221.06,49.03 224.71,48.46 228.35,47.92 232,47.4 235.65,46.91 239.29,46.44 242.94,46 246.59,45.58 250.24,45.17 253.88,44.79 257.53,44.43 261.18,44.08 264.82,43.75 268.47,43.44 272.12,43.14 275.76,42.86 279.41,42.59 283.06,42.33 286.71,42.09 290.35,41.86 294,41.64 297.65,41.43 301.29,41.23 304.94,41.04 308.59,40.86 312.24,40.68 315.88,40.52 319.53,40.37 323.18,40.22 326.82,40.08 330.47,39.94 334.12,39.82 337.76,39.69 341.41,39.58 345.06,39.47 348.71,39.37 352.35,39.27 356,39.17 359.65,39.08 363.29,39 366.94,38.92 370.59,38.84 374.24,38.77 377.88,38.7 381.53,38.63 385.18,38.57 388.82,38.51 392.47,38.45 396.12,38.39 399.76,38.34 403.41,38.29 407.06,38.25 410.71,38.2 414.35,38.16 418,38.12" class="s4 thick"/>
+<circle cx="126.24" cy="80.25" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="131.12" y="89.79" class="s" text-anchor="start">63.2 %</text>
+<circle cx="272.12" cy="43.14" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="277.01" y="52.68" class="s" text-anchor="start">95.0 %</text>
+</g>
+<g transform="translate(0 191.61)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="sec dash thick"/>
+<text x="23.11" y="17.97" class="s">定子的 d 轴电流</text>
+<line x1="93.43" y1="15.62" x2="106.88" y2="15.62" class="s4 thick"/>
+<text x="110.54" y="17.97" class="s">转子磁链</text>
+<text x="6" y="31.53" class="s secf">转子时间常数：0.224 s。这个坐标系中的额定点（峰值）：d 轴 8.9 A，q 轴 17.8 A，0.963 Wb，49.6 N m。</text>
+<text x="6" y="44" class="s secf">坐标系以 50 Hz 旋转：转子的 48.58 Hz 加上转差的 1.42 Hz。</text>
+</g>
+</svg>

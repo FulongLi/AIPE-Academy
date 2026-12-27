@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 139.09" width="720" height="227.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">间接磁场定向：磁链角等于转子角度加上控制器给定转差的积分</title>
+<desc id="figure-desc">一幅框图。从左到右排成一行：转速给定进入求和点，转速 PI 控制器把误差变成转矩电流给定。突出显示的方框是转差计算：它把转矩电流给定除以控制器认定的转子时间常数和励磁电流给定，结果就是转差频率。积分器把它变成转差角。第二个求和点加上由电机上的传感器返回的转子角度：两者之和就是转子磁链的角度。电流控制用这个角度在磁链坐标系中工作，逆变器施加电压，电机转动。转速在更低一层返回第一个求和点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">间接磁场定向：磁链角等于转子角度加上控制器给定转差的积分</text>
+<text x="6" y="22.55" class="s secf">传动系统的框图；角度均为电角度。磁链给定决定励磁电流给定，转差计算和电流控制也都用到它</text>
+<g transform="translate(0 -21.37)">
+<line x1="20.14" y1="70" x2="42.36" y2="70" class="ink"/>
+<polygon points="46.64,70 42.36,68.2 42.36,71.8" class="inkf" style="stroke:none"/>
+<text x="31.56" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">ref</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="57.64" y1="70" x2="66.81" y2="70" class="ink"/>
+<polygon points="71.08,70 66.81,68.2 66.81,71.8" class="inkf" style="stroke:none"/>
+<line x1="100.42" y1="70" x2="116.62" y2="70" class="ink"/>
+<polygon points="120.9,70 116.62,68.2 116.62,71.8" class="inkf" style="stroke:none"/>
+<text x="108.83" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="179.57" y1="70" x2="199.96" y2="70" class="ink"/>
+<polygon points="204.23,70 199.96,68.2 199.96,71.8" class="inkf" style="stroke:none"/>
+<text x="190.07" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan><tspan dy="0.28em" font-size="76%">sl</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="240.9" y1="70" x2="250.07" y2="70" class="ink"/>
+<polygon points="254.34,70 250.07,68.2 250.07,71.8" class="inkf" style="stroke:none"/>
+<line x1="265.34" y1="70" x2="275.02" y2="70" class="ink"/>
+<polygon points="279.3,70 275.02,68.2 275.02,71.8" class="inkf" style="stroke:none"/>
+<text x="270.49" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="308.64" y1="70" x2="317.8" y2="70" class="ink"/>
+<polygon points="322.08,70 317.8,68.2 317.8,71.8" class="inkf" style="stroke:none"/>
+<line x1="358.75" y1="70" x2="367.91" y2="70" class="ink"/>
+<polygon points="372.19,70 367.91,68.2 367.91,71.8" class="inkf" style="stroke:none"/>
+<line x1="401.52" y1="70" x2="415.58" y2="70" class="ink"/>
+<polygon points="419.86,70 415.58,68.2 415.58,71.8" class="inkf" style="stroke:none"/>
+<text x="408.86" y="66.33" class="s" text-anchor="middle"><tspan font-style="italic">ω</tspan></text>
+<circle cx="52.14" cy="70" r="5.5" class="ink white"/>
+<text x="44.2" y="77.7" class="s secf" text-anchor="end">+</text>
+<text x="55.2" y="82.47" class="s secf" text-anchor="start">−</text>
+<rect x="71.08" y="52.97" width="29.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="85.75" y="67.59" class="" text-anchor="middle">PI</text>
+<text x="85.75" y="77.49" class="s secf" text-anchor="middle">转速</text>
+<rect x="120.9" y="52.97" width="58.67" height="34.07" rx="3.06" class="accent f"/>
+<text x="150.24" y="67.59" class="" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">*/(</tspan><tspan font-style="italic">τ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">*</tspan><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*)</tspan></text>
+<text x="150.24" y="77.49" class="s secf" text-anchor="middle">转差</text>
+<rect x="204.23" y="52.97" width="36.67" height="34.07" rx="3.06" class="neutral f"/>
+<path d="M219.51 66.39 C219.76 67.73 221.53 67.86 221.89 65.53 L223.24 59.42 C223.61 57.1 225.38 57.22 225.62 58.57" class="ink"/>
+<text x="222.57" y="77.49" class="s secf" text-anchor="middle">角度</text>
+<circle cx="259.84" cy="70" r="5.5" class="ink white"/>
+<text x="251.9" y="77.7" class="s secf" text-anchor="end">+</text>
+<text x="262.9" y="82.47" class="s secf" text-anchor="start">+</text>
+<rect x="279.3" y="52.97" width="29.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="293.97" y="67.59" class="" text-anchor="middle">PI</text>
+<text x="293.97" y="77.49" class="s secf" text-anchor="middle">电流</text>
+<rect x="322.08" y="52.97" width="36.67" height="34.07" rx="3.06" class="neutral f"/>
+<polyline points="332.47,66.15 337.97,58.81 337.97,66.15 343.47,58.81 343.47,66.15 348.36,59.61" class="ink"/>
+<text x="340.41" y="77.49" class="s secf" text-anchor="middle">逆变器</text>
+<rect x="372.19" y="52.97" width="29.33" height="34.07" rx="3.06" class="neutral f"/>
+<text x="386.86" y="67.59" class="" text-anchor="middle">IM</text>
+<text x="386.86" y="77.49" class="s secf" text-anchor="middle">电机</text>
+<circle cx="407.02" cy="70" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="407.02,70 407.02,113.85" class="ink"/>
+<line x1="407.02" y1="113.85" x2="350.55" y2="113.85" class="ink"/>
+<polygon points="346.27,113.85 350.55,115.64 350.55,112.05" class="inkf" style="stroke:none"/>
+<rect x="320.6" y="96.81" width="25.67" height="34.07" rx="3.06" class="neutral f"/>
+<text x="333.43" y="111.44" class="" text-anchor="middle"><tspan font-style="italic">θ</tspan><tspan dy="0.28em" font-size="76%">r</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="333.43" y="121.34" class="s secf" text-anchor="middle">测量</text>
+<line x1="320.6" y1="113.85" x2="259.84" y2="113.85" class="ink"/>
+<line x1="259.84" y1="113.85" x2="259.84" y2="79.78" class="ink"/>
+<polygon points="259.84,75.5 258.05,79.78 261.64,79.78" class="inkf" style="stroke:none"/>
+<circle cx="407.02" cy="70" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="407.02,70 407.02,140.66 52.14,140.66" class="ink"/>
+<line x1="52.14" y1="140.66" x2="52.14" y2="79.78" class="ink"/>
+<polygon points="52.14,75.5 50.34,79.78 53.94,79.78" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 122.96)">
+<text x="6" y="10.63" class="s secf">带星号的量是给定值；时间常数上的星号表示控制器认定的数值。</text>
+</g>
+</svg>

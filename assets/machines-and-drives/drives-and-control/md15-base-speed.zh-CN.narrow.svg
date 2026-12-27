@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 481.81" width="290" height="317.56" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一对电流所需的电压随转速上升，直到逆变器再也给不出</title>
+<desc id="figure-desc">三条近似直线的电压—转速曲线，转速从 0 到 5000 rpm，另有一条水平虚线表示电压极限 461.9 V。最陡的一条是 q 轴上的 20.00 A，即额定转矩，它在 3386 rpm 达到极限。电流极限下 MTPA 电流对的那条线在 3582 rpm 达到极限。最平的一条是电机不通电流时的反电动势，它在 4411 rpm 达到极限。圆点标出三个交点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一对电流所需的电压随转速上升，直到逆变器再</text>
+<text x="6" y="51.28" class="t">也给不出</text>
+<text x="6" y="75.48" class="s secf">三对电流所需的相电压峰值（V）随转速（rpm）的变化；</text>
+<text x="6" y="99.68" class="s secf">虚线：逆变器的电压极限</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="197" x2="418" y2="197" class="grid thin"/>
+<text x="48.9" y="202.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="150.75" x2="418" y2="150.75" class="grid thin"/>
+<text x="48.9" y="156.59" class="s secf num" text-anchor="end">200</text>
+<line x1="58" y1="104.5" x2="418" y2="104.5" class="grid thin"/>
+<text x="48.9" y="110.34" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="58.25" x2="418" y2="58.25" class="grid thin"/>
+<text x="48.9" y="64.09" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="12" x2="418" y2="12" class="grid thin"/>
+<text x="48.9" y="17.84" class="s secf num" text-anchor="end">800</text>
+<line x1="58" y1="197" x2="418" y2="197" class="zero thin"/>
+<line x1="58" y1="12" x2="58" y2="197" class="grid thin"/>
+<line x1="130" y1="12" x2="130" y2="197" class="grid thin"/>
+<line x1="202" y1="12" x2="202" y2="197" class="grid thin"/>
+<line x1="274" y1="12" x2="274" y2="197" class="grid thin"/>
+<line x1="346" y1="12" x2="346" y2="197" class="grid thin"/>
+<line x1="418" y1="12" x2="418" y2="197" class="grid thin"/>
+<text x="58" y="217.86" class="s secf num" text-anchor="middle">0</text>
+<text x="130" y="217.86" class="s secf num" text-anchor="middle">1000</text>
+<text x="202" y="217.86" class="s secf num" text-anchor="middle">2000</text>
+<text x="274" y="217.86" class="s secf num" text-anchor="middle">3000</text>
+<text x="346" y="217.86" class="s secf num" text-anchor="middle">4000</text>
+<text x="418" y="217.86" class="s secf num" text-anchor="middle"></text>
+<line x1="58" y1="90.19" x2="418" y2="90.19" class="sec dash"/>
+<text x="64.07" y="82.68" class="s secf" text-anchor="start">461.9 V</text>
+<polyline points="58,197 65.2,194.58 72.4,192.16 79.6,189.74 86.8,187.31 94,184.89 101.2,182.47 108.4,180.05 115.6,177.63 122.8,175.21 130,172.78 137.2,170.36 144.4,167.94 151.6,165.52 158.8,163.1 166,160.68 173.2,158.25 180.4,155.83 187.6,153.41 194.8,150.99 202,148.57 209.2,146.15 216.4,143.72 223.6,141.3 230.8,138.88 238,136.46 245.2,134.04 252.4,131.62 259.6,129.19 266.8,126.77 274,124.35 281.2,121.93 288.4,119.51 295.6,117.09 302.8,114.66 310,112.24 317.2,109.82 324.4,107.4 331.6,104.98 338.8,102.56 346,100.13 353.2,97.71 360.4,95.29 367.6,92.87 374.8,90.45 382,88.03 389.2,85.6 396.4,83.18 403.6,80.76 410.8,78.34 418,75.92" class="sec"/>
+<polyline points="58,194.69 65.2,191.88 72.4,188.86 79.6,185.8 86.8,182.72 94,179.63 101.2,176.54 108.4,173.44 115.6,170.35 122.8,167.25 130,164.15 137.2,161.05 144.4,157.95 151.6,154.85 158.8,151.75 166,148.65 173.2,145.55 180.4,142.45 187.6,139.35 194.8,136.25 202,133.15 209.2,130.05 216.4,126.95 223.6,123.85 230.8,120.75 238,117.65 245.2,114.55 252.4,111.45 259.6,108.35 266.8,105.25 274,102.15 281.2,99.05 288.4,95.94 295.6,92.84 302.8,89.74 310,86.64 317.2,83.54 324.4,80.44 331.6,77.34 338.8,74.24 346,71.14 353.2,68.04 360.4,64.94 367.6,61.83 374.8,58.73 382,55.63 389.2,52.53 396.4,49.43 403.6,46.33 410.8,43.23 418,40.13" class="s1 thick"/>
+<polyline points="58,194.38 65.2,191.63 72.4,188.77 79.6,185.87 86.8,182.97 94,180.06 101.2,177.15 108.4,174.24 115.6,171.33 122.8,168.41 130,165.5 137.2,162.58 144.4,159.67 151.6,156.75 158.8,153.83 166,150.92 173.2,148 180.4,145.09 187.6,142.17 194.8,139.25 202,136.34 209.2,133.42 216.4,130.5 223.6,127.58 230.8,124.67 238,121.75 245.2,118.83 252.4,115.92 259.6,113 266.8,110.08 274,107.16 281.2,104.25 288.4,101.33 295.6,98.41 302.8,95.5 310,92.58 317.2,89.66 324.4,86.74 331.6,83.83 338.8,80.91 346,77.99 353.2,75.07 360.4,72.16 367.6,69.24 374.8,66.32 382,63.41 389.2,60.49 396.4,57.57 403.6,54.65 410.8,51.74 418,48.82" class="s4 thick"/>
+<circle cx="375.57" cy="90.19" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="301.76" cy="90.19" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="315.89" cy="90.19" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 346.7)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">20.00 A，在 q 轴上</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s4 thick"/>
+<text x="48.48" y="66.76" class="s">MTPA 电流对，22.68 A</text>
+<line x1="241.4" y1="61.42" x2="274.78" y2="61.42" class="sec thick"/>
+<text x="283.88" y="66.76" class="s">无电流</text>
+<text x="6" y="97.63" class="s secf">达到电压极限的转速依次为 3386 rpm、3582 rpm 和</text>
+<text x="6" y="121.83" class="s secf">4411 rpm。</text>
+</g>
+</svg>
