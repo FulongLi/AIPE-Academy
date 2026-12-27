@@ -17,7 +17,7 @@
   "steps": [
     {
       "frame": "ps12-power-factor.f01",
-      "number": -0.7499999999999998,
+      "number": -0.75,
       "value": {
         "en": "0.80 lagging",
         "zh-CN": "0.80 滞后"
@@ -61,7 +61,7 @@
     },
     {
       "frame": "ps12-power-factor.f02",
-      "number": -0.6197443384031023,
+      "number": -0.619744,
       "value": {
         "en": "0.85 lagging",
         "zh-CN": "0.85 滞后"
@@ -105,7 +105,7 @@
     },
     {
       "frame": "ps12-power-factor",
-      "number": -0.48432210483785254,
+      "number": -0.484322,
       "value": {
         "en": "0.90 lagging",
         "zh-CN": "0.90 滞后"
@@ -149,7 +149,7 @@
     },
     {
       "frame": "ps12-power-factor.f04",
-      "number": -0.3286841051788632,
+      "number": -0.328684,
       "value": {
         "en": "0.95 lagging",
         "zh-CN": "0.95 滞后"
@@ -193,7 +193,7 @@
     },
     {
       "frame": "ps12-power-factor.f05",
-      "number": -0.20305866063400416,
+      "number": -0.203059,
       "value": {
         "en": "0.98 lagging",
         "zh-CN": "0.98 滞后"
@@ -281,7 +281,7 @@
     },
     {
       "frame": "ps12-power-factor.f07",
-      "number": 0.20305866063400416,
+      "number": 0.203059,
       "value": {
         "en": "0.98 leading",
         "zh-CN": "0.98 超前"
@@ -325,7 +325,7 @@
     },
     {
       "frame": "ps12-power-factor.f08",
-      "number": 0.3286841051788632,
+      "number": 0.328684,
       "value": {
         "en": "0.95 leading",
         "zh-CN": "0.95 超前"

@@ -8,7 +8,7 @@ from __future__ import annotations
 import functools
 
 import diodes_and_transistors as lab
-from figure_tools import MINUS, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, unit, units, v
+from figure_tools import MINUS, OMEGA, Figure, Plot, Schematic, T, both, narrow, size, unit, units, v, step_number
 
 OUT = "assets/foundations/diodes-and-transistors"
 PREFIX = "e1-"
@@ -248,7 +248,7 @@ def load_line_step(gate: float) -> dict:
     row = gate_row(gate)
     i, across, power = v(row["current"]), v(row["voltage"]), v(row["power"])
     return {
-        "number": gate,
+        "number": step_number(gate),
         "value": both(lambda: f"{gate:.2f} V"),
         "alt": both(lambda: T(f"Gate voltage {gate:.2f} V: the transistor characteristic meets the load line at {across:.2f} V and {i:.2f} A, "
                                   f"and the transistor dissipates {power:.1f} W.",

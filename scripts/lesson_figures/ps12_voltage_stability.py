@@ -9,7 +9,7 @@ import math
 
 import network_design as nd
 import ps_voltage_stability as lab
-from figure_tools import Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v
+from figure_tools import Figure, Plot, Schematic, T, both, narrow, size, sym, unit, units, v, step_number
 
 OUT = "assets/power-systems/dynamics-and-stability"
 PREFIX = "ps12-"
@@ -235,7 +235,7 @@ def pf_step(power_factor: float) -> dict:
     name = pf_name(power_factor)
     apparent = kva(v(row["apparent"]))
     return {
-        "number": -math.tan(lab.angle(power_factor)),   # ascending from lagging to leading; for the order only
+        "number": step_number(-math.tan(lab.angle(power_factor))),   # ascending from lagging to leading; for the order only
         "value": both(lambda: T(*name)),
         "alt": both(lambda: T(f"Power factor {name[0]}: the nose of the curve lies at {values[0][1][0]} and {values[1][1][0]}; the apparent power there is "
                               f"{apparent}, {values[2][1][0]} of the short-circuit power of the bus.",

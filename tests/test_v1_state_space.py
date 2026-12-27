@@ -246,7 +246,7 @@ class StateSpace(LessonChecks, unittest.TestCase):
         data = self.manifest("v1-eigenvalues")
         self.assertEqual((data["parameter"]["kind"], data["parameter"]["id"]), ("range", "load"))
         self.assertTrue(6 <= len(data["steps"]) <= 9)
-        self.assertEqual([step["number"] for step in data["steps"]], [v(row["resistance"]) for row in rows])
+        self.assertEqual([step["number"] for step in data["steps"]], [float(f"{v(row['resistance']):.6g}") for row in rows])
         self.assertEqual(data["steps"][data["default"]]["number"], 4.8)
         # The steps hold the load of the lesson and the critically damped load of the RLC lab.
         self.assertEqual([row["case"] for row in rows], ["overdamped", "critically damped"] + ["underdamped"] * (len(rows) - 2))
