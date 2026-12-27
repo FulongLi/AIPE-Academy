@@ -47,7 +47,11 @@ $$
 An island has one frequency, and the powers add up to the load $$P_L$$, in W:
 
 $$
-f = f_0 - \frac{P_L}{K_1 + K_2}, \qquad P_i = P_L\,\frac{K_i}{K_1 + K_2}
+f = f_0 - \frac{P_L}{K_1 + K_2}
+$$
+
+$$
+P_i = P_L\,\frac{K_i}{K_1 + K_2}
 $$
 
 Equal droops share as the ratings are, here 48 to 10.

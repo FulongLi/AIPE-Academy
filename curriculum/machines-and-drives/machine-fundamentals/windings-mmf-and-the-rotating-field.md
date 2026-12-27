@@ -91,7 +91,11 @@ The sum becomes $$\tfrac32\cos(\theta + \omega t)$$: the same wave, travelling t
 Draw each contribution as an arrow along the axis of its winding, as long as its current, and add the arrows. With the currents +0.77, +0.17 and −0.94 the sum is an arrow of length 1.50 at 40°: it points at the peak of the field. [From DC to three-phase AC: the two-level bridge](../../power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md) built its space vector from three phase quantities in the same way, scaled by 2/3:
 
 $$
-x_\alpha = \frac{2x_a - x_b - x_c}{3}, \qquad x_\beta = \frac{x_b - x_c}{\sqrt 3}
+x_\alpha = \frac{2x_a - x_b - x_c}{3}
+$$
+
+$$
+x_\beta = \frac{x_b - x_c}{\sqrt 3}
 $$
 
 For these currents the vector has the length 1.00, the peak of the phase current, and the angle 40°. The space vector of the stator currents therefore says where their field points and how strong it is.

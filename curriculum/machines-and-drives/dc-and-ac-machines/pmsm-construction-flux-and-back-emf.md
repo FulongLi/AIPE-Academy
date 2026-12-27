@@ -39,7 +39,11 @@ To the field of the stator a magnet is like air. With magnets on the surface tha
 The magnets link phase a with the flux $$\lambda_\mathrm{a} = \psi\cos\theta$$, where $$\psi$$ = 0.25 Wb is its peak and $$\theta$$ the electrical angle of the d axis from the axis of the phase. One turn of the shaft is $$p$$ electrical periods ([Windings and the rotating field](../machine-fundamentals/windings-mmf-and-the-rotating-field.md)), so $$\theta$$ grows at $$\omega = p\,\omega_\mathrm{m}$$. Its rate of change is the back-EMF, as for the single coil of [Force, torque and back-EMF](../machine-fundamentals/force-torque-and-back-emf.md):
 
 $$
-e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta, \qquad \omega = p\,\omega_\mathrm{m}
+e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta
+$$
+
+$$
+\omega = p\,\omega_\mathrm{m}
 $$
 
 Its peak is $$E = \omega\,\psi$$: 314 V per phase at 3000 rpm. A back-EMF is quoted in three ways: ask which. The RMS value per phase is the peak over $$\sqrt{2}$$, 222 V, and the line-to-line RMS value is $$\sqrt{3}$$ times that, 385 V.

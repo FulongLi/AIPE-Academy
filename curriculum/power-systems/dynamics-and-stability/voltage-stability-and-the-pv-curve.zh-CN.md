@@ -51,7 +51,11 @@ $$
 设 $$\theta$$ 为 $$z$$ 的阻抗角，$$\varphi$$ 为负载电流滞后的角度，单位都是度。短路容量为 $$S_{sc} = E^2/\lvert z \rvert$$；令两个解相等，就得到鼻点处的视在功率和电压：
 
 $$
-S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}, \qquad V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
+S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}
+$$
+
+$$
+V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
 $$
 
 极限是短路容量的一个份额，由两个阻抗之间的夹角决定。电源阻抗是纯电抗、功率因数为 1 时，这个夹角是 90°，极限是短路容量的一半；超前的负载还能更多。这里 $$\theta$$ = 35.3°、$$\varphi$$ = 25.8°，两者很接近：极限为 228.2 kVA，是短路容量的 25.2 %。

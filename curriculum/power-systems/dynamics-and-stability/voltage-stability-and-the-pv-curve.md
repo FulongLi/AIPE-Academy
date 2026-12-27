@@ -51,7 +51,11 @@ As the power grows the two approach, and at 205.4 kW they meet at 0.502 pu, the 
 Let $$\theta$$ be the angle of $$z$$ and $$\varphi$$ the angle by which the load current lags, both in degrees. The short-circuit power is $$S_{sc} = E^2/\lvert z \rvert$$, and setting the two solutions equal gives the apparent power and the voltage at the nose:
 
 $$
-S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}, \qquad V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
+S_{max} = \frac{S_{sc}}{2\,\bigl(1 + \cos(\theta - \varphi)\bigr)}
+$$
+
+$$
+V_{nose} = \frac{E}{2\cos\frac{\theta - \varphi}{2}}
 $$
 
 The limit is a share of the short-circuit power, set by the angle between the two impedances. Behind a pure reactance, at unity power factor, that angle is 90° and the limit is half the short-circuit power; a leading load can take more. Here $$\theta$$ = 35.3° and $$\varphi$$ = 25.8° lie close together: 228.2 kVA, 25.2 % of it.

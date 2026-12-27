@@ -19,7 +19,11 @@ The switching cell asked for an inductance and said nothing about how to make it
 A current $$i$$ in $$N$$ turns drives a magnetic flux $$\Phi = N\,i/\mathcal{R}$$ around the core. The reluctance $$\mathcal{R}$$ is to the flux what a resistance is to a current. Here it has two parts in series, the core and the gap:
 
 $$
-\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}, \qquad L = \frac{N^2}{\mathcal{R}}
+\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}
+$$
+
+$$
+L = \frac{N^2}{\mathcal{R}}
 $$
 
 Here $$A_e$$ is the cross-section of the core, $$l_e$$ the length of the path in it, $$l_g$$ the length of the gap and $$\mu_r$$ the relative permeability of the material. The assumed core has a path of 80 mm and a relative permeability of 2000. It is the core on which [Magnetic circuits, inductance and saturation](../../foundations/electromagnetism/magnetic-circuits-and-inductance.md) sketched this inductor; here it is designed completely.

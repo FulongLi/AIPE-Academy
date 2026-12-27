@@ -25,7 +25,11 @@ A regulator measures what it has, compares it with what it wants and acts on the
 The reference $$r$$ is what is wanted, and the output $$y$$ is what is measured. A forward path of gain $$A$$ acts on their difference, and a fraction $$\beta$$ of the output is fed back: $$y = A\,(r - \beta y)$$. The product once round the loop, $$T = A\beta$$, is the loop gain; the minus sign of the subtraction is not counted in it.
 
 $$
-\frac{y}{r} = \frac{A}{1 + T} = \frac{1}{\beta}\cdot\frac{T}{1 + T}, \qquad \frac{e}{r} = \frac{1}{1 + T}
+\frac{y}{r} = \frac{A}{1 + T} = \frac{1}{\beta}\cdot\frac{T}{1 + T}
+$$
+
+$$
+\frac{e}{r} = \frac{1}{1 + T}
 $$
 
 The first ratio is the closed-loop gain, which is not the loop gain; $$e = r - \beta y$$ is the error. The loop of this lesson feeds its output back directly, $$\beta = 1$$, and its forward path is an integrating controller, a pure delay and a plant with one pole:

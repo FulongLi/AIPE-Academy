@@ -35,7 +35,11 @@ $$
 让 d 轴落在电源电压矢量上，则 $$v_d = E$$（相电压峰值），$$v_q = 0$$。滞后 $$\varphi$$ 的电流变成 $$i_d = \hat I\cos\varphi$$、$$i_q = -\hat I\sin\varphi$$。功率为
 
 $$
-P = \tfrac32\,(v_d i_d + v_q i_q), \qquad Q = \tfrac32\,(v_q i_d - v_d i_q)
+P = \tfrac32\,(v_d i_d + v_q i_q)
+$$
+
+$$
+Q = \tfrac32\,(v_q i_d - v_d i_q)
 $$
 
 电流以流出逆变桥为正时，这两个量是送给电源的功率；电流滞后时 $$Q$$ 为正。所以 $$i_d$$ 决定有功，$$i_q$$ 决定无功。

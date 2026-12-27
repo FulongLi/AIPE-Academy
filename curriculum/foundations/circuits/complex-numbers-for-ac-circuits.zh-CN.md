@@ -65,7 +65,11 @@ $$
 在极坐标形式里，相乘就是模相乘、角度相加；相除就是模相除、角度相减。用 $$\angle z$$ 表示 $$z$$ 的角度：
 
 $$
-\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert, \qquad \angle(z\,w) = \angle z + \angle w
+\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert
+$$
+
+$$
+\angle(z\,w) = \angle z + \angle w
 $$
 
 $$j$$ 这个数是长度为 1、角度 90° 的箭头，所以乘以它，任何箭头都逆时针转过 90°，长度不变：100 V、60° 变成 100 V、150°。这样转两次，箭头正好反向，也就是乘以 −1，所以 $$j \cdot j = -1$$。除以 $$j$$ 则把箭头顺时针转 90°，所以 $$1/j = -j$$。

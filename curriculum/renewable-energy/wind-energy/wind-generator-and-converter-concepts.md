@@ -45,7 +45,11 @@ The doubly-fed generator follows the wind inside a band, here 30 % either side o
 The slip $$s$$ is the distance of the speed $$n$$ below the synchronous speed $$n_s$$, as a share of it: $$s = 1 - n/n_s$$, positive below and negative above. In an induction machine the power crossing the air gap divides by the slip, as in [The induction machine: slip and the equivalent circuit](../../machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md): with the stator power $$P_s$$, the rotor circuit carries
 
 $$
-P_r = -s\,P_s, \qquad P = P_s + P_r = (1 - s)\,P_s
+P_r = -s\,P_s
+$$
+
+$$
+P = P_s + P_r = (1 - s)\,P_s
 $$
 
 Losses in the machine are left out here, and $$P$$ is the electrical power of the course turbine at that wind. Above synchronous speed the slip is negative and the rotor circuit delivers power to the network beside the stator. Below it the rotor circuit takes power from the network, and the stator carries more than the turbine gives.

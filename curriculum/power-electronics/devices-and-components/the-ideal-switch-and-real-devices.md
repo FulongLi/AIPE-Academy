@@ -49,7 +49,11 @@ Each position of an inverter leg carries the phase current in both directions bu
 No real device reaches the current axis of Figure 2. A MOSFET in the on-state is a resistance $$R_{DS(on)}$$, which rises with temperature. An IGBT, like a diode, has a knee voltage $$V_0$$ before any current flows, and a small slope resistance $$r$$ after it:
 
 $$
-v_{MOSFET} = R_{DS(on)}\,i, \qquad v_{IGBT} = V_0 + r\,i
+v_{MOSFET} = R_{DS(on)}\,i
+$$
+
+$$
+v_{IGBT} = V_0 + r\,i
 $$
 
 Below the current where the two lines cross, the MOSFET loses less; above it, the IGBT does:

@@ -57,7 +57,11 @@ $$C_{oss}$$ and $$C_{rss}$$ fall steeply as the voltage rises, because the deple
 What a circuit needs is the charge to move the voltage and the energy stored at the end. Both are integrals of the curve in Figure 3:
 
 $$
-Q_{oss} = \int_0^{V} C_{oss}\,\mathrm{d}v, \qquad E_{oss} = \int_0^{V} C_{oss}\,v\,\mathrm{d}v
+Q_{oss} = \int_0^{V} C_{oss}\,\mathrm{d}v
+$$
+
+$$
+E_{oss} = \int_0^{V} C_{oss}\,v\,\mathrm{d}v
 $$
 
 Datasheets often state them directly, or as two equivalent capacitances: $$C_{o(tr)} = Q_{oss}/V$$, related to time, and $$C_{o(er)} = 2E_{oss}/V^2$$, related to energy. The two differ, and both are larger than $$C_{oss}$$ at that voltage.

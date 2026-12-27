@@ -33,7 +33,11 @@ $$
 用这样大小的一个电源代替原来的电源和开关，电路里就不再有开关。设电感为 $$L$$（H），电容为 $$C$$（F），负载为 $$R$$（Ω），电感电流为 $$i_L$$（A），电容内部的电压为 $$v_C$$（V），输出电压为 $$v_{out}$$（V），则各平均值满足
 
 $$
-L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}, \qquad C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
+L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}
+$$
+
+$$
+C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
 $$
 
 输出电压等于 $$v_C$$ 加上电容电流在其串联电阻 $$r_C$$（Ω）上的压降。令两个导数为零，得到的就是伏秒平衡和电荷平衡：$$V_{out} = D\,V_{in}$$。

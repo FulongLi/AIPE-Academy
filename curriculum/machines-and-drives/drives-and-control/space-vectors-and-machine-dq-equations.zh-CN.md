@@ -105,7 +105,15 @@ $$
 [感应电机：转差率与等效电路](../dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.zh-CN.md)里的那台电机没有永磁体。把 d 轴放在它的转子磁链 $$\psi_r$$ 上；记转子电感为 $$L_r = L_m + L_{lr}'$$，那么 d 轴电流建立磁链，q 轴电流产生转矩：
 
 $$
-\psi_r = L_m\,i_d, \qquad T = \tfrac32\,p\,\frac{L_m}{L_r}\,\psi_r\,i_q, \qquad \tau_r = \frac{L_r}{R_r'}
+\psi_r = L_m\,i_d
+$$
+
+$$
+T = \tfrac32\,p\,\frac{L_m}{L_r}\,\psi_r\,i_q
+$$
+
+$$
+\tau_r = \frac{L_r}{R_r'}
 $$
 
 第一个式子在稳态成立。$$i_d$$ 变化时，磁链按一阶惯性跟随它，时间常数是转子时间常数 $$\tau_r$$：0.224 s 后达到 63.2 %，0.672 s 后达到 95.0 %。此外，坐标系并不固定在转子上：它以定子频率旋转，也就是转子转速对应的频率加上转差频率，额定点为 48.58 Hz + 1.42 Hz = 50 Hz。

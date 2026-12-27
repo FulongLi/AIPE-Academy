@@ -65,7 +65,11 @@ So addition is done in rectangular form. The sum here is 294 V long, less than t
 In polar form, multiplying multiplies the magnitudes and adds the angles; dividing divides the magnitudes and subtracts the angles. With $$\angle z$$ for the angle of $$z$$:
 
 $$
-\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert, \qquad \angle(z\,w) = \angle z + \angle w
+\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert
+$$
+
+$$
+\angle(z\,w) = \angle z + \angle w
 $$
 
 The number $$j$$ is the arrow of length 1 at 90°, so multiplying by it turns any arrow by 90° anticlockwise and leaves its length alone: 100 V at 60° becomes 100 V at 150°. Two such turns reverse the arrow, which is multiplying by −1, so $$j \cdot j = -1$$. Dividing by $$j$$ turns an arrow 90° clockwise, so $$1/j = -j$$.

@@ -35,7 +35,11 @@ $$
 With d on the source voltage vector, $$v_d = E$$ (the peak phase voltage) and $$v_q = 0$$. A current lagging by $$\varphi$$ becomes $$i_d = \hat I\cos\varphi$$ and $$i_q = -\hat I\sin\varphi$$. Power follows as
 
 $$
-P = \tfrac32\,(v_d i_d + v_q i_q), \qquad Q = \tfrac32\,(v_q i_d - v_d i_q)
+P = \tfrac32\,(v_d i_d + v_q i_q)
+$$
+
+$$
+Q = \tfrac32\,(v_q i_d - v_d i_q)
 $$
 
 With the current counted out of the bridge, these are the powers delivered to the source; $$Q$$ is positive when the current lags. So $$i_d$$ sets the active and $$i_q$$ the reactive power.

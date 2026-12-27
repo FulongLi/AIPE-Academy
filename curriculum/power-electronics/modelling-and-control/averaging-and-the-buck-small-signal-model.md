@@ -33,7 +33,11 @@ $$
 A source of that value in place of source and switches leaves no switch. With $$L$$ (H) and $$C$$ (F), the load $$R$$ (Ω), the inductor current $$i_L$$ (A), the voltage $$v_C$$ (V) inside the capacitor and the output voltage $$v_{out}$$ (V), the averages obey
 
 $$
-L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}, \qquad C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
+L\,\frac{d\bar{i}_L}{dt} = d\,v_{in} - \bar{v}_{out}
+$$
+
+$$
+C\,\frac{d\bar{v}_C}{dt} = \bar{i}_L - \frac{\bar{v}_{out}}{R}
 $$
 
 The output is $$v_C$$ plus the drop of the capacitor current across its series resistance $$r_C$$ (Ω). With both derivatives at zero this is volt-second and charge balance: $$V_{out} = D\,V_{in}$$.

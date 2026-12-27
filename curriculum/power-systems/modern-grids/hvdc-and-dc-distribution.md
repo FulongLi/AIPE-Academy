@@ -29,7 +29,11 @@ All parameters are representative and assumed, and the results are model results
 Let $$R$$ be the resistance of one conductor in Ω, $$P$$ the power in W, $$V$$ the AC voltage between lines (RMS) and $$V_{dc}$$ the DC voltage between the poles, in V. With the currents $$I$$ of an AC conductor at unity power factor and $$I_{dc}$$, in A, the losses are
 
 $$
-P_{AC} = 3 I^2 R = \frac{P^2 R}{V^2}, \qquad P_{DC} = 2 I_{dc}^2 R = \frac{2 P^2 R}{V_{dc}^2}
+P_{AC} = 3 I^2 R = \frac{P^2 R}{V^2}
+$$
+
+$$
+P_{DC} = 2 I_{dc}^2 R = \frac{2 P^2 R}{V_{dc}^2}
 $$
 
 With $$R$$ = 0.064 Ω, AC loses 40 W and DC at 800 V loses 20 W; the voltage drop falls from 0.40 % of the phase voltage to 0.20 % of the voltage between the poles. At unity power factor the cable's reactance does not enter the AC figure to first order.

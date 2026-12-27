@@ -31,7 +31,11 @@
 锁相环用它自己对相角的估计值 $$\theta$$（单位 rad）把测得的电压变换到 dq 坐标系。设电网电压的相角为 $$\theta_g$$，相电压峰值为 $$V$$（单位 V）。在估计的坐标轴上，它是
 
 $$
-v_d = V\cos(\theta_g - \theta), \qquad v_q = V\sin(\theta_g - \theta)
+v_d = V\cos(\theta_g - \theta)
+$$
+
+$$
+v_q = V\sin(\theta_g - \theta)
 $$
 
 估计正确时，$$v_q$$ 为零，d 轴落在电压上。估计落后时，$$v_q$$ 为正；误差很小时，它等于 $$V$$ 乘以误差。

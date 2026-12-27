@@ -77,7 +77,11 @@ $$
 单独带孤岛时，$$P$$ 就是负载，$$P_{set}$$ 是阶跃前孤岛所带的 5 kW：此时频率为 50 Hz，与频率控制一课相同。阶跃 $$\Delta P$$（单位 W）之后，频率以 $$-\Delta P\,f_0/(2 H S_r)$$ 的速率开始下降，时间常数为 $$\tau$$（单位 s）：
 
 $$
-\tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
+\tau = \frac{2 H S_r}{f_0 K}
+$$
+
+$$
+f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
 $$
 
 这是一阶的下降，所以最低点就是稳态值。这里让 $$H$$ 从 0 变到 5 s；课程设计取 2 s。

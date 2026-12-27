@@ -19,7 +19,11 @@
 $$N$$ 匝绕组中的电流 $$i$$ 在磁芯里驱动磁通 $$\Phi = N\,i/\mathcal{R}$$。磁阻 $$\mathcal{R}$$ 之于磁通，正如电阻之于电流。这里它由串联的两部分组成，即磁芯和气隙：
 
 $$
-\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}, \qquad L = \frac{N^2}{\mathcal{R}}
+\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}
+$$
+
+$$
+L = \frac{N^2}{\mathcal{R}}
 $$
 
 其中 $$A_e$$ 是磁芯截面积，$$l_e$$ 是磁芯中的磁路长度，$$l_g$$ 是气隙长度，$$\mu_r$$ 是材料的相对磁导率。假设的磁芯磁路长 80 mm，相对磁导率为 2000。[磁路、电感与饱和](../../foundations/electromagnetism/magnetic-circuits-and-inductance.zh-CN.md)一课就是在这个磁芯上勾画出这只电感的；这里把它完整地设计出来。

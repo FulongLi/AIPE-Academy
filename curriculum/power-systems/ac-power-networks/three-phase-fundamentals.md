@@ -51,8 +51,14 @@ Wye (star)                            Delta (mesh)
 **Balanced source.** Three line-to-neutral voltages of equal RMS magnitude $$V_\mathrm{ph}$$ (V), displaced by 120°:
 
 $$
-\mathbf{V}_{an} = V_\mathrm{ph}\angle 0^\circ, \qquad
-\mathbf{V}_{bn} = V_\mathrm{ph}\angle{-120^\circ}, \qquad
+\mathbf{V}_{an} = V_\mathrm{ph}\angle 0^\circ
+$$
+
+$$
+\mathbf{V}_{bn} = V_\mathrm{ph}\angle{-120^\circ}
+$$
+
+$$
 \mathbf{V}_{cn} = V_\mathrm{ph}\angle{+120^\circ}.
 $$
 
@@ -79,8 +85,14 @@ for wye and delta alike. The instantaneous power $$p(t) = v(t)\,i(t)$$ (W) of on
 **Per-unit system.** A per-unit value is an actual value divided by a base of the same kind, $$x_\mathrm{pu} = x/x_\mathrm{base}$$. Two bases are chosen freely, the three-phase apparent-power base $$S_\mathrm{base}$$ (VA) and the line-to-line voltage base $$V_\mathrm{base}$$ (V); the impedance base $$Z_\mathrm{base}$$ (Ω), current base $$I_\mathrm{base}$$ (A) and phase-voltage base $$V_\mathrm{ph,base}$$ (V) follow:
 
 $$
-Z_\mathrm{base} = \frac{V_\mathrm{base}^2}{S_\mathrm{base}}, \qquad
-I_\mathrm{base} = \frac{S_\mathrm{base}}{\sqrt{3}\,V_\mathrm{base}}, \qquad
+Z_\mathrm{base} = \frac{V_\mathrm{base}^2}{S_\mathrm{base}}
+$$
+
+$$
+I_\mathrm{base} = \frac{S_\mathrm{base}}{\sqrt{3}\,V_\mathrm{base}}
+$$
+
+$$
 V_\mathrm{ph,base} = \frac{V_\mathrm{base}}{\sqrt{3}}.
 $$
 
@@ -140,8 +152,15 @@ The supply cannot distinguish a delta of $$\mathbf{Z}_\Delta$$ per branch from a
 With $$\mathbf{I} = \mathbf{V}/\mathbf{Z}$$ the per-phase complex power is
 
 $$
-\mathbf{S} = \mathbf{V}\left(\frac{\mathbf{V}}{\mathbf{Z}}\right)^{*} = \frac{V^2}{\mathbf{Z}^{*}} = \frac{V^2 (R + jX)}{R^2 + X^2},
-\qquad P = I^2 R, \quad Q = I^2 X .
+\mathbf{S} = \mathbf{V}\left(\frac{\mathbf{V}}{\mathbf{Z}}\right)^{*} = \frac{V^2}{\mathbf{Z}^{*}} = \frac{V^2 (R + jX)}{R^2 + X^2}
+$$
+
+$$
+P = I^2 R
+$$
+
+$$
+Q = I^2 X .
 $$
 
 $$P$$, $$Q$$ and $$S$$ form the power triangle, $$S^2 = P^2 + Q^2$$, with $$\cos\varphi = P/S$$ and $$\tan\varphi = Q/P$$; $$\varphi$$ equals the impedance angle, so a passive load with positive reactance always has a lagging power factor.
@@ -171,8 +190,10 @@ $$
 A capacitor $$C$$ (F) across RMS voltage $$V_C$$ (V) supplies $$\omega C V_C^2$$ var. Three wye-connected capacitors each see $$V_L/\sqrt{3}$$ and each supplies $$Q_C/3$$, so
 
 $$
-C_Y = \frac{Q_C/3}{\omega (V_L/\sqrt{3})^2} = \frac{Q_C}{\omega V_L^2},
-\qquad
+C_Y = \frac{Q_C/3}{\omega (V_L/\sqrt{3})^2} = \frac{Q_C}{\omega V_L^2}
+$$
+
+$$
 C_\Delta = \frac{Q_C/3}{\omega V_L^2} = \frac{C_Y}{3}.
 $$
 
@@ -223,8 +244,10 @@ With $$VI = 230.94\times 20.656 = 4770.28\ \mathrm{VA}$$ and $$\varphi = 26.565^
 The load draws $$P = 12\,800\ \mathrm{W}$$ at 0.8944 lagging, so $$Q_1 = 6400\ \mathrm{var}$$. At the target, $$\tan(\arccos 0.95) = 0.3287$$ and $$Q_2 = 12\,800\times 0.3287 = 4207.16\ \mathrm{var}$$, so $$Q_C = 6400 - 4207.16 = 2192.84\ \mathrm{var}$$, or 730.95 var per phase. With $$\omega = 2\pi\times 50 = 314.16\ \mathrm{rad/s}$$:
 
 $$
-C_Y = \frac{2192.84}{314.16\times 400^2} = 43.6\ \mu\mathrm{F} \ \text{per phase at 230.94 V},
-\qquad
+C_Y = \frac{2192.84}{314.16\times 400^2} = 43.6\ \mu\mathrm{F} \ \text{per phase at 230.94 V}
+$$
+
+$$
 C_\Delta = \frac{C_Y}{3} = 14.5\ \mu\mathrm{F} \ \text{per phase at 400 V}.
 $$
 

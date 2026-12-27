@@ -81,7 +81,11 @@ The margin $$M$$ is 6 dB here, because two equal contributions in phase add up t
 An inductor $$L_f$$ in series and a capacitor $$C_f$$ across the lines divide the noise voltage. Above their corner frequency $$f_c$$ the attenuation rises by 40 dB per decade:
 
 $$
-f_c = \frac{1}{2\pi\sqrt{L_f C_f}}, \qquad A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
+f_c = \frac{1}{2\pi\sqrt{L_f C_f}}
+$$
+
+$$
+A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
 $$
 
 A harmonic at $$f_h$$ that needs $$A$$ asks for $$f_c \le f_h / 10^{A/40}$$. Noise falls with frequency while attenuation rises, so the lowest harmonic inside the range decides.

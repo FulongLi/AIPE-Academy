@@ -43,7 +43,11 @@ The current loop finds this duty cycle by itself: it compares the inductor curre
 Within each switching period the inductor current rises and falls, as in any boost converter. With the inductance $$L$$ and the switching frequency $$f_{sw}$$ its ripple is
 
 $$
-\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}, \qquad \Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
+\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}
+$$
+
+$$
+\Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
 $$
 
 The largest value occurs where the line voltage is half the output voltage, if its peak reaches that far. At light load the sine is smaller than the ripple near the zero crossings, and the current becomes discontinuous there. It stays continuous everywhere only while the peak of the sine is at least $$\hat{V}/(2\,L\,f_{sw})$$.

@@ -49,7 +49,15 @@ With $$E$$ = 1 the limit is half the short-circuit ratio, reached at 0.707 pu.
 A grid-following converter sets a current, not a power. With the active current $$i_d$$, in pu of rated current, laid on the voltage it measures, that voltage leads the source by the angle $$\delta_0$$:
 
 $$
-\sin\delta_0 = \frac{x\,i_d}{E}, \qquad v = E\cos\delta_0, \qquad p = v\,i_d
+\sin\delta_0 = \frac{x\,i_d}{E}
+$$
+
+$$
+v = E\cos\delta_0
+$$
+
+$$
+p = v\,i_d
 $$
 
 ## Reactive power moves the limit
@@ -61,7 +69,11 @@ $$
 With the reactive power $$q$$ at the connection point, in pu of the rating and positive when supplied, the equation and its limit become
 
 $$
-E^2 = \left(v - \frac{x\,q}{v}\right)^2 + \left(\frac{x\,p}{v}\right)^2, \qquad p_{max} = \sqrt{\frac{E^4}{4x^2} + \frac{E^2 q}{x}}
+E^2 = \left(v - \frac{x\,q}{v}\right)^2 + \left(\frac{x\,p}{v}\right)^2
+$$
+
+$$
+p_{max} = \sqrt{\frac{E^4}{4x^2} + \frac{E^2 q}{x}}
 $$
 
 Supplying reactive power lifts the voltage and moves the limit out. At a ratio of 1.5 the limit rises from 0.75 pu to 1.01 pu with 0.3 pu of reactive power, for which $$v$$ = 1 at the design's 10 kW, 0.9 pu; the current is then 0.949 pu.

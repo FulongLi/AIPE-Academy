@@ -98,7 +98,11 @@ Each current is a rectangle, with the average $$I_{avg}$$ and the RMS value $$I_
 A knee voltage costs power in proportion to the average current, a resistance in proportion to the square of the RMS current:
 
 $$
-P_D = V_0\,I_{avg} + r_D\,I_{rms}^2 \qquad P_T = R_{on}\,I_{rms}^2
+P_D = V_0\,I_{avg} + r_D\,I_{rms}^2
+$$
+
+$$
+P_T = R_{on}\,I_{rms}^2
 $$
 
 At a duty cycle of 0.5 each device carries 1.25 A average and 1.77 A RMS. The diode loses 0.94 W and the transistor 0.16 W: the knee voltage makes the diode expensive.

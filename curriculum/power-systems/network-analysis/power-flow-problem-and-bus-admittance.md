@@ -37,7 +37,11 @@ A branch with the series impedance $$z$$ has the admittance $$y = 1/z$$, both in
 Write $$y_{k,m}$$ for the admittance of the branch between bus $$k$$ and bus $$m$$, zero where there is none. The branch carries the current $$y_{k,m}\,(V_k - V_m)$$ out of bus $$k$$ and into bus $$m$$. So it adds its admittance to the two diagonal entries and subtracts it from the two entries beside them:
 
 $$
-Y_{k,k} = \sum_{m \neq k} y_{k,m}, \qquad Y_{k,m} = -\,y_{k,m}
+Y_{k,k} = \sum_{m \neq k} y_{k,m}
+$$
+
+$$
+Y_{k,m} = -\,y_{k,m}
 $$
 
 ## What is given at each bus

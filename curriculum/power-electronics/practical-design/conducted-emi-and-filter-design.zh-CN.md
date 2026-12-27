@@ -81,7 +81,11 @@ $$
 串联的电感 $$L_f$$ 和跨接在两条线之间的电容 $$C_f$$ 对噪声电压分压。在它们的转折频率 $$f_c$$ 以上，衰减每十倍频程上升 40 dB：
 
 $$
-f_c = \frac{1}{2\pi\sqrt{L_f C_f}}, \qquad A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
+f_c = \frac{1}{2\pi\sqrt{L_f C_f}}
+$$
+
+$$
+A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
 $$
 
 频率为 $$f_h$$、需要衰减 $$A$$ 的谐波要求 $$f_c \le f_h / 10^{A/40}$$。噪声随频率下降，衰减随频率上升，所以起决定作用的是范围内最低的那次谐波。

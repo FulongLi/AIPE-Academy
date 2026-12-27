@@ -165,7 +165,11 @@ With $$V_d = V + I R_s$$ this becomes the module equation used throughout:
 
 $$
 I = I_{ph} - I_0 \left[ \exp\!\left( \frac{V + I R_s}{a} \right) - 1 \right]
-- \frac{V + I R_s}{R_{sh}}, \qquad a = \frac{n N_s k_B T}{q}
+- \frac{V + I R_s}{R_{sh}}
+$$
+
+$$
+a = \frac{n N_s k_B T}{q}
 $$
 
 $$I$$ appears on both sides, inside an exponential: the equation is implicit,
@@ -250,7 +254,13 @@ $$P(V) = V I(V)$$ vanishes at both ends of the curve, so its maximum satisfies
 
 $$
 \frac{\mathrm{d} P}{\mathrm{d} V} = I + V \frac{\mathrm{d} I}{\mathrm{d} V} = 0
-\quad \Longleftrightarrow \quad
+$$
+
+$$
+\Longleftrightarrow
+$$
+
+$$
 \frac{\mathrm{d} I}{\mathrm{d} V} = - \frac{I}{V}
 $$
 
@@ -258,7 +268,10 @@ the incremental conductance equals minus the static conductance. For the
 idealised module ($$R_s \to 0$$, $$R_{sh} \to \infty$$) this rearranges to
 
 $$
-V_{mp} = V_{oc} - a \ln\!\left( 1 + \frac{V_{mp}}{a} \right), \qquad
+V_{mp} = V_{oc} - a \ln\!\left( 1 + \frac{V_{mp}}{a} \right)
+$$
+
+$$
 I_{mp} = I_{ph} \, \frac{V_{mp} / a}{1 + V_{mp} / a}
 $$
 

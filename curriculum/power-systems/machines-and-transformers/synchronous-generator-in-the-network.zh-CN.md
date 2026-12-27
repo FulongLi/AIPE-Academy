@@ -47,7 +47,11 @@ $$
 $$E$$ 的末端的高度是 $$E\sin\delta$$，沿参考轴的距离是 $$E\cos\delta$$。这两个量给出端子处的有功功率 $$P$$ 和无功功率 $$Q$$：
 
 $$
-P = \frac{E V}{x_d}\sin\delta, \qquad Q = \frac{E V\cos\delta - V^2}{x_d}
+P = \frac{E V}{x_d}\sin\delta
+$$
+
+$$
+Q = \frac{E V\cos\delta - V^2}{x_d}
 $$
 
 原动机决定 $$P$$：转矩越大，转子越往前，$$\delta$$ 增大到电功率与之平衡为止。励磁决定 $$E$$，从而决定 $$Q$$。

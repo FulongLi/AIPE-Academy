@@ -19,7 +19,11 @@ A converter does not see chemistry. It sees a voltage that sags under load and r
 The source is the open-circuit voltage $$v_{oc}$$, the voltage of the cell at rest, which depends on the state of charge $$s$$: the share of the capacity $$Q$$ that is in the cell. The resistance $$R_0$$ stands for everything that answers at once, conductors and electrolyte. The pair of $$R_1$$ and $$C_1$$ stands for the slower processes at the electrodes. With the current $$i$$ counted positive on discharge and $$v_1$$ the voltage of the pair:
 
 $$
-v = v_{oc}(s) - i\,R_0 - v_1, \qquad R_1 C_1\,\frac{dv_1}{dt} = i\,R_1 - v_1
+v = v_{oc}(s) - i\,R_0 - v_1
+$$
+
+$$
+R_1 C_1\,\frac{dv_1}{dt} = i\,R_1 - v_1
 $$
 
 The battery of the plant has 128 such cells in series, so the pack has 128 times the voltages and the resistances of one cell. Every parameter is assumed, and the open-circuit voltage is a typical shape with assumed numbers.

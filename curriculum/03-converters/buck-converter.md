@@ -49,14 +49,21 @@ Let the switching period be $$T_s=1/f_s$$. Duty ratio $$d$$ is the fraction of e
 **Q on, diode off:** the input is connected to the inductor through the switch, so the switching node sits at $$v_g$$. The voltage across the inductor is $$v_g-v_o$$, which is positive, so its current rises while it delivers energy to the output and capacitor. For ideal components,
 
 $$
-L\frac{di_L}{dt}=v_g-v_o,\qquad C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
+L\frac{di_L}{dt}=v_g-v_o
+$$
+
+$$
+C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
 \tag{2}
 $$
 
 **Q off, diode on:** the inductor current cannot stop instantly, so it pulls the switching node below ground until the diode conducts and provides a return path. The switching node sits near zero, the inductor sees $$-v_o$$, and its current falls. For ideal components,
 
 $$
-L\frac{di_L}{dt}=-v_o,\qquad
+L\frac{di_L}{dt}=-v_o
+$$
+
+$$
 C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
 \tag{3}
 $$
@@ -76,7 +83,10 @@ An inductor obeys $$v_L=L\,di_L/dt$$, so its current cannot change instantaneous
 In periodic steady state, the energy-storage states repeat after each switching period. Integrating the inductor and capacitor laws gives **inductor volt-second balance** and **capacitor charge balance**:
 
 $$
-\int_0^{T_s}v_L(t)\,dt=0,\qquad
+\int_0^{T_s}v_L(t)\,dt=0
+$$
+
+$$
 \int_0^{T_s}i_C(t)\,dt=0.
 \tag{4}
 $$
@@ -216,14 +226,20 @@ In the ideal circuit, the MOSFET off-state voltage and the diode reverse voltage
 Useful first estimates are
 
 $$
-P_{Q,\mathrm{cond}}\approx D\left(I_L^2+\frac{\Delta i_L^2}{12}\right)R_{\mathrm{DS(on)}},
-\qquad P_D\approx (1-D)V_F I_o,
+P_{Q,\mathrm{cond}}\approx D\left(I_L^2+\frac{\Delta i_L^2}{12}\right)R_{\mathrm{DS(on)}}
+$$
+
+$$
+P_D\approx (1-D)V_F I_o,
 \tag{17}
 $$
 
 $$
-P_{Q,\mathrm{sw}}\approx\frac12 V_{\mathrm{in}}I_{\mathrm{sw}}(t_r+t_f)f_s,
-\qquad P_{L,\mathrm{Cu}}=I_{L,\mathrm{rms}}^2r_L.
+P_{Q,\mathrm{sw}}\approx\frac12 V_{\mathrm{in}}I_{\mathrm{sw}}(t_r+t_f)f_s
+$$
+
+$$
+P_{L,\mathrm{Cu}}=I_{L,\mathrm{rms}}^2r_L.
 \tag{18}
 $$
 
@@ -255,8 +271,10 @@ Each model answers a different question.
 For the ideal CCM converter with a resistive load, the averaged equations are
 
 $$
-L\frac{di_L}{dt}=d\,v_g-v_o,
-\qquad
+L\frac{di_L}{dt}=d\,v_g-v_o
+$$
+
+$$
 C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
 \tag{19}
 $$
@@ -331,8 +349,14 @@ This reference is expressed in the same units as the sensed feedback. Rescaling 
 For a teaching baseline, let the software reconstruct output voltage in volts, so $$H=1$$, and let the controller produce duty directly. Choose a PI controller:
 
 $$
-G_c(s)=K_p+\frac{K_i}{s},\qquad
-K_p=8.0\times10^{-3}\ \mathrm{V}^{-1},\quad
+G_c(s)=K_p+\frac{K_i}{s}
+$$
+
+$$
+K_p=8.0\times10^{-3}\ \mathrm{V}^{-1}
+$$
+
+$$
 K_i=8.0\ \mathrm{V}^{-1}\mathrm{s}^{-1}.
 \tag{26}
 $$
@@ -405,8 +429,11 @@ Here $$u$$ is the duty correction, and $$e$$ is output-voltage error in volts. A
 Add an operating duty bias or feedforward term and enforce bounds:
 
 $$
-d[k]=\operatorname{clip}\bigl(D_{\mathrm{ff}}[k]+u[k],d_{\min},d_{\max}\bigr),
-\qquad D_{\mathrm{ff}}\approx\frac{V_{\mathrm{target}}}{v_g}.
+d[k]=\operatorname{clip}\bigl(D_{\mathrm{ff}}[k]+u[k],d_{\min},d_{\max}\bigr)
+$$
+
+$$
+D_{\mathrm{ff}}\approx\frac{V_{\mathrm{target}}}{v_g}.
 \tag{31}
 $$
 
@@ -415,7 +442,10 @@ Because the buck ratio is linear, this feedforward is exact in the ideal CCM cas
 Account for ADC scaling, quantisation, PWM resolution, sample timing, computation time and when a new duty actually takes effect. An effective delay contributes approximately
 
 $$
-G_{\mathrm{delay}}(s)=e^{-sT_d},\qquad
+G_{\mathrm{delay}}(s)=e^{-sT_d}
+$$
+
+$$
 \phi_{\mathrm{delay}}(\omega)=-\omega T_d.
 \tag{32}
 $$

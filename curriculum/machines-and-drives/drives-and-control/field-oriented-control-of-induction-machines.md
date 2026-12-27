@@ -59,7 +59,11 @@ $$
 The speed loop and the two current loops are those of the permanent-magnet drive; the current loops see the transient inductance of the stator. Three things differ. The flux reference sets $$i_d^*$$, a slip calculator turns the two current references into a slip frequency, and its integral is added to the measured rotor angle $$\theta_r$$:
 
 $$
-\theta = \theta_r + \int \omega_\text{sl}^*\,dt, \qquad \omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
+\theta = \theta_r + \int \omega_\text{sl}^*\,dt
+$$
+
+$$
+\omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
 $$
 
 The sum $$\theta$$ is the angle of the transform ([The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md)). This is indirect orientation: it needs a position sensor and $$\tau_r^*$$, the rotor time constant the controller believes, and works at standstill.

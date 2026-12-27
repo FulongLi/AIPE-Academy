@@ -53,7 +53,15 @@ It is made on the low-voltage winding, where the rated voltage is easier to supp
 Short one winding and raise the voltage on the other until the rated current $$I_r$$ flows. The voltage $$V_k$$ this takes is only 4 % of the rated voltage, so the core is hardly magnetised and the wattmeter reads the loss in the windings alone: the load loss $$P_k$$.
 
 $$
-R = \frac{P_k}{3\,I_r^2}, \qquad \lvert Z \rvert = \frac{V_k}{\sqrt{3}\,I_r}, \qquad X = \sqrt{\lvert Z \rvert^2 - R^2}
+R = \frac{P_k}{3\,I_r^2}
+$$
+
+$$
+\lvert Z \rvert = \frac{V_k}{\sqrt{3}\,I_r}
+$$
+
+$$
+X = \sqrt{\lvert Z \rvert^2 - R^2}
 $$
 
 In ohms the test gives $$R$$ = 12.1 Ω on the 11 kV winding. Divided by the square of the turns ratio, 27.5, that is 16.0 mΩ on the 400 V winding; both are 1.0 % of the base impedance of their side.

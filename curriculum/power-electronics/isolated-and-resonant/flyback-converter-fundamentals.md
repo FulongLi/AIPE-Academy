@@ -59,7 +59,11 @@ At a light load the current reaches zero before the period ends: discontinuous c
 While the diode conducts, the primary winding carries the reflected output voltage, which adds to the input voltage across the switch. While the switch conducts, the secondary winding carries $$V_{in}/n$$, which adds to the output voltage across the diode:
 
 $$
-V_{sw} = V_{in} + n\,V_{out}, \qquad V_D = V_{out} + \frac{V_{in}}{n}
+V_{sw} = V_{in} + n\,V_{out}
+$$
+
+$$
+V_D = V_{out} + \frac{V_{in}}{n}
 $$
 
 A larger turns ratio shifts the burden from the diode to the switch.

@@ -84,7 +84,9 @@ V_g - v & \text{switch on} \\
 -v & \text{switch off, diode conducting} \\
 0 & \text{switch off, diode blocking, } i_L = 0
 \end{cases}
-\qquad
+$$
+
+$$
 C\frac{\mathrm{d}v}{\mathrm{d}t} = i_L - \frac{v}{R} .
 $$
 
@@ -116,7 +118,13 @@ The average inductor voltage is zero: inductor volt-second balance. In continuou
 
 $$
 \int_0^{T_s} v_L\,\mathrm{d}t = V_g\,D\,T_s - \int_0^{T_s} v\,\mathrm{d}t = V_g\,D\,T_s - V\,T_s = 0
-\quad\Longrightarrow\quad
+$$
+
+$$
+\Longrightarrow
+$$
+
+$$
 V = D\,V_g ,
 $$
 
@@ -145,8 +153,10 @@ where the second form uses $$V_g - V = V(1 - D)/D$$. The current is a triangle a
 The capacitor current is the triangular ripple $$i_L - I$$. It is positive for exactly half a period, from the middle of the on-interval to the middle of the off-interval, delivering the charge $$\Delta q$$ (C) under a triangle of base $$T_s/2$$ and height $$\Delta i/2$$:
 
 $$
-\Delta q = \frac{1}{2}\cdot\frac{T_s}{2}\cdot\frac{\Delta i}{2} = \frac{\Delta i\,T_s}{8},
-\qquad
+\Delta q = \frac{1}{2}\cdot\frac{T_s}{2}\cdot\frac{\Delta i}{2} = \frac{\Delta i\,T_s}{8}
+$$
+
+$$
 \Delta v = \frac{\Delta q}{C} = \frac{\Delta i}{8\,C f_s} .
 $$
 
@@ -163,7 +173,15 @@ $$
 Writing $$I = D V_g/R$$ and $$\Delta i = V_g D (1 - D)/(L f_s)$$ and cancelling $$D V_g$$, continuous conduction requires
 
 $$
-K > K_{\mathrm{crit}}, \qquad K = \frac{2L}{R\,T_s} = \frac{2 L f_s}{R}, \qquad K_{\mathrm{crit}} = 1 - D .
+K > K_{\mathrm{crit}}
+$$
+
+$$
+K = \frac{2L}{R\,T_s} = \frac{2 L f_s}{R}
+$$
+
+$$
+K_{\mathrm{crit}} = 1 - D .
 $$
 
 The dimensionless $$K$$ compares $$2 L f_s$$, in ohms, with the load resistance: a light load means a large $$R$$, a small $$K$$ and discontinuous conduction. The boundary load resistance is $$R_{\mathrm{crit}} = 2 L f_s/(1 - D)$$.

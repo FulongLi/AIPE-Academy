@@ -59,7 +59,11 @@ $$
 转速环和两个电流环与永磁同步电机的传动系统相同；电流环面对的是定子的瞬态电感。不同之处有三点。磁链给定决定 $$i_d^*$$，转差计算把两个电流给定变成转差频率，它的积分再与测得的转子角度 $$\theta_r$$ 相加：
 
 $$
-\theta = \theta_r + \int \omega_\text{sl}^*\,dt, \qquad \omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
+\theta = \theta_r + \int \omega_\text{sl}^*\,dt
+$$
+
+$$
+\omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
 $$
 
 两者之和 $$\theta$$ 就是坐标变换所用的角度（[dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)）。这就是间接定向：它需要位置传感器和 $$\tau_r^*$$，即控制器认定的转子时间常数，在静止时也能工作。

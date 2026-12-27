@@ -77,7 +77,11 @@ $$
 Alone on the island, $$P$$ is the load, and $$P_{set}$$ is the 5 kW it carries before the step: the frequency is 50 Hz there, as in the frequency lesson. After a step $$\Delta P$$, in W, the frequency starts to fall at $$-\Delta P\,f_0/(2 H S_r)$$, with the time constant $$\tau$$, in s:
 
 $$
-\tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
+\tau = \frac{2 H S_r}{f_0 K}
+$$
+
+$$
+f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
 $$
 
 The fall is of first order, so the lowest point is the settled value. $$H$$ is varied here from 0 to 5 s; the design has 2 s.

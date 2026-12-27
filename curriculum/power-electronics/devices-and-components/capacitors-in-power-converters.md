@@ -57,7 +57,11 @@ The capacitor next to the switches carries up to half the inductor current. The 
 The ripple current heats the capacitor through its series resistance, and the core is warmer than the ambient by the loss times a thermal resistance $$R_{th}$$:
 
 $$
-P = I_{C,rms}^2\,ESR, \qquad T_{core} = T_{amb} + P\,R_{th}
+P = I_{C,rms}^2\,ESR
+$$
+
+$$
+T_{core} = T_{amb} + P\,R_{th}
 $$
 
 In an aluminium electrolytic capacitor the electrolyte slowly dries out, and faster when it is hot. A rule of thumb gives the lifetime $$L$$ from the rated life $$L_0$$ at the rated temperature $$T_0$$, taken here as a temperature of the core, which errs on the safe side:

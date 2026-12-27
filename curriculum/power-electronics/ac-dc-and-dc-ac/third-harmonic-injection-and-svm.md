@@ -45,7 +45,11 @@ $$
 Both lower the peak of the reference from $$M$$ to $$\tfrac{\sqrt 3}{2}M$$, now at ±30° instead of 0°. The reference then stays inside the carrier up to
 
 $$
-M_{max} = \frac{2}{\sqrt 3} \approx 1.155, \qquad V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
+M_{max} = \frac{2}{\sqrt 3} \approx 1.155
+$$
+
+$$
+V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
 $$
 
 That is 15.5 % more voltage from the same DC link, or the same voltage from a lower one.

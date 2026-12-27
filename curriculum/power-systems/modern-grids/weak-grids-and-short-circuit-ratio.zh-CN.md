@@ -49,7 +49,15 @@ $$
 跟网型变换器设定的是电流，不是功率。把有功电流 $$i_d$$（以额定电流为基准的标幺值）放在它测得的电压上，这个电压超前电源的角度为 $$\delta_0$$：
 
 $$
-\sin\delta_0 = \frac{x\,i_d}{E}, \qquad v = E\cos\delta_0, \qquad p = v\,i_d
+\sin\delta_0 = \frac{x\,i_d}{E}
+$$
+
+$$
+v = E\cos\delta_0
+$$
+
+$$
+p = v\,i_d
 $$
 
 ## 无功功率移动功率极限
@@ -61,7 +69,11 @@ $$
 设并网点的无功功率为 $$q$$（以额定容量为基准的标幺值，发出为正），方程和极限变为
 
 $$
-E^2 = \left(v - \frac{x\,q}{v}\right)^2 + \left(\frac{x\,p}{v}\right)^2, \qquad p_{max} = \sqrt{\frac{E^4}{4x^2} + \frac{E^2 q}{x}}
+E^2 = \left(v - \frac{x\,q}{v}\right)^2 + \left(\frac{x\,p}{v}\right)^2
+$$
+
+$$
+p_{max} = \sqrt{\frac{E^4}{4x^2} + \frac{E^2 q}{x}}
 $$
 
 发出无功功率会抬高电压，并把极限向外推。短路比为 1.5 时，发出 0.3 pu 的无功功率，极限从 0.75 pu 升到 1.01 pu；这正是在设计的 10 kW（0.9 pu）下使 $$v$$ = 1 的无功功率，此时电流为 0.949 pu。

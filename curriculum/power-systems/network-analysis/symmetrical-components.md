@@ -71,7 +71,15 @@ Voltages are treated alike. The sum of the three currents is $$3 I_0$$: the curr
 A network is symmetrical when its three phases are built alike. A current of one sequence then causes voltages of that sequence only, so each sequence has a single-phase circuit of its own, with voltage $$V$$ in V and impedance $$Z$$ in Ω:
 
 $$
-V_1 = Z_1 I_1, \qquad V_2 = Z_2 I_2, \qquad V_0 = Z_0 I_0
+V_1 = Z_1 I_1
+$$
+
+$$
+V_2 = Z_2 I_2
+$$
+
+$$
+V_0 = Z_0 I_0
 $$
 
 The impedances need not be equal. Positive- and negative-sequence currents add up to zero and need no return. Zero-sequence currents come back together through the neutral or the earth, with impedance $$Z_n$$:

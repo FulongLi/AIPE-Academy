@@ -105,7 +105,15 @@ The first part is the torque of the magnets: it needs only $$i_q$$ and is 1.5 N 
 The machine of [The induction machine: slip and the equivalent circuit](../dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md) has no magnets. Lay the d axis on its rotor flux linkage $$\psi_r$$; with the rotor inductance $$L_r = L_m + L_{lr}'$$, the d-axis current builds the flux and the q-axis current makes the torque:
 
 $$
-\psi_r = L_m\,i_d, \qquad T = \tfrac32\,p\,\frac{L_m}{L_r}\,\psi_r\,i_q, \qquad \tau_r = \frac{L_r}{R_r'}
+\psi_r = L_m\,i_d
+$$
+
+$$
+T = \tfrac32\,p\,\frac{L_m}{L_r}\,\psi_r\,i_q
+$$
+
+$$
+\tau_r = \frac{L_r}{R_r'}
 $$
 
 The first equation holds in steady state. When $$i_d$$ changes, the flux follows as a first-order lag with the rotor time constant $$\tau_r$$: 63.2 % after 0.224 s, 95.0 % after 0.672 s. The frame is not tied to the rotor either: it turns at the stator frequency, rotor speed plus slip frequency, 48.58 Hz + 1.42 Hz = 50 Hz at the rated point.

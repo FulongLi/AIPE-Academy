@@ -91,7 +91,11 @@ $$
 把每一相的贡献画成沿其绕组轴线的箭头，长度等于该相电流，再把箭头相加。电流为 +0.77、+0.17 和 −0.94 时，和是一个长度 1.50、位于 40° 的箭头：它指向磁场的峰值。[从直流到三相交流：两电平逆变桥](../../power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md)用同样的办法由三相的量构成空间矢量，只是乘了系数 2/3：
 
 $$
-x_\alpha = \frac{2x_a - x_b - x_c}{3}, \qquad x_\beta = \frac{x_b - x_c}{\sqrt 3}
+x_\alpha = \frac{2x_a - x_b - x_c}{3}
+$$
+
+$$
+x_\beta = \frac{x_b - x_c}{\sqrt 3}
 $$
 
 对这组电流，矢量的长度为 1.00，即相电流的峰值，角度为 40°。所以定子电流的空间矢量说明了它们的磁场指向哪里、有多强。
