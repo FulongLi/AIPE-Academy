@@ -65,10 +65,25 @@ class CurriculumMapTests(unittest.TestCase):
             self.assertTrue(article["learning_objectives"][0])
             self.assertGreater(article["estimated_time"], 0)
 
+    @staticmethod
+    def plan_a_lesson(data):
+        """A planned lesson that exists only in a copy: the map itself may hold none once its courses are written."""
+        module = data["subjects"][-1]["modules"][-1]
+        data["entries"].append({
+            "slug": "a-lesson-of-the-test", "kind": "planned", "title": "A lesson of the test", "module": module["id"], "language": "en",
+            "learning_objective": "Stand for a lesson that is planned and not written.", "prerequisites": [],
+        })
+        module["lessons"].append("a-lesson-of-the-test")
+
     def test_planned_lessons_are_never_available_and_carry_no_address(self):
+        # The rule is shown on a planned lesson of the copy, and holds for every planned lesson the map has.
+        self.mutate(self.plan_a_lesson)
+        built = json.loads(curriculum_map.build(self.root)[curriculum_map.MAP_JSON])
+        made = [lesson for subject in built["subjects"] for module in subject["modules"] for lesson in module["lessons"] if lesson["kind"] == "planned"]
+        self.assertIn("a-lesson-of-the-test", [lesson["slug"] for lesson in made])
+        self.assertEqual(built["counts"]["planned"], len(made))
         planned = [lesson for _, _, lesson in self.lessons() if lesson["kind"] == "planned"]
-        self.assertTrue(planned)
-        for lesson in planned:
+        for lesson in made + planned:
             self.assertEqual(lesson["availability"], "planned")
             self.assertNotIn("url", lesson)
         # Nothing that is not a record of this repository may read as available.
@@ -277,8 +292,11 @@ class CurriculumMapTests(unittest.TestCase):
 
     def test_planned_lesson_with_an_address_is_refused(self):
         def address(data):
-            entry = next(e for e in data["entries"] if e["kind"] == "planned")
-            entry["url"] = "https://aipel.co.uk/resources/blog/not-written/"
+            self.plan_a_lesson(data)
+            data["entries"][-1]["url"] = "https://aipel.co.uk/resources/blog/not-written/"
+        self.mutate(self.plan_a_lesson)
+        curriculum_map.build(self.root)                         # the planned lesson alone is accepted
+        shutil.copy(ROOT / "curriculum/map.json", self.path)
         self.mutate(address)
         with self.assertRaises(Exception):
             curriculum_map.build(self.root)
