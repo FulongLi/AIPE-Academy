@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 545.67" width="290" height="359.65" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">从风轮到电网的三种方式：不用变换器、变换器只通过一部分功率、变换器通过全部功率</title>
-<desc id="figure-desc">同一条电网母线上并排的三幅单线图。左：定速，风力机、发电机、电网。中：双馈，发电机定子直接接电网，标为转子的端子经两台背靠背的变换器接到电网。右：全功率变换器，风力机、发电机、两台背靠背的变换器、电网。</desc>
+<desc id="figure-desc">同一条电网母线上并排的三幅单线图。左：定速，风力机、发电机、电网。中：双馈，发电机定子直接接电网，转子绕组（发电机里面的那个圆）经两台背靠背的变换器接到电网。右：全功率变换器，风力机、发电机、两台背靠背的变换器、电网。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">从风轮到电网的三种方式：不用变换器、变换器</text>
 <text x="6" y="51.28" class="t">只通过一部分功率、变换器通过全部功率</text>
@@ -11,7 +11,7 @@
 <polyline points="38,218 38,386" class="ink"/>
 <polyline points="164,134 164,162" class="ink"/>
 <polyline points="164,218 164,386" class="ink"/>
-<polyline points="195.08,190 248,190 248,218" class="ink"/>
+<polyline points="192,190 248,190 248,218" class="ink"/>
 <polyline points="248,274 248,302" class="ink"/>
 <polyline points="248,358 248,386" class="ink"/>
 <polyline points="374,134 374,162" class="ink"/>
@@ -36,6 +36,8 @@
 <path d="M 164 162 L 164 165.5" class="ink"/>
 <path d="M 164 214.5 L 164 218" class="ink"/>
 <path d="M 188.5 190 C 188.5 203.52 177.52 214.5 164 214.5 C 150.48 214.5 139.5 203.52 139.5 190 C 139.5 176.48 150.48 165.5 164 165.5 C 177.52 165.5 188.5 176.48 188.5 190" class="ink"/>
+<path d="M 180.1 190 C 180.1 198.89 172.89 206.1 164 206.1 C 155.11 206.1 147.9 198.89 147.9 190 C 147.9 181.11 155.11 173.9 164 173.9 C 172.89 173.9 180.1 181.11 180.1 190" class="ink"/>
+<path d="M 180.1 190 L 192 190" class="ink"/>
 <text x="164" y="196.01" class="s" text-anchor="middle">G</text>
 <path d="M 248 218 L 248 221.5" class="ink"/>
 <path d="M 248 270.5 L 248 274" class="ink"/>
@@ -70,11 +72,10 @@
 <path d="M 349.5 305.5 L 398.5 354.5" class="ink"/>
 <text x="390.66" y="320.6" class="s" text-anchor="middle">=</text>
 <text x="362.34" y="351.42" class="s" text-anchor="middle">3~</text>
-<circle cx="192" cy="190" r="3.08" class="ink white"/>
 <text x="220" y="409.69" class="" text-anchor="middle">电网</text>
 <text x="38" y="25.53" class="s" text-anchor="middle">定速</text>
 <text x="164" y="25.53" class="s" text-anchor="middle">双馈</text>
-<text x="204.6" y="182.26" class="" text-anchor="start">转子绕组</text>
+<text x="248" y="179.53" class="s" text-anchor="middle">转子绕组</text>
 <text x="157.7" y="294.26" class="s" text-anchor="end">定子</text>
 <text x="374" y="25.53" class="s" text-anchor="middle">全功率变换器</text>
 </g>

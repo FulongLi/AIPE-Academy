@@ -48,14 +48,15 @@ def fig_single_line() -> Figure:
     e = r["elements"]
     fig = Figure(520, T("The course network on one line: a grid, a transformer, a busbar with two cables, a load, a converter and a standby generator set",
                         "课程网络的单线图：电网、变压器、带两条电缆的母线、负载、变换器和备用发电机组"),
-                 T("Single-line diagram: one line stands for three phases; a thick bar is a busbar, a small square a circuit breaker. All values assumed",
-                   "单线图：一条线代表三相；粗线是母线，小方框是断路器。全部数值为假设值"),
+                 T("Single-line diagram: one line stands for three phases; a thick bar is a busbar, a small square a circuit breaker, open where its "
+                   "contact stands aside. All values assumed",
+                   "单线图：一条线代表三相；粗线是母线，小方框是断路器，触头甩向一侧表示断开。全部数值为假设值"),
                  T("A single-line diagram from top to bottom. The grid, with a fault level of 20 MVA, feeds bus 1 at 11 kV. Through a breaker and "
                    "the transformer T1 of 100 kVA, connected delta to earthed star, it feeds bus 2 at 400 V. From bus 2 hang a generator set of "
-                   "60 kVA behind a breaker, cable A of 400 m leading to bus 3 with a load of 40 kW, and cable B of 200 m leading to bus 4 with a "
+                   "60 kVA behind an open breaker, cable A of 400 m leading to bus 3 with a load of 40 kW, and cable B of 200 m leading to bus 4 with a "
                    "converter of 10 kW.",
                    "一幅自上而下的单线图。短路容量为 20 MVA 的电网接到 11 kV 的母线 1，经断路器和三角形—接地星形联结的 100 kVA 变压器 T1 接到 400 V 的母线 2。"
-                   "母线 2 下面挂着经断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。"))
+                   "母线 2 下面挂着经一台断开的断路器接入的 60 kVA 发电机组、通向母线 3 和 40 kW 负载的 400 m 电缆 A，以及通向母线 4 和 10 kW 变换器的 200 m 电缆 B。"))
     sch = Schematic(fig, y=22)
     sch.part("grid", (10, 3), "down", label=T("grid", "电网"), value=mva(v(e["grid"]["given"]["fault_level"])), side="left")
     sch.bus((7, 3), 6, label=bus(1), value="11 kV")
@@ -68,7 +69,7 @@ def fig_single_line() -> Figure:
     sch.wire(q1.pin("b"), t1.pin("p"))
     sch.wire(t1.pin("s"), q2.pin("a"))
     sch.wire(q2.pin("b"), bus2.point(8))
-    q3 = sch.part("breaker", (4, 22))
+    q3 = sch.part("breaker_open", (4, 22))
     set_ = sch.part("machine", (4, 25), inside="G", label=T("generator set", "发电机组"), value=f"{v(e['generator']['given']['rating']) / 1e3:.0f} kVA", side="below")
     sch.wire(bus2.point(2), q3.pin("a"))
     sch.wire(q3.pin("b"), set_.pin("t"))

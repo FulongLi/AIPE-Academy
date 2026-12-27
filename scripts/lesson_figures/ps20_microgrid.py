@@ -69,7 +69,7 @@ def fig_island() -> Figure:
     sch = Schematic(fig, x=20.0 if narrow() else None, y=22, g=12.0 if narrow() else None)
     sch.part("grid", (10, 3), "down", label=T("grid", "电网"), side="left")
     sch.bus((7, 3), 6, label=bus(1))
-    q1 = sch.part("breaker", (10, 6), label=T("open", "断开"), side="right", accent=True)
+    q1 = sch.part("breaker_open", (10, 6), label=T("open", "断开"), side="right", accent=True)
     t1 = sch.part("transformer_2w", (10, 11), inside=("delta", "star_earthed"), label=sym("T", "1"))
     q2 = sch.part("breaker", (10, 16))
     bus2 = sch.bus((2, 19), 23, label=bus(2))

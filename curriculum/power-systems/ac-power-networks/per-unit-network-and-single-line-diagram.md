@@ -12,7 +12,7 @@ A network has more than one voltage level, and its elements arrive with data of 
 
 ## The key picture
 
-![A single-line diagram from top to bottom: the grid feeds bus 1 at 11 kV; through a breaker and the transformer T1 it feeds bus 2 at 400 V; from bus 2 hang a generator set behind a breaker, cable A to bus 3 with a load, and cable B to bus 4 with a converter](../../../assets/power-systems/ac-power-networks/ps01-single-line.svg)
+![A single-line diagram from top to bottom: the grid feeds bus 1 at 11 kV; through a breaker and the transformer T1 it feeds bus 2 at 400 V; from bus 2 hang a generator set behind an open breaker, cable A to bus 3 with a load, and cable B to bus 4 with a converter](../../../assets/power-systems/ac-power-networks/ps01-single-line.svg)
 
 *Figure 1. The course network as a single-line diagram: every lesson of Power Systems computes with it.*
 

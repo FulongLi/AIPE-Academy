@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 418.72" width="720" height="685.18" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Three ways from the turbine to the network: no converter, a converter for part of the power, a converter for all of it</title>
-<desc id="figure-desc">Three single-line diagrams side by side on one network bus. Left, fixed speed: turbine, generator, network. Middle, doubly fed: the stator of the generator goes straight to the network, and a terminal marked rotor leads through two converters back to back to the network. Right, full converter: turbine, generator, two converters back to back, network.</desc>
+<desc id="figure-desc">Three single-line diagrams side by side on one network bus. Left, fixed speed: turbine, generator, network. Middle, doubly fed: the stator of the generator goes straight to the network, and its rotor winding, the circle inside the generator, leads through two converters back to back to the network. Right, full converter: turbine, generator, two converters back to back, network.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">Three ways from the turbine to the network: no converter, a converter for part of</text>
 <text x="6" y="23.83" class="t">the power, a converter for all of it</text>
@@ -11,7 +11,7 @@
 <polyline points="51.24,204 51.24,360" class="ink"/>
 <polyline points="168.24,126 168.24,152" class="ink"/>
 <polyline points="168.24,204 168.24,360" class="ink"/>
-<polyline points="197.1,178 246.24,178 246.24,204" class="ink"/>
+<polyline points="194.24,178 246.24,178 246.24,204" class="ink"/>
 <polyline points="246.24,256 246.24,282" class="ink"/>
 <polyline points="246.24,334 246.24,360" class="ink"/>
 <polyline points="363.24,126 363.24,152" class="ink"/>
@@ -36,6 +36,8 @@
 <path d="M 168.24 152 L 168.24 155.25" class="ink"/>
 <path d="M 168.24 200.75 L 168.24 204" class="ink"/>
 <path d="M 190.99 178 C 190.99 190.56 180.8 200.75 168.24 200.75 C 155.69 200.75 145.49 190.56 145.49 178 C 145.49 165.44 155.69 155.25 168.24 155.25 C 180.8 155.25 190.99 165.44 190.99 178" class="ink"/>
+<path d="M 183.19 178 C 183.19 186.25 176.5 192.95 168.24 192.95 C 159.99 192.95 153.29 186.25 153.29 178 C 153.29 169.75 159.99 163.05 168.24 163.05 C 176.5 163.05 183.19 169.75 183.19 178" class="ink"/>
+<path d="M 183.19 178 L 194.24 178" class="ink"/>
 <text x="168.24" y="180.64" class="s" text-anchor="middle">G</text>
 <path d="M 246.24 204 L 246.24 207.25" class="ink"/>
 <path d="M 246.24 252.75 L 246.24 256" class="ink"/>
@@ -70,11 +72,10 @@
 <path d="M 340.49 285.25 L 385.99 330.75" class="ink"/>
 <text x="381.04" y="293.39" class="s" text-anchor="middle">=</text>
 <text x="347.64" y="327.89" class="s" text-anchor="middle">3~</text>
-<circle cx="194.24" cy="178" r="2.86" class="ink white"/>
 <text x="220.24" y="374.44" class="" text-anchor="middle">network</text>
 <text x="51.24" y="27.32" class="s" text-anchor="middle">fixed speed</text>
 <text x="168.24" y="27.32" class="s" text-anchor="middle">doubly fed</text>
-<text x="205.94" y="167.98" class="" text-anchor="start">rotor winding</text>
+<text x="246.24" y="170.32" class="s" text-anchor="middle">rotor winding</text>
 <text x="162.39" y="271.75" class="s" text-anchor="end">stator</text>
 <text x="363.24" y="27.32" class="s" text-anchor="middle">full converter</text>
 </g>

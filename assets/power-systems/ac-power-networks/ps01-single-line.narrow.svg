@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 842.44" width="290" height="555.24" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">The course network on one line: a grid, a transformer, a busbar with two cables, a load, a converter and a standby generator set</title>
-<desc id="figure-desc">A single-line diagram from top to bottom. The grid, with a fault level of 20 MVA, feeds bus 1 at 11 kV. Through a breaker and the transformer T1 of 100 kVA, connected delta to earthed star, it feeds bus 2 at 400 V. From bus 2 hang a generator set of 60 kVA behind a breaker, cable A of 400 m leading to bus 3 with a load of 40 kW, and cable B of 200 m leading to bus 4 with a converter of 10 kW.</desc>
+<desc id="figure-desc">A single-line diagram from top to bottom. The grid, with a fault level of 20 MVA, feeds bus 1 at 11 kV. Through a breaker and the transformer T1 of 100 kVA, connected delta to earthed star, it feeds bus 2 at 400 V. From bus 2 hang a generator set of 60 kVA behind an open breaker, cable A of 400 m leading to bus 3 with a load of 40 kW, and cable B of 200 m leading to bus 4 with a converter of 10 kW.</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
 <text x="6" y="25.64" class="t">The course network on one line: a</text>
 <text x="6" y="51.28" class="t">grid, a transformer, a busbar with two</text>
@@ -8,8 +8,8 @@
 <text x="6" y="102.57" class="t">standby generator set</text>
 <text x="6" y="126.77" class="s secf">Single-line diagram: one line stands for</text>
 <text x="6" y="150.97" class="s secf">three phases; a thick bar is a busbar, a</text>
-<text x="6" y="175.17" class="s secf">small square a circuit breaker. All values</text>
-<text x="6" y="199.37" class="s secf">assumed</text>
+<text x="6" y="175.17" class="s secf">small square a circuit breaker, open where</text>
+<text x="6" y="199.37" class="s secf">its contact stands aside. All values assumed</text>
 <g transform="translate(0 208.07)">
 <polyline points="178.26,67 178.26,82" class="ink"/>
 <polyline points="178.26,142 178.26,157" class="ink"/>
@@ -50,8 +50,9 @@
 <path d="M 178.26 271 L 178.26 292" class="ink"/>
 <path d="M 169.26 253 L 187.26 253 L 187.26 271 L 169.26 271 Z" class="ink"/>
 <path d="M 88.26 322 L 88.26 343" class="ink"/>
-<path d="M 88.26 361 L 88.26 382" class="ink"/>
 <path d="M 79.26 343 L 97.26 343 L 97.26 361 L 79.26 361 Z" class="ink"/>
+<path d="M 88.26 382 L 88.26 373" class="ink"/>
+<path d="M 88.26 373 L 102.51 366.25" class="ink"/>
 <path d="M 88.26 397 L 88.26 400.75" class="ink"/>
 <path d="M 114.51 427 C 114.51 441.49 102.75 453.25 88.26 453.25 C 73.77 453.25 62.01 441.49 62.01 427 C 62.01 412.51 73.77 400.75 88.26 400.75 C 102.75 400.75 114.51 412.51 114.51 427" class="ink"/>
 <text x="88.26" y="433.01" class="s" text-anchor="middle">G</text>
