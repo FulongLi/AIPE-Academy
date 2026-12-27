@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 272.41" width="720" height="445.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三个相等的电流要一起流回来：回路阻抗在零序中要算三倍</title>
+<desc id="figure-desc">一个电路：三根水平导线各代表一相，每根都有串联阻抗 Z，都从左到右流过相同的电流 I0。三根导线在右端接在一起，由一根阻抗为 Zn 的回路导线引回左端，其中流过 3 倍的 I0。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">三个相等的电流要一起流回来：回路阻抗在零序中要算三倍</text>
+<text x="6" y="22.55" class="s secf">三根相同导线加一条公共回路的电路模型，流过一组零序电流。使用假设数据的模型，不是测量值</text>
+<g transform="translate(0 2.31)">
+<rect x="225.34" y="206.8" width="59.8" height="10.4" rx="2.44" class="accent f"/>
+<polyline points="141.1,56 229.24,56" class="s1"/>
+<polyline points="281.24,56 333.24,56" class="s1"/>
+<polyline points="141.1,108 229.24,108" class="s2"/>
+<polyline points="281.24,108 333.24,108" class="s2"/>
+<polyline points="141.1,160 229.24,160" class="s3"/>
+<polyline points="281.24,160 333.24,160" class="s3"/>
+<polyline points="333.24,56 333.24,212 281.24,212" class="ink"/>
+<polyline points="229.24,212 141.1,212" class="ink"/>
+<path d="M 229.24 56 L 238.99 56" class="s1"/>
+<path d="M 271.49 56 L 281.24 56" class="s1"/>
+<path d="M 238.99 61.2 L 238.99 50.8 L 271.49 50.8 L 271.49 61.2 Z" class="s1"/>
+<path d="M 229.24 108 L 238.99 108" class="s2"/>
+<path d="M 271.49 108 L 281.24 108" class="s2"/>
+<path d="M 238.99 113.2 L 238.99 102.8 L 271.49 102.8 L 271.49 113.2 Z" class="s2"/>
+<path d="M 229.24 160 L 238.99 160" class="s3"/>
+<path d="M 271.49 160 L 281.24 160" class="s3"/>
+<path d="M 238.99 165.2 L 238.99 154.8 L 271.49 154.8 L 271.49 165.2 Z" class="s3"/>
+<path d="M 229.24 212 L 238.99 212" class="ink"/>
+<path d="M 271.49 212 L 281.24 212" class="ink"/>
+<path d="M 238.99 217.2 L 238.99 206.8 L 271.49 206.8 L 271.49 217.2 Z" class="ink"/>
+<line x1="164.24" y1="43" x2="198.97" y2="43" class="s1 thick"/>
+<polygon points="203.24,43 198.97,41.2 198.97,44.8" class="s1f" style="stroke:none"/>
+<line x1="164.24" y1="95" x2="198.97" y2="95" class="s2 thick"/>
+<polygon points="203.24,95 198.97,93.2 198.97,96.8" class="s2f" style="stroke:none"/>
+<line x1="164.24" y1="147" x2="198.97" y2="147" class="s3 thick"/>
+<polygon points="203.24,147 198.97,145.2 198.97,148.8" class="s3f" style="stroke:none"/>
+<line x1="203.24" y1="225" x2="168.52" y2="225" class="sec thick"/>
+<polygon points="164.24,225 168.52,226.8 168.52,223.2" class="secf" style="stroke:none"/>
+<circle cx="333.24" cy="108" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="333.24" cy="160" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="138.24" cy="56" r="2.86" class="ink white"/>
+<circle cx="138.24" cy="108" r="2.86" class="ink white"/>
+<circle cx="138.24" cy="160" r="2.86" class="ink white"/>
+<circle cx="138.24" cy="212" r="2.86" class="ink white"/>
+<text x="255.24" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+<text x="126.54" y="58.98" class="" text-anchor="end">a</text>
+<text x="183.74" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="255.24" y="93.01" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+<text x="126.54" y="110.98" class="" text-anchor="end">b</text>
+<text x="183.74" y="88.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="255.24" y="145.01" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+<text x="126.54" y="162.98" class="" text-anchor="end">c</text>
+<text x="183.74" y="140.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="255.24" y="232.94" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">n</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="126.54" y="214.98" class="" text-anchor="end">回路</text>
+<text x="183.74" y="236.88" class="s secf" text-anchor="middle">3 <tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 245.64)">
+<text x="6" y="10.63" class="s secf">正序或负序的一组电流在汇合点相加为零：回路中没有电流，每相只看到 Z。零序的一组电流在每相看到 Z + 3 Zn。课程网络假设</text>
+<text x="6" y="21.27" class="s secf">电缆的零序阻抗是正序阻抗的 4 倍：在这个模型里，相当于回路阻抗为 1 × 一根导线的阻抗。</text>
+</g>
+</svg>

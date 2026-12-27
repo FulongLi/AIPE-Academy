@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 8 | 0 | 4 | 16 |
+| Power Systems | 15 | 1 | 20 | 0 | 4 | 10 |
 | Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
 | Renewable Energy | 11 | 1 | 28 | 0 | 0 | 1 |
-| **All** | 71 | 5 | 191 | 8 | 34 | 29 |
+| **All** | 71 | 5 | 203 | 8 | 34 | 23 |
 
 ## 1. Foundations
 
@@ -579,43 +579,40 @@ Requires: `ps.transformers`, `f.magnetism`.
 
 Requires: `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The power-flow problem and the bus admittance matrix: Build the bus admittance matrix of a small network and write the power-flow equations.
-- Newton-Raphson power flow: voltages, flows and losses: Solve the course network in Python and interpret voltages, flows and losses.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The power-flow problem and the bus admittance matrix (`/academy/power-systems/power-flow-problem-and-bus-admittance/`, en) | lesson | draft | Build the bus admittance matrix of a small network from its branches | `lines-and-cables`, `three-phase-transformer-connections`, `vectors-matrices-and-state-space` |
+| 潮流问题与节点导纳矩阵 (`/academy/power-systems/power-flow-problem-and-bus-admittance-zh/`, zh-CN) | lesson | draft | 由支路建立小型电网的节点导纳矩阵 | `lines-and-cables-zh`, `three-phase-transformer-connections-zh`, `vectors-matrices-and-state-space-zh` |
+| Newton-Raphson power flow: voltages, flows and losses (`/academy/power-systems/newton-raphson-power-flow/`, en) | lesson | draft | Explain one Newton step: mismatch, Jacobian matrix, correction | `power-flow-problem-and-bus-admittance`, `synchronous-generator-in-the-network`, `python-for-engineering-calculations` |
+| 牛顿-拉夫逊潮流：电压、潮流与损耗 (`/academy/power-systems/newton-raphson-power-flow-zh/`, zh-CN) | lesson | draft | 解释牛顿法的一步：不平衡量、雅可比矩阵、修正量 | `power-flow-problem-and-bus-admittance-zh`, `synchronous-generator-in-the-network-zh`, `python-for-engineering-calculations-zh` |
 
 ### 3.7 Fault analysis and symmetrical components (`ps.faults`)
 
 Requires: `ps.power-flow`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- Three-phase faults and the short-circuit level: Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent.
-- Symmetrical components: three balanced sets for one unbalanced one: Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks.
-- Unbalanced faults: one phase to earth, two phases, two phases to earth: Compute the currents of the unbalanced faults from the connected sequence networks.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Three-phase faults and the short-circuit level (`/academy/power-systems/symmetrical-fault-currents/`, en) | lesson | draft | Reduce the network seen from a fault to one source behind one impedance and compute the fault current | `lines-and-cables`, `three-phase-transformer-connections`, `synchronous-generator-in-the-network`, `capacitors-inductors-and-rc-rl-transients` |
+| 三相短路与短路容量 (`/academy/power-systems/symmetrical-fault-currents-zh/`, zh-CN) | lesson | draft | 把从故障点看进去的电网化简为一个阻抗后面的一个电源，并计算短路电流 | `lines-and-cables-zh`, `three-phase-transformer-connections-zh`, `synchronous-generator-in-the-network-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Symmetrical components: three balanced sets for one unbalanced one (`/academy/power-systems/symmetrical-components/`, en) | lesson | draft | Decompose three unbalanced phasors into positive-, negative- and zero-sequence sets and put them together again | `three-phase-transformer-connections`, `complex-numbers-for-ac-circuits` |
+| 对称分量法：把一组不对称量分解为三组对称量 (`/academy/power-systems/symmetrical-components-zh/`, zh-CN) | lesson | draft | 把三个不对称相量分解为正序、负序和零序三组，再把它们合成回去 | `three-phase-transformer-connections-zh`, `complex-numbers-for-ac-circuits-zh` |
+| Unbalanced faults: one phase to earth, two phases, two phases to earth (`/academy/power-systems/unbalanced-faults/`, en) | lesson | draft | Connect the sequence networks for each kind of fault and compute the fault currents | `symmetrical-components`, `symmetrical-fault-currents` |
+| 不对称故障：单相接地、两相短路与两相接地 (`/academy/power-systems/unbalanced-faults-zh/`, zh-CN) | lesson | draft | 按每种故障类型连接序网络并计算短路电流 | `symmetrical-components-zh`, `symmetrical-fault-currents-zh` |
 
 ### 3.8 Protection and relaying (`ps.protection`)
 
 Requires: `ps.faults`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Overcurrent protection: seeing a fault and clearing it in order: Set and grade two overcurrent relays on a radial feeder.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Overcurrent protection: seeing a fault and clearing it in order (`/academy/power-systems/overcurrent-protection-and-coordination/`, en) | lesson | draft | State what protection has to do and name its parts: instrument transformer, relay, breaker, fuse | `symmetrical-fault-currents`, `unbalanced-faults` |
+| 过电流保护：发现故障并按顺序切除 (`/academy/power-systems/overcurrent-protection-and-coordination-zh/`, zh-CN) | lesson | draft | 说出保护要完成什么任务，并说出它的组成部分：互感器、继电器、断路器、熔断器 | `symmetrical-fault-currents-zh`, `unbalanced-faults-zh` |
 
 ### 3.9 Power system stability and dynamics (`ps.stability`)
 

@@ -139,4 +139,4 @@ Further reading; nothing below is reproduced here.
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Transformers in the network: connections, vector groups and taps](three-phase-transformer-connections.md).
+Previous: [Transformers in the network: connections, vector groups and taps](three-phase-transformer-connections.md). Next: [The power-flow problem and the bus admittance matrix](../network-analysis/power-flow-problem-and-bus-admittance.md).

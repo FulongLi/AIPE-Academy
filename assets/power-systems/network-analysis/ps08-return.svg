@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 316.23" width="720" height="517.46" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three equal currents have to come back together: the return path counts three times in the zero sequence</title>
+<desc id="figure-desc">A circuit with three horizontal conductors, one for each phase, each with the series impedance Z. Each carries the same current I0 from left to right. At the right the three conductors are joined, and one return conductor with the impedance Zn leads back to the left. It carries three times I0.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three equal currents have to come back together: the return path counts three times</text>
+<text x="6" y="23.83" class="t">in the zero sequence</text>
+<text x="6" y="34.47" class="s secf">Circuit model of three equal conductors with one common return, carrying a zero-sequence set of</text>
+<text x="6" y="45.1" class="s secf">currents. A model with assumed data, not a measurement</text>
+<g transform="translate(0 24.86)">
+<rect x="230.75" y="206.8" width="59.8" height="10.4" rx="2.44" class="accent f"/>
+<polyline points="146.51,56 234.65,56" class="s1"/>
+<polyline points="286.65,56 338.65,56" class="s1"/>
+<polyline points="146.51,108 234.65,108" class="s2"/>
+<polyline points="286.65,108 338.65,108" class="s2"/>
+<polyline points="146.51,160 234.65,160" class="s3"/>
+<polyline points="286.65,160 338.65,160" class="s3"/>
+<polyline points="338.65,56 338.65,212 286.65,212" class="ink"/>
+<polyline points="234.65,212 146.51,212" class="ink"/>
+<path d="M 234.65 56 L 244.4 56" class="s1"/>
+<path d="M 276.9 56 L 286.65 56" class="s1"/>
+<path d="M 244.4 61.2 L 244.4 50.8 L 276.9 50.8 L 276.9 61.2 Z" class="s1"/>
+<path d="M 234.65 108 L 244.4 108" class="s2"/>
+<path d="M 276.9 108 L 286.65 108" class="s2"/>
+<path d="M 244.4 113.2 L 244.4 102.8 L 276.9 102.8 L 276.9 113.2 Z" class="s2"/>
+<path d="M 234.65 160 L 244.4 160" class="s3"/>
+<path d="M 276.9 160 L 286.65 160" class="s3"/>
+<path d="M 244.4 165.2 L 244.4 154.8 L 276.9 154.8 L 276.9 165.2 Z" class="s3"/>
+<path d="M 234.65 212 L 244.4 212" class="ink"/>
+<path d="M 276.9 212 L 286.65 212" class="ink"/>
+<path d="M 244.4 217.2 L 244.4 206.8 L 276.9 206.8 L 276.9 217.2 Z" class="ink"/>
+<line x1="169.65" y1="43" x2="204.37" y2="43" class="s1 thick"/>
+<polygon points="208.65,43 204.37,41.2 204.37,44.8" class="s1f" style="stroke:none"/>
+<line x1="169.65" y1="95" x2="204.37" y2="95" class="s2 thick"/>
+<polygon points="208.65,95 204.37,93.2 204.37,96.8" class="s2f" style="stroke:none"/>
+<line x1="169.65" y1="147" x2="204.37" y2="147" class="s3 thick"/>
+<polygon points="208.65,147 204.37,145.2 204.37,148.8" class="s3f" style="stroke:none"/>
+<line x1="208.65" y1="225" x2="173.92" y2="225" class="sec thick"/>
+<polygon points="169.65,225 173.92,226.8 173.92,223.2" class="secf" style="stroke:none"/>
+<circle cx="338.65" cy="108" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="338.65" cy="160" r="2.21" class="inkf" style="stroke:none"/>
+<circle cx="143.65" cy="56" r="2.86" class="ink white"/>
+<circle cx="143.65" cy="108" r="2.86" class="ink white"/>
+<circle cx="143.65" cy="160" r="2.86" class="ink white"/>
+<circle cx="143.65" cy="212" r="2.86" class="ink white"/>
+<text x="260.65" y="41.01" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+<text x="131.95" y="58.98" class="" text-anchor="end">a</text>
+<text x="189.15" y="36.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="260.65" y="93.01" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+<text x="131.95" y="110.98" class="" text-anchor="end">b</text>
+<text x="189.15" y="88.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="260.65" y="145.01" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan></text>
+<text x="131.95" y="162.98" class="" text-anchor="end">c</text>
+<text x="189.15" y="140.62" class="s secf" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="260.65" y="232.94" class="" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">n</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="131.95" y="214.98" class="" text-anchor="end">return</text>
+<text x="189.15" y="236.88" class="s secf" text-anchor="middle">3 <tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 268.19)">
+<text x="6" y="10.63" class="s secf">A positive- or negative-sequence set adds up to zero at the joint: the return carries nothing and each</text>
+<text x="6" y="21.27" class="s secf">phase sees Z alone. A zero-sequence set sees Z + 3 Zn in each phase. The cable of the course network is</text>
+<text x="6" y="31.9" class="s secf">assumed to have 4 times its positive-sequence impedance in the zero sequence: what a return with 1 × the</text>
+<text x="6" y="42.53" class="s secf">impedance of one conductor gives in this model.</text>
+</g>
+</svg>

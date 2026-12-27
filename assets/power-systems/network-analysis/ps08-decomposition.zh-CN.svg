@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 306.97" width="720" height="502.31" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一相上的一个电流，等于三组各占三分之一的对称量叠在一起</title>
+<desc id="figure-desc">四幅相量图。左上：a 相一个 64.2 A 的箭头，沿参考方向；b 相和 c 相没有电流。右上：正序组，三个 21.4 A 的箭头按 a、b、c 的顺序依次相差 120 度。左下：负序组，三个 21.4 A 的箭头按 a、c、b 的顺序排列。右下：零序组，三个相等的 21.4 A 箭头指向同一方向。三组中 a 相的箭头都沿参考方向。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">一相上的一个电流，等于三组各占三分之一的对称量叠在一起</text>
+<text x="6" y="22.55" class="s secf">400 V 侧线电流的相量（只有 a 相有 64.2 A 有效值），以及它的正序、负序和零序三组；四幅图比例相同。基于假设数据的计</text>
+<text x="6" y="33.18" class="s secf">算结果，不是测量值</text>
+<g transform="translate(0 39.78)">
+<text x="7" y="9.12" class="s secf" text-anchor="start">线电流 a、b、c</text>
+<text x="7" y="19.84" class="num" text-anchor="start">64.2 / 0.0 / 0.0 A</text>
+<line x1="40" y1="63.45" x2="138.36" y2="63.45" class="s1 thick"/>
+<polygon points="142.64,63.45 138.36,61.65 138.36,65.25" class="s1f" style="stroke:none"/>
+<text x="149.84" y="66.23" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="9.12" class="s secf" text-anchor="start">正序</text>
+<text x="227" y="19.84" class="num" text-anchor="start">21.4 A</text>
+<line x1="320" y1="63.45" x2="349.94" y2="63.45" class="s1 thick"/>
+<polygon points="354.21,63.45 349.94,61.65 349.94,65.25" class="s1f" style="stroke:none"/>
+<line x1="320" y1="63.45" x2="305.03" y2="89.37" class="s2 thick"/>
+<polygon points="302.89,93.08 306.59,90.27 303.48,88.48" class="s2f" style="stroke:none"/>
+<line x1="320" y1="63.45" x2="305.03" y2="37.53" class="s3 thick"/>
+<polygon points="302.89,33.82 303.48,38.42 306.59,36.63" class="s3f" style="stroke:none"/>
+<text x="337.11" y="59.42" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="302.19" y="75.7" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="320.7" y="46.07" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="7" y="119.46" class="s secf" text-anchor="start">负序</text>
+<text x="7" y="130.18" class="num" text-anchor="start">21.4 A</text>
+<line x1="100" y1="173.79" x2="129.94" y2="173.79" class="s1 thick"/>
+<polygon points="134.21,173.79 129.94,171.99 129.94,175.59" class="s1f" style="stroke:none"/>
+<line x1="100" y1="173.79" x2="85.03" y2="147.86" class="s2 thick"/>
+<polygon points="82.89,144.16 83.48,148.76 86.59,146.97" class="s2f" style="stroke:none"/>
+<line x1="100" y1="173.79" x2="85.03" y2="199.71" class="s3 thick"/>
+<polygon points="82.89,203.42 86.59,200.61 83.48,198.82" class="s3f" style="stroke:none"/>
+<text x="117.11" y="183.38" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="82.19" y="167.1" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="82.19" y="186.04" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="119.46" class="s secf" text-anchor="start">零序</text>
+<text x="227" y="130.18" class="num" text-anchor="start">21.4 A</text>
+<line x1="290" y1="159.79" x2="319.94" y2="159.79" class="s1 thick"/>
+<polygon points="324.21,159.79 319.94,157.99 319.94,161.59" class="s1f" style="stroke:none"/>
+<text x="333.8" y="162.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="290" y1="173.79" x2="319.94" y2="173.79" class="s2 thick"/>
+<polygon points="324.21,173.79 319.94,171.99 319.94,175.59" class="s2f" style="stroke:none"/>
+<text x="333.8" y="176.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="290" y1="187.79" x2="319.94" y2="187.79" class="s3 thick"/>
+<polygon points="324.21,187.79 319.94,185.99 319.94,189.59" class="s3f" style="stroke:none"/>
+<text x="333.8" y="190.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="227.71" class="num" text-anchor="start">不平衡度（负序比正序）：100.0 %</text>
+</g>
+<g transform="translate(0 274.33)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">a 相</text>
+<line x1="52.66" y1="11.22" x2="66.1" y2="11.22" class="s2 thick"/>
+<text x="69.77" y="13.57" class="s">b 相</text>
+<line x1="99.32" y1="11.22" x2="112.76" y2="11.22" class="s3 thick"/>
+<text x="116.43" y="13.57" class="s">c 相</text>
+<text x="6" y="27.13" class="s secf">这是课程网络的负载电流，作为思想实验全部放在 a 相上。下标 1 表示正序，2 表示负序，0 表示零序。</text>
+</g>
+</svg>

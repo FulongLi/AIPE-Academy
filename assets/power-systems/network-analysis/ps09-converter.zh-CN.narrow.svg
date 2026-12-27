@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 614.58" width="290" height="405.07" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电网在每个序中都是一个阻抗；变换器在每个序中都是由控制决定的电流</title>
+<desc id="figure-desc">两列共四个小电路。左边是电网：正序中是阻抗后面的电压源，负序中只有阻抗。右边是变换器：正序中是不超过 19.2 A 的电流源，负序中是一个画成灰色的电流源，它的电流由控制决定；变换器保持三相电流对称时，这个电流为零。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电网在每个序中都是一个阻抗；变换器在每个序</text>
+<text x="6" y="51.28" class="t">中都是由控制决定的电流</text>
+<text x="6" y="75.48" class="s secf">从母线 3 看电网的正序、负序网络（左）和课程中变换</text>
+<text x="6" y="99.68" class="s secf">器的正序、负序网络（右）。变换器的电流限值为假设</text>
+<text x="6" y="123.88" class="s secf">值；这是模型，不是测量值</text>
+<g transform="translate(0 132.9)">
+<polyline points="156.34,90 156.34,120" class="ink"/>
+<polyline points="276.34,33.3 276.34,75" class="ink"/>
+<polyline points="276.34,135 276.34,176.7" class="ink"/>
+<polyline points="156.34,300 156.34,386.7" class="ink"/>
+<polyline points="276.34,243.3 276.34,285" class="ink"/>
+<polyline points="276.34,345 276.34,386.7" class="ink"/>
+<path d="M 156.34 30 L 156.34 41.25" class="ink"/>
+<path d="M 156.34 78.75 L 156.34 90" class="ink"/>
+<path d="M 150.34 41.25 L 162.34 41.25 L 162.34 78.75 L 150.34 78.75 Z" class="ink"/>
+<path d="M 156.34 165 L 156.34 180" class="ink"/>
+<path d="M 171.34 150 C 171.34 158.28 164.62 165 156.34 165 C 148.06 165 141.34 158.28 141.34 150 C 141.34 141.72 148.06 135 156.34 135 C 164.62 135 171.34 141.72 171.34 150 Z" class="ink"/>
+<path d="M 156.34 120 L 156.34 135" class="ink"/>
+<path d="M 148.09 150 C 150.79 140.7 153.64 140.7 156.34 150 C 159.04 159.3 161.89 159.3 164.59 150" class="ink"/>
+<path d="M 276.34 120 L 276.34 135" class="ink"/>
+<path d="M 291.34 105 C 291.34 113.28 284.62 120 276.34 120 C 268.06 120 261.34 113.28 261.34 105 C 261.34 96.72 268.06 90 276.34 90 C 284.62 90 291.34 96.72 291.34 105 Z" class="ink"/>
+<path d="M 276.34 75 L 276.34 90" class="ink"/>
+<path d="M 276.34 114 L 276.34 100.5" class="ink"/>
+<path d="M 276.34 95.25 L 272.74 102 L 279.94 102 Z" class="inkf" style="stroke:none"/>
+<path d="M 156.34 240 L 156.34 251.25" class="ink"/>
+<path d="M 156.34 288.75 L 156.34 300" class="ink"/>
+<path d="M 150.34 251.25 L 162.34 251.25 L 162.34 288.75 L 150.34 288.75 Z" class="ink"/>
+<path d="M 276.34 330 L 276.34 345" class="sec"/>
+<path d="M 291.34 315 C 291.34 323.28 284.62 330 276.34 330 C 268.06 330 261.34 323.28 261.34 315 C 261.34 306.72 268.06 300 276.34 300 C 284.62 300 291.34 306.72 291.34 315 Z" class="sec"/>
+<path d="M 276.34 285 L 276.34 300" class="sec"/>
+<path d="M 276.34 324 L 276.34 310.5" class="sec"/>
+<path d="M 276.34 305.25 L 272.74 312 L 279.94 312 Z" class="secf" style="stroke:none"/>
+<circle cx="156.34" cy="30" r="3.3" class="ink white"/>
+<circle cx="156.34" cy="180" r="3.3" class="ink white"/>
+<circle cx="276.34" cy="30" r="3.3" class="ink white"/>
+<circle cx="276.34" cy="180" r="3.3" class="ink white"/>
+<circle cx="156.34" cy="240" r="3.3" class="ink white"/>
+<circle cx="156.34" cy="390" r="3.3" class="ink white"/>
+<circle cx="276.34" cy="240" r="3.3" class="ink white"/>
+<circle cx="276.34" cy="390" r="3.3" class="ink white"/>
+<text x="171.34" y="66.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="180.34" y="156.26" class="" text-anchor="start"><tspan font-style="italic">E</tspan></text>
+<text x="300.34" y="100.83" class="" text-anchor="start"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="300.34" y="121.69" class="secf" text-anchor="start">≤ 19.2 A</text>
+<text x="89.59" y="111.26" class="s" text-anchor="end">正序</text>
+<text x="171.34" y="276.26" class="" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="300.34" y="310.83" class="" text-anchor="start"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="300.34" y="331.69" class="secf" text-anchor="start">由控制决定</text>
+<text x="89.59" y="321.26" class="s" text-anchor="end">负序</text>
+<text x="126.34" y="30.94" class="s" text-anchor="middle">电网</text>
+<text x="291.34" y="28.76" class="s" text-anchor="start">变换器</text>
+</g>
+<g transform="translate(0 528.71)">
+<text x="6" y="24.2" class="s secf">从母线 3 看电网：Z1 = Z2 = 0.09 + j0.0637 pu。</text>
+<text x="6" y="48.4" class="s secf">变换器：额定电流 16.0 A 的 1.2 倍，这是假设的限</text>
+<text x="6" y="72.6" class="s secf">值；相当于电网接地短路电流的 2.5 %。</text>
+</g>
+</svg>

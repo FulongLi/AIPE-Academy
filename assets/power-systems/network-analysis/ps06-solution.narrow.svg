@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 834.38" width="290" height="549.93" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The power flow solved: a voltage at every bus, a current in each cable, a loss in every branch, and the grid supplying the rest</title>
+<desc id="figure-desc">A single-line diagram from top to bottom with the result written on it. The grid supplies 31.93 kW and 20.38 kvar at bus 1, which is held at 1.000 per unit. Behind the transformer T1 bus 2 stands at 0.989 per unit. Cable A carries 67.4 A to bus 3, where the load of 40 kW finds 0.951 per unit. Cable B brings the 10 kW of the converter from bus 4, at 0.993 per unit.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The power flow solved: a voltage at</text>
+<text x="6" y="51.28" class="t">every bus, a current in each cable, a</text>
+<text x="6" y="76.92" class="t">loss in every branch, and the grid</text>
+<text x="6" y="102.57" class="t">supplying the rest</text>
+<text x="6" y="126.77" class="s secf">Single-line diagram of the course network</text>
+<text x="6" y="150.97" class="s secf">with the result of the base case: voltages in</text>
+<text x="6" y="175.17" class="s secf">per unit, bus 1 as the slack bus; generator</text>
+<text x="6" y="199.37" class="s secf">set off and not drawn. Calculated from</text>
+<text x="6" y="223.57" class="s secf">assumed data, not measured</text>
+<g transform="translate(0 232.27)">
+<rect x="160.95" y="269.5" width="21" height="45" rx="6.07" class="accent f"/>
+<polyline points="216.45,67 216.45,127" class="ink"/>
+<polyline points="216.45,187 216.45,232" class="ink"/>
+<polyline points="171.45,232 171.45,262" class="ink"/>
+<polyline points="171.45,322 171.45,352" class="ink"/>
+<polyline points="261.45,232 261.45,262" class="ink"/>
+<polyline points="261.45,322 261.45,352" class="ink"/>
+<polyline points="261.45,352 261.45,367" class="ink"/>
+<rect x="186.45" y="64.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="141.45" y="229.04" width="150" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="141.45" y="349.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="231.45" y="349.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 216.45 67 L 216.45 59.5" class="ink"/>
+<path d="M 231.45 59.5 L 201.45 59.5 L 201.45 29.5 L 231.45 29.5 Z" class="ink"/>
+<path d="M 231.45 44.5 L 216.45 59.5" class="ink"/>
+<path d="M 231.45 29.5 L 201.45 59.5" class="ink"/>
+<path d="M 216.45 29.5 L 201.45 44.5" class="ink"/>
+<path d="M 216.45 59.5 L 201.45 44.5" class="ink"/>
+<path d="M 231.45 59.5 L 201.45 29.5" class="ink"/>
+<path d="M 231.45 44.5 L 216.45 29.5" class="ink"/>
+<path d="M 235.2 145.75 C 235.2 156.1 226.8 164.5 216.45 164.5 C 206.1 164.5 197.7 156.1 197.7 145.75 C 197.7 135.4 206.1 127 216.45 127 C 226.8 127 235.2 135.4 235.2 145.75" class="ink"/>
+<path d="M 235.2 168.25 C 235.2 178.6 226.8 187 216.45 187 C 206.1 187 197.7 178.6 197.7 168.25 C 197.7 157.9 206.1 149.5 216.45 149.5 C 226.8 149.5 235.2 157.9 235.2 168.25" class="ink"/>
+<path d="M 216.45 132.7 L 222.75 143.5 L 210.15 143.5 Z" class="ink"/>
+<path d="M 216.45 172 L 216.45 178.3" class="ink"/>
+<path d="M 216.45 172 L 210.75 167.5" class="ink"/>
+<path d="M 216.45 172 L 222.15 167.5" class="ink"/>
+<path d="M 211.65 178.3 L 221.25 178.3" class="ink"/>
+<path d="M 213.45 180.55 L 219.45 180.55" class="ink"/>
+<path d="M 215.25 182.8 L 217.65 182.8" class="ink"/>
+<path d="M 171.45 262 L 171.45 273.25" class="ink"/>
+<path d="M 171.45 310.75 L 171.45 322" class="ink"/>
+<path d="M 165.45 273.25 L 177.45 273.25 L 177.45 310.75 L 165.45 310.75 Z" class="ink"/>
+<path d="M 171.45 352 L 171.45 370" class="ink"/>
+<path d="M 171.45 382 L 166.65 370 L 176.25 370 Z" class="inkf" style="stroke:none"/>
+<path d="M 261.45 262 L 261.45 273.25" class="ink"/>
+<path d="M 261.45 310.75 L 261.45 322" class="ink"/>
+<path d="M 255.45 273.25 L 267.45 273.25 L 267.45 310.75 L 255.45 310.75 Z" class="ink"/>
+<path d="M 261.45 367 L 261.45 370.75" class="ink"/>
+<path d="M 261.45 423.25 L 261.45 427" class="ink"/>
+<path d="M 235.2 370.75 L 287.7 370.75 L 287.7 423.25 L 235.2 423.25 Z" class="ink"/>
+<path d="M 235.2 370.75 L 287.7 423.25" class="ink"/>
+<text x="274.64" y="386.07" class="s" text-anchor="middle">3~</text>
+<text x="243.26" y="419.95" class="s" text-anchor="middle">=</text>
+<text x="192.45" y="29.08" class="" text-anchor="end">31.93 kW</text>
+<text x="192.45" y="49.94" class="secf" text-anchor="end">20.38 kvar</text>
+<text x="253.95" y="62.83" class="" text-anchor="start">bus 1</text>
+<text x="253.95" y="83.69" class="secf" text-anchor="start">1.000 pu</text>
+<text x="244.2" y="152.83" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="244.2" y="173.69" class="secf" text-anchor="start">0.14 kW</text>
+<text x="298.95" y="227.83" class="" text-anchor="start">bus 2</text>
+<text x="298.95" y="248.69" class="secf" text-anchor="start">0.989 pu</text>
+<text x="156.45" y="287.83" class="" text-anchor="end">67.4 A</text>
+<text x="156.45" y="308.69" class="secf" text-anchor="end">1.75 kW</text>
+<text x="133.95" y="347.83" class="" text-anchor="end">bus 3</text>
+<text x="133.95" y="368.69" class="secf" text-anchor="end">0.951 pu</text>
+<text x="171.45" y="407.69" class="" text-anchor="middle">load</text>
+<text x="171.45" y="428.55" class="secf" text-anchor="middle">40 kW</text>
+<text x="276.45" y="287.83" class="" text-anchor="start">14.5 A</text>
+<text x="276.45" y="308.69" class="secf" text-anchor="start">0.04 kW</text>
+<text x="298.95" y="347.83" class="" text-anchor="start">bus 4</text>
+<text x="298.95" y="368.69" class="secf" text-anchor="start">0.993 pu</text>
+<text x="296.7" y="407.83" class="" text-anchor="start">converter</text>
+<text x="296.7" y="428.69" class="secf" text-anchor="start">10 kW</text>
+</g>
+<g transform="translate(0 675.9)">
+<text x="6" y="24.2" class="s secf">Beside the grid: what it supplies at bus 1.</text>
+<text x="6" y="48.4" class="s secf">Beside T1 and the cables (A on the left, B on</text>
+<text x="6" y="72.6" class="s secf">the right): the loss, and for a cable its</text>
+<text x="6" y="96.8" class="s secf">current above it. Loss of the whole network:</text>
+<text x="6" y="121" class="s secf">1.93 kW. Bus 3 is the lowest, just inside the</text>
+<text x="6" y="145.2" class="s secf">assumed band of 5 %.</text>
+</g>
+</svg>

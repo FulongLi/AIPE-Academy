@@ -126,12 +126,46 @@ class TheCourseNetwork(unittest.TestCase):
         self.assertAlmostEqual(multiplier(network.FEEDER_OPERATING_TIME, network.FEEDER_PICKUP), 0.363, places=3)
         self.assertAlmostEqual(multiplier(network.FEEDER_OPERATING_TIME + network.GRADING_MARGIN, network.INCOMER_PICKUP), 0.376, places=3)
         self.assertEqual(network.design()["limits"]["feeder_operating_time"], {"value": 0.3, "unit": "s"})
+        # Graded at the fault at the far end, the two relays are too close at the largest current both see, the fault at
+        # bus 2: two inverse-time relays are graded there, and the plan's worked example says so.
+        def seconds(tms, pickup, current):
+            return tms * network.RELAY_A / (current / pickup - 1.0)
+        near = network.fault_current(2)
+        feeder = multiplier(network.FEEDER_OPERATING_TIME, network.FEEDER_PICKUP)
+        loose = multiplier(network.FEEDER_OPERATING_TIME + network.GRADING_MARGIN, network.INCOMER_PICKUP)
+        self.assertAlmostEqual(seconds(loose, network.INCOMER_PICKUP, near) - seconds(feeder, network.FEEDER_PICKUP, near), 0.107, places=3)
+        graded = (seconds(feeder, network.FEEDER_PICKUP, near) + network.GRADING_MARGIN) * (near / network.INCOMER_PICKUP - 1.0) / network.RELAY_A
+        self.assertAlmostEqual(graded, 0.703, places=3)
+        plan = (ROOT / "docs/course-plans/power-systems.md").read_text(encoding="utf-8")
+        for quoted in ("(time setting 0.363)", "(0.376)", "only 0.107 s apart", "graded there (0.703)"):
+            self.assertIn(quoted, plan)
         # The PLL is a second-order loop: the design gives its natural frequency and its damping, the lesson its gains.
         self.assertEqual((network.PLL_BANDWIDTH, network.PLL_DAMPING), (20.0, 0.707))
         self.assertAlmostEqual(2.0 * network.PLL_DAMPING * 2.0 * math.pi * network.PLL_BANDWIDTH, 177.7, places=1)
         self.assertEqual(network.design()["converter"]["pll_damping"]["value"], network.PLL_DAMPING)
         self.assertEqual(network.design()["generator"]["voltage"], {"value": network.G_VOLTAGE, "unit": "pu"})
         self.assertEqual(network.G_VOLTAGE, 1.0)
+
+    def test_the_island_the_converter_forms_alone(self):
+        # The grid-forming lesson: the inverter of the course alone, a load step within its rating, the frequency a
+        # droop of 4 % gives and the first rate of change a virtual inertia of 2 s gives, both on its own rating.
+        self.assertEqual((network.CONVERTER_ISLAND_LOAD, network.CONVERTER_ISLAND_STEP), (5e3, 3e3))
+        self.assertLessEqual(network.CONVERTER_ISLAND_LOAD + network.CONVERTER_ISLAND_STEP, network.CONVERTER_POWER)
+        self.assertAlmostEqual(network.CONVERTER_DROOP * network.FREQUENCY * network.CONVERTER_ISLAND_STEP / network.CONVERTER_POWER, 0.6)
+        self.assertAlmostEqual(network.CONVERTER_ISLAND_STEP * network.FREQUENCY / (2.0 * network.VIRTUAL_INERTIA * network.converter_rating()), 3.4, places=1)
+
+    def test_the_two_sources_of_the_dc_variant(self):
+        self.assertEqual(network.DC_SOURCE_POWER, network.CONVERTER_POWER)
+        self.assertAlmostEqual(network.dc_source_current(), 12.5)
+        self.assertEqual(network.DC_SOURCE_LENGTHS, (network.CABLE_B_LENGTH, network.CABLE_A_LENGTH))
+        self.assertAlmostEqual(network.dc_cable_resistance(200.0), 0.128)
+        self.assertAlmostEqual(network.dc_cable_resistance(400.0), 0.256)
+        # What the plan quotes for 10 kW over the 200 m of cable B: three conductors at 400 V against two at 800 V.
+        ac_current = network.CONVERTER_POWER / (math.sqrt(3.0) * network.V_BASE_LV)
+        self.assertAlmostEqual(3.0 * ac_current ** 2 * network.cable_ohms(network.CABLE_B_LENGTH).real, 40.0, places=6)
+        self.assertAlmostEqual(network.dc_source_current() ** 2 * network.dc_cable_resistance(network.CABLE_B_LENGTH), 20.0, places=6)
+        sources = network.design()["dc_variant"]["sources"]
+        self.assertEqual([s["length"]["value"] for s in sources], [200.0, 400.0])
 
     def test_the_island_stays_within_the_generator_set(self):
         rated = network.G_RATING * network.G_POWER_FACTOR
@@ -263,7 +297,41 @@ class TheCourseDrive(unittest.TestCase):
             point = drive.pm_capability(speed)
             self.assertLessEqual(math.hypot(point["i_d"], point["i_q"]), drive.pm_current_limit() + 1e-9)
             self.assertLessEqual(drive.pm_voltage(point["i_d"], point["i_q"], drive.pm_omega(speed)), drive.phase_voltage_limit() + 1e-6)
-        self.assertAlmostEqual(drive.pm_capability(1000.0)["torque"], drive.pm_rated()["torque_mtpa"], places=2)
+        self.assertAlmostEqual(drive.pm_capability(1000.0)["torque"], drive.pm_rated()["torque_mtpa"], places=9)
+
+    def test_the_largest_torque_is_the_exact_meeting_point_of_the_two_limits(self):
+        # Above the base speed the point lies on the current circle and on the voltage limit at once. A search over the
+        # d-axis current, with the largest q-axis current each value allows, never finds more and finds almost as much.
+        limit, ceiling = drive.pm_current_limit(), drive.phase_voltage_limit()
+
+        def searched(speed, points=4001):
+            omega, best = drive.pm_omega(speed), 0.0
+            for k in range(points):
+                i_d = -limit * k / (points - 1)
+                low, high = 0.0, math.sqrt(max(limit ** 2 - i_d ** 2, 0.0))
+                if drive.pm_voltage(i_d, high, omega) > ceiling:
+                    if drive.pm_voltage(i_d, 0.0, omega) > ceiling:
+                        continue
+                    for _ in range(50):
+                        middle = 0.5 * (low + high)
+                        low, high = (middle, high) if drive.pm_voltage(i_d, middle, omega) < ceiling else (low, middle)
+                    high = low
+                best = max(best, drive.pm_torque(i_d, high))
+            return best
+
+        for speed, quoted in ((4000.0, 34.9), (6000.0, 23.4), (7500.0, 15.5), (9000.0, 7.4)):
+            point = drive.pm_capability(speed)
+            self.assertAlmostEqual(math.hypot(point["i_d"], point["i_q"]), limit, places=9)
+            self.assertAlmostEqual(drive.pm_voltage(point["i_d"], point["i_q"], drive.pm_omega(speed)), ceiling, places=6)
+            self.assertAlmostEqual(point["torque"], quoted, places=1)
+            found = searched(speed)
+            self.assertLessEqual(found, point["torque"] + 1e-9)
+            self.assertLess(point["torque"] - found, 0.01)
+        self.assertEqual(drive.pm_capability(12000.0)["torque"], 0.0)      # above the speed at which no current within the limit holds the voltage
+        # The plan's worked example of the lesson on field weakening quotes the currents of the largest torque to one decimal.
+        i_d, i_q = drive.pm_mtpa(limit)
+        self.assertEqual((f"{i_d:.1f}", f"{i_q:.1f}"), ("-6.8", "21.6"))
+        self.assertIn("36.0 N m at −6.8 A and 21.6 A", (ROOT / "docs/course-plans/machines-and-drives.md").read_text(encoding="utf-8"))
 
     def test_the_transformer_is_the_one_of_the_course_network(self):
         design = drive.design()["transformer"]
@@ -347,6 +415,18 @@ class TheCoursePlant(unittest.TestCase):
         for ratio in (0.0, 3.0, 6.0, 8.0, 12.0):
             self.assertLess(plant.power_coefficient(ratio), plant.CP_MAX)
         self.assertLess(plant.CP_MAX, 16.0 / 27.0)           # below the limit of an ideal rotor
+
+    def test_the_doubly_fed_variant_the_turbine_is_compared_with(self):
+        # At the top of the speed range the stator gives the rating / 1.3 and the rotor converter three tenths of that.
+        self.assertEqual(plant.DFIG_SPEED_RANGE, 0.30)
+        stator = plant.WIND_RATED_POWER / (1.0 + plant.DFIG_SPEED_RANGE)
+        self.assertAlmostEqual(stator / 1e3, 3.85, places=2)
+        self.assertAlmostEqual(plant.dfig_converter_power(), plant.DFIG_SPEED_RANGE * stator)
+        self.assertAlmostEqual(plant.dfig_converter_power() / 1e3, 1.15, places=2)
+        self.assertAlmostEqual(plant.dfig_converter_power() / plant.WIND_RATED_POWER, 0.23, places=2)
+        plan = (ROOT / "docs/course-plans/renewable-energy.md").read_text(encoding="utf-8")
+        self.assertIn("passes 1.15 kW through its rotor converter at the top of the range, about a quarter of its rating", plan)
+        self.assertNotIn("about a third", plan)
 
     def test_the_day_is_synthetic_and_says_so(self):
         clear, cloudy = plant.day(), plant.day(cloud=True)

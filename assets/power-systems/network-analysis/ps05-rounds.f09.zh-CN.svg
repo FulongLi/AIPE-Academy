@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 375.73" width="720" height="614.84" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电压一轮一轮地稳定下来：第一轮之后，每轮去掉剩余距离的约三分之一</title>
+<desc id="figure-desc">两幅以轮数（0 到 10）为横轴的图，所示为 8 轮 之后。上图三条曲线从 1 标幺值出发，分别趋近虚线：母线 2 为 0.989，母线 3 为 0.951，母线 4 为 0.993；母线 3 变化最大，母线 4 在第一轮先升后降。下图为对数刻度，到解的最大距离从开始时的 0.0488 标幺值降到十轮后的 0.0005。8 轮 之后母线 3 的电压为 0.9502 pu，距离为 0.0011 pu，最大功率不平衡量为 0.0264 pu。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">电压一轮一轮地稳定下来：第一轮之后，每轮去掉剩余距离的约三分之一</text>
+<text x="6" y="22.55" class="s secf">上：每一轮代入之后母线 2、3、4 的电压幅值（标幺值），到所示的那一轮为止画粗线；虚线是解。下：各母线电压到解的最大距</text>
+<text x="6" y="33.18" class="s secf">离（标幺值），对数刻度。由假设数据计算，不是测量值</text>
+<g transform="translate(0 39.78)">
+<line x1="44" y1="113.12" x2="424" y2="113.12" class="grid thin"/>
+<text x="40.33" y="115.69" class="s secf num" text-anchor="end">0.95</text>
+<line x1="44" y1="27.41" x2="424" y2="27.41" class="grid thin"/>
+<text x="40.33" y="29.98" class="s secf num" text-anchor="end">1.00 pu</text>
+<line x1="44" y1="46.32" x2="424" y2="46.32" class="sec thin dash"/>
+<line x1="44" y1="111.03" x2="424" y2="111.03" class="sec thin dash"/>
+<line x1="44" y1="39.41" x2="424" y2="39.41" class="sec thin dash"/>
+<polyline points="44,27.41 80.54,27.41 117.08,38.89 153.62,46.23 190.15,49.71 226.69,50.59 263.23,50.06 299.77,48.98 336.31,47.88 372.85,47.02 409.38,46.46" class="s2 thin"/>
+<polyline points="44,27.41 80.54,27.41 117.08,38.89 153.62,46.23 190.15,49.71 226.69,50.59 263.23,50.06 299.77,48.98 336.31,47.88" class="s2 thick"/>
+<circle cx="44" cy="27.41" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="80.54" cy="27.41" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="117.08" cy="38.89" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="153.62" cy="46.23" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="190.15" cy="49.71" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="226.69" cy="50.59" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="263.23" cy="50.06" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="299.77" cy="48.98" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="336.31" cy="47.88" r="1.34" class="s2f" style="stroke:none"/>
+<circle cx="336.31" cy="47.88" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,27.41 80.54,88.86 117.08,102.73 153.62,110.64 190.15,114.44 226.69,115.46 263.23,114.96 299.77,113.85 336.31,112.71 372.85,111.8 409.38,111.2" class="s3 thin"/>
+<polyline points="44,27.41 80.54,88.86 117.08,102.73 153.62,110.64 190.15,114.44 226.69,115.46 263.23,114.96 299.77,113.85 336.31,112.71" class="s3 thick"/>
+<circle cx="44" cy="27.41" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="80.54" cy="88.86" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="117.08" cy="102.73" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="153.62" cy="110.64" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="190.15" cy="114.44" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="226.69" cy="115.46" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="263.23" cy="114.96" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="299.77" cy="113.85" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="336.31" cy="112.71" r="1.34" class="s3f" style="stroke:none"/>
+<circle cx="336.31" cy="112.71" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+<polyline points="44,27.41 80.54,20.55 117.08,32.06 153.62,39.36 190.15,42.81 226.69,43.68 263.23,43.14 299.77,42.06 336.31,40.97 372.85,40.11 409.38,39.55" class="s4 thin"/>
+<polyline points="44,27.41 80.54,20.55 117.08,32.06 153.62,39.36 190.15,42.81 226.69,43.68 263.23,43.14 299.77,42.06 336.31,40.97" class="s4 thick"/>
+<circle cx="44" cy="27.41" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="80.54" cy="20.55" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="117.08" cy="32.06" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="153.62" cy="39.36" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="190.15" cy="42.81" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="226.69" cy="43.68" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="263.23" cy="43.14" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="299.77" cy="42.06" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="336.31" cy="40.97" r="1.34" class="s4f" style="stroke:none"/>
+<circle cx="336.31" cy="40.97" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="130.27" x2="424" y2="130.27" class="zero thin"/>
+<line x1="44" y1="216.53" x2="424" y2="216.53" class="grid thin"/>
+<text x="40.33" y="219.1" class="s secf num" text-anchor="end">0.001</text>
+<line x1="44" y1="182.93" x2="424" y2="182.93" class="grid thin"/>
+<text x="40.33" y="185.5" class="s secf num" text-anchor="end">0.01</text>
+<line x1="44" y1="149.33" x2="424" y2="149.33" class="grid thin"/>
+<text x="40.33" y="151.9" class="s secf num" text-anchor="end">0.1 pu</text>
+<text x="44" y="242.5" class="s secf num" text-anchor="middle">0</text>
+<text x="117.08" y="242.5" class="s secf num" text-anchor="middle">2</text>
+<text x="190.15" y="242.5" class="s secf num" text-anchor="middle">4</text>
+<text x="263.23" y="242.5" class="s secf num" text-anchor="middle">6</text>
+<text x="336.31" y="242.5" class="s secf num" text-anchor="middle">8</text>
+<text x="409.38" y="242.5" class="s secf num" text-anchor="middle">10</text>
+<polyline points="44,159.79 80.54,175.86 117.08,182.05 153.62,187.62 190.15,193.33 226.69,199.06 263.23,203.97 299.77,209.06 336.31,214.65 372.85,220.58 409.38,226.1" class="ink thin"/>
+<polyline points="44,159.79 80.54,175.86 117.08,182.05 153.62,187.62 190.15,193.33 226.69,199.06 263.23,203.97 299.77,209.06 336.31,214.65" class="ink thick"/>
+<circle cx="44" cy="159.79" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="80.54" cy="175.86" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="117.08" cy="182.05" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="153.62" cy="187.62" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="190.15" cy="193.33" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="226.69" cy="199.06" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="263.23" cy="203.97" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="299.77" cy="209.06" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="336.31" cy="214.65" r="1.34" class="inkf" style="stroke:none"/>
+<circle cx="336.31" cy="214.65" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="44" y1="233.33" x2="424" y2="233.33" class="zero thin"/>
+<text x="6" y="259.67" class="num" text-anchor="start">8 轮之后：母线 3 为 0.9502 pu</text>
+<text x="6" y="271.59" class="num" text-anchor="start">到解的最大距离：0.0011 pu</text>
+<text x="6" y="283.51" class="num" text-anchor="start">最大功率不平衡量：0.0264 pu</text>
+</g>
+<g transform="translate(0 332.47)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s2 thick"/>
+<text x="23.11" y="13.57" class="s">母线 2</text>
+<line x1="59.99" y1="11.22" x2="73.44" y2="11.22" class="s3 thick"/>
+<text x="77.1" y="13.57" class="s">母线 3</text>
+<line x1="113.98" y1="11.22" x2="127.43" y2="11.22" class="s4 thick"/>
+<text x="131.09" y="13.57" class="s">母线 4</text>
+<line x1="167.97" y1="11.22" x2="181.42" y2="11.22" class="sec dash thick"/>
+<text x="185.08" y="13.57" class="s">解</text>
+<line x1="206.42" y1="11.22" x2="219.86" y2="11.22" class="ink thick"/>
+<text x="223.53" y="13.57" class="s">到解的最大距离</text>
+<text x="6" y="27.13" class="s secf">横轴：代入的轮数，各母线按 2、3、4 的顺序计算；第 0 轮是起点，各电压均为 1 pu。实验脚本需要 63 轮，前后两轮才相差</text>
+<text x="6" y="37.77" class="s secf">不到 10⁻¹² pu。</text>
+</g>
+</svg>

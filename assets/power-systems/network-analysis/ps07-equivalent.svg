@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 354.99" width="720" height="580.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Seen from the fault, the whole network is one source behind one impedance</title>
+<desc id="figure-desc">Two circuits side by side. On the left a voltage source of 1 per unit feeds, from top to bottom, the reactance of the grid j0.005, bus 1, the transformer impedance 0.01 + j0.0387, bus 2, the impedance of cable A 0.08 + j0.02 and bus 3, which the fault joins to the reference. On the right the same source feeds one impedance of 0.09 + j0.0637 per unit, the sum of the three, and the fault at bus 3. The fault current is 1.31 kA.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Seen from the fault, the whole network is one source behind one impedance</text>
+<text x="6" y="22.55" class="s secf">Three-phase fault at bus 3: left, the impedance diagram of the path, per unit on 100 kVA; right, the</text>
+<text x="6" y="33.18" class="s secf">same reduced to one impedance. One phase, load neglected, 1 pu before the fault. Calculated from assumed</text>
+<text x="6" y="43.82" class="s secf">data</text>
+<g transform="translate(0 15.86)">
+<rect x="335.56" y="134.5" width="18.2" height="39" rx="2.44" class="accent f"/>
+<polyline points="58.66,37 123.66,37 123.66,50" class="ink"/>
+<polyline points="123.66,102 123.66,115" class="ink"/>
+<polyline points="123.66,115 123.66,128" class="ink"/>
+<polyline points="123.66,180 123.66,193" class="ink"/>
+<polyline points="123.66,193 123.66,206" class="ink"/>
+<polyline points="123.66,258 123.66,271" class="ink"/>
+<polyline points="123.66,271 123.66,297" class="ink"/>
+<polyline points="279.66,115 344.66,115 344.66,128" class="ink"/>
+<polyline points="344.66,180 344.66,193" class="ink"/>
+<polyline points="344.66,193 344.66,219" class="ink"/>
+<rect x="97.66" y="113.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="97.66" y="191.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="97.66" y="269.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="318.66" y="191.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 58.66 76 L 58.66 89" class="ink"/>
+<path d="M 71.66 63 C 71.66 70.18 65.83 76 58.66 76 C 51.48 76 45.66 70.18 45.66 63 C 45.66 55.82 51.48 50 58.66 50 C 65.83 50 71.66 55.82 71.66 63 Z" class="ink"/>
+<path d="M 58.66 37 L 58.66 50" class="ink"/>
+<path d="M 51.51 63 C 53.85 54.94 56.32 54.94 58.66 63 C 61 71.06 63.47 71.06 65.81 63" class="ink"/>
+<path d="M 52.16 95.5 L 65.16 95.5" class="ink"/>
+<path d="M 54.76 98.1 L 62.56 98.1" class="ink"/>
+<path d="M 57.36 100.7 L 59.96 100.7" class="ink"/>
+<path d="M 58.66 89 L 58.66 95.5" class="ink"/>
+<path d="M 123.66 50 L 123.66 59.75" class="ink"/>
+<path d="M 123.66 92.25 L 123.66 102" class="ink"/>
+<path d="M 118.46 59.75 L 128.86 59.75 L 128.86 92.25 L 118.46 92.25 Z" class="ink"/>
+<path d="M 123.66 128 L 123.66 137.75" class="ink"/>
+<path d="M 123.66 170.25 L 123.66 180" class="ink"/>
+<path d="M 118.46 137.75 L 128.86 137.75 L 128.86 170.25 L 118.46 170.25 Z" class="ink"/>
+<path d="M 123.66 206 L 123.66 215.75" class="ink"/>
+<path d="M 123.66 248.25 L 123.66 258" class="ink"/>
+<path d="M 118.46 215.75 L 128.86 215.75 L 128.86 248.25 L 118.46 248.25 Z" class="ink"/>
+<path d="M 117.16 303.5 L 130.16 303.5" class="ink"/>
+<path d="M 119.76 306.1 L 127.56 306.1" class="ink"/>
+<path d="M 122.36 308.7 L 124.96 308.7" class="ink"/>
+<path d="M 123.66 297 L 123.66 303.5" class="ink"/>
+<path d="M 279.66 154 L 279.66 167" class="ink"/>
+<path d="M 292.66 141 C 292.66 148.18 286.83 154 279.66 154 C 272.48 154 266.66 148.18 266.66 141 C 266.66 133.82 272.48 128 279.66 128 C 286.83 128 292.66 133.82 292.66 141 Z" class="ink"/>
+<path d="M 279.66 115 L 279.66 128" class="ink"/>
+<path d="M 272.51 141 C 274.85 132.94 277.32 132.94 279.66 141 C 282 149.06 284.47 149.06 286.81 141" class="ink"/>
+<path d="M 273.16 173.5 L 286.16 173.5" class="ink"/>
+<path d="M 275.76 176.1 L 283.56 176.1" class="ink"/>
+<path d="M 278.36 178.7 L 280.96 178.7" class="ink"/>
+<path d="M 279.66 167 L 279.66 173.5" class="ink"/>
+<path d="M 344.66 128 L 344.66 137.75" class="ink"/>
+<path d="M 344.66 170.25 L 344.66 180" class="ink"/>
+<path d="M 339.46 137.75 L 349.86 137.75 L 349.86 170.25 L 339.46 170.25 Z" class="ink"/>
+<path d="M 338.16 225.5 L 351.16 225.5" class="ink"/>
+<path d="M 340.76 228.1 L 348.56 228.1" class="ink"/>
+<path d="M 343.36 230.7 L 345.96 230.7" class="ink"/>
+<path d="M 344.66 219 L 344.66 225.5" class="ink"/>
+<text x="37.86" y="65.98" class="" text-anchor="end">1 pu</text>
+<text x="136.66" y="74.01" class="" text-anchor="start">grid</text>
+<text x="136.66" y="83.94" class="secf" text-anchor="start">j0.005</text>
+<text x="91.16" y="117.98" class="" text-anchor="end">bus 1</text>
+<text x="136.66" y="152.01" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="136.66" y="161.94" class="secf" text-anchor="start">0.01 + j0.0387</text>
+<text x="91.16" y="195.98" class="" text-anchor="end">bus 2</text>
+<text x="136.66" y="230.01" class="" text-anchor="start">cable A</text>
+<text x="136.66" y="239.94" class="secf" text-anchor="start">0.08 + j0.02</text>
+<text x="91.16" y="273.98" class="" text-anchor="end">bus 3</text>
+<text x="137.96" y="305.83" class="" text-anchor="start">fault</text>
+<text x="258.86" y="143.98" class="" text-anchor="end">1 pu</text>
+<text x="357.66" y="152.01" class="" text-anchor="start"><tspan font-style="italic">z</tspan></text>
+<text x="357.66" y="161.94" class="secf" text-anchor="start">0.09 + j0.0637</text>
+<text x="312.16" y="195.98" class="" text-anchor="end">bus 3</text>
+<text x="358.96" y="222.86" class="" text-anchor="start">fault</text>
+<text x="358.96" y="232.79" class="secf" text-anchor="start">1.31 kA</text>
+</g>
+<g transform="translate(0 328.23)">
+<text x="6" y="10.63" class="s secf">Impedances in series add: 0.09 + j0.0637 pu, a magnitude of 0.1103 pu. The fault current is 1 pu divided</text>
+<text x="6" y="21.27" class="s secf">by it: 9.07 pu, 1.31 kA at 400 V (RMS, symmetrical).</text>
+</g>
+</svg>
