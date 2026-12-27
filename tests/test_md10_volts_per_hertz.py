@@ -41,7 +41,7 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
             f(v(i["frequency"]), 0, "Hz"), f(v(i["synchronous_speed"]), 0, "rpm"),
             f(v(plain["voltage"]), 0, "V"), f(v(plain["breakdown_torque"]), 0, "N m"), f(v(rated["breakdown_torque"]), 0, "N m"),
             f(v(boosted["voltage"]), 1, "V"), f(v(boosted["voltage_above_plain"]), 1, "V"), f(v(boosted["breakdown_torque"]), 0, "N m"),
-            f(v(boosted["fan"]["speed"]), 0, "rpm"), f(v(boosted["fan"]["torque"]), 1, "N m"), f(v(boosted["fan"]["current"]), 2, "A"),
+            f(v(boosted["fan"]["speed"]), 1, "rpm"), f(v(boosted["fan"]["torque"]), 1, "N m"), f(v(boosted["fan"]["current"]), 2, "A"),
             f(100 * v(boosted["fan"]["flux"]), 1, "%"), f(100 * v(low["flux"]), 1, "%"), f(v(low["frequency"]), 0, "Hz"),
             f(v(far["frequency"]), 0, "Hz"), f(v(top["breakdown_torque"]), 0, "N m"), f(v(top["frequency"]), 0, "Hz"),
             f(v(d["above_rated"]["fan_reaches_rated_current_at"]), 1, "Hz"),
@@ -151,13 +151,18 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
         d = lab.analyse()
         at_rated = drive.im_rated()
         rated = d["rated"]
-        # The fan: the square law through 80 % of the rated shaft torque at rated speed; friction and windage as a
-        # constant torque, the 75 W of the design over the rated speed, which is the difference of the two rated torques.
-        self.assertAlmostEqual(v(rated["fan_torque_at_rated_speed"]), drive.LOAD_SHARE * at_rated["shaft_torque"])
+        # The load is the design's: friction and fan together are 80 % of the rated air-gap torque at rated speed, with
+        # the coefficient of drive_design.fan_coefficient; the friction is friction and windage as a constant torque,
+        # the 75 W of the design over the rated speed, which is the difference of the two rated torques.
+        self.assertAlmostEqual(v(rated["load_torque_at_rated_speed"]), drive.LOAD_SHARE * at_rated["torque"])
+        self.assertEqual(v(rated["fan_coefficient"]), drive.fan_coefficient(at_rated["torque"], drive.IM_FRICTION_LOSS / at_rated["speed"], at_rated["speed"]))
+        self.assertEqual(lab.fan_coefficient(), v(rated["fan_coefficient"]))
+        self.assertAlmostEqual(lab.fan_torque(at_rated["speed"], 0.4), 0.4 * at_rated["torque"])
         self.assertAlmostEqual(v(rated["friction_and_windage_torque"]), drive.IM_FRICTION_LOSS / at_rated["speed"])
         self.assertAlmostEqual(v(rated["friction_and_windage_torque"]), at_rated["torque"] - at_rated["shaft_torque"])
-        self.assertAlmostEqual(lab.fan_torque(at_rated["speed"]), drive.LOAD_SHARE * at_rated["shaft_torque"] + drive.IM_FRICTION_LOSS / at_rated["speed"])
-        self.assertAlmostEqual(lab.fan_torque(0.5 * at_rated["speed"]) - lab.fan_torque(0.0), 0.25 * drive.LOAD_SHARE * at_rated["shaft_torque"])
+        self.assertAlmostEqual(lab.fan_torque(at_rated["speed"]), drive.LOAD_SHARE * at_rated["torque"])
+        self.assertAlmostEqual(lab.fan_torque(0.0), drive.IM_FRICTION_LOSS / at_rated["speed"])
+        self.assertAlmostEqual(lab.fan_torque(0.5 * at_rated["speed"]) - lab.fan_torque(0.0), 0.25 * (drive.LOAD_SHARE * at_rated["torque"] - lab.fan_torque(0.0)))
         for r in d["against_frequency"]:
             omega = v(r["speed"]) * math.pi / 30.0
             # Each point balances the torques, below the synchronous speed and on the steep side of the breakdown.
@@ -166,7 +171,7 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
             self.assertGreater(v(r["speed"]), v(r["breakdown_speed"]))
             self.assertAlmostEqual(v(r["synchronous_speed"]), 60.0 * v(r["frequency"]) / drive.IM_POLE_PAIRS)
             self.assertAlmostEqual(v(r["slip_speed"]), v(r["synchronous_speed"]) - v(r["speed"]))
-        # "At 25 Hz it runs at 742 rpm, a little below the synchronous 750 rpm."
+        # "At 25 Hz it runs at 741.9 rpm, a little below the synchronous 750 rpm."
         here = row_at(d, 25.0)
         self.assertEqual(v(here["speed"]), v(d["at_frequency"]["boosted"]["fan"]["speed"]))
         self.assertLess(v(here["slip_speed"]), 10.0)
@@ -221,7 +226,7 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
     def test_the_lab_runs_and_refuses(self):
         result = lesson_checks.lab_runs_and_refuses(self, SCRIPT, ["--frequency", "0"])
         self.assertEqual(result["inputs"]["frequency"]["value"], drive.IM_FREQUENCY / 2.0)
-        for bad in (["--frequency", "-5"], ["--frequency", "4"], ["--frequency", "61"], ["--frequency", "nan"], ["--load-share", "0"], ["--load-share", "1.5"]):
+        for bad in (["--frequency", "-5"], ["--frequency", "4"], ["--frequency", "61"], ["--frequency", "nan"], ["--load-share", "0"], ["--load-share", "0.005"], ["--load-share", "1.5"]):
             self.assertEqual(lesson_checks.run_cli(SCRIPT, *bad).returncode, 2, bad)
         for good in (["--frequency", "10"], ["--frequency", "60"], ["--load-share", "0.4"]):
             self.assertEqual(lesson_checks.run_cli(SCRIPT, *good).returncode, 0, good)
@@ -244,11 +249,11 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
 
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.", "air-gap torques",
-                                          "line-to-line RMS", "friction and windage", "a real machine saturates", "steady states only",
+                                          "line-to-line RMS", "friction and windage", "fixed boost", "with the boost, at every frequency", "a real machine saturates", "steady states only",
                                           "induction-machine-torque-speed-and-starting.md", "induction-machine-slip-and-equivalent-circuit.md",
                                           "mechanical-load-and-four-quadrant-operation.md", "third-harmonic-injection-and-svm.md")),
                                   ("zh-CN", ("假设值", "不对应任何产品", "恒压频比控制", "磁通", "最大转矩", "同步转速", "机械特性", "气隙转矩", "线电压有效值",
-                                             "摩擦与风阻", "induction-machine-torque-speed-and-starting.zh-CN.md", "third-harmonic-injection-and-svm.zh-CN.md"))):
+                                             "摩擦与通风损耗", "低频电压补偿", "驱动器", "induction-machine-torque-speed-and-starting.zh-CN.md", "third-harmonic-injection-and-svm.zh-CN.md"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
         self.assertTrue(any("assumed" in line for line in lab.analyse()["assumptions"]))
@@ -275,7 +280,7 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
         values, wanted = [], []
         for row in rows:
             values.append(f(v(row["frequency"]), 0, "Hz"))
-            readouts = [f(v(row["speed"]), 0, "rpm"), f(v(row["breakdown_torque"]), 0, "N m"), f(v(row["current"]), 2, "A")]
+            readouts = [f(v(row["speed"]), 1, "rpm"), f(v(row["breakdown_torque"]), 0, "N m"), f(v(row["current"]), 2, "A")]
             wanted.append({"readouts": {"en": readouts, "zh-CN": readouts},
                            "drawn": readouts + [values[-1], f(v(row["voltage"]), 1, "V"), f(100 * v(row["flux"]), 1, "%"), f(drive.im_rated()["stator_current"], 2, "A")]})
             # Above the rated frequency the voltage stays at the rated value of the machine.
@@ -287,7 +292,7 @@ class VoltsPerHertzControl(LessonChecks, unittest.TestCase):
             self.assertEqual("above the rated" in step["alt"]["en"], v(row["current_over_rated"]) > 1.0)
         # No value of a frame sits on a rounding edge (a half that Python rounds to even).
         for row in rows:
-            for value, digits in ((v(row["speed"]), 0), (v(row["breakdown_torque"]), 0), (v(row["current"]), 2), (v(row["voltage"]), 1), (100 * v(row["flux"]), 1)):
+            for value, digits in ((v(row["speed"]), 1), (v(row["breakdown_torque"]), 0), (v(row["current"]), 2), (v(row["voltage"]), 1), (100 * v(row["flux"]), 1)):
                 scaled = value * 10 ** digits
                 self.assertGreater(abs(scaled - math.floor(scaled) - 0.5), 1e-6, (row["frequency"], value))
 

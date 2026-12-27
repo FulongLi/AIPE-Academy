@@ -190,8 +190,11 @@ class SynchronousMachineFieldAndReluctanceTorque(LessonChecks, unittest.TestCase
     def test_what_the_lesson_must_say(self):
         for language, phrases in (("en", ("representative and assumed", "describe no product", "No AIPE tool is needed for this lesson.", "air-gap torques",
                                           "peak values of one phase", "an EMF behind the synchronous reactance", "positive in a motor", "over-excited",
+                                          "The network model of the synchronous machine is an EMF behind the synchronous reactance", "Power-system studies use a network model",
+                                          "in a generator $$E$$ leads $$V$$", "falls out of step", "not the 90°", "round-rotor machine", "one such relation per axis",
                                           "windings-mmf-and-the-rotating-field.md", "force-torque-and-back-emf.md")),
-                                  ("zh-CN", ("假设值", "不对应任何产品", "功角", "磁阻转矩", "同步电抗", "电动势", "凸极", "隐极", "过励", "气隙转矩",
+                                  ("zh-CN", ("假设值", "不对应任何产品", "功角", "磁阻转矩", "同步电抗", "电动势", "凸极", "隐极", "过励", "气隙转矩", "同步电机的电网模型是同步电抗后面的一个电动势", "电力系统分析", "失步", "内置式永磁体", "永磁同步电机",
+                                             "驱动器允许", "在发电机中 $$E$$ 超前 $$V$$",
                                              "windings-mmf-and-the-rotating-field.zh-CN.md", "force-torque-and-back-emf.zh-CN.md"))):
             for phrase in phrases:
                 self.assertIn(phrase, self.text(language=language))
@@ -227,6 +230,27 @@ class SynchronousMachineFieldAndReluctanceTorque(LessonChecks, unittest.TestCase
                            "drawn": readouts + [values[-1], f(v(row["current_peak"]), 1, "A"), f(v(d["inputs"]["current_limit_peak"]), 1, "A"),
                                                 f(v(peak["torque"]), 1, "N m"), f(v(peak["load_angle"]), 1) + DEGREE]})
         self.frames_show("md11-load-angle", values, wanted)
+        # A frame beyond the peak of the sum says in its drawn text that it is no stable point on a fixed supply, and in its
+        # alternative text; the frames before the peak say that they are stable. The texts differ by one word.
+        data = self.manifest("md11-load-angle")
+        self.assertEqual([step["number"] for step in data["steps"]], list(lab.STEPS))
+        folder = lesson_checks.ROOT / "assets/machines-and-drives/dc-and-ac-machines"
+        for number, (step, row) in enumerate(zip(data["steps"], d["against_load_angle"]), start=1):
+            beyond = v(row["load_angle"]) > v(d["peak"]["load_angle"])
+            self.assertEqual("not a stable point" in step["alt"]["en"], beyond)
+            self.assertEqual("不是稳定工作点" in step["alt"]["zh-CN"], beyond)
+            for suffix, text in ((".svg", "Not a stable point on a fixed supply" if beyond else "A stable point on a fixed supply"),
+                                 (".zh-CN.svg", "接固定电源时不是稳定工作点" if beyond else "接固定电源时是稳定工作点")):
+                for edition in (suffix, suffix.replace(".svg", ".narrow.svg")):
+                    drawn = (folder / f"md11-load-angle.f{number:02d}{edition}").read_text(encoding="utf-8") if number - 1 != data["default"] \
+                        else (folder / f"md11-load-angle{edition}").read_text(encoding="utf-8")
+                    self.assertIn(">" + text + "<", drawn, (number, edition))
+        self.assertEqual([v(r["load_angle"]) for r in d["against_load_angle"] if v(r["load_angle"]) > v(d["peak"]["load_angle"])], [120.0, 135.0, 150.0, 165.0])
+        # Beyond the peak the torque falls as the angle grows: no stable point at a fixed voltage and frequency.
+        rows = d["against_load_angle"]
+        for before, after in zip(rows, rows[1:]):
+            if v(before["load_angle"]) > v(d["peak"]["load_angle"]):
+                self.assertLess(v(after["torque"]), v(before["torque"]))
 
 
 if __name__ == "__main__":

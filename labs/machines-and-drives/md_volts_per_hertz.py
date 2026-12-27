@@ -11,8 +11,8 @@ Purpose
 Inputs (the defaults are the course drive, labs/machines-and-drives/drive_design.py)
     --frequency    the frequency the worked example is computed at, in hertz, within the range of the interactive
                    figure: from a tenth of the rated frequency to 1.2 times it (default: half the rated frequency)
-    --load-share   share of the rated shaft torque that the fan asks for at rated speed, above 0 and at most 1
-                   (default: that of the design)
+    --load-share   share of the rated air-gap torque that friction and fan together ask for at rated speed, at most 1
+                   and large enough to leave the fan a part beside the friction (default: that of the design)
 
 Model
     circuit       one phase of the star equivalent, as in labs/machines-and-drives/md_induction_torque.py, whose
@@ -29,10 +29,12 @@ Model
                   current of the core-loss resistance). Above the rated frequency: V_rated. The figures use this law.
     fixed boost   for comparison, the classical open-loop setting: R_s times the rated line current, added to the
                   plain law in magnitude and limited to V_rated
-    load          the fan of the course drive: a shaft torque k w^2 that reaches the load share of the rated shaft
-                  torque at the rated speed. Friction and windage, 75 W at rated speed in the design, is taken as a
-                  constant torque (that power over the rated speed) at every speed. The operating point is where
-                  the air-gap torque equals the fan torque plus the friction-and-windage torque.
+    load          the fan of the course drive, as the design defines it: friction and fan together reach the load
+                  share of the rated air-gap torque at the rated speed. The friction is the friction and windage of
+                  the machine itself, 75 W at rated speed in the design, taken as a constant torque (that power over
+                  the rated speed) at every speed; the fan adds k w^2 with k = drive_design.fan_coefficient(rated
+                  air-gap torque, friction torque, rated speed). The operating point is where the air-gap torque
+                  equals the two together.
     limit         the inverter of the course could give more voltage than the machine is rated for; the control
                   holds the rated voltage of the machine above the rated frequency
 
@@ -46,7 +48,8 @@ Validation performed by the script
     the boost the flux at rated torque is the rated flux and the slip speed is that of the rated point at every
     frequency up to the rated one; at the rated frequency the boosted voltage is the rated voltage. Every operating
     point balances the torques, lies on the stable side of the breakdown and is stable against the load. At the
-    rated speed the fan asks for the load share of the rated shaft torque.
+    rated speed friction and fan together ask for the load share of the rated air-gap torque, and the coefficient
+    of the fan is that of drive_design.fan_coefficient.
 
 Limits
     A calculation on a linear circuit in steady state with constant, assumed parameters, not a measurement. No
@@ -143,12 +146,14 @@ def friction_torque() -> float:
 
 
 def fan_coefficient(load_share: float = drive.LOAD_SHARE) -> float:
+    """k of the load torque friction + k w^2 that reaches the load share of the rated air-gap torque at rated speed."""
     rated = rated_point()
-    return load_share * rated["shaft_torque"] / rated["speed"] ** 2
+    design = drive.fan_coefficient(rated["torque"], friction_torque(), rated["speed"])
+    return design + (load_share - drive.LOAD_SHARE) * rated["torque"] / rated["speed"] ** 2
 
 
 def fan_torque(omega: float, load_share: float = drive.LOAD_SHARE) -> float:
-    """What the air-gap torque must balance at a speed: the fan and friction and windage."""
+    """What the air-gap torque must balance at a speed: friction and windage and the fan."""
     return fan_coefficient(load_share) * omega ** 2 + friction_torque()
 
 
@@ -262,9 +267,9 @@ def at_rated_current(frequency: float) -> dict:
 def analyse(frequency: float = TAUGHT_FREQUENCY, load_share: float = drive.LOAD_SHARE) -> dict:
     core.within("frequency", frequency, LOWEST, HIGHEST)
     core.finite("load-share", load_share)
-    if not 0.0 < load_share <= 1.0:
-        raise ValueError(f"load-share must be above 0 and at most 1, got {load_share!r}")
     rated = rated_point()
+    if not friction_torque() / rated["torque"] < load_share <= 1.0:
+        raise ValueError(f"load-share must be at most 1 and above the share of friction and windage alone, got {load_share!r}")
     i_rated, e_rated = rated_phasors()
     sync_rated = drive.rpm(drive.im_synchronous_speed())
     rated_slip_speed = sync_rated * rated["slip"]
@@ -279,7 +284,8 @@ def analyse(frequency: float = TAUGHT_FREQUENCY, load_share: float = drive.LOAD_
                        "the torque is that of the course drive")
     core.check(abs(flux(rated["slip"], drive.IM_VOLTAGE, drive.IM_FREQUENCY) - 1.0) < 1e-12, "the flux is 1 at the rated point")
     core.check(abs(boosted_voltage(drive.IM_FREQUENCY) - drive.IM_VOLTAGE) < 1e-9, "at the rated frequency the boosted voltage is the rated voltage")
-    core.check(abs(fan_torque(rated["speed"], load_share) - friction_torque() - load_share * rated["shaft_torque"]) < 1e-9, "the fan asks for its share at rated speed")
+    core.check(abs(fan_torque(rated["speed"], load_share) - load_share * rated["torque"]) < 1e-9, "friction and fan ask for their share at rated speed")
+    core.check(abs(fan_coefficient() - drive.fan_coefficient(rated["torque"], friction_torque(), rated["speed"])) < 1e-15, "the fan is that of the design")
     core.check(abs(rated["torque"] - friction_torque() - rated["shaft_torque"]) < 1e-9, "friction and windage is the difference of the two rated torques")
     # With the boost the flux at rated torque is the rated flux and the slip speed is that of the rated point.
     for f in FREQUENCIES:
@@ -336,7 +342,7 @@ def analyse(frequency: float = TAUGHT_FREQUENCY, load_share: float = drive.LOAD_
                   "torque": q(rated["torque"], "N m"), "shaft_torque": q(rated["shaft_torque"], "N m"),
                   "air_gap_voltage": q(abs(e_rated) * ROOT3, "V"), "breakdown_torque": q(drive.im_breakdown()["torque"], "N m"),
                   "friction_and_windage_torque": q(friction_torque(), "N m"), "fan_coefficient": q(fan_coefficient(load_share), "N m s2/rad2"),
-                  "fan_torque_at_rated_speed": q(load_share * rated["shaft_torque"], "N m")},
+                  "load_torque_at_rated_speed": q(load_share * rated["torque"], "N m")},
         "at_frequency": here,
         "against_frequency": rows,
         "flux_against_frequency": {"least_frequency_for_rated_torque_without_boost": q(least, "Hz"),
@@ -354,8 +360,9 @@ def analyse(frequency: float = TAUGHT_FREQUENCY, load_share: float = drive.LOAD_
                       else q(held_here["speed"]["value"] - fan_here["speed"]["value"], "rpm")},
         "assumptions": [core.ASSUMED,
                         "One phase of the star equivalent with constant parameters; voltages are line-to-line RMS, currents RMS line currents, torques air-gap torques.",
-                        "The load is the fan of the course drive, a shaft torque with the square of the speed; friction and windage is a constant torque, "
-                        "its power in the design over the rated speed. The operating point balances the air-gap torque against the two.",
+                        "The load is the fan of the course drive as the design defines it: friction and fan together reach the load share of the rated "
+                        "air-gap torque at the rated speed. The friction is the friction and windage of the machine, a constant torque (its power in the "
+                        "design over the rated speed); the fan adds a torque with the square of the speed.",
                         "The boost is the voltage that keeps the rated flux at the rated torque; above the rated frequency the voltage is the rated voltage of the machine.",
                         "The flux is the voltage across the magnetising branch per hertz, relative to the rated point."],
         "limitations": core.LIMITATIONS + ["A linear circuit in steady state: no saturation, so a flux above the rated flux is what the linear circuit gives and "
@@ -366,7 +373,7 @@ def analyse(frequency: float = TAUGHT_FREQUENCY, load_share: float = drive.LOAD_
 def main() -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--frequency", type=float, default=TAUGHT_FREQUENCY, help="frequency of the worked example in hertz (default: %(default)s)")
-    parser.add_argument("--load-share", type=float, default=drive.LOAD_SHARE, help="share of the rated shaft torque the fan asks for at rated speed (default: %(default)s)")
+    parser.add_argument("--load-share", type=float, default=drive.LOAD_SHARE, help="share of the rated air-gap torque that friction and fan ask for at rated speed (default: %(default)s)")
     args = parser.parse_args()
     return analyse(args.frequency, args.load_share)
 

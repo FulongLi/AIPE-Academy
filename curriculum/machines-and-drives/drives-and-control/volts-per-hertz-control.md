@@ -16,11 +16,11 @@ An induction machine runs just below its synchronous speed, and the frequency se
 
 *Figure 1. Torque-speed curves of the induction machine of the course drive at six frequencies, with its fan load.*
 
-The machine is the induction machine of the course drive: 7.5 kW, 400 V, 50 Hz, four poles. All its parameters are representative and assumed; they describe no product. Voltages are line-to-line RMS, currents are RMS and torques are air-gap torques.
+The induction machine of the course drive: 7.5 kW, 400 V, 50 Hz, four poles. All its parameters are representative and assumed; they describe no product. Voltages are line-to-line RMS, currents are RMS and torques are air-gap torques.
 
 [The torque-speed curve, starting and the two tests](../dc-and-ac-machines/induction-machine-torque-speed-and-starting.md) gave the curve at 50 Hz. An inverter chooses the frequency $$f$$, and the curve moves with the synchronous speed.
 
-The load is the fan of the course drive: a torque with the square of the speed, 80 % of the rated shaft torque at rated speed, plus friction and windage as a small constant torque. The drive settles where the two curves cross ([The mechanical side: load, inertia and four quadrants](mechanical-load-and-four-quadrant-operation.md)).
+The load is the fan of the design: the machine's own friction and windage, a small constant torque, plus a fan torque with the square of the speed, together 80 % of the rated torque at rated speed. The drive settles where the two curves cross ([The mechanical side: load, inertia and four quadrants](mechanical-load-and-four-quadrant-operation.md)).
 
 ## The flux is the voltage per hertz
 
@@ -44,7 +44,7 @@ Above 50 Hz the voltage stays at the 400 V the machine is rated for, although th
 
 *Figure 3. The curve and the operating point on the fan load at one frequency, here 25 Hz. On the AIPE website the frequency can be changed.*
 
-With the flux held, the steep part of the curve keeps its slope and slides along the speed axis; only the peak is lower at low frequency. The fan settles on the steep part: at 25 Hz it runs at 742 rpm, a little below the synchronous 750 rpm.
+With the flux held, the steep part of the curve keeps its slope and slides along the speed axis; only the peak is lower at low frequency. The fan settles on the steep part: at 25 Hz it runs at 741.9 rpm, a little below the synchronous 750 rpm.
 
 ## Low frequency: the stator resistance takes its share
 
@@ -62,7 +62,9 @@ $$
 
 A good estimate of the added phase voltage is $$R_s I_N \cos\varphi\,(1 - f/f_N)$$. At 25 Hz the formula gives 206.2 V line-to-line in place of 200 V.
 
-The boost fits one load only: on the lightly loaded fan it gives 105.7 % of the rated flux at 25 Hz and 131.5 % at 5 Hz, where a real machine saturates. A fan needs little or no boost. Figures 1 and 3 use this boost.
+The boost fits one load only: on the fan it gives 105.7 % of the rated flux at 25 Hz and 131.5 % at 5 Hz, where a real machine saturates. A fan needs little or no boost. Figures 1 and 3 use this boost.
+
+This boost vanishes at 50 Hz. Most drives offer another setting, a fixed boost of a few volts at every frequency, which the lab prints for comparison (`fixed_boost`).
 
 ## Above rated frequency: constant power
 
@@ -70,11 +72,11 @@ The boost fits one load only: on the lightly loaded fan it gives 105.7 % of the 
 
 *Figure 5. Torque at the rated current and breakdown torque, from 5 Hz to 100 Hz.*
 
-Up to 50 Hz the flux is held and the rated current gives the rated torque: the region of constant torque. Above, the flux falls as $$1/f$$.
+Up to 50 Hz the flux is held and the rated current gives the rated torque: the region of constant torque.
 
-The torque at the rated current falls about as $$1/f$$, so the shaft power stays near 7.5 kW. The breakdown torque falls about as $$1/f^2$$, to 110 N m at 60 Hz.
+Above, the torque at the rated current falls about as $$1/f$$, so the shaft power stays near 7.5 kW. The breakdown torque falls about as $$1/f^2$$, to 110 N m at 60 Hz.
 
-The fan asks for ever more torque: from 54.2 Hz on it needs more than the rated current.
+From 54.2 Hz on the fan needs more than the rated current.
 
 ## What open-loop control cannot do
 
@@ -82,11 +84,11 @@ The fan asks for ever more torque: from 54.2 Hz on it needs more than the rated 
 
 *Figure 6. How far the speed lies below the command, at rated torque and on the fan load.*
 
-Nothing measures the speed. It lies below the commanded synchronous speed by the slip, and the load sets the slip: 42.6 rpm at rated torque, at every frequency up to 50 Hz.
+Nothing measures the speed. It lies below the commanded synchronous speed by the slip, which the load sets: 42.6 rpm at rated torque with the boost, at every frequency up to 50 Hz.
 
 At 25 Hz that is 5.7 % of the command. If the load there rises from the fan to rated torque, the speed falls by 34 rpm.
 
-The lab computes steady states only. A real machine answers a step of the frequency slowly and with oscillation, because nothing controls its flux and its torque directly; such a drive therefore ramps the frequency.
+The lab computes steady states only. A real machine answers a frequency step slowly and with oscillation, because nothing controls its flux and torque directly; so such a drive ramps the frequency.
 
 ## Worked example
 
@@ -96,7 +98,7 @@ The induction machine of the course drive at 25 Hz; every value is assumed.
 2. Breakdown torque at 200 V: 123 N m, against 153 N m at 400 V and 50 Hz.
 3. Boost for rated torque: the formula gives 206.2 V, which is 6.2 V more.
 4. Breakdown torque at 206.2 V: 130 N m. At breakdown the current is far larger, and so is the drop.
-5. On the fan load with the boost: 742 rpm, 10.7 N m and 7.20 A.
+5. On the fan load with the boost: 741.9 rpm, 10.7 N m and 7.19 A.
 
 A calculation on a linear circuit with assumed parameters, not a measurement: a real machine saturates, and its stator resistance changes with temperature.
 

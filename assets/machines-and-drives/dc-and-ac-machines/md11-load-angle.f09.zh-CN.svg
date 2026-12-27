@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380.18" width="720" height="622.11" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">内置永磁体的磁阻转矩在 90° 以下起减小作用，90° 以上起增大作用：合成转矩的峰值出现在 90° 之后</title>
-<desc id="figure-desc">图中功角为 120°。上方是埋有永磁体的转子示意图：沿永磁体轴线的箭头是转子磁场，超前它 120° 的第二个箭头是转子磁场与定子磁场之和。几行文字给出励磁转矩 70.7 N m、磁阻转矩 18.5 N m、两者之和 89.1 N m，以及这一点所需的电流峰值 74.4 A，传动系统允许的是 22.7 A。下方是 0° 到 180° 的三条曲线：励磁转矩是半个正弦波，峰值 81.6 N m 在 90°；磁阻转矩是二倍角的一个完整正弦波，90° 以下为负，90° 以上为正；两者之和在 112.0° 达到峰值 90.5 N m。虚线和三个圆点标出当前功角。0° 到 43.7° 的浅色带表示电流不超过传动系统限值的范围。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 390.81" width="720" height="639.51" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">内置式永磁体的磁阻转矩在 90° 以下起减小作用，90° 以上起增大作用：合成转矩的峰值出现在 90° 之后</title>
+<desc id="figure-desc">图中功角为 120°。上方是埋有永磁体的转子示意图：沿永磁体轴线的箭头是转子磁场，超前它 120° 的第二个箭头是转子磁场与定子磁场之和。几行文字给出励磁转矩 70.7 N m、磁阻转矩 18.5 N m、两者之和 89.1 N m，以及这一点所需的电流峰值 74.4 A，驱动器允许的是 22.7 A；还说明接在电压和频率固定的电源上时电机能否停留在这一点：不能，它在合成转矩峰值之后。下方是 0° 到 180° 的三条曲线：励磁转矩是半个正弦波，峰值 81.6 N m 在 90°；磁阻转矩是二倍角的一个完整正弦波，90° 以下为负，90° 以上为正；两者之和在 112.0° 达到峰值 90.5 N m。虚线和三个圆点标出当前功角。0° 到 43.7° 的浅色带表示电流不超过驱动器限值的范围。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
-<text x="6" y="11.92" class="t">内置永磁体的磁阻转矩在 90° 以下起减小作用，90° 以上起增大作用：合成转矩的峰值出现在 90° 之</text>
-<text x="6" y="23.83" class="t">后</text>
+<text x="6" y="11.92" class="t">内置式永磁体的磁阻转矩在 90° 以下起减小作用，90° 以上起增大作用：合成转矩的峰值出现在 90°</text>
+<text x="6" y="23.83" class="t">之后</text>
 <text x="6" y="34.47" class="s secf">气隙转矩（N m）随功角（电角度）的变化，相电压峰值 410.2 V，200 Hz，不计绕组电阻</text>
 <g transform="translate(0 41.07)">
 <circle cx="84" cy="76" r="60" class="ink thin"/>
@@ -15,8 +15,8 @@
 <polygon points="104.4,97.6 111.6,97.6 111.6,54.4 104.4,54.4" class="t2"/>
 <polyline points="104.4,97.6 111.6,97.6 111.6,54.4 104.4,54.4 104.4,97.6" class="s2 thin"/>
 <line x1="84" y1="76" x2="150" y2="76" class="sec thin dash"/>
-<polyline points="105.6,76 105.55,74.49 105.39,72.99 105.13,71.51 104.76,70.05 104.3,68.61 103.73,67.21 103.07,65.86 102.32,64.55 101.47,63.3 100.55,62.12 99.54,61 98.45,59.95 97.3,58.98 96.08,58.09 94.8,57.29 93.47,56.59 92.09,55.97 90.67,55.46 89.23,55.04 87.75,54.73 86.26,54.52 84.75,54.41 83.25,54.41 81.74,54.52 80.25,54.73 78.77,55.04 77.33,55.46 75.91,55.97 74.53,56.59 73.2,57.29" class="sec thin"/>
-<text x="97.73" y="54.78" class="s" text-anchor="middle"><tspan font-style="italic">δ</tspan></text>
+<polyline points="120,76 119.91,73.49 119.65,70.99 119.21,68.52 118.61,66.08 117.83,63.69 116.89,61.36 115.79,59.1 114.53,56.92 113.12,54.84 111.58,52.86 109.9,50.99 108.09,49.25 106.16,47.63 104.13,46.15 102,44.82 99.78,43.64 97.49,42.62 95.12,41.76 92.71,41.07 90.25,40.55 87.76,40.2 85.26,40.02 82.74,40.02 80.24,40.2 77.75,40.55 75.29,41.07 72.88,41.76 70.51,42.62 68.22,43.64 66,44.82" class="sec thin"/>
+<text x="55.51" y="51.06" class="s" text-anchor="middle"><tspan font-style="italic">δ</tspan></text>
 <line x1="84" y1="76" x2="63.94" y2="41.25" class="s4 thick"/>
 <polygon points="61.8,37.55 62.38,42.15 65.49,40.35" class="s4f" style="stroke:none"/>
 <line x1="84" y1="76" x2="109.72" y2="76" class="s2 thick"/>
@@ -26,6 +26,7 @@
 <text x="186" y="53.83" class="" text-anchor="start">磁阻转矩：18.5 N m</text>
 <text x="186" y="65.75" class="" text-anchor="start">合成转矩：89.1 N m</text>
 <text x="186" y="77.67" class="s secf" text-anchor="start">电流：74.4 A（峰值；限值 22.7 A）</text>
+<text x="186" y="89.58" class="s secf" text-anchor="start">接固定电源时不是稳定工作点</text>
 <rect x="46" y="157.94" width="90.35" height="128" class="t1" style="stroke:none"/>
 <line x1="46" y1="281.02" x2="418" y2="281.02" class="grid thin"/>
 <text x="42.33" y="283.59" class="s secf num" text-anchor="end">−25</text>
@@ -67,6 +68,7 @@
 <text x="144" y="17.97" class="s">合成转矩</text>
 <rect x="187.33" y="12.32" width="6.6" height="6.6" rx="1.22" class="t1 f"/>
 <text x="197.6" y="17.97" class="s">电流不超过限值</text>
-<text x="6" y="31.53" class="s secf">合成转矩在 112.0° 最大：90.5 N m。示意图中短箭头是转子磁场，长箭头是转子磁场与定子磁场之和。</text>
+<text x="6" y="31.53" class="s secf">合成转矩在 112.0° 最大：90.5 N m。超过这个角度，接在电压和频率固定的电源上的电机就会失步。示意图中短箭头是转子磁</text>
+<text x="6" y="42.17" class="s secf">场，长箭头是转子磁场与定子磁场之和。</text>
 </g>
 </svg>

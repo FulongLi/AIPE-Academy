@@ -128,10 +128,10 @@ def fig_family() -> Figure:
         f = v(row["frequency"])
         plot.marker(v(row["speed"]), v(row["torque"]), "s2f")
         name = f"{f:.0f}" if narrow() and f < RATED_F else hz(f)
-        x, y = plot.px(v(row["breakdown_speed"])), plot.py(v(row["breakdown_torque"])) - size("small") * 0.6
-        wide = text_width(name, "small") + units(4)
-        fig.fill_rect(x - wide / 2.0, y - size("small") * 0.85, wide, size("small") * 1.1, "white")   # the label stands on other curves
-        fig.text(x, y, name, "s", "middle")
+        if f >= RATED_F:     # the last two curves have no room beside their feet; nothing stands above their peaks
+            fig.text(plot.px(v(row["breakdown_speed"])) + (units(8) if f > RATED_F else 0.0), plot.py(v(row["breakdown_torque"])) - size("small") * 0.6, name, "s", "middle")
+        else:                # beside the foot of the curve, above the operating point: no other curve passes there
+            fig.text(plot.px(v(row["synchronous_speed"])) + units(4), plot.py(v(row["torque"])) - size("small") * 0.9, name, "s", "start")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T(f"up to {hz(RATED_F)}", f"{hz(RATED_F)} 及以下")), ("line", "s4", T(f"{hz(v(last['frequency']))}, at {volt(RATED_V, 0)}", f"{hz(v(last['frequency']))}，{volt(RATED_V, 0)}")),
                 ("line", "s2", T("fan load", "风机负载")), ("dot", "s2f", T("operating point", "工作点"))])
@@ -195,20 +195,23 @@ def fig_frequency(frequency: float = lab.TAUGHT_FREQUENCY) -> Figure:
                    "一个频率对应一条曲线：风机负载稳定在略低于同步转速处"),
                  T("Air-gap torque in N m against the speed in rpm at one frequency, with the boost and without it, and the fan load",
                    "一个频率下气隙转矩（N m）随转速（rpm）的变化，有补偿和无补偿各一条，以及风机负载"),
-                 T(f"Drawn for {hz(frequency)}, with {volt(v(row['voltage']))} at the machine. Lines of text give the speed on the fan load, {rpm(v(row['speed']))}, "
+                 T(f"Drawn for {hz(frequency)}, with {volt(v(row['voltage']))} at the machine. Lines of text give the speed on the fan load, {rpm(v(row['speed']), 1)}, "
                    f"the breakdown torque, {nm(v(row['breakdown_torque']), 0)}, the current, {amp(v(row['current']))}, and the flux, {pct(v(row['flux']))} of the rated flux. "
-                   f"The torque curve runs from standstill to the synchronous speed of {rpm(v(row['synchronous_speed']))}. A dashed curve is the same frequency "
-                   f"with {volt(v(row['plain_voltage']))}, the voltage without boost; its peak is {nm(v(row['plain_breakdown_torque']), 0)}. The curve of the fan load "
-                   f"rises with the square of the speed; a dot marks where it crosses the torque curve, at {nm(v(row['torque']))}."
+                   f"The torque curve runs from standstill to the synchronous speed of {rpm(v(row['synchronous_speed']))}. "
+                   + (f"A dashed curve is the same frequency with {volt(v(row['plain_voltage']))}, the voltage without boost; its peak is "
+                      f"{nm(v(row['plain_breakdown_torque']), 0)}. " if frequency < RATED_F else "There is no boost at this frequency, so no second curve is drawn. ")
+                   + f"The curve of the fan load rises with the square of the speed; a dot marks where it crosses the torque curve, at {nm(v(row['torque']))}."
                    + (f" The current is above the rated {amp(v(d['rated']['current']))}." if over else ""),
-                   f"图中频率为 {hz(frequency)}，电机电压为 {volt(v(row['voltage']))}。几行文字给出带风机负载时的转速 {rpm(v(row['speed']))}、最大转矩 "
+                   f"图中频率为 {hz(frequency)}，电机电压为 {volt(v(row['voltage']))}。几行文字给出带风机负载时的转速 {rpm(v(row['speed']), 1)}、最大转矩 "
                    f"{nm(v(row['breakdown_torque']), 0)}、电流 {amp(v(row['current']))} 和磁通（额定磁通的 {pct(v(row['flux']))}）。转矩曲线从静止画到同步转速 "
-                   f"{rpm(v(row['synchronous_speed']))}。虚线曲线是同一频率下不加补偿的电压 {volt(v(row['plain_voltage']))} 时的曲线，峰值为 "
-                   f"{nm(v(row['plain_breakdown_torque']), 0)}。风机负载曲线随转速的平方上升；圆点标出它与转矩曲线的交点，转矩为 {nm(v(row['torque']))}。"
+                   f"{rpm(v(row['synchronous_speed']))}。"
+                   + (f"虚线曲线是同一频率下不加补偿的电压 {volt(v(row['plain_voltage']))} 时的曲线，峰值为 {nm(v(row['plain_breakdown_torque']), 0)}。"
+                      if frequency < RATED_F else "这一频率下没有补偿，所以不画第二条曲线。")
+                   + f"风机负载曲线随转速的平方上升；圆点标出它与转矩曲线的交点，转矩为 {nm(v(row['torque']))}。"
                    + (f"电流高于额定电流 {amp(v(d['rated']['current']))}。" if over else "")),
                  fixed=True)
     rows = [T("Frequency: ", "频率：") + hz(frequency) + T("; voltage: ", "；电压：") + volt(v(row["voltage"])),
-            T("Speed on the fan: ", "带风机时转速：") + rpm(v(row["speed"])),
+            T("Speed on the fan: ", "带风机时转速：") + rpm(v(row["speed"]), 1),
             T("Breakdown torque: ", "最大转矩：") + nm(v(row["breakdown_torque"]), 0),
             T("Current: ", "电流：") + amp(v(row["current"])) + T("; flux: ", "；磁通：") + pct(v(row["flux"]))]
     for k, text in enumerate(rows):
@@ -221,7 +224,8 @@ def fig_frequency(frequency: float = lab.TAUGHT_FREQUENCY) -> Figure:
     speed_axis(fig, plot)
     plot.curve(fan_curve(), "s2 thick")
     plot.curve(torque_curve(frequency, v(row["voltage"])), "s1 thick")
-    plot.curve(torque_curve(frequency, v(row["plain_voltage"])), "sec dash")
+    if frequency < RATED_F:        # from the rated frequency on the two curves are one: the solid one is drawn
+        plot.curve(torque_curve(frequency, v(row["plain_voltage"])), "sec dash")
     plot.marker(v(row["speed"]), v(row["torque"]), "s2f")
     fig.cursor = size("small") * 0.9
     fig.legend([("line", "s1", T("with the boost", "有补偿")), ("dash", "sec", T("without", "无补偿")), ("line", "s2", T("fan load", "风机负载")),
@@ -239,18 +243,18 @@ def frequency_step(frequency: float) -> dict:
         "number": frequency,
         "value": both(lambda: hz(frequency)),
         "alt": both(lambda: T(
-            f"At {hz(frequency)} and {volt(v(row['voltage']))} the curve ends at {rpm(v(row['synchronous_speed']))}; the fan runs at {rpm(v(row['speed']))} with "
+            f"At {hz(frequency)} and {volt(v(row['voltage']))} the curve ends at {rpm(v(row['synchronous_speed']))}; the fan runs at {rpm(v(row['speed']), 1)} with "
             f"{amp(v(row['current']))} and {pct(v(row['flux']))} of the rated flux. Breakdown torque: {nm(v(row['breakdown_torque']), 0)}, "
             f"{nm(v(row['plain_breakdown_torque']), 0)} without the boost."
             + (f" The current is above the rated {amp(v(d['rated']['current']))}." if over else "")
             + (" A real machine saturates at this flux." if high else ""),
-            f"{hz(frequency)}、{volt(v(row['voltage']))} 时曲线终止于 {rpm(v(row['synchronous_speed']))}；风机运行在 {rpm(v(row['speed']))}，电流为 "
+            f"{hz(frequency)}、{volt(v(row['voltage']))} 时曲线终止于 {rpm(v(row['synchronous_speed']))}；风机运行在 {rpm(v(row['speed']), 1)}，电流为 "
             f"{amp(v(row['current']))}，磁通为额定磁通的 {pct(v(row['flux']))}。最大转矩为 {nm(v(row['breakdown_torque']), 0)}，不加补偿时为 "
             f"{nm(v(row['plain_breakdown_torque']), 0)}。"
             + (f"电流高于额定电流 {amp(v(d['rated']['current']))}。" if over else "")
             + ("实际电机在这样的磁通下已经饱和。" if high else ""))),
         "readouts": [
-            {"label": both(lambda: T("Speed on the fan", "带风机时转速")), "value": both(lambda: rpm(v(row["speed"])))},
+            {"label": both(lambda: T("Speed on the fan", "带风机时转速")), "value": both(lambda: rpm(v(row["speed"]), 1))},
             {"label": both(lambda: T("Breakdown torque", "最大转矩")), "value": both(lambda: nm(v(row["breakdown_torque"]), 0))},
             {"label": both(lambda: T("Current", "电流")), "value": both(lambda: amp(v(row["current"])))},
         ],
