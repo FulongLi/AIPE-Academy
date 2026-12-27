@@ -91,13 +91,21 @@ $$
 模型是：一个理想电流源，它的电流 $$i_d$$（峰值，单位 A）位于锁相环的 d 轴上；测量没有滤波，也没有延时。这个电流随锁相环的坐标轴以 $$\omega_0 + \Delta\omega$$ 旋转，电感上的电压落在 q 轴上：
 
 $$
-v_q = E\sin(\theta_g - \theta) + (\omega_0 + \Delta\omega)\,L\,i_d
+v_q = E\sin(\theta_g - \theta)
+$$
+
+$$
+{} + (\omega_0 + \Delta\omega)\,L\,i_d
 $$
 
 这里 $$E$$ 是电源相电压的峰值，单位 V，$$\theta_g$$ 是它的相角，$$\theta$$ 是锁相环的相角。稳态时 $$v_q$$ 为零，由此得到上面的 $$\delta_0$$。对小变化有
 
 $$
-\Delta v_q = E\cos\delta_0\,(\Delta\theta_g - \Delta\theta) + L\,i_d\,\Delta\omega
+\Delta v_q = E\cos\delta_0\,(\Delta\theta_g - \Delta\theta)
+$$
+
+$$
+{} + L\,i_d\,\Delta\omega
 $$
 
 环路增益乘上了 $$\cos\delta_0$$；锁相环自己的频率修正量以正号回到它的误差里。
@@ -111,7 +119,15 @@ $$
 经过比例增益 $$K_p$$，第二条路径立即自己闭合。取 $$E$$ 等于额定值 $$V$$，环路的特征多项式为
 
 $$
-\left(1 - \frac{K_p L\,i_d}{V}\right)s^2 + \left(K_p\cos\delta_0 - \frac{K_i L\,i_d}{V}\right)s + K_i\cos\delta_0
+\left(1 - \frac{K_p L\,i_d}{V}\right)s^2
+$$
+
+$$
+{} + \left(K_p\cos\delta_0 - \frac{K_i L\,i_d}{V}\right)s
+$$
+
+$$
+{} + K_i\cos\delta_0
 $$
 
 三个系数都为正时环路稳定。用标幺值表示，$$L\,i_d/V$$ 就是 $$x\,i_d/\omega_0$$，其中 $$\omega_0$$ = 314.2 rad/s。只有当 $$\cos\delta_0$$ 大于 $$1/(4\zeta^2)$$（这里是 0.5）时，首项系数才最先降到零；设计的每个短路比都满足这一点。由于 $$K_p = 2\zeta\omega_n$$，它降到零时的自然频率为

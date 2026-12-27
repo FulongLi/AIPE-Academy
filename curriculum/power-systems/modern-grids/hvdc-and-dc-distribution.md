@@ -93,7 +93,11 @@ $$
 Without droop the cables alone decide: the error is 33.3 %. A droop of 1 % brings it to 7.69 %, 10 % to 0.97 %. A load of constant power $$P$$ at the bus then fixes the bus voltage as the upper root of
 
 $$
-V_b\,(V_0 - V_b)\left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right) = P
+V_b\,(V_0 - V_b)\left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right)
+$$
+
+$$
+{} = P
 $$
 
 The bus stands at 794.8 V with 1 % and at 756.4 V with 10 %: better sharing is bought with voltage. [Microgrids](microgrid-structure-and-droop-control.md) shares load on an AC island by frequency droop; frequency is the same everywhere, so there the cables do not disturb the sharing.
@@ -135,7 +139,7 @@ Predict first: the third command puts both sources behind 200 m of cable, a vari
 1. The loss grows with the square of the power: $$4 \times 40$$ = 160 W with AC and $$4 \times 20$$ = 80 W with DC.
 2. The two losses are equal when $$V_{dc}^2 = 2V^2$$: $$\sqrt{2} \times 400$$ = 566 V, the peak of the AC voltage between two lines.
 3. The station that sets the power decides it. The other holds the DC voltage and so passes on exactly that power, less the loss. Between the two there is only DC, which has no frequency and no phase.
-4. $$R_d = 0.02 \times 800 / 12.5$$ = 1.28 Ω. The error is $$0.128 / (2 \times 1.28 + 0.128 + 0.256)$$ = 4.35 %, and the bus stands at 790.7 V.
+4. $$R_d = 0.02 \times 800 / 12.5$$ = 1.28 Ω. The error is $$0.128 / (2 \times 1.28$$ $${} + 0.128 + 0.256)$$ = 4.35 %, and the bus stands at 790.7 V.
 5. It has no zero crossing at which an arc goes out. The breaker must bring the current to zero itself, against the inductance of the circuit, and absorb the energy stored there.
 
 </details>

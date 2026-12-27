@@ -199,7 +199,7 @@ class SwingEquation(course.LessonChecks, unittest.TestCase):
         turn, cleared = math.radians(v(row["largest_angle"])), math.radians(v(row["clearing_angle"]))
         self.assertAlmostEqual(machine.pm * (turn - machine.delta0), machine.pmax * (math.cos(cleared) - math.cos(turn)), places=9)
         for language in ("en", "zh-CN"):
-            self.assertIn("P_m(\\delta_m - \\delta_0) = P_{max}(\\cos\\delta_c - \\cos\\delta_m)", self.text(language=language))
+            self.assertIn("$$P_m(\\delta_m - \\delta_0)$$ $${} = P_{max}(\\cos\\delta_c - \\cos\\delta_m)$$", self.text(language=language))
         answers = [
             # 1: 24 kW at the same power factor.
             current(b["current"]), f(b["emf"]["abs"], 3, "pu"), f(b["source"]["abs"], 3, "pu"), f(v(b["largest_power"]), 3, "pu"),

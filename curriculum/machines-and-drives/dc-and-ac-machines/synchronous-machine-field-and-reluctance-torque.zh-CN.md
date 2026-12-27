@@ -67,7 +67,11 @@ d 轴沿转子磁场的方向，q 轴超前它四分之一周。隐极转子在�
 设极对数为 $$p$$，电压大小不变，不计绕组电阻，转矩为
 
 $$
-T = \frac{3p}{2\omega}\left[\frac{E V}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\right]
+T = \frac{3p}{2\omega}\Bigl[\frac{E V}{X_d}\sin\delta
+$$
+
+$$
+{} + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\Bigr]
 $$
 
 第一项是励磁转矩，也就是电网模型的功角特性。第二项不需要转子磁场：它就是[力、转矩与反电动势：磁场中的一个线圈](../machine-fundamentals/force-torque-and-back-emf.zh-CN.md)中的磁阻转矩。

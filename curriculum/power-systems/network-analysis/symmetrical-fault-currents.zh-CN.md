@@ -63,7 +63,11 @@ $$
 这条路径是串联的电阻和电感，而电感中的电流不能突变：这就是[电容、电感与 RC/RL 暂态](../../foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md)中的 R-L 暂态。不管正弦量在那一瞬间要求什么值，电流都从故障前的值（这里是零）开始。两者之差由一个衰减的非周期分量（直流分量）补上：
 
 $$
-i(t) = \sqrt{2}\,I_{sc}\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right]
+i(t) = \sqrt{2}\,I_{sc}\bigl[\sin(\omega t + \theta)
+$$
+
+$$
+{} - \sin\theta\,e^{-t/\tau}\bigr]
 $$
 
 $$

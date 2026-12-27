@@ -83,7 +83,11 @@ $$
 其中没有延迟；它的相位（以度为单位）是
 
 $$
-\angle T(j\omega) = -90^\circ - \arctan\frac{\omega}{\omega_p} - \omega T_d\cdot\frac{180^\circ}{\pi}
+\angle T(j\omega) = -90^\circ - \arctan\frac{\omega}{\omega_p}
+$$
+
+$$
+{} - \omega T_d\cdot\frac{180^\circ}{\pi}
 $$
 
 增益裕度在相位为 −180° 的频率处读：它是该处的环路增益低于 0 dB 的分贝数。对本课这样的环路，稳定时两个裕度都是正的。注意单位：$$\omega = 2\pi f$$ 的单位是 rad/s，$$f$$ 的单位是 Hz；分贝值是电压之比取 $$20\log_{10}$$。

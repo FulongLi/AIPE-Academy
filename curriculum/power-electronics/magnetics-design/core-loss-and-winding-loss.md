@@ -35,7 +35,11 @@ The assumed material loses 100 kW/m³ at 100 kHz and 100 mT, the reference point
 In a converter the flux is a triangle, not a sine. The improved generalised Steinmetz equation carries the fit over to such waveforms by weighting the rate of change of the flux. For a triangle that rises for the share $$D$$ of the period and swings by $$\Delta B$$ from its lowest to its highest value, it gives
 
 $$
-P_v = k_i\,f^{\alpha}\,(\Delta B)^{\beta}\left[D^{\,1-\alpha} + (1-D)^{\,1-\alpha}\right]
+P_v = k_i\,f^{\alpha}\,(\Delta B)^{\beta}\bigl[D^{\,1-\alpha}
+$$
+
+$$
+{} + (1-D)^{\,1-\alpha}\bigr]
 $$
 
 with a constant $$k_i$$ that follows from $$k$$, $$\alpha$$ and $$\beta$$. A symmetrical triangle loses a little less than the sine, 0.93 of it. A flux that rises in a tenth of the period and falls slowly loses 1.26 of it.

@@ -41,7 +41,11 @@ $$
 上一课的两条储能定律是 $$L\,\mathrm{d}i/\mathrm{d}t = u - v$$ 和 $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$，其中 $$u$$ 是电源电压。分别除以 $$L$$ 和 $$C$$，上下叠在一起：
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix} + \begin{pmatrix} 1/L \\ 0 \end{pmatrix} u
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} + \begin{pmatrix} 1/L \\ 0 \end{pmatrix} u
 $$
 
 简写为 $$\mathrm{d}x/\mathrm{d}t = Ax + Bu$$。这一块数 $$A$$ 是一个矩阵：一条把一个向量变成另一个向量的规则。相乘的做法是：取一行，把它的两个元素分别乘以 $$i$$ 和 $$v$$，再相加；每一行给出一个分量。
@@ -117,7 +121,11 @@ $$
 上一课的电路：150 μH、100 μF、4.8 Ω，阶跃到 12 V。时间以毫秒计，这样矩阵的元素便于阅读。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -6.67 \\ 10 & -2.08 \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix} + \begin{pmatrix} 6.67 \\ 0 \end{pmatrix} u
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -6.67 \\ 10 & -2.08 \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} + \begin{pmatrix} 6.67 \\ 0 \end{pmatrix} u
 $$
 
 1. 元素：$$-1/L$$ = −6.67 A/(V·ms)，$$1/C$$ = 10 V/(A·ms)，$$-1/(RC)$$ = −2.08 /ms；$$B$$ 中的 $$1/L$$ = 6.67 A/(V·ms)。

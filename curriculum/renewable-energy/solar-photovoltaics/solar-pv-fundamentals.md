@@ -165,7 +165,10 @@ With $$V_d = V + I R_s$$ this becomes the module equation used throughout:
 
 $$
 I = I_{ph} - I_0 \left[ \exp\!\left( \frac{V + I R_s}{a} \right) - 1 \right]
-- \frac{V + I R_s}{R_{sh}}
+$$
+
+$$
+{} - \frac{V + I R_s}{R_{sh}}
 $$
 
 $$
@@ -193,8 +196,14 @@ At $$I = 0$$ no current flows in $$R_s$$, so the series resistance drops out:
 
 $$
 0 = I_{ph} - I_0 \left( e^{V_{oc} / a} - 1 \right) - \frac{V_{oc}}{R_{sh}}
-\quad \Rightarrow \quad
-V_{oc} \approx a \ln\!\left( \frac{I_{ph}}{I_0} + 1 \right) \approx a \ln \frac{I_{ph}}{I_0}
+$$
+
+$$
+\Rightarrow\quad V_{oc} \approx a \ln\!\left( \frac{I_{ph}}{I_0} + 1 \right)
+$$
+
+$$
+{} \approx a \ln \frac{I_{ph}}{I_0}
 $$
 
 Hence $$V_{oc}$$ rises by $$a \ln 2 = 1.39$$ V per doubling of irradiance while
@@ -206,8 +215,7 @@ resistance bends the knee and shows only in the fill factor.
 Solving the open-circuit condition at STC for the unquoted $$I_0$$,
 
 $$
-I_0^{STC} = \frac{I_{ph}^{STC} - V_{oc}^{STC} / R_{sh}}
-{\exp\!\left( V_{oc}^{STC} / a_{STC} \right) - 1}
+I_0^{STC} = \frac{I_{ph}^{STC} - V_{oc}^{STC} / R_{sh}}{\exp\!\left( V_{oc}^{STC} / a_{STC} \right) - 1}
 $$
 
 The only approximation is $$I_{ph}^{STC} = I_{sc}^{STC}$$; the model then
@@ -218,7 +226,11 @@ reproduces $$V_{oc}$$ at STC exactly, by construction.
 In the usual single-diode array models,
 
 $$
-I_0(T) = I_0^{STC} \left( \frac{T}{T_{STC}} \right)^{3}
+I_0(T)
+$$
+
+$$
+{} = I_0^{STC} \left( \frac{T}{T_{STC}} \right)^{3}
 \exp\!\left[ \frac{E_g}{n k_B} \left( \frac{1}{T_{STC}} - \frac{1}{T} \right) \right]
 $$
 
@@ -243,7 +255,7 @@ $$
 
 Every term is nearly constant, so $$V_{oc}$$ falls almost linearly, and since
 $$N_s E_g / q = 67.2$$ V exceeds $$V_{oc} = 37.5$$ V the slope is negative:
-$$(37.5 - 6.01 - 67.2)/298.15 + 2.004 \times 0.0005 = -0.1188$$ V/K, or
+$$(37.5 - 6.01 - 67.2)/298.15$$ $${} + 2.004 \times 0.0005 = -0.1188$$ V/K, or
 $$-0.317$$ %/K, within the $$-0.25$$ to $$-0.35$$ %/K of crystalline-silicon
 datasheets. The lab's numerical value, with the shunt term, is $$-0.316$$ %/K:
 an output of the model, not an input.
@@ -311,19 +323,19 @@ Numbers come from the lab's default run, rounded for display.
 ### Example 1: from datasheet to the current at 30 V
 
 Thermal voltage: $$V_t = k_B \times 298.15 / q = 0.025693$$ V, so
-$$a = 1.3 \times 60 \times 0.025693 = 2.0040$$ V.
+$$a = 1.3 \times 60 \times 0.025693$$ $${} = 2.0040$$ V.
 
 Saturation current: $$V_{oc}/a = 37.5/2.0040 = 18.712$$,
 $$e^{18.712} = 1.3387 \times 10^{8}$$; the shunt takes $$37.5/300 = 0.125$$ A,
 leaving 8.875 A for the diode, so
-$$I_0 = 8.875 / (1.3387 \times 10^{8}) = 6.630 \times 10^{-8}$$ A (66.3 nA);
+$$I_0 = 8.875 / (1.3387 \times 10^{8})$$ $${} = 6.630 \times 10^{-8}$$ A (66.3 nA);
 $$I_{ph}/I_0 \sim 10^{8}$$ is typical of silicon.
 
 Current at 30 V by fixed-point iteration from $$I = 8.3$$ A:
 $$V_d = 30 + 8.3 \times 0.3 = 32.49$$ V, $$V_d/a = 16.212$$,
 $$e^{16.212} = 1.099 \times 10^{7}$$,
-$$I_D = 6.630 \times 10^{-8} \times 1.099 \times 10^{7} = 0.729$$ A, shunt
-current $$32.49/300 = 0.108$$ A, so $$I = 9.000 - 0.729 - 0.108 = 8.163$$ A.
+$$I_D = 6.630 \times 10^{-8}$$ $${} \times 1.099 \times 10^{7} = 0.729$$ A, shunt
+current $$32.49/300 = 0.108$$ A, so $$I = 9.000 - 0.729 - 0.108$$ $${} = 8.163$$ A.
 The next passes give 8.178, 8.1765 and 8.1766 A, the lab's value. It converges
 because an error of one ampere in $$I$$ changes $$I_D$$ by only
 $$I_D R_s / a \approx 0.72 \times 0.3 / 2.0 = 0.11$$ A; that slope,
@@ -338,7 +350,11 @@ The lab finds $$V_{mp} = 29.632$$ V, $$I_{mp} = 8.288$$ A and
 $$P_{mp} = 245.58$$ W, so
 
 $$
-FF = \frac{245.58}{37.500 \times 8.991} = \frac{245.58}{337.16} = 0.7284
+FF = \frac{245.58}{37.500 \times 8.991}
+$$
+
+$$
+{} = \frac{245.58}{337.16} = 0.7284
 $$
 
 Per cell: $$V_{oc} = 0.625$$ V, $$V_{mp} = 0.494$$ V, $$P_{mp} = 4.09$$ W; the
@@ -347,7 +363,7 @@ $$R_{mp} = 29.632/8.288 = 3.575$$ Ω.
 
 Sanity check against an ideal module ($$R_s \to 0$$, $$R_{sh} \to \infty$$)
 with the same $$I_{sc}$$ and $$V_{oc}$$: iterating
-$$V_{mp} = 37.5 - 2.004 \ln(1 + V_{mp}/2.004)$$ from 30 V gives 31.95, 31.83,
+$$V_{mp} = 37.5$$ $${} - 2.004 \ln(1 + V_{mp}/2.004)$$ from 30 V gives 31.95, 31.83,
 31.84 V, then $$I_{mp} = 9.0 \times 15.89/16.89 = 8.467$$ A, $$P_{mp} = 269.6$$ W
 and $$FF = 0.799$$ (lab: `--r-s 1e-9 --r-sh inf`, 269.55 W; keeping the real
 module's $$I_0$$ instead would give $$V_{oc} = 37.53$$ V). The resistances cost
@@ -358,10 +374,10 @@ about 24 W: $$R_s$$ alone moves the MPP from 31.84 V to 29.62 V, about 2.2 V
 ### Example 3: a hot, hazy afternoon
 
 At $$G = 600$$ W/m² and $$T_c = 50$$ °C the photocurrent is
-$$9.0 \times 0.6 \times (1 + 0.0005 \times 25) = 5.4675$$ A and the model's
+$$9.0 \times 0.6 \times (1 + 0.0005 \times 25)$$ $${} = 5.4675$$ A and the model's
 $$I_{sc}$$ is 5.462 A. The linear coefficient gives
-$$V_{oc} = 37.5 (1 - 0.00316 \times 25) = 34.5$$ V at full sun and 50 °C, and
-the irradiance term removes $$a(T) \ln(1/0.6) = 2.172 \times 0.511 = 1.11$$ V,
+$$V_{oc} = 37.5 (1 - 0.00316 \times 25)$$ $${} = 34.5$$ V at full sun and 50 °C, and
+the irradiance term removes $$a(T) \ln(1/0.6)$$ $${} = 2.172 \times 0.511 = 1.11$$ V,
 about 33.4 V; the lab gives 33.388 V. The MPP moves to 26.396 V, 4.950 A,
 130.67 W, $$FF = 0.7165$$. The 3.575 Ω resistor that was perfect at STC now
 sits at 19.2 V and extracts 103.5 W (79 %); holding 29.632 V extracts 111.6 W
@@ -538,16 +554,16 @@ Further Learning.
 
 1. A sub-gap photon cannot free an electron and is not absorbed; the surplus of
    an above-gap photon becomes lattice heat within picoseconds.
-2. $$a = 1.2 \times 72 \times 0.025693 = 2.2198$$ V; $$V_{oc}/a = 20.272$$,
+2. $$a = 1.2 \times 72 \times 0.025693$$ $${} = 2.2198$$ V; $$V_{oc}/a = 20.272$$,
    $$e^{20.272} = 6.37 \times 10^{8}$$; the shunt takes $$45/400 = 0.1125$$ A,
    leaving 10.0875 A for the diode, so
-   $$I_0 = 10.0875/(6.37 \times 10^{8} - 1) = 1.58 \times 10^{-8}$$ A
+   $$I_0$$ $${} = 10.0875/(6.37 \times 10^{8} - 1)$$ $${} = 1.58 \times 10^{-8}$$ A
    (15.8 nA); the lab gives $$1.5844 \times 10^{-8}$$ A.
 3. $$R_s$$: it leaves $$V_{oc}$$ unchanged and barely changes $$I_{sc}$$ but
    rounds the knee; causes include corroded ribbons, degraded solder joints or a
    poor connector.
-4. $$V_{oc} \approx 37.5 (1 - 0.00316 \times 35) = 33.4$$ V,
-   $$P_{mp} \approx 245.6 (1 - 0.00410 \times 35) = 210$$ W; the lab gives
+4. $$V_{oc}$$ $${} \approx 37.5 (1 - 0.00316 \times 35)$$ $${} = 33.4$$ V,
+   $$P_{mp}$$ $${} \approx 245.6 (1 - 0.00410 \times 35)$$ $${} = 210$$ W; the lab gives
    33.311 V and 209.92 W because the dependence is only approximately linear.
 5. The load line $$I = V/R$$ is fixed; at 200 W/m² it crosses the shrunken curve
    near 6.4 V, giving 11 W instead of the 45 W available near 28.2 V

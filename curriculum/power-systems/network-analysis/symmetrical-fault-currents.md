@@ -63,7 +63,11 @@ A converter is no voltage behind an impedance: its control limits the current to
 The path is a resistance and an inductance in series, and the current in an inductance cannot jump: the R-L transient of [Capacitors, inductors and RC/RL transients](../../foundations/circuits/capacitors-inductors-and-rc-rl-transients.md). It starts from its value before the fault, here zero, whatever the sinusoid asks for at that instant. A decaying offset makes up the difference:
 
 $$
-i(t) = \sqrt{2}\,I_{sc}\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right]
+i(t) = \sqrt{2}\,I_{sc}\bigl[\sin(\omega t + \theta)
+$$
+
+$$
+{} - \sin\theta\,e^{-t/\tau}\bigr]
 $$
 
 $$

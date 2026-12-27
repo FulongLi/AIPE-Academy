@@ -91,13 +91,21 @@ In [The grid-following converter and its PLL](grid-following-converter-and-pll.m
 The model: an ideal current source whose current $$i_d$$, in A peak, lies on the d axis of the PLL, and a measurement without filter or delay. That current turns with the PLL's axes, at $$\omega_0 + \Delta\omega$$, and the inductance answers on the q axis:
 
 $$
-v_q = E\sin(\theta_g - \theta) + (\omega_0 + \Delta\omega)\,L\,i_d
+v_q = E\sin(\theta_g - \theta)
+$$
+
+$$
+{} + (\omega_0 + \Delta\omega)\,L\,i_d
 $$
 
 $$E$$ is here the peak phase voltage of the source, in V, $$\theta_g$$ its angle and $$\theta$$ that of the PLL. In steady state $$v_q$$ is zero, which gives the $$\delta_0$$ from above. For small changes
 
 $$
-\Delta v_q = E\cos\delta_0\,(\Delta\theta_g - \Delta\theta) + L\,i_d\,\Delta\omega
+\Delta v_q = E\cos\delta_0\,(\Delta\theta_g - \Delta\theta)
+$$
+
+$$
+{} + L\,i_d\,\Delta\omega
 $$
 
 The loop gain is scaled by $$\cos\delta_0$$, and the PLL's own frequency correction returns into its error with a plus sign.
@@ -111,7 +119,15 @@ The loop gain is scaled by $$\cos\delta_0$$, and the PLL's own frequency correct
 Through the proportional gain $$K_p$$ the second path closes on itself at once. With $$E$$ equal to the nominal $$V$$, the loop has the characteristic polynomial
 
 $$
-\left(1 - \frac{K_p L\,i_d}{V}\right)s^2 + \left(K_p\cos\delta_0 - \frac{K_i L\,i_d}{V}\right)s + K_i\cos\delta_0
+\left(1 - \frac{K_p L\,i_d}{V}\right)s^2
+$$
+
+$$
+{} + \left(K_p\cos\delta_0 - \frac{K_i L\,i_d}{V}\right)s
+$$
+
+$$
+{} + K_i\cos\delta_0
 $$
 
 The loop is stable while all three coefficients are positive. In per unit $$L\,i_d/V$$ is $$x\,i_d/\omega_0$$, with $$\omega_0$$ = 314.2 rad/s. The leading coefficient reaches zero first only while $$\cos\delta_0$$ exceeds $$1/(4\zeta^2)$$, 0.5 here, as at every ratio of the design. Since $$K_p = 2\zeta\omega_n$$ it does so at the natural frequency

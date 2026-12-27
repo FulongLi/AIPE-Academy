@@ -51,7 +51,11 @@ The output is $$v_C$$ plus the drop of the capacitor current across its series r
 Write each quantity as its steady value, in capitals, plus a small change with a hat: $$d = D + \hat{d}$$, $$v_{in} = V_{in} + \hat{v}_{in}$$. The averaged equations are linear except for one product:
 
 $$
-d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
+d\,v_{in} = D\,V_{in} + V_{in}\,\hat{d}
+$$
+
+$$
+{} + D\,\hat{v}_{in} + \hat{d}\,\hat{v}_{in}
 $$
 
 The first term is the operating point; the next two are linear and kept; the last, a product of two small changes, is dropped. With 10 % on both, the kept terms sum to 2.4 V and the dropped one is 0.12 V.

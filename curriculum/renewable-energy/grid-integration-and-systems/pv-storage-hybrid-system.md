@@ -77,7 +77,11 @@ $$
 $$
 
 $$
-\text{self-consumption} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
+\text{self-consumption}
+$$
+
+$$
+{} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
 $$
 
 The first asks how much the site still needs the network, the second how much of its own harvest it uses. A plant much larger than its load scores high on the first and low on the second.

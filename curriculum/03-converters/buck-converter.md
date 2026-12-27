@@ -94,7 +94,11 @@ $$
 With small ripple in continuous conduction mode, applying the volt-second balance to the two inductor voltages gives
 
 $$
-D(V_g-V)+(1-D)(-V)=0,
+D(V_g-V)
+$$
+
+$$
+{}+(1-D)(-V)=0,
 \tag{5}
 $$
 
@@ -154,7 +158,10 @@ At the nominal operating point, choosing 150 µH gives
 $$
 \Delta i_{L,\mathrm{pp}}=
 \frac{12\times0.5}{150\times10^{-6}\times100\times10^3}
-=0.40\ \mathrm{A}.
+$$
+
+$$
+{}=0.40\ \mathrm{A}.
 \tag{9}
 $$
 
@@ -166,7 +173,11 @@ I_{L,\mathrm{pk}}\approx I_L+\frac{\Delta i_{L,\mathrm{pp}}}{2}=2.70\ \mathrm{A}
 $$
 
 $$
-I_{L,\mathrm{rms}}\approx\sqrt{I_L^2+\frac{\Delta i_{L,\mathrm{pp}}^2}{12}}\approx2.50\ \mathrm{A}.
+I_{L,\mathrm{rms}}\approx\sqrt{I_L^2+\frac{\Delta i_{L,\mathrm{pp}}^2}{12}}
+$$
+
+$$
+{}\approx2.50\ \mathrm{A}.
 \tag{11}
 $$
 
@@ -204,7 +215,11 @@ $$
 Contrast this with a boost, where the output capacitor must carry a pulsed current of over 1 A RMS for the same power. **In a buck the demanding capacitor is on the input side.** The switch draws a chopped current from the input, so the input capacitor must supply the difference between that pulsed draw and the smooth source current. A first estimate of its RMS current is
 
 $$
-I_{C_{\mathrm{in}},\mathrm{rms}}\approx I_o\sqrt{D(1-D)}\approx1.25\ \mathrm{A}
+I_{C_{\mathrm{in}},\mathrm{rms}}\approx I_o\sqrt{D(1-D)}
+$$
+
+$$
+{}\approx1.25\ \mathrm{A}
 \tag{15}
 $$
 
@@ -213,7 +228,11 @@ at the nominal point. Provide adequate input decoupling and check its ripple-cur
 For a sudden increase in load, the output capacitor initially supplies the current deficit until the inductor current can slew:
 
 $$
-\Delta v_o(t)\approx-\frac{1}{C}\int_0^t\Delta i_{\mathrm{deficit}}(\tau)\,d\tau.
+\Delta v_o(t)
+$$
+
+$$
+{}\approx-\frac{1}{C}\int_0^t\Delta i_{\mathrm{deficit}}(\tau)\,d\tau.
 \tag{16}
 $$
 
@@ -328,7 +347,11 @@ The line-to-output response $$G_{vg}=D/(LCs^2+(L/R)s+1)$$ and the output impedan
 Start with voltage-mode control: measure output voltage, compare it with a reference, and use a compensator to adjust duty. The small-signal loop gain is
 
 $$
-T(s)=G_c(s)G_{\mathrm{PWM}}(s)G_{vd}(s)H(s),
+T(s)
+$$
+
+$$
+{}=G_c(s)G_{\mathrm{PWM}}(s)G_{vd}(s)H(s),
 \tag{24}
 $$
 
@@ -377,8 +400,11 @@ The [MATLAB analysis script](../../assets/migrated/buck/buck_ccm_analysis.m) bui
 A generic Type III form is
 
 $$
-G_c(s)=K\frac{(1+s/\omega_{z1})(1+s/\omega_{z2})}
-{s(1+s/\omega_{p1})(1+s/\omega_{p2})}.
+G_c(s)
+$$
+
+$$
+{}=K\frac{(1+s/\omega_{z1})(1+s/\omega_{z2})}{s(1+s/\omega_{p1})(1+s/\omega_{p2})}.
 \tag{27}
 $$
 
@@ -419,8 +445,15 @@ $$
 The unsaturated incremental controller becomes
 
 $$
-u[k]=u[k-1]+\left(K_p+\frac{K_iT_a}{2}\right)e[k]
-+\left(-K_p+\frac{K_iT_a}{2}\right)e[k-1].
+u[k]=u[k-1]
+$$
+
+$$
+{}+\left(K_p+\frac{K_iT_a}{2}\right)e[k]
+$$
+
+$$
+{}+\left(-K_p+\frac{K_iT_a}{2}\right)e[k-1].
 \tag{30}
 $$
 
@@ -429,7 +462,11 @@ Here $$u$$ is the duty correction, and $$e$$ is output-voltage error in volts. A
 Add an operating duty bias or feedforward term and enforce bounds:
 
 $$
-d[k]=\operatorname{clip}\bigl(D_{\mathrm{ff}}[k]+u[k],d_{\min},d_{\max}\bigr)
+d[k]
+$$
+
+$$
+{}=\operatorname{clip}\bigl(D_{\mathrm{ff}}[k]+u[k],d_{\min},d_{\max}\bigr)
 $$
 
 $$

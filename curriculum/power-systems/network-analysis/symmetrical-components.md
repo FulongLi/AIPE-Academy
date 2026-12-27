@@ -156,7 +156,7 @@ Predict first: the second command loads phases a and b and leaves phase c open. 
 
 1. $$I_0$$ = 10 A. $$I_1$$ and $$I_2$$ hold the factor $$1 + a + a^2$$ and are zero: the set is pure zero sequence.
 2. $$I_1 = (I_a + a I_b)/3$$ with $$I_b = a^2 I_a$$ and $$a^3 = 1$$: two thirds of 64.2 A, 42.8 A. $$I_2 = (1 + a) I_a / 3$$ and $$I_0 = (1 + a^2) I_a / 3$$ have the magnitude 21.4 A each. The unbalance is 50.0 %, smaller than with one phase loaded.
-3. $$V_1$$ is the mean, 222.3 V. $$V_2 = (230 + 230 a + 207 a^2)/3$$ $${} = -23 a^2/3$$, a magnitude of 7.7 V. The unbalance is 3.4 %.
+3. $$V_1$$ is the mean, 222.3 V. $$V_2$$ $${} = (230 + 230 a + 207 a^2)/3$$ $${} = -23 a^2/3$$, a magnitude of 7.7 V. The unbalance is 3.4 %.
 4. Zero-sequence current needs a return. The delta winding of T1 has three terminals and no return on the 11 kV side, so no zero-sequence current passes into the grid. Seen from 400 V the delta lets the current circulate, which joins T1 to the reference.
 5. T1 with its positive-sequence value plus 4 times cable B: 0.01 + j0.0387 plus 0.16 + j0.04, which is 0.17 + j0.0787 pu, a magnitude of 0.187 pu.
 

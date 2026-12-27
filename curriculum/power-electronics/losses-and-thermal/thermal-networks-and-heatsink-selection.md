@@ -25,7 +25,11 @@ Loss leaves the device as heat, and the path it takes decides how hot the juncti
 In steady state the temperature difference across a part of the path is proportional to the heat that flows through it, $$\Delta T = R_{th}\,P$$. The thermal resistance $$R_{th}$$, in kelvin per watt, plays the part of an electrical resistance, and resistances in series add:
 
 $$
-T_j = T_a + P\,(R_{th(j-c)} + R_{th(c-s)} + R_{th(s-a)})
+T_j = T_a + P\,(R_{th(j-c)}
+$$
+
+$$
+{} + R_{th(c-s)} + R_{th(s-a)})
 $$
 
 Junction to case belongs to the device and is given in its datasheet. Case to sink is the interface, and sink to ambient is the heat sink with its airflow.
@@ -53,7 +57,11 @@ Each junction then sits above the sink by its own loss times the sum of its own 
 The design runs backwards. The junction limit $$T_{j,max}$$ chosen for the design, the ambient temperature and the loss are given. The unknown is the largest sink resistance that still holds the limit with $$N$$ equal devices:
 
 $$
-R_{th(s-a)} \le \frac{T_{j,max} - T_a - P\,(R_{th(j-c)} + R_{th(c-s)})}{N\,P}
+R_{th(s-a)}
+$$
+
+$$
+{} \le \frac{T_{j,max} - T_a - P\,(R_{th(j-c)} + R_{th(c-s)})}{N\,P}
 $$
 
 A design limit below the absolute limit of the device leaves room for what the calculation omits: uneven sharing, an ageing interface, a hot spot on the sink. A catalogue resistance holds for a stated airflow or, in free convection, for a stated temperature rise.

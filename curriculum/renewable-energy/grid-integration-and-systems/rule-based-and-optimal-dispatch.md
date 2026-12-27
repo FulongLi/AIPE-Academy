@@ -53,7 +53,11 @@ Its weakness is its timing. Of the energy it discharges, only 6.8 kWh fall into 
 The search works backwards. Put the state of charge on a grid of levels, here 81 of them. For the last step the cost of every level is known: only the one that ends at the state of charge of midnight is allowed. For every earlier step $$k$$ and level $$s$$, the cheapest way to the end is then the cheapest choice of the next level $$s'$$:
 
 $$
-J_k(s) = \min_{s'} \left[ c_k(s, s') + J_{k+1}(s') \right]
+J_k(s) = \min_{s'} \bigl[ c_k(s, s')
+$$
+
+$$
+{} + J_{k+1}(s') \bigr]
 $$
 
 Here $$c_k(s, s')$$ is the bill of that one step. A few lines of [Python for engineering calculations](../../foundations/computation/python-for-engineering-calculations.md) fill the table from the end to the beginning, and the schedule is read off from the beginning to the end.

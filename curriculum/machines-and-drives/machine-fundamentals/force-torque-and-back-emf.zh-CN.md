@@ -29,7 +29,11 @@
 线圈绕在半径为 $$r$$（m）的转子上，线圈平面与磁场方向的夹角为 $$\theta$$ 时，转矩 $$T$$（N m）为
 
 $$
-T = 2\,N B\,l\,r\,\cos\theta \cdot i = K\cos\theta \cdot i
+T = 2\,N B\,l\,r\,\cos\theta \cdot i
+$$
+
+$$
+{} = K\cos\theta \cdot i
 $$
 
 $$K = 2NBlr$$ 是线圈磁链的最大值，单位 Wb：匝数乘以磁通密度，再乘以线圈的面积 $$2rl$$。

@@ -49,7 +49,11 @@ Past its resonance at 1.29 kHz the converter's phase falls towards −180°, and
 Every compensator here begins with an integrator, which removes the steady-state error and costs 90°. Zeros and poles add a boost $$\varphi_{boost}$$ to it, and the phase margin, the loop's distance from −180° at the crossover, is
 
 $$
-\varphi_m = 180^\circ - 90^\circ + \angle G_{vd}(j 2\pi f_c) + \varphi_{boost}
+\varphi_m = 180^\circ - 90^\circ
+$$
+
+$$
+{} + \angle G_{vd}(j 2\pi f_c) + \varphi_{boost}
 $$
 
 An integrator alone leaves −70.3°, and a margin of 60° needs a boost of 130.3°. One zero with a pole above it adds less than 90°: a type 2 has one such pair, a type 3 two.

@@ -109,7 +109,10 @@ With $$\mathbf{V}_{bn} = V_\mathrm{ph}\left(-\tfrac{1}{2} - j\tfrac{\sqrt{3}}{2}
 $$
 \mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}
 = V_\mathrm{ph}\left(\tfrac{3}{2} + j\tfrac{\sqrt{3}}{2}\right)
-= \sqrt{3}\,V_\mathrm{ph}\angle 30^\circ .
+$$
+
+$$
+{} = \sqrt{3}\,V_\mathrm{ph}\angle 30^\circ .
 $$
 
 The magnitude is $$\sqrt{(3/2)^2 + (\sqrt{3}/2)^2} = \sqrt{3}$$ times the phase voltage and the line voltage leads $$\mathbf{V}_{an}$$ by 30°; by symmetry $$\mathbf{V}_{bc} = \sqrt{3}\,V_\mathrm{ph}\angle{-90^\circ}$$ and $$\mathbf{V}_{ca} = \sqrt{3}\,V_\mathrm{ph}\angle 150^\circ$$.
@@ -120,7 +123,14 @@ For a balanced wye load of $$\mathbf{Z}$$ per phase, $$\mathbf{I}_k = \mathbf{V}
 
 $$
 \mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c
-= \frac{V_\mathrm{ph}}{\mathbf{Z}}\left(1 + 1\angle{-120^\circ} + 1\angle{120^\circ}\right) = 0,
+$$
+
+$$
+{} = \frac{V_\mathrm{ph}}{\mathbf{Z}}\left(1 + 1\angle{-120^\circ} + 1\angle{120^\circ}\right)
+$$
+
+$$
+{} = 0,
 $$
 
 because the three unit phasors form an equilateral triangle centred on the origin: the neutral can be omitted, and three conductors replace six.
@@ -132,14 +142,17 @@ With branch currents $$\mathbf{I}_{ab} = \mathbf{V}_{ab}/\mathbf{Z}$$ and so on,
 $$
 \mathbf{I}_a = \mathbf{I}_{ab} - \mathbf{I}_{ca}
 = \mathbf{I}_{ab}\left(1 - 1\angle 120^\circ\right)
-= \sqrt{3}\,\mathbf{I}_{ab}\angle{-30^\circ},
+$$
+
+$$
+{} = \sqrt{3}\,\mathbf{I}_{ab}\angle{-30^\circ},
 $$
 
 using $$\mathbf{I}_{ca} = \mathbf{I}_{ab}\angle 120^\circ$$ for a balanced set: the line current is $$\sqrt{3}$$ times the branch current and lags it by 30°.
 
 ### Delta to wye equivalence
 
-For a delta of $$\mathbf{Z}_\Delta$$ (Ω) per branch, substituting the branch voltages gives $$\mathbf{I}_a = (\mathbf{V}_{ab} - \mathbf{V}_{ca})/\mathbf{Z}_\Delta$$, and $$\mathbf{V}_{ab} - \mathbf{V}_{ca} = 2\mathbf{V}_{an} - \mathbf{V}_{bn} - \mathbf{V}_{cn} = 3\mathbf{V}_{an}$$ because the phase voltages sum to zero. Hence
+For a delta of $$\mathbf{Z}_\Delta$$ (Ω) per branch, substituting the branch voltages gives $$\mathbf{I}_a = (\mathbf{V}_{ab} - \mathbf{V}_{ca})/\mathbf{Z}_\Delta$$, and $$\mathbf{V}_{ab} - \mathbf{V}_{ca} = 2\mathbf{V}_{an} - \mathbf{V}_{bn} - \mathbf{V}_{cn}$$ $${} = 3\mathbf{V}_{an}$$ because the phase voltages sum to zero. Hence
 
 $$
 \mathbf{I}_a = \frac{3\,\mathbf{V}_{an}}{\mathbf{Z}_\Delta} = \frac{\mathbf{V}_{an}}{\mathbf{Z}_\Delta / 3}.
@@ -167,10 +180,14 @@ $$P$$, $$Q$$ and $$S$$ form the power triangle, $$S^2 = P^2 + Q^2$$, with $$\cos
 
 ### Instantaneous power
 
-For phase a, $$v_a(t) = \sqrt{2}\,V\cos\omega t$$ and $$i_a(t) = \sqrt{2}\,I\cos(\omega t - \varphi)$$ with per-phase RMS values $$V$$ and $$I$$. The identity $$\cos A\cos B = \tfrac{1}{2}[\cos(A-B) + \cos(A+B)]$$ gives
+For phase a, $$v_a(t) = \sqrt{2}\,V\cos\omega t$$ and $$i_a(t) = \sqrt{2}\,I\cos(\omega t - \varphi)$$ with per-phase RMS values $$V$$ and $$I$$. The identity $$\cos A\cos B$$ $${} = \tfrac{1}{2}[\cos(A-B) + \cos(A+B)]$$ gives
 
 $$
-p_a(t) = VI\cos\varphi + VI\cos(2\omega t - \varphi).
+p_a(t) = VI\cos\varphi
+$$
+
+$$
+{} + VI\cos(2\omega t - \varphi).
 $$
 
 The first term is the average power; the second pulsates at twice the supply frequency between $$-VI$$ and $$+VI$$, so $$p_a(t)$$ swings between $$VI(\cos\varphi - 1)$$ and $$VI(\cos\varphi + 1)$$ and is negative for part of each cycle whenever $$\varphi \neq 0$$: energy flowing back to the source. Phases b and c have the same form with $$2\omega t$$ replaced by $$2\omega t \mp 240^\circ$$; the three pulsating terms are a balanced set at frequency $$2\omega$$ and cancel at every instant:
@@ -201,10 +218,14 @@ The delta connection needs one third of the capacitance, but each capacitor must
 
 ### Per-unit bases and the transformer
 
-Dividing the phase-voltage base by the current base recovers $$Z_\mathrm{base} = (V_\mathrm{base}/\sqrt{3})(\sqrt{3}\,V_\mathrm{base}/S_\mathrm{base}) = V_\mathrm{base}^2/S_\mathrm{base}$$. An impedance quoted on one base moves to another with
+Dividing the phase-voltage base by the current base recovers $$Z_\mathrm{base}$$ $${} = (V_\mathrm{base}/\sqrt{3})(\sqrt{3}\,V_\mathrm{base}/S_\mathrm{base})$$ $${} = V_\mathrm{base}^2/S_\mathrm{base}$$. An impedance quoted on one base moves to another with
 
 $$
-Z_\mathrm{pu,new} = Z_\mathrm{pu,old}\,\frac{S_\mathrm{base,new}}{S_\mathrm{base,old}}\left(\frac{V_\mathrm{base,old}}{V_\mathrm{base,new}}\right)^2 .
+Z_\mathrm{pu,new}
+$$
+
+$$
+{} = Z_\mathrm{pu,old}\,\frac{S_\mathrm{base,new}}{S_\mathrm{base,old}}\left(\frac{V_\mathrm{base,old}}{V_\mathrm{base,new}}\right)^2 .
 $$
 
 For an ideal transformer of ratio $$a = V_1/V_2$$, an impedance $$\mathbf{Z}_2$$ on the low-voltage side appears from side 1 as $$a^2\mathbf{Z}_2$$. With the same $$S_\mathrm{base}$$ on both sides and $$V_\mathrm{base,1}/V_\mathrm{base,2} = a$$, $$Z_\mathrm{base,1} = a^2 Z_\mathrm{base,2}$$ and
@@ -224,39 +245,47 @@ All numbers are the lab's default output, rounded for reading: analytical result
 A 400 V (line-to-line), 50 Hz supply feeds a wye load of $$\mathbf{Z} = 10 + j5\ \Omega$$ per phase.
 
 1. Phase voltage: $$V_\mathrm{ph} = 400/\sqrt{3} = 230.94\ \mathrm{V}$$.
-2. Impedance: $$\lvert \mathbf{Z}\rvert = \sqrt{10^2 + 5^2} = 11.180\ \Omega$$, $$\varphi = \arctan(5/10) = 26.565^\circ$$.
-3. Current: $$I_\mathrm{ph} = I_L = 230.94/11.180 = 20.656\ \mathrm{A}$$, lagging by 26.565°; $$\mathbf{I}_b$$ and $$\mathbf{I}_c$$ follow 120° behind and ahead, and $$\mathbf{V}_{ab} = 400\angle 30^\circ$$ V.
-4. Per phase: $$P = I^2 R = 20.656^2\times 10 = 4266.67\ \mathrm{W}$$, $$Q = I^2 X = 2133.33\ \mathrm{var}$$, $$S = 4770.28\ \mathrm{VA}$$.
+2. Impedance: $$\lvert \mathbf{Z}\rvert = \sqrt{10^2 + 5^2}$$ $${} = 11.180\ \Omega$$, $$\varphi = \arctan(5/10) = 26.565^\circ$$.
+3. Current: $$I_\mathrm{ph} = I_L = 230.94/11.180$$ $${} = 20.656\ \mathrm{A}$$, lagging by 26.565°; $$\mathbf{I}_b$$ and $$\mathbf{I}_c$$ follow 120° behind and ahead, and $$\mathbf{V}_{ab} = 400\angle 30^\circ$$ V.
+4. Per phase: $$P = I^2 R = 20.656^2\times 10$$ $${} = 4266.67\ \mathrm{W}$$, $$Q = I^2 X = 2133.33\ \mathrm{var}$$, $$S = 4770.28\ \mathrm{VA}$$.
 5. Totals: $$P_{3\phi} = 12\,800\ \mathrm{W}$$, $$Q_{3\phi} = 6400\ \mathrm{var}$$, $$S_{3\phi} = 14\,310.84\ \mathrm{VA}$$; power factor $$12\,800/14\,310.84 = 0.8944$$ lagging.
 
-Sanity checks: $$\sqrt{3}\times 400\times 20.656 = 14\,310.8\ \mathrm{VA}$$ agrees with $$3V_\mathrm{ph}I_\mathrm{ph}$$, and $$P_{3\phi} = 3V_\mathrm{ph}^2 R/\lvert \mathbf{Z}\rvert^2 = 3\times 53\,333\times 10/125 = 12\,800\ \mathrm{W}$$ exactly.
+Sanity checks: $$\sqrt{3}\times 400\times 20.656$$ $${} = 14\,310.8\ \mathrm{VA}$$ agrees with $$3V_\mathrm{ph}I_\mathrm{ph}$$, and $$P_{3\phi} = 3V_\mathrm{ph}^2 R/\lvert \mathbf{Z}\rvert^2$$ $${} = 3\times 53\,333\times 10/125$$ $${} = 12\,800\ \mathrm{W}$$ exactly.
 
 ### Example 2: the same impedance in delta, and its wye equivalent
 
-In delta each branch sees 400 V, so $$I_\mathrm{ph} = 400/11.180 = 35.777\ \mathrm{A}$$ and $$I_L = \sqrt{3}\times 35.777 = 61.968\ \mathrm{A}$$. The lab gives $$\mathbf{I}_{ab} = 35.777\angle 3.435^\circ$$ A and $$\mathbf{I}_a = 61.968\angle{-26.565^\circ}$$ A, 30° behind the branch current. Totals: $$P_{3\phi} = 3\times 400^2\times 10/125 = 38\,400\ \mathrm{W}$$ and $$Q_{3\phi} = 19\,200\ \mathrm{var}$$, three times the wye values. The wye equivalent $$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3 = 3.3333 + j1.6667\ \Omega$$ gives $$I_L = 230.94/3.7268 = 61.968\ \mathrm{A}$$ and $$P_{3\phi} = 38\,400\ \mathrm{W}$$, identical to the delta.
+In delta each branch sees 400 V, so $$I_\mathrm{ph} = 400/11.180 = 35.777\ \mathrm{A}$$ and $$I_L = \sqrt{3}\times 35.777 = 61.968\ \mathrm{A}$$. The lab gives $$\mathbf{I}_{ab} = 35.777\angle 3.435^\circ$$ A and $$\mathbf{I}_a = 61.968\angle{-26.565^\circ}$$ A, 30° behind the branch current. Totals: $$P_{3\phi} = 3\times 400^2\times 10/125$$ $${} = 38\,400\ \mathrm{W}$$ and $$Q_{3\phi} = 19\,200\ \mathrm{var}$$, three times the wye values. The wye equivalent $$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3 = 3.3333 + j1.6667\ \Omega$$ gives $$I_L = 230.94/3.7268 = 61.968\ \mathrm{A}$$ and $$P_{3\phi} = 38\,400\ \mathrm{W}$$, identical to the delta.
 
 ### Example 3: pulsating phases, constant total
 
-With $$VI = 230.94\times 20.656 = 4770.28\ \mathrm{VA}$$ and $$\varphi = 26.565^\circ$$, phase a pulsates at 100 Hz between $$4770.28\times(0.8944 - 1) = -503.61\ \mathrm{W}$$ and $$4770.28\times 1.8944 = 9036.95\ \mathrm{W}$$, while the total is $$3\times 4770.28\times 0.8944 = 12\,800\ \mathrm{W}$$ at every instant. Sampling one cycle at 360 points, the lab reports a total between 12 799.999999999993 W and 12 800.000000000013 W, a spread of order $$10^{-11}$$ W, about $$10^{-15}$$ of the apparent power: floating-point rounding, not physics. The last digits are the residue of the platform's cosine routine and summation order, repeatable only on one platform and Python build, and do not shrink with more samples. The sampled phase-a extremes, −503.38 W and 9036.71 W, lie just inside the analytical ones because no sample falls exactly on a peak; they converge as `--points` grows.
+With $$VI = 230.94\times 20.656$$ $${} = 4770.28\ \mathrm{VA}$$ and $$\varphi = 26.565^\circ$$, phase a pulsates at 100 Hz between $$4770.28\times(0.8944 - 1)$$ $${} = -503.61\ \mathrm{W}$$ and $$4770.28\times 1.8944 = 9036.95\ \mathrm{W}$$, while the total is $$3\times 4770.28\times 0.8944$$ $${} = 12\,800\ \mathrm{W}$$ at every instant. Sampling one cycle at 360 points, the lab reports a total between 12 799.999999999993 W and 12 800.000000000013 W, a spread of order $$10^{-11}$$ W, about $$10^{-15}$$ of the apparent power: floating-point rounding, not physics. The last digits are the residue of the platform's cosine routine and summation order, repeatable only on one platform and Python build, and do not shrink with more samples. The sampled phase-a extremes, −503.38 W and 9036.71 W, lie just inside the analytical ones because no sample falls exactly on a peak; they converge as `--points` grows.
 
 ### Example 4: correcting the power factor to 0.95
 
-The load draws $$P = 12\,800\ \mathrm{W}$$ at 0.8944 lagging, so $$Q_1 = 6400\ \mathrm{var}$$. At the target, $$\tan(\arccos 0.95) = 0.3287$$ and $$Q_2 = 12\,800\times 0.3287 = 4207.16\ \mathrm{var}$$, so $$Q_C = 6400 - 4207.16 = 2192.84\ \mathrm{var}$$, or 730.95 var per phase. With $$\omega = 2\pi\times 50 = 314.16\ \mathrm{rad/s}$$:
+The load draws $$P = 12\,800\ \mathrm{W}$$ at 0.8944 lagging, so $$Q_1 = 6400\ \mathrm{var}$$. At the target, $$\tan(\arccos 0.95) = 0.3287$$ and $$Q_2 = 12\,800\times 0.3287$$ $${} = 4207.16\ \mathrm{var}$$, so $$Q_C = 6400 - 4207.16$$ $${} = 2192.84\ \mathrm{var}$$, or 730.95 var per phase. With $$\omega = 2\pi\times 50 = 314.16\ \mathrm{rad/s}$$:
 
 $$
-C_Y = \frac{2192.84}{314.16\times 400^2} = 43.6\ \mu\mathrm{F} \ \text{per phase at 230.94 V}
+C_Y = \frac{2192.84}{314.16\times 400^2}
 $$
 
 $$
-C_\Delta = \frac{C_Y}{3} = 14.5\ \mu\mathrm{F} \ \text{per phase at 400 V}.
+{} = 43.6\ \mu\mathrm{F} \ \text{per phase at 230.94 V}
+$$
+
+$$
+C_\Delta = \frac{C_Y}{3}
+$$
+
+$$
+{} = 14.5\ \mu\mathrm{F} \ \text{per phase at 400 V}.
 $$
 
 Each wye capacitor carries $$730.95/230.94 = 3.165\ \mathrm{A}$$. The apparent power falls from 14 310.84 VA to $$12\,800/0.95 = 13\,473.68\ \mathrm{VA}$$ and the line current from 20.656 A to 19.448 A, a 5.85 % reduction, while $$P$$ is unchanged.
 
 ### Example 5: per-unit on a 100 kVA, 11 kV base
 
-With $$S_\mathrm{base} = 100\ \mathrm{kVA}$$ and $$V_\mathrm{base} = 11\ \mathrm{kV}$$: $$Z_\mathrm{base} = 11\,000^2/100\,000 = 1210\ \Omega$$, $$I_\mathrm{base} = 100\,000/(\sqrt{3}\times 11\,000) = 5.249\ \mathrm{A}$$, $$V_\mathrm{ph,base} = 6350.85\ \mathrm{V}$$.
-Now place the load of Example 1 on the 400 V side of an ideal 11 kV/400 V transformer (ratio 27.5). On the 400 V base ($$Z_\mathrm{base} = 400^2/100\,000 = 1.6\ \Omega$$), $$\mathbf{Z}_\mathrm{pu} = (10 + j5)/1.6 = 6.25 + j3.125$$ pu. Referred to the 11 kV side the ohmic impedance is $$27.5^2\times(10 + j5) = 7562.5 + j3781.25\ \Omega$$, which on the 1210 Ω base is again $$6.25 + j3.125$$ pu. The load's complex power is $$(12\,800 + j6400)/100\,000 = 0.128 + j0.064$$ pu and its current $$20.656/144.34 = 0.1431$$ pu on the 400 V side ($$I_\mathrm{base} = 144.34\ \mathrm{A}$$) and $$0.7511/5.249 = 0.1431$$ pu on the 11 kV side. Check: at 1.0 pu voltage, $$\mathbf{S}_\mathrm{pu} = 1/\mathbf{Z}_\mathrm{pu}^{*} = 1/(6.25 - j3.125) = 0.128 + j0.064$$ pu and $$\lvert \mathbf{I}_\mathrm{pu}\rvert = \lvert \mathbf{S}_\mathrm{pu}\rvert = 0.1431$$, with no $$\sqrt{3}$$ anywhere.
+With $$S_\mathrm{base} = 100\ \mathrm{kVA}$$ and $$V_\mathrm{base} = 11\ \mathrm{kV}$$: $$Z_\mathrm{base} = 11\,000^2/100\,000$$ $${} = 1210\ \Omega$$, $$I_\mathrm{base} = 100\,000/(\sqrt{3}\times 11\,000)$$ $${} = 5.249\ \mathrm{A}$$, $$V_\mathrm{ph,base} = 6350.85\ \mathrm{V}$$.
+Now place the load of Example 1 on the 400 V side of an ideal 11 kV/400 V transformer (ratio 27.5). On the 400 V base ($$Z_\mathrm{base} = 400^2/100\,000 = 1.6\ \Omega$$), $$\mathbf{Z}_\mathrm{pu} = (10 + j5)/1.6$$ $${} = 6.25 + j3.125$$ pu. Referred to the 11 kV side the ohmic impedance is $$27.5^2\times(10 + j5)$$ $${} = 7562.5 + j3781.25\ \Omega$$, which on the 1210 Ω base is again $$6.25 + j3.125$$ pu. The load's complex power is $$(12\,800 + j6400)/100\,000$$ $${} = 0.128 + j0.064$$ pu and its current $$20.656/144.34 = 0.1431$$ pu on the 400 V side ($$I_\mathrm{base} = 144.34\ \mathrm{A}$$) and $$0.7511/5.249 = 0.1431$$ pu on the 11 kV side. Check: at 1.0 pu voltage, $$\mathbf{S}_\mathrm{pu} = 1/\mathbf{Z}_\mathrm{pu}^{*}$$ $${} = 1/(6.25 - j3.125)$$ $${} = 0.128 + j0.064$$ pu and $$\lvert \mathbf{I}_\mathrm{pu}\rvert = \lvert \mathbf{S}_\mathrm{pu}\rvert = 0.1431$$, with no $$\sqrt{3}$$ anywhere.
 
 ## Numerical or Simulation Lab
 
@@ -316,7 +345,7 @@ Change one input at a time; write your prediction down before running the comman
 
 ## Common Misconceptions
 
-- **"The line voltage of a wye is three times the phase voltage because there are three phases."** The factor is $$\sqrt{3}$$: the line voltage is the vector difference of two phase voltages 120° apart. Check: $$2\times 230.94\times\cos 30^\circ = 400\ \mathrm{V}$$.
+- **"The line voltage of a wye is three times the phase voltage because there are three phases."** The factor is $$\sqrt{3}$$: the line voltage is the vector difference of two phase voltages 120° apart. Check: $$2\times 230.94\times\cos 30^\circ$$ $${} = 400\ \mathrm{V}$$.
 - **"Phase power and line power are different kinds of power."** They are one total in different variables; $$3V_\mathrm{ph}I_\mathrm{ph}$$ and $$\sqrt{3}V_L I_L$$ are equal for wye and delta alike. Check: in the default JSON, `wye_load.total.apparent_power` (14 310.84 VA) equals both $$3\times 230.94\times 20.656$$ and $$\sqrt{3}\times 400\times 20.656$$.
 - **"Reactive power is wasted energy, and capacitors cut the energy I pay for."** Reactive power is exchanged, not consumed; the energy meter registers $$P$$, which capacitors do not change. They only remove the extra $$I^2R$$ heating of the larger current. Check: Example 4 changes $$Q$$ and $$I$$ but leaves $$P$$ at 12 800 W.
 - **"A leading power factor is better than a lagging one."** Both mean reactive current the supply must carry; the sign only says which way it flows. Check: `--reactance -5` gives the same apparent power and line current as the inductive case.
@@ -347,10 +376,10 @@ Questions 1 and 2 are conceptual; 3 to 6 are numerical. To record this module as
 
 1. Constant total instantaneous power (smooth torque, no 100 Hz pulsation) and conductor economy (three conductors replace six because the balanced line currents sum to zero).
 2. For equal line currents $$\mathbf{Z}_\Delta = 3\mathbf{Z}_Y$$. The delta elements each carry $$I_L/\sqrt{3}$$ while the wye elements carry $$I_L$$, so the wye elements carry the larger current and see the smaller voltage.
-3. $$\lvert \mathbf{Z}\rvert = 10\ \Omega$$, $$\varphi = 36.87^\circ$$, $$V_\mathrm{ph} = 230.94\ \mathrm{V}$$, $$I_L = 23.094\ \mathrm{A}$$; $$P = 3\times 23.094^2\times 8 = 12\,800\ \mathrm{W}$$, $$Q = 9600\ \mathrm{var}$$, $$S = 16\,000\ \mathrm{VA}$$; pf = 0.80 lagging. Check with `--resistance 8 --reactance 6`.
-4. $$Q_1 = 9600\ \mathrm{var}$$; $$Q_2 = 12\,800\times\tan(\arccos 0.95) = 4207.16\ \mathrm{var}$$; $$Q_C = 5392.84\ \mathrm{var}$$; $$C_Y = 5392.84/(314.16\times 400^2) = 107.3\ \mu\mathrm{F}$$ per phase; line current after correction $$13\,473.68/(\sqrt{3}\times 400) = 19.448\ \mathrm{A}$$, down from 23.094 A.
+3. $$\lvert \mathbf{Z}\rvert = 10\ \Omega$$, $$\varphi = 36.87^\circ$$, $$V_\mathrm{ph} = 230.94\ \mathrm{V}$$, $$I_L = 23.094\ \mathrm{A}$$; $$P = 3\times 23.094^2\times 8$$ $${} = 12\,800\ \mathrm{W}$$, $$Q = 9600\ \mathrm{var}$$, $$S = 16\,000\ \mathrm{VA}$$; pf = 0.80 lagging. Check with `--resistance 8 --reactance 6`.
+4. $$Q_1 = 9600\ \mathrm{var}$$; $$Q_2$$ $${} = 12\,800\times\tan(\arccos 0.95)$$ $${} = 4207.16\ \mathrm{var}$$; $$Q_C = 5392.84\ \mathrm{var}$$; $$C_Y$$ $${} = 5392.84/(314.16\times 400^2)$$ $${} = 107.3\ \mu\mathrm{F}$$ per phase; line current after correction $$13\,473.68/(\sqrt{3}\times 400)$$ $${} = 19.448\ \mathrm{A}$$, down from 23.094 A.
 5. Wye equivalent $$\mathbf{Z}_Y = 10 + j5\ \Omega$$, the default example: $$I_L = 20.656\ \mathrm{A}$$ and $$P = 12\,800\ \mathrm{W}$$.
-6. Own bases $$Z_\mathrm{base,HV} = 11\,000^2/200\,000 = 605\ \Omega$$ and $$Z_\mathrm{base,LV} = 400^2/200\,000 = 0.8\ \Omega$$, so $$30.25\ \Omega$$ from the 11 kV side and $$0.04\ \Omega$$ from the 400 V side (ratio $$27.5^2 = 756.25$$, as it must be). On a 100 kVA system base: $$0.05\times 100/200 = 0.025$$ pu.
+6. Own bases $$Z_\mathrm{base,HV}$$ $${} = 11\,000^2/200\,000$$ $${} = 605\ \Omega$$ and $$Z_\mathrm{base,LV} = 400^2/200\,000$$ $${} = 0.8\ \Omega$$, so $$30.25\ \Omega$$ from the 11 kV side and $$0.04\ \Omega$$ from the 400 V side (ratio $$27.5^2 = 756.25$$, as it must be). On a 100 kVA system base: $$0.05\times 100/200 = 0.025$$ pu.
 
 </details>
 

@@ -29,7 +29,11 @@ A conductor of length $$l$$ (m) that carries a current $$i$$ (A) across a field 
 With the coil on a rotor of radius $$r$$ (m), and the plane of the coil at the angle $$\theta$$ from the field, the torque $$T$$ (N m) is
 
 $$
-T = 2\,N B\,l\,r\,\cos\theta \cdot i = K\cos\theta \cdot i
+T = 2\,N B\,l\,r\,\cos\theta \cdot i
+$$
+
+$$
+{} = K\cos\theta \cdot i
 $$
 
 $$K = 2NBlr$$ is the largest flux linkage of the coil, in Wb: turns times flux density times the area $$2rl$$ of the coil.

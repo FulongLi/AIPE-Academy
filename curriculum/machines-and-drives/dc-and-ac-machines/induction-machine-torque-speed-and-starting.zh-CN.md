@@ -55,7 +55,11 @@ s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}
 $$
 
 $$
-T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
+T_\text{max}
+$$
+
+$$
+{} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
 $$
 
 最大转矩与 $$R_r'$$ 无关；临界转差率与 $$R_r'$$ 成正比。课程电机在转差率 19.7 % 处，即 1205 rpm，达到 153 N m。1.00 Ω 时峰值相同，位于 39.4 % 处。

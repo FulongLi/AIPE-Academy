@@ -39,7 +39,11 @@ z_{thi} = -\frac{M}{6}\cos 3\theta
 $$
 
 $$
-z_{mm} = -\frac{\max(m_a, m_b, m_c) + \min(m_a, m_b, m_c)}{2}
+z_{mm}
+$$
+
+$$
+{} = -\frac{\max(m_a, m_b, m_c) + \min(m_a, m_b, m_c)}{2}
 $$
 
 两者都把调制波的峰值从 $$M$$ 降到 $$\tfrac{\sqrt 3}{2}M$$，峰的位置也从 0° 移到 ±30°。于是调制波在下面的范围内不会超出载波：

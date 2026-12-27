@@ -51,7 +51,11 @@ Take two RMS voltages of one frequency. $$\underline{V}_1$$ is 230.9 V at 0°, t
 To add two arrows, place the tail of the second at the head of the first. In numbers, the horizontal parts add and the vertical parts add:
 
 $$
-(a + jb) + (c + jd) = (a + c) + j(b + d)
+(a + jb) + (c + jd)
+$$
+
+$$
+{} = (a + c) + j(b + d)
 $$
 
 So addition is done in rectangular form. The sum here is 294 V long, less than the 330.9 V of the two lengths together.

@@ -140,7 +140,7 @@ The script needs only Python and no AIPE tool. It checks its factored forms agai
 <details><summary>Answers</summary>
 
 1. $$G_0$$ = 48 V, which is 20 log 48 = 33.6 dB. $$f_0 = 1/(2\pi\sqrt{L C (1 + r_C/R)})$$ = 4.92 kHz. $$f_z = 1/(2\pi r_C C)$$ = 169 kHz.
-2. $$R_0 = \sqrt{22/47}$$ Ω = 0.684 Ω. $$1/Q \approx 0.684/2 + 0.02/0.684$$ = 0.371, so $$Q$$ ≈ 2.7 and the curve stands 20 log 2.7 = 8.6 dB above the corner.
+2. $$R_0 = \sqrt{22/47}$$ Ω = 0.684 Ω. $$1/Q \approx 0.684/2$$ $${} + 0.02/0.684$$ = 0.371, so $$Q$$ ≈ 2.7 and the curve stands 20 log 2.7 = 8.6 dB above the corner.
 3. 50 kHz lies between the corners, a factor 50/4.92 = 10.2 above the resonance: the steep line has fallen by 40 log 10.2 = 40.3 dB, to 33.6 dB − 40.3 dB = −6.7 dB.
 4. Only the series resistance damps: $$Q = R_0/r_C$$ = 0.684/0.02 = 34. The peak would stand 31 dB above the corner; a converter is never left like this without a loop or a load.
 5. $$f_z$$ moves up four times; $$f_0$$ and $$G_0$$ stay. $$Q$$ rises a little, because the smaller part of the damping shrinks. The last line, $$r_C/(\omega L)$$, drops by 12 dB; the flat and the steep line stay.

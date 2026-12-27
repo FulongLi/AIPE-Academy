@@ -67,7 +67,11 @@ $$
 Each pole, the integrator included, asks for one more stored sample: a PI becomes one pole and one zero (1P1Z), a type 2 a 2P2Z, a type 3 a 3P3Z. The two-pole two-zero form gives the control value $$y[n]$$ (V) as
 
 $$
-y[n] = b_0\,e[n] + b_1\,e[n-1] + b_2\,e[n-2]
+y[n] = b_0\,e[n] + b_1\,e[n-1]
+$$
+
+$$
+{} + b_2\,e[n-2]
 $$
 
 $$
@@ -87,7 +91,11 @@ Discretised as it is, the type 3 keeps its crossover and loses its margin: the s
 The redesign counts the delay. An integrator with two zeros at $$f_z$$ and one pole at $$f_p$$, a 2P2Z, crossing at $$f_c$$ where the converter's phase is $$\varphi_{vd}$$, has
 
 $$
-\text{PM} = 90^\circ + \varphi_{vd} + 2\arctan\frac{f_c}{f_z} - \arctan\frac{f_c}{f_p} - 360^\circ \cdot f_c \cdot T_d
+\text{PM} = 90^\circ + \varphi_{vd} + 2\arctan\frac{f_c}{f_z}
+$$
+
+$$
+{} - \arctan\frac{f_c}{f_p} - 360^\circ \cdot f_c \cdot T_d
 $$
 
 With the pole on the zero of the capacitor branch at 31.8 kHz, a crossover of 5 kHz and 60° wanted, the zeros must lie at 335 Hz, far below the 1.29 kHz resonance. The coefficients are $$b_0$$ = 3.7766, $$b_1$$ = −7.3959, $$b_2$$ = 3.6209, $$a_1$$ = −1 and $$a_2$$ = 0, this pole happening to land on $$z = 0$$. This loop is calm, with 10.5 dB of gain margin, and slower: such low zeros leave little low-frequency gain.

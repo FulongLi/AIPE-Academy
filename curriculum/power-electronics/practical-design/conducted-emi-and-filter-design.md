@@ -31,7 +31,11 @@ The running design is the [switching cell](../dc-dc-conversion/switching-cells-a
 Take a pulse of largest value $$I$$, in A, that lasts $$t_{on}$$ of the period $$T$$ with edges of duration $$t_e$$, all in s. The amplitude $$\hat{I}$$ of its harmonic at the frequency $$f$$, in Hz, stays below
 
 $$
-\hat{I}(f) \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+\hat{I}(f)
+$$
+
+$$
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 With an assumed edge of 40 ns this envelope is flat, falls by 20 dB per decade above 63.7 kHz and by 40 dB per decade above 7.96 MHz.

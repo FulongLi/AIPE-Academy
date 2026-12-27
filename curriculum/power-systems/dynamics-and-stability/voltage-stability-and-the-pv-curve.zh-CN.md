@@ -35,7 +35,11 @@ $$
 两边乘以 $$V^2$$，就得到一个关于电压平方的二次方程：
 
 $$
-V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2 + \lvert z \rvert^2\,(p^2 + q^2) = 0
+V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2
+$$
+
+$$
+{} + \lvert z \rvert^2\,(p^2 + q^2) = 0
 $$
 
 它有两个解。对课程设计的负载（40 kW，功率因数 0.9 滞后），两个解是 0.949 pu 和 0.052 pu：电压高而电流小，或者反过来。高的那个解低于[电缆一课](../ac-power-networks/lines-and-cables.zh-CN.md)的 0.963 pu，那里只有电缆 A：这里路径上还有电网和 T1。

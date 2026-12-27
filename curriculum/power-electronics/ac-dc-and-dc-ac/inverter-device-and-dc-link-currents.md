@@ -69,7 +69,11 @@ Everything else alternates at the switching frequency and above. The model lets 
 The RMS value of that alternating part is the current rating of the DC-link capacitor:
 
 $$
-I_{C,rms} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
+I_{C,rms}
+$$
+
+$$
+{} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
 $$
 
 with $$I_{rms}$$ the phase RMS current. It never exceeds about 0.65 $$I_{rms}$$. At unity displacement factor the maximum lies near $$M$$ = 0.6, not at full voltage; at lower displacement factor it moves to higher $$M$$.

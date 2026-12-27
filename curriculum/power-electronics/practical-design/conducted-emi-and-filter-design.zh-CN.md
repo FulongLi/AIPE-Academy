@@ -31,7 +31,11 @@
 设脉冲的最大值为 $$I$$（A），在周期 $$T$$ 中持续 $$t_{on}$$，开关沿历时 $$t_e$$（均为 s）。它在频率 $$f$$（Hz）处的谐波幅值 $$\hat{I}$$ 不超过
 
 $$
-\hat{I}(f) \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+\hat{I}(f)
+$$
+
+$$
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 开关沿假设为 40 ns 时，这条包络先是平的，63.7 kHz 以上每十倍频程下降 20 dB，7.96 MHz 以上每十倍频程下降 40 dB。

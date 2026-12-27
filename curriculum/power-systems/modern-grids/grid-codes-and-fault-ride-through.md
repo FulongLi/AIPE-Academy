@@ -127,7 +127,7 @@ Predict first: the second command moves the fault to the middle of cable A, a va
 
 1. Ranges of voltage and frequency in which to stay connected: plants that leave in a disturbance make it worse. Reactive capability: voltage is held locally, by reactive power. Behaviour in a dip: generation must not be lost through a fault that the protection clears, and reactive current supports the voltage meanwhile. Power quality: all customers share one voltage.
 2. $$i_r = 2 \times (1 - 0.6)$$ = 0.80 pu, 12.8 A. The limit leaves $$\sqrt{1.2^2 - 0.8^2}$$ = 0.894 pu, 14.3 A, a little less than the 0.9 pu from before the fault: the current is at its limit.
-3. $$(0.0588 \times 0.9 + 0.0378 \times 0.504)$$ $${} \times 11.11/100$$ = 0.0080 pu, from 0.748 pu to 0.756 pu. The active current does most of it, through the resistance of the cables: 0.053 against 0.019 in the bracket.
+3. $$(0.0588 \times 0.9$$ $${} + 0.0378 \times 0.504)$$ $${} \times 11.11/100$$ = 0.0080 pu, from 0.748 pu to 0.756 pu. The active current does most of it, through the resistance of the cables: 0.053 against 0.019 in the bracket.
 4. Bus 4: $$0.0537 \times 0.1111$$ = 0.60 %. Weak connection: $$0.2 \times 1$$ = 20.0 %. A fifth of the voltage is no small change: behind a source of 1 pu the exact value there is 17.1 %.
 5. On the line of the network $$v = 0.95 + 0.0872 \times s$$, and on the characteristic the share is $$s = (0.98 - v)/0.03$$. Together: $$v$$ = 0.9723 pu and $$s$$ = 0.26. A quarter of the reactive power lifts the bus by 2.2 %, and the rated current allows it.
 

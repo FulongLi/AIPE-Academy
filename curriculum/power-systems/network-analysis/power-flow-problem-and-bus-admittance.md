@@ -67,7 +67,11 @@ In the base case three PQ buses leave six unknowns, and their given powers are s
 The power injected at bus $$k$$ is its voltage times the conjugate of its current, written with a star:
 
 $$
-S_k = P_k + jQ_k = V_k \left( \sum_m Y_{k,m}\,V_m \right)^{*}
+S_k = P_k + jQ_k
+$$
+
+$$
+{} = V_k \left( \sum_m Y_{k,m}\,V_m \right)^{*}
 $$
 
 This is the power balance of the bus. With given currents the lines would be linear. But power is given, and the current $$I_k = (S_k / V_k)^{*}$$ depends on the voltage that is sought.

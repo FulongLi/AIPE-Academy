@@ -83,7 +83,11 @@ $$
 without the delay, and its phase in degrees is
 
 $$
-\angle T(j\omega) = -90^\circ - \arctan\frac{\omega}{\omega_p} - \omega T_d\cdot\frac{180^\circ}{\pi}
+\angle T(j\omega) = -90^\circ - \arctan\frac{\omega}{\omega_p}
+$$
+
+$$
+{} - \omega T_d\cdot\frac{180^\circ}{\pi}
 $$
 
 The gain margin is read where the phase is −180°: the decibels by which the loop gain there lies below 0 dB. In a loop like this one both margins are positive when it is stable. Mind the units: $$\omega = 2\pi f$$ in rad/s, $$f$$ in Hz, decibels as $$20\log_{10}$$ of a voltage ratio.

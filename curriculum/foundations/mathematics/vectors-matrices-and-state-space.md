@@ -41,7 +41,11 @@ At the first voltage peak, 0.388 ms, the state is the point (4.17 A, 20.0 V) of 
 The two storage laws of the previous lesson are $$L\,\mathrm{d}i/\mathrm{d}t = u - v$$ and $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$, with $$u$$ the source voltage. Divided by $$L$$ and by $$C$$, and stacked:
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix} + \begin{pmatrix} 1/L \\ 0 \end{pmatrix} u
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} + \begin{pmatrix} 1/L \\ 0 \end{pmatrix} u
 $$
 
 In short, $$\mathrm{d}x/\mathrm{d}t = Ax + Bu$$. The block $$A$$ is a matrix: a rule that turns one vector into another. To multiply, take a row, multiply its two entries by $$i$$ and by $$v$$, and add; each row gives one component.
@@ -117,7 +121,11 @@ A switching converter has one matrix $$A$$ for each position of its switch; aver
 The circuit of the previous lesson: 150 μH, 100 μF, 4.8 Ω and a step to 12 V. Time is in milliseconds, which keeps the entries readable.
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -6.67 \\ 10 & -2.08 \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix} + \begin{pmatrix} 6.67 \\ 0 \end{pmatrix} u
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -6.67 \\ 10 & -2.08 \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} + \begin{pmatrix} 6.67 \\ 0 \end{pmatrix} u
 $$
 
 1. Entries: $$-1/L$$ = −6.67 A/(V·ms), $$1/C$$ = 10 V/(A·ms), $$-1/(RC)$$ = −2.08 /ms; in $$B$$, $$1/L$$ = 6.67 A/(V·ms).

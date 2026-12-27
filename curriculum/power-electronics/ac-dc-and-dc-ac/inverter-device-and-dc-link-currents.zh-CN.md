@@ -67,7 +67,11 @@ $$
 这个交变部分的有效值，就是选择母线电容时所依据的纹波电流定额：
 
 $$
-I_{C,rms} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
+I_{C,rms}
+$$
+
+$$
+{} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
 $$
 
 其中 $$I_{rms}$$ 为相电流有效值。它不会超过约 0.65 $$I_{rms}$$。位移因数为 1 时，最大值出现在 $$M$$ = 0.6 附近，而不是调制比最大时；位移因数较低时，最大值移向更高的 $$M$$。

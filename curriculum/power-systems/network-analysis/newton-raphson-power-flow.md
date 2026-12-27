@@ -29,11 +29,19 @@ Here the load at bus 3 draws 40 kW at a power factor of 0.9 lagging, and the con
 The [previous lesson](power-flow-problem-and-bus-admittance.md) built the bus admittance matrix, with elements $$G_{km} + jB_{km}$$ in pu. With it, a guess of the voltages gives the power bus $$k$$ injects. $$V_k$$ is the voltage magnitude in pu, and $$\theta_{km}$$ the angle of bus $$k$$ minus that of bus $$m$$, in rad:
 
 $$
-P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right)
+P_k = V_k \sum_m V_m \bigl( G_{km}\cos\theta_{km}
 $$
 
 $$
-Q_k = V_k \sum_m V_m \left( G_{km}\sin\theta_{km} - B_{km}\cos\theta_{km} \right)
+{} + B_{km}\sin\theta_{km} \bigr)
+$$
+
+$$
+Q_k = V_k \sum_m V_m \bigl( G_{km}\sin\theta_{km}
+$$
+
+$$
+{} - B_{km}\cos\theta_{km} \bigr)
 $$
 
 The mismatch is the given power minus the computed power: $$\Delta P_k$$ and $$\Delta Q_k$$, in pu. The Jacobian matrix $$J$$ holds the partial derivatives of every $$P_k$$ and $$Q_k$$ by every unknown angle and magnitude: how the powers move when the voltages move a little. One step solves linear equations for the correction $$\Delta x$$ and adds it to the unknowns $$x$$:

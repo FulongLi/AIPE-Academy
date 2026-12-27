@@ -35,7 +35,11 @@ $$
 Multiplied by $$V^2$$ this is a quadratic in the square of the voltage:
 
 $$
-V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2 + \lvert z \rvert^2\,(p^2 + q^2) = 0
+V^4 - \left(E^2 - 2\,(rp + xq)\right)V^2
+$$
+
+$$
+{} + \lvert z \rvert^2\,(p^2 + q^2) = 0
 $$
 
 It has two solutions. For the load of the design, 40 kW at a power factor of 0.9 lagging, they are 0.949 pu and 0.052 pu: a high voltage with a small current, or the reverse. The upper one is below the 0.963 pu of [the cable lesson](../ac-power-networks/lines-and-cables.md), cable A alone: here the grid and T1 are in the path too.

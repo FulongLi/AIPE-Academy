@@ -117,7 +117,7 @@ The divider of Figure 1 with the load of 4.8 Ω.
 3. Check: the short-circuit current is 24 V/2.4 Ω = 10 A, and 12 V/10 A = 1.2 Ω.
 4. Load voltage: $$v$$ = 12 V × 4.8 Ω/(1.2 Ω + 4.8 Ω) = 9.6 V, a sag of 2.4 V.
 5. Load current and power: 2 A and 19.2 W.
-6. By node analysis: $$(v - V)/R_1 + v/R_2 + v/R_\mathrm{L} = 0$$ gives the same 9.6 V.
+6. By node analysis: $$(v - V)/R_1 + v/R_2$$ $${} + v/R_\mathrm{L} = 0$$ gives the same 9.6 V.
 7. Inside: the equivalent resistor would turn 4.8 W into heat, the real divider 124.8 W. An equivalent holds at the terminals only.
 
 A calculation on ideal elements, not a measurement.

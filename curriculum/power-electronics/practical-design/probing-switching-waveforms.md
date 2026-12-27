@@ -35,7 +35,11 @@ $$
 So an edge of rise time $$t_r$$, in s, has content up to about $$0.35/t_r$$. Rise times of stages in a row add roughly as squares:
 
 $$
-t_{r,shown} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
+t_{r,shown}
+$$
+
+$$
+{} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
 $$
 
 The edge here takes 32.0 ns and needs only 10.9 MHz, but it rings at 109 MHz. In the model a chain of 50 MHz shows the rise as 32.5 ns, a little less than the rule, but only 42 % of the ringing.

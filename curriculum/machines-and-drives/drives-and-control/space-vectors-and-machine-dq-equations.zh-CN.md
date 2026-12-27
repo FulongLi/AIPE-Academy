@@ -29,7 +29,11 @@
 [dq 坐标系与电流环](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md)一课用一个角度 $$\theta$$ 把三相的三个量 $$x_a$$、$$x_b$$、$$x_c$$ 变成了两个量。本课原样沿用那个变换；它是等幅值变换，所以 dq 各量都是峰值：
 
 $$
-x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+x_d = \tfrac23\Bigl[x_a\cos\theta
+$$
+
+$$
+{} + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)
 $$
 
 $$
@@ -37,7 +41,11 @@ $$
 $$
 
 $$
-x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+x_q = -\tfrac23\Bigl[x_a\sin\theta
+$$
+
+$$
+{} + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)
 $$
 
 $$

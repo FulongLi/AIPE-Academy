@@ -29,7 +29,11 @@ Each circuit holds a resistance, an inductance and a speed-dependent source; the
 [The dq frame and the current loop](../../power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md) turned three phase quantities $$x_a$$, $$x_b$$, $$x_c$$ into two with an angle $$\theta$$. That transform is used here unchanged; it is amplitude-invariant, so dq values are peak values:
 
 $$
-x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+x_d = \tfrac23\Bigl[x_a\cos\theta
+$$
+
+$$
+{} + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)
 $$
 
 $$
@@ -37,7 +41,11 @@ $$
 $$
 
 $$
-x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+x_q = -\tfrac23\Bigl[x_a\sin\theta
+$$
+
+$$
+{} + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)
 $$
 
 $$

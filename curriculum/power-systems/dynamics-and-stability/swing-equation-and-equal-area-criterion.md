@@ -69,7 +69,11 @@ A three-phase fault at the head of a feeder, next to bus 2, takes the voltage th
 Multiply the swing equation by the speed of the angle and integrate: the kinetic energy gained is the area between $$P_m$$ and $$P_e$$ over the angle. The rotor stops where the braking area equals the accelerating area, and it must stop before the angle of no return, $$\pi - \delta_0$$. At the limit:
 
 $$
-P_m(\delta_c - \delta_0) = \int_{\delta_c}^{\pi - \delta_0} (P_{max}\sin\delta - P_m)\,d\delta
+P_m(\delta_c - \delta_0)
+$$
+
+$$
+{} = \int_{\delta_c}^{\pi - \delta_0} (P_{max}\sin\delta - P_m)\,d\delta
 $$
 
 It gives the critical clearing angle $$\delta_{cr}$$. During the fault the acceleration is constant, so the angle grows with the square of the time, up to the critical clearing time $$t_{cr}$$, in s:
@@ -132,7 +136,7 @@ Predict first: the third command halves the power. Does the critical clearing ti
 <details><summary>Answers</summary>
 
 1. The current is 0.24 − j0.18 pu, so $$E'$$ = 1.080 pu, $$V$$ = 0.992 pu and $$P_{max}$$ = 2.327 pu. Then $$\sin\delta_0 = 0.24/2.327$$: the steady angle is 5.9°, the critical clearing angle 133.8° and the critical clearing time 0.267 s.
-2. During the fault the angle accelerates with $$\omega_0 P_m/(2H)$$, which is 7200°/s². After 0.100 s it has grown by 36.0°, to 47.1°. That is well below 116.8°, so the swing is stable. Equal areas with the turning angle $$\delta_m$$ as the unknown, $$P_m(\delta_m - \delta_0) = P_{max}(\cos\delta_c - \cos\delta_m)$$ with $$\delta_c$$ = 47.1°, put the turning point at 58.6°.
+2. During the fault the angle accelerates with $$\omega_0 P_m/(2H)$$, which is 7200°/s². After 0.100 s it has grown by 36.0°, to 47.1°. That is well below 116.8°, so the swing is stable. Equal areas with the turning angle $$\delta_m$$ as the unknown, $$P_m(\delta_m - \delta_0)$$ $${} = P_{max}(\cos\delta_c - \cos\delta_m)$$ with $$\delta_c$$ = 47.1°, put the turning point at 58.6°.
 3. The critical clearing angle depends on the steady angle only and stays at 116.8°. The critical clearing time grows with $$\sqrt{H}$$, to 0.242 s, and the frequency of small swings falls with it, to 2.85 Hz.
 4. The fault holds bus 2 at zero voltage, and no power passes a point without voltage. Behind an impedance some voltage remains, G still delivers part of its power, the accelerating area grows more slowly and the fault may last longer.
 5. Damping: the losses and the damper windings of a real machine. The criterion is about the first swing, which is over before damping has done much, so the critical clearing time changes little; later swings do die out.

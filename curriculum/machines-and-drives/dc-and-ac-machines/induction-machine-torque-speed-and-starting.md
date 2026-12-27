@@ -55,7 +55,11 @@ s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}
 $$
 
 $$
-T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
+T_\text{max}
+$$
+
+$$
+{} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
 $$
 
 The breakdown torque holds no $$R_r'$$; its slip is proportional to $$R_r'$$. The course machine reaches 153 N m at a slip of 19.7 %, which is 1205 rpm. With 1.00 Ω the same peak lies at 39.4 %.

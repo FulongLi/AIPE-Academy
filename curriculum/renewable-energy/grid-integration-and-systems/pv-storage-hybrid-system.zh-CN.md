@@ -77,7 +77,11 @@ $$
 $$
 
 $$
-\text{self-consumption} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
+\text{self-consumption}
+$$
+
+$$
+{} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
 $$
 
 前者问的是本地还有多依赖电网，后者问的是自己的发电量用掉了多少。比负载大得多的电站，前者高而后者低。
