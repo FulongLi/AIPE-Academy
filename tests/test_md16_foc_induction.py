@@ -218,7 +218,7 @@ class FieldOrientedControlOfInductionMachines(LessonChecks, unittest.TestCase):
         self.assertEqual([v(row["ratio"]) for row in rows], list(lab.RATIOS))
         self.assertEqual((lab.RATIOS[0], lab.RATIOS[-1]), (0.5, 2.0))       # from half to twice the true value
         self.assertEqual(sorted(lab.RATIOS), list(lab.RATIOS))
-        self.assertEqual([step["number"] for step in data["steps"]], [100.0 * v(row["ratio"]) for row in rows])
+        self.assertEqual([step["number"] for step in data["steps"]], [round(100.0 * v(row["ratio"]), 2) for row in rows])
         # The default step is the controller that knows the machine: the rated point, the case the lesson teaches.
         self.assertEqual(data["steps"][data["default"]]["number"], 100.0)
         self.assertAlmostEqual(v(rows[data["default"]]["torque"]), v(r["torque"]), places=9)

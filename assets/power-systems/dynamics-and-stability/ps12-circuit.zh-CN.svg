@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 213.39" width="720" height="349.18" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从负载看过去，整个电网就是一个电源串联一个阻抗</title>
+<desc id="figure-desc">自上而下的一个电路。1 标幺值的电压源经过一个 0.0900 + j0.0637 标幺值的阻抗，阻抗的下端是母线 3。母线 3 上的负载在电压 V 下吸收功率 p 加 j q；阻抗旁边的箭头标出电流。这条母线的短路容量为 907 kVA。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">从负载看过去，整个电网就是一个电源串联一个阻抗</text>
+<text x="6" y="22.55" class="s secf">课程网络中通往母线 3 的路径（取一相，以 100 kVA 为基准的标幺值）：电网、T1 和电缆 A 串联，合成一个阻抗；母线 4 的</text>
+<text x="6" y="33.18" class="s secf">变换器未计入。假设数据</text>
+<g transform="translate(0 5.23)">
+<rect x="246.95" y="69.5" width="18.2" height="39" rx="2.44" class="accent f"/>
+<polyline points="165.05,50 165.05,37 256.05,37 256.05,63" class="ink"/>
+<polyline points="256.05,115 256.05,141" class="ink"/>
+<rect x="230.05" y="139.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 165.05 89 L 165.05 102" class="ink"/>
+<path d="M 178.05 76 C 178.05 83.18 172.23 89 165.05 89 C 157.88 89 152.05 83.18 152.05 76 C 152.05 68.82 157.88 63 165.05 63 C 172.23 63 178.05 68.82 178.05 76 Z" class="ink"/>
+<path d="M 165.05 50 L 165.05 63" class="ink"/>
+<path d="M 157.9 76 C 160.24 67.94 162.71 67.94 165.05 76 C 167.39 84.06 169.86 84.06 172.2 76" class="ink"/>
+<path d="M 158.55 108.5 L 171.55 108.5" class="ink"/>
+<path d="M 161.15 111.1 L 168.95 111.1" class="ink"/>
+<path d="M 163.75 113.7 L 166.35 113.7" class="ink"/>
+<path d="M 165.05 102 L 165.05 108.5" class="ink"/>
+<path d="M 256.05 63 L 256.05 72.75" class="ink"/>
+<path d="M 256.05 105.25 L 256.05 115" class="ink"/>
+<path d="M 250.85 72.75 L 261.25 72.75 L 261.25 105.25 L 250.85 105.25 Z" class="ink"/>
+<path d="M 256.05 141 L 256.05 156.6" class="ink"/>
+<path d="M 256.05 167 L 251.89 156.6 L 260.21 156.6 Z" class="inkf" style="stroke:none"/>
+<line x1="236.55" y1="69.5" x2="236.55" y2="104.22" class="s2 thick"/>
+<polygon points="236.55,108.5 238.35,104.22 234.76,104.22" class="s2f" style="stroke:none"/>
+<text x="144.25" y="74.01" class="" text-anchor="end"><tspan font-style="italic">E</tspan></text>
+<text x="144.25" y="83.94" class="secf" text-anchor="end">1 pu</text>
+<text x="269.05" y="91.98" class="" text-anchor="start"><tspan font-style="italic">z</tspan> = <tspan font-style="italic">r</tspan> + j<tspan font-style="italic">x</tspan></text>
+<text x="223.55" y="139.01" class="" text-anchor="end">母线 3</text>
+<text x="223.55" y="148.94" class="secf" text-anchor="end"><tspan font-style="italic">V</tspan></text>
+<text x="269.05" y="165.01" class="" text-anchor="start">负载</text>
+<text x="269.05" y="174.94" class="secf" text-anchor="start"><tspan font-style="italic">p</tspan> + j<tspan font-style="italic">q</tspan></text>
+<text x="232" y="91.75" class="s secf" text-anchor="end"><tspan font-style="italic">I</tspan></text>
+</g>
+<g transform="translate(0 186.62)">
+<text x="6" y="10.63" class="s secf">这个阻抗为 0.0900 + j0.0637 pu，就是母线 3 三相短路时看到的阻抗：模为 0.1103 pu，角度 35.3 度，短路容量</text>
+<text x="6" y="21.27" class="s secf">907 kVA。负载吸收恒定的功率。</text>
+</g>
+</svg>

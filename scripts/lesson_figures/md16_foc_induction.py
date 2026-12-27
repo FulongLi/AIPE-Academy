@@ -406,7 +406,7 @@ def fig_detuning(ratio: float | None = None) -> Figure:
 def detuning_step(ratio: float) -> dict:
     row = ratio_row(ratio)
     return {
-        "number": 100.0 * ratio,
+        "number": round(100.0 * ratio, 2),
         "value": both(lambda: ratio_text(ratio)),
         "alt": both(lambda: T(
             f"Believing {ratio_text(ratio)} of the true rotor time constant, the controller commands {hz(v(row['slip_frequency']))} of slip. The current "

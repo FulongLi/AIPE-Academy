@@ -139,4 +139,4 @@ Further reading; nothing below is reproduced here.
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md).
+Previous: [Unbalanced faults: one phase to earth, two phases, two phases to earth](unbalanced-faults.md). Next: [The swing equation and the equal-area criterion](../dynamics-and-stability/swing-equation-and-equal-area-criterion.md).

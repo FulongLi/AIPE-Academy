@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 719.17" width="290" height="474" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The rated current is a circle: what the d axis uses for active power, the q axis no longer has</title>
+<desc id="figure-desc">A plane with the d-axis current to the right and the q-axis current upwards, both from minus 26 to 26 amperes. A circle of radius 22.7 amperes about the origin is the limit of the rated current. A dot at 20.4 amperes on the d axis is the reference for 10 kilowatts without reactive power. A dashed vertical line through it reaches the circle 9.9 amperes above and below the axis: the q-axis current that is left, which is 4.84 kilovars either way.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The rated current is a circle: what</text>
+<text x="6" y="51.28" class="t">the d axis uses for active power, the</text>
+<text x="6" y="76.92" class="t">q axis no longer has</text>
+<text x="6" y="101.12" class="s secf">Current references of the converter in the</text>
+<text x="6" y="125.32" class="s secf">plane of the d-axis and q-axis current, in A</text>
+<text x="6" y="149.52" class="s secf">(peak of the phase current), one scale for</text>
+<text x="6" y="173.72" class="s secf">both axes. Calculated from assumed data, not</text>
+<text x="6" y="197.92" class="s secf">a measurement</text>
+<g transform="translate(0 212.94)">
+<line x1="129.23" y1="26.7" x2="129.23" y2="262.7" class="grid thin"/>
+<line x1="102" y1="235.47" x2="338" y2="235.47" class="grid thin"/>
+<line x1="174.62" y1="26.7" x2="174.62" y2="262.7" class="grid thin"/>
+<line x1="102" y1="190.09" x2="338" y2="190.09" class="grid thin"/>
+<line x1="265.38" y1="26.7" x2="265.38" y2="262.7" class="grid thin"/>
+<line x1="102" y1="99.32" x2="338" y2="99.32" class="grid thin"/>
+<line x1="310.77" y1="26.7" x2="310.77" y2="262.7" class="grid thin"/>
+<line x1="102" y1="53.93" x2="338" y2="53.93" class="grid thin"/>
+<line x1="102" y1="144.7" x2="338" y2="144.7" class="zero thin"/>
+<line x1="220" y1="26.7" x2="220" y2="262.7" class="zero thin"/>
+<text x="129.23" y="283.57" class="s secf num" text-anchor="middle">−20</text>
+<text x="174.62" y="283.57" class="s secf num" text-anchor="middle">−10</text>
+<text x="220" y="283.57" class="s secf num" text-anchor="middle">0</text>
+<text x="265.38" y="283.57" class="s secf num" text-anchor="middle">10</text>
+<text x="310.77" y="283.57" class="s secf num" text-anchor="middle">20 A</text>
+<text x="92.9" y="241.31" class="s secf num" text-anchor="end">−20</text>
+<text x="92.9" y="195.93" class="s secf num" text-anchor="end">−10</text>
+<text x="92.9" y="105.16" class="s secf num" text-anchor="end">10</text>
+<text x="92.9" y="59.78" class="s secf num" text-anchor="end">20</text>
+<text x="347.1" y="150.54" class="s" text-anchor="start"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="18.36" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">q</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<polyline points="322.93,144.7 322.79,139.32 322.37,133.94 321.67,128.6 320.69,123.3 319.43,118.06 317.9,112.89 316.1,107.82 314.04,102.84 311.72,97.97 309.14,93.24 306.33,88.64 303.28,84.2 300,79.92 296.5,75.83 292.79,71.92 288.88,68.21 284.78,64.71 280.5,61.43 276.06,58.38 271.47,55.56 266.73,52.99 261.87,50.67 256.89,48.61 251.81,46.81 246.64,45.28 241.4,44.02 236.1,43.04 230.76,42.33 225.39,41.91 220,41.77 214.61,41.91 209.24,42.33 203.9,43.04 198.6,44.02 193.36,45.28 188.19,46.81 183.11,48.61 178.13,50.67 173.27,52.99 168.53,55.56 163.94,58.38 159.5,61.43 155.22,64.71 151.12,68.21 147.21,71.92 143.5,75.83 140,79.92 136.72,84.2 133.67,88.64 130.86,93.24 128.28,97.97 125.96,102.84 123.9,107.82 122.1,112.89 120.57,118.06 119.31,123.3 118.33,128.6 117.63,133.94 117.21,139.32 117.07,144.7 117.21,150.09 117.63,155.46 118.33,160.81 119.31,166.1 120.57,171.34 122.1,176.51 123.9,181.59 125.96,186.57 128.28,191.43 130.86,196.17 133.67,200.77 136.72,205.21 140,209.48 143.5,213.58 147.21,217.49 151.12,221.2 155.22,224.7 159.5,227.98 163.94,231.03 168.53,233.85 173.27,236.42 178.13,238.74 183.11,240.8 188.19,242.6 193.36,244.13 198.6,245.39 203.9,246.37 209.24,247.07 214.61,247.5 220,247.64 225.39,247.5 230.76,247.07 236.1,246.37 241.4,245.39 246.64,244.13 251.81,242.6 256.89,240.8 261.87,238.74 266.73,236.42 271.47,233.85 276.06,231.03 280.5,227.98 284.78,224.7 288.88,221.2 292.79,217.49 296.5,213.58 300,209.48 303.28,205.21 306.33,200.77 309.14,196.17 311.72,191.43 314.04,186.57 316.1,181.59 317.9,176.51 319.43,171.34 320.69,166.1 321.67,160.81 322.37,155.46 322.79,150.09 322.93,144.7" class="s1 thick"/>
+<line x1="312.64" y1="99.84" x2="312.64" y2="189.57" class="s2 dash"/>
+<circle cx="312.64" cy="99.84" r="6.07" class="s2 white"/>
+<circle cx="312.64" cy="189.57" r="6.07" class="s2 white"/>
+<circle cx="312.64" cy="144.7" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="172.35" y="127.85" class="s secf" text-anchor="middle">absorbs Q</text>
+<text x="172.35" y="173.24" class="s secf" text-anchor="middle">supplies Q</text>
+</g>
+<g transform="translate(0 518.13)">
+<line x1="6" y1="27.2" x2="39.38" y2="27.2" class="s1 thick"/>
+<text x="48.48" y="32.54" class="s">rated current: 22.7 A peak</text>
+<circle cx="13.51" cy="53.07" r="6.07" class="s2f" style="stroke:none"/>
+<text x="30.12" y="58.41" class="s">10 kW: 20.4 A on the d axis</text>
+<line x1="6" y1="78.94" x2="39.38" y2="78.94" class="s2 dash thick"/>
+<text x="48.48" y="84.28" class="s">left for the q axis: ±9.9 A, ±4.84 kvar</text>
+<text x="6" y="115.16" class="s secf">At nominal voltage 1 A on the d axis is</text>
+<text x="6" y="139.36" class="s secf">0.49 kW and 1 A on the q axis is 0.49 kvar. A</text>
+<text x="6" y="163.56" class="s secf">negative q-axis current supplies reactive</text>
+<text x="6" y="187.76" class="s secf">power.</text>
+</g>
+</svg>

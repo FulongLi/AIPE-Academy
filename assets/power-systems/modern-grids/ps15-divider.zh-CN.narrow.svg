@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 523.7" width="290" height="345.17" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">母线 2 是分压器的抽头，变换器经自己的路径再抬高一点</title>
+<desc id="figure-desc">一个电路。1 标幺值的电源经电网和变压器的阻抗 0.01 + j0.0437 标幺值接到母线 2。从母线 2 出发，电缆 A 的阻抗 0.08 + j0.02 通向母线 3，短路把它接到参考点。同样从母线 2 出发，电缆 B 的阻抗 0.04 + j0.01 通向母线 4，那里的电流源（变换器）注入 1.03 pu, 16.5 A。母线 2 为 0.751 pu，母线 4 为 0.756 pu；没有变换器时两者都是 0.748 pu。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">母线 2 是分压器的抽头，变换器经自己的路径再</text>
+<text x="6" y="51.28" class="t">抬高一点</text>
+<text x="6" y="75.48" class="s secf">母线 3 三相短路，取一相，阻抗为以 100 kVA 为基准</text>
+<text x="6" y="99.68" class="s secf">的标幺值：电网是阻抗后面的 1 pu 电源，变换器是电流</text>
+<text x="6" y="123.88" class="s secf">源。母线电压已计入变换器的电流。由假设数据计算，不</text>
+<text x="6" y="148.08" class="s secf">是测量值</text>
+<g transform="translate(0 130.67)">
+<rect x="284.68" y="234.25" width="37.7" height="43.5" rx="6.07" class="accent f"/>
+<polyline points="86.03,38.5 158.53,38.5 158.53,53" class="ink"/>
+<polyline points="158.53,111 158.53,125.5" class="ink"/>
+<polyline points="158.53,125.5 158.53,140" class="ink"/>
+<polyline points="158.53,198 158.53,212.5" class="ink"/>
+<polyline points="158.53,212.5 158.53,241.5" class="ink"/>
+<polyline points="303.53,125.5 303.53,140" class="ink"/>
+<polyline points="303.53,198 303.53,212.5" class="ink"/>
+<polyline points="303.53,212.5 303.53,227" class="ink"/>
+<rect x="129.53" y="122.54" width="203" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="129.53" y="209.54" width="58" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="274.53" y="209.54" width="58" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 86.03 82 L 86.03 96.5" class="ink"/>
+<path d="M 100.53 67.5 C 100.53 75.5 94.04 82 86.03 82 C 78.03 82 71.53 75.5 71.53 67.5 C 71.53 59.5 78.03 53 86.03 53 C 94.04 53 100.53 59.5 100.53 67.5 Z" class="ink"/>
+<path d="M 86.03 38.5 L 86.03 53" class="ink"/>
+<path d="M 78.06 67.5 C 80.67 58.51 83.42 58.51 86.03 67.5 C 88.64 76.49 91.4 76.49 94.01 67.5" class="ink"/>
+<path d="M 78.78 103.75 L 93.28 103.75" class="ink"/>
+<path d="M 81.68 106.65 L 90.38 106.65" class="ink"/>
+<path d="M 84.58 109.55 L 87.48 109.55" class="ink"/>
+<path d="M 86.03 96.5 L 86.03 103.75" class="ink"/>
+<path d="M 158.53 53 L 158.53 63.88" class="ink"/>
+<path d="M 158.53 100.12 L 158.53 111" class="ink"/>
+<path d="M 152.73 63.88 L 164.33 63.88 L 164.33 100.12 L 152.73 100.12 Z" class="ink"/>
+<path d="M 158.53 140 L 158.53 150.88" class="ink"/>
+<path d="M 158.53 187.12 L 158.53 198" class="ink"/>
+<path d="M 152.73 150.88 L 164.33 150.88 L 164.33 187.12 L 152.73 187.12 Z" class="ink"/>
+<path d="M 151.28 248.75 L 165.78 248.75" class="ink"/>
+<path d="M 154.18 251.65 L 162.88 251.65" class="ink"/>
+<path d="M 157.08 254.55 L 159.98 254.55" class="ink"/>
+<path d="M 158.53 241.5 L 158.53 248.75" class="ink"/>
+<path d="M 303.53 140 L 303.53 150.88" class="ink"/>
+<path d="M 303.53 187.12 L 303.53 198" class="ink"/>
+<path d="M 297.73 150.88 L 309.33 150.88 L 309.33 187.12 L 297.73 187.12 Z" class="ink"/>
+<path d="M 303.53 270.5 L 303.53 285" class="ink"/>
+<path d="M 318.03 256 C 318.03 264 311.54 270.5 303.53 270.5 C 295.53 270.5 289.03 264 289.03 256 C 289.03 248 295.53 241.5 303.53 241.5 C 311.54 241.5 318.03 248 318.03 256 Z" class="ink"/>
+<path d="M 303.53 227 L 303.53 241.5" class="ink"/>
+<path d="M 303.53 264.7 L 303.53 251.65" class="ink"/>
+<path d="M 303.53 246.57 L 300.05 253.1 L 307.01 253.1 Z" class="inkf" style="stroke:none"/>
+<path d="M 296.28 292.25 L 310.78 292.25" class="ink"/>
+<path d="M 299.18 295.15 L 307.88 295.15" class="ink"/>
+<path d="M 302.08 298.05 L 304.98 298.05" class="ink"/>
+<path d="M 303.53 285 L 303.53 292.25" class="ink"/>
+<text x="62.83" y="73.76" class="" text-anchor="end">1 pu</text>
+<text x="173.03" y="77.83" class="" text-anchor="start">电网、<tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="173.03" y="98.69" class="secf" text-anchor="start">0.01 + j0.0437</text>
+<text x="339.78" y="121.33" class="" text-anchor="start">母线 2</text>
+<text x="339.78" y="142.19" class="secf" text-anchor="start">0.751 pu</text>
+<text x="144.03" y="164.83" class="" text-anchor="end">电缆 A</text>
+<text x="144.03" y="185.69" class="secf" text-anchor="end">0.08 + j0.02</text>
+<text x="122.28" y="218.76" class="" text-anchor="end">母线 3</text>
+<text x="174.48" y="254.28" class="" text-anchor="start">短路</text>
+<text x="289.03" y="164.83" class="" text-anchor="end">电缆 B</text>
+<text x="289.03" y="185.69" class="secf" text-anchor="end">0.04 + j0.01</text>
+<text x="339.78" y="208.33" class="" text-anchor="start">母线 4</text>
+<text x="339.78" y="229.19" class="secf" text-anchor="start">0.756 pu</text>
+<text x="326.73" y="266.33" class="" text-anchor="start">变换器</text>
+<text x="326.73" y="287.19" class="secf" text-anchor="start">1.03 pu</text>
+</g>
+<g transform="translate(0 437.83)">
+<text x="6" y="24.2" class="s secf">仅电网供电：母线 2 和母线 4 均为 0.748 pu。变换器</text>
+<text x="6" y="48.4" class="s secf">的 1.03 pu, 16.5 A 经电缆 B 和母线 2 后面并联的</text>
+<text x="6" y="72.6" class="s secf">两条路径流回，合计 0.0588 + j0.0378 pu。</text>
+</g>
+</svg>

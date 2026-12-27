@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "figure": "ps13-inertia",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "inertia-constant",
+    "kind": "range",
+    "label": {
+      "en": "Inertia constant",
+      "zh-CN": "惯性常数"
+    }
+  },
+  "default": 1,
+  "steps": [
+    {
+      "frame": "ps13-inertia.f01",
+      "number": 0.5,
+      "value": {
+        "en": "0.5 s",
+        "zh-CN": "0.5 s"
+      },
+      "alt": {
+        "en": "Inertia constant 0.5 s: after the load step the frequency falls at first at −8.33 Hz/s, is lowest at 48.58 Hz after 0.28 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 0.5 s：负载阶跃之后，频率起初以 −8.33 Hz/s 的速率下降，0.28 s 后降到最低的 48.58 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−8.33 Hz/s",
+            "zh-CN": "−8.33 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "48.58 Hz",
+            "zh-CN": "48.58 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "0.28 s",
+            "zh-CN": "0.28 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia",
+      "number": 1.0,
+      "value": {
+        "en": "1.0 s",
+        "zh-CN": "1.0 s"
+      },
+      "alt": {
+        "en": "Inertia constant 1.0 s: after the load step the frequency falls at first at −4.17 Hz/s, is lowest at 48.97 Hz after 0.41 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 1.0 s：负载阶跃之后，频率起初以 −4.17 Hz/s 的速率下降，0.41 s 后降到最低的 48.97 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−4.17 Hz/s",
+            "zh-CN": "−4.17 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "48.97 Hz",
+            "zh-CN": "48.97 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "0.41 s",
+            "zh-CN": "0.41 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia.f03",
+      "number": 1.5,
+      "value": {
+        "en": "1.5 s",
+        "zh-CN": "1.5 s"
+      },
+      "alt": {
+        "en": "Inertia constant 1.5 s: after the load step the frequency falls at first at −2.78 Hz/s, is lowest at 49.13 Hz after 0.53 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 1.5 s：负载阶跃之后，频率起初以 −2.78 Hz/s 的速率下降，0.53 s 后降到最低的 49.13 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−2.78 Hz/s",
+            "zh-CN": "−2.78 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "49.13 Hz",
+            "zh-CN": "49.13 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "0.53 s",
+            "zh-CN": "0.53 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia.f04",
+      "number": 2.0,
+      "value": {
+        "en": "2.0 s",
+        "zh-CN": "2.0 s"
+      },
+      "alt": {
+        "en": "Inertia constant 2.0 s: after the load step the frequency falls at first at −2.08 Hz/s, is lowest at 49.23 Hz after 0.63 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 2.0 s：负载阶跃之后，频率起初以 −2.08 Hz/s 的速率下降，0.63 s 后降到最低的 49.23 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−2.08 Hz/s",
+            "zh-CN": "−2.08 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "49.23 Hz",
+            "zh-CN": "49.23 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "0.63 s",
+            "zh-CN": "0.63 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia.f05",
+      "number": 3.0,
+      "value": {
+        "en": "3.0 s",
+        "zh-CN": "3.0 s"
+      },
+      "alt": {
+        "en": "Inertia constant 3.0 s: after the load step the frequency falls at first at −1.39 Hz/s, is lowest at 49.35 Hz after 0.83 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 3.0 s：负载阶跃之后，频率起初以 −1.39 Hz/s 的速率下降，0.83 s 后降到最低的 49.35 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−1.39 Hz/s",
+            "zh-CN": "−1.39 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "49.35 Hz",
+            "zh-CN": "49.35 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "0.83 s",
+            "zh-CN": "0.83 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia.f06",
+      "number": 4.0,
+      "value": {
+        "en": "4.0 s",
+        "zh-CN": "4.0 s"
+      },
+      "alt": {
+        "en": "Inertia constant 4.0 s: after the load step the frequency falls at first at −1.04 Hz/s, is lowest at 49.41 Hz after 1.02 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 4.0 s：负载阶跃之后，频率起初以 −1.04 Hz/s 的速率下降，1.02 s 后降到最低的 49.41 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−1.04 Hz/s",
+            "zh-CN": "−1.04 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "49.41 Hz",
+            "zh-CN": "49.41 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "1.02 s",
+            "zh-CN": "1.02 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia.f07",
+      "number": 5.0,
+      "value": {
+        "en": "5.0 s",
+        "zh-CN": "5.0 s"
+      },
+      "alt": {
+        "en": "Inertia constant 5.0 s: after the load step the frequency falls at first at −0.83 Hz/s, is lowest at 49.46 Hz after 1.21 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 5.0 s：负载阶跃之后，频率起初以 −0.83 Hz/s 的速率下降，1.21 s 后降到最低的 49.46 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−0.83 Hz/s",
+            "zh-CN": "−0.83 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "49.46 Hz",
+            "zh-CN": "49.46 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "1.21 s",
+            "zh-CN": "1.21 s"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ps13-inertia.f08",
+      "number": 6.0,
+      "value": {
+        "en": "6.0 s",
+        "zh-CN": "6.0 s"
+      },
+      "alt": {
+        "en": "Inertia constant 6.0 s: after the load step the frequency falls at first at −0.69 Hz/s, is lowest at 49.49 Hz after 1.41 s and settles at 49.58 Hz.",
+        "zh-CN": "惯性常数 6.0 s：负载阶跃之后，频率起初以 −0.69 Hz/s 的速率下降，1.41 s 后降到最低的 49.49 Hz，最后稳定在 49.58 Hz。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "First slope",
+            "zh-CN": "初始斜率"
+          },
+          "value": {
+            "en": "−0.69 Hz/s",
+            "zh-CN": "−0.69 Hz/s"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest frequency",
+            "zh-CN": "最低频率"
+          },
+          "value": {
+            "en": "49.49 Hz",
+            "zh-CN": "49.49 Hz"
+          }
+        },
+        {
+          "label": {
+            "en": "Reached after",
+            "zh-CN": "到达最低点的时间"
+          },
+          "value": {
+            "en": "1.41 s",
+            "zh-CN": "1.41 s"
+          }
+        }
+      ]
+    }
+  ]
+}
