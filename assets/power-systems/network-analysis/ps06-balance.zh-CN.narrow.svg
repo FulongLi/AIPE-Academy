@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 569.59" width="290" height="375.41" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">正确的解是平衡的：流入母线的功率等于流出的功率，送入电网的功率不是被用掉就是被损耗</title>
+<desc id="figure-desc">0 到 50 kW 刻度上的四条水平条形。流入母线 2 的有：变压器送来的 31.79 kW 和电缆 B 送来的 9.96 kW，合计 41.75 kW；流出母线 2 进入电缆 A 的是 41.75 kW，两者相等。送入电网的有：电网的 31.93 kW 和变换器的 10.00 kW，合计 41.93 kW；离开电网的有：负载的 40.00 kW 和损耗 1.93 kW，两者相等。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">正确的解是平衡的：流入母线的功率等于流出的</text>
+<text x="6" y="51.28" class="t">功率，送入电网的功率不是被用掉就是被损耗</text>
+<text x="6" y="75.48" class="s secf">基本工况的有功功率（kW）：流入和流出母线 2 的功</text>
+<text x="6" y="99.68" class="s secf">率，以及送入和离开整个电网的功率。基于假设数据的计</text>
+<text x="6" y="123.88" class="s secf">算结果，不是测量值</text>
+<g transform="translate(0 131.62)">
+<line x1="58" y1="19.37" x2="58" y2="255.37" class="grid thin"/>
+<line x1="125.64" y1="19.37" x2="125.64" y2="255.37" class="grid thin"/>
+<line x1="193.27" y1="19.37" x2="193.27" y2="255.37" class="grid thin"/>
+<line x1="260.91" y1="19.37" x2="260.91" y2="255.37" class="grid thin"/>
+<line x1="328.55" y1="19.37" x2="328.55" y2="255.37" class="grid thin"/>
+<line x1="396.18" y1="19.37" x2="396.18" y2="255.37" class="grid thin"/>
+<text x="58" y="276.23" class="s secf num" text-anchor="middle">0</text>
+<text x="125.64" y="276.23" class="s secf num" text-anchor="middle">10</text>
+<text x="193.27" y="276.23" class="s secf num" text-anchor="middle">20</text>
+<text x="260.91" y="276.23" class="s secf num" text-anchor="middle">30</text>
+<text x="328.55" y="276.23" class="s secf num" text-anchor="middle">40</text>
+<text x="396.18" y="276.23" class="s secf num" text-anchor="middle">50</text>
+<line x1="58" y1="255.37" x2="430" y2="255.37" class="zero thin"/>
+<text x="58" y="40.06" class="s num" text-anchor="start">流入母线 2：31.79 kW + 9.96 kW</text>
+<rect x="58" y="48.4" width="214" height="24.97" rx="0" class="s1f" style="stroke:none"/>
+<rect x="273" y="48.4" width="66.36" height="24.97" rx="0" class="s2f" style="stroke:none"/>
+<text x="349.46" y="66.72" class="s num" text-anchor="start">41.75 kW</text>
+<text x="58" y="98.06" class="s num" text-anchor="start">流出母线 2，进入电缆 A</text>
+<rect x="58" y="106.4" width="281.36" height="24.97" rx="0" class="s3f" style="stroke:none"/>
+<text x="349.46" y="124.72" class="s num" text-anchor="start">41.75 kW</text>
+<text x="58" y="156.06" class="s num" text-anchor="start">送入电网：31.93 kW + 10.00 kW</text>
+<rect x="58" y="164.4" width="214.97" height="24.97" rx="0" class="s1f" style="stroke:none"/>
+<rect x="273.97" y="164.4" width="66.64" height="24.97" rx="0" class="s2f" style="stroke:none"/>
+<text x="350.71" y="182.72" class="s num" text-anchor="start">41.93 kW</text>
+<text x="58" y="214.06" class="s num" text-anchor="start">离开电网：负载 40.00 kW + 损耗 1.93 kW</text>
+<rect x="58" y="222.4" width="269.55" height="24.97" rx="0" class="s3f" style="stroke:none"/>
+<rect x="328.55" y="222.4" width="12.06" height="24.97" rx="0" class="s4f" style="stroke:none"/>
+<text x="350.71" y="240.72" class="s num" text-anchor="start">41.93 kW</text>
+</g>
+<g transform="translate(0 422.79)">
+<rect x="6" y="39.72" width="15.02" height="15.02" rx="3.03" class="s1f f"/>
+<text x="30.12" y="52.57" class="s">来自电网，经 T1</text>
+<rect x="172.3" y="39.72" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="196.42" y="52.57" class="s">来自变换器</text>
+<rect x="293.87" y="39.72" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="318" y="52.57" class="s">送往负载</text>
+<rect x="6" y="65.59" width="15.02" height="15.02" rx="3.03" class="s4f f"/>
+<text x="30.12" y="78.44" class="s">损耗</text>
+<text x="6" y="109.32" class="s secf">无功功率同样平衡：电网送入的 20.38 kvar 等于负载</text>
+<text x="6" y="133.52" class="s secf">的 19.37 kvar 加上各电抗消耗的 1.00 kvar。</text>
+</g>
+</svg>

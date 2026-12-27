@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 374.97" width="720" height="613.58" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">a 相与另外两相相差越大，负序组和零序组就越大，不平衡度也越大</title>
+<desc id="figure-desc">a 相电流为另外两相的 0.75 × 时的四幅相量图。左上：三个线电流，48.1 / 64.2 / 64.2 A。右上：正序组，每相 58.8 A。左下：负序组，5.3 A。右下：零序组，与负序组一样大。a 相小于另外两相时，这两组与 a 相反向；a 相大于另外两相时，它们与 a 相同向；三个电流相等时，这两组都消失。不平衡度（负序比正序）为 9.1 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">a 相与另外两相相差越大，负序组和零序组就越大，不平衡度也越大</text>
+<text x="6" y="22.55" class="s secf">三个线电流的相量（b 相和 c 相为 64.2 A 有效值，a 相为它的若干倍）以及它们的三组序分量。负序组和零序组放大 3 倍画</text>
+<text x="6" y="33.18" class="s secf">出。基于假设数据的计算结果，不是测量值</text>
+<g transform="translate(0 39.78)">
+<text x="7" y="9.12" class="s secf" text-anchor="start">线电流 a、b、c</text>
+<text x="7" y="19.84" class="num" text-anchor="start">48.1 / 64.2 / 64.2 A</text>
+<line x1="62" y1="87.45" x2="96.21" y2="87.45" class="s1 thick"/>
+<polygon points="100.49,87.45 96.21,85.65 96.21,89.25" class="s1f" style="stroke:none"/>
+<line x1="62" y1="87.45" x2="38.48" y2="128.19" class="s2 thick"/>
+<polygon points="36.34,131.89 40.03,129.09 36.92,127.29" class="s2f" style="stroke:none"/>
+<line x1="62" y1="87.45" x2="38.48" y2="46.71" class="s3 thick"/>
+<polygon points="36.34,43.01 36.92,47.61 40.03,45.81" class="s3f" style="stroke:none"/>
+<text x="107.69" y="90.23" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="32.6" y="141.16" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="32.6" y="39.3" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="9.12" class="s secf" text-anchor="start">正序</text>
+<text x="227" y="19.84" class="num" text-anchor="start">58.8 A</text>
+<line x1="314" y1="87.45" x2="356.77" y2="87.45" class="s1 thick"/>
+<polygon points="361.04,87.45 356.77,85.65 356.77,89.25" class="s1f" style="stroke:none"/>
+<line x1="314" y1="87.45" x2="292.62" y2="124.49" class="s2 thick"/>
+<polygon points="290.48,128.19 294.17,125.38 291.06,123.59" class="s2f" style="stroke:none"/>
+<line x1="314" y1="87.45" x2="292.62" y2="50.41" class="s3 thick"/>
+<polygon points="290.48,46.71 291.06,51.31 294.17,49.52" class="s3f" style="stroke:none"/>
+<text x="337.52" y="97.04" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="292.98" y="105.26" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="311.5" y="64.52" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="7" y="167.46" class="s secf" text-anchor="start">负序</text>
+<text x="7" y="178.18" class="num" text-anchor="start">5.3 A</text>
+<line x1="110" y1="231.79" x2="101.45" y2="231.79" class="s1 thick"/>
+<polygon points="97.17,231.79 101.45,233.59 101.45,229.99" class="s1f" style="stroke:none"/>
+<line x1="110" y1="231.79" x2="114.28" y2="239.2" class="s2 thick"/>
+<polygon points="116.42,242.9 115.83,238.3 112.72,240.09" class="s2f" style="stroke:none"/>
+<line x1="110" y1="231.79" x2="114.28" y2="224.38" class="s3 thick"/>
+<polygon points="116.42,220.68 112.72,223.48 115.83,225.28" class="s3f" style="stroke:none"/>
+<text x="103.58" y="227.76" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="122.47" y="234.78" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="120.16" y="216.97" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="227" y="167.46" class="s secf" text-anchor="start">零序</text>
+<text x="227" y="178.18" class="num" text-anchor="start">5.3 A</text>
+<line x1="330" y1="217.79" x2="321.45" y2="217.79" class="s1 thick"/>
+<polygon points="317.17,217.79 321.45,219.59 321.45,215.99" class="s1f" style="stroke:none"/>
+<text x="307.58" y="220.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="330" y1="231.79" x2="321.45" y2="231.79" class="s2 thick"/>
+<polygon points="317.17,231.79 321.45,233.59 321.45,229.99" class="s2f" style="stroke:none"/>
+<text x="307.58" y="234.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="330" y1="245.79" x2="321.45" y2="245.79" class="s3 thick"/>
+<polygon points="317.17,245.79 321.45,247.59 321.45,243.99" class="s3f" style="stroke:none"/>
+<text x="307.58" y="248.57" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="295.71" class="num" text-anchor="start">不平衡度（负序比正序）：9.1 %</text>
+</g>
+<g transform="translate(0 342.33)">
+<line x1="6" y1="11.22" x2="19.44" y2="11.22" class="s1 thick"/>
+<text x="23.11" y="13.57" class="s">a 相</text>
+<line x1="52.66" y1="11.22" x2="66.1" y2="11.22" class="s2 thick"/>
+<text x="69.77" y="13.57" class="s">b 相</text>
+<line x1="99.32" y1="11.22" x2="112.76" y2="11.22" class="s3 thick"/>
+<text x="116.43" y="13.57" class="s">c 相</text>
+<text x="6" y="27.13" class="s secf">b 相和 c 相保持 64.2 A，相位不变；只改变 a 相的大小。负序组和零序组比线电流和正序组放大 3 倍画出。</text>
+</g>
+</svg>

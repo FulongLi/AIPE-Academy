@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 748.1" width="290" height="493.07" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A heavier load pulls bus 3 down towards the edge of the band and beyond, and the loss grows faster than the load</title>
+<desc id="figure-desc">Two plots against the load at bus 3, from 5 kW to 60 kW. Above, the voltages of the four buses: bus 1 stays at 1 per unit, buses 2 and 4 fall a little, bus 3 falls steeply and crosses the dashed lower edge of the band, 0.95 per unit, between 40 kW and 45 kW. Below, the loss of the network rises along a curve that bends upwards. At 10 kW bus 3 stands at 0.989 pu, the loss is 0.14 kW and cable A carries 16.2 A.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">A heavier load pulls bus 3 down</text>
+<text x="6" y="51.28" class="t">towards the edge of the band and</text>
+<text x="6" y="76.92" class="t">beyond, and the loss grows faster than</text>
+<text x="6" y="102.57" class="t">the load</text>
+<text x="6" y="126.77" class="s secf">Above: voltage of the four buses in per unit.</text>
+<text x="6" y="150.97" class="s secf">Below: loss of the network in kW. Both</text>
+<text x="6" y="175.17" class="s secf">against the load at bus 3 at power factor 0.9</text>
+<text x="6" y="199.37" class="s secf">lagging; loads other than 40 kW are a</text>
+<text x="6" y="223.57" class="s secf">variation. Calculated from assumed data, not</text>
+<text x="6" y="247.77" class="s secf">measured</text>
+<g transform="translate(0 262.79)">
+<line x1="58" y1="143.19" x2="428" y2="143.19" class="grid thin"/>
+<text x="48.9" y="149.03" class="s secf num" text-anchor="end">0.92</text>
+<line x1="58" y1="88.45" x2="428" y2="88.45" class="grid thin"/>
+<text x="48.9" y="94.29" class="s secf num" text-anchor="end">0.96</text>
+<line x1="58" y1="33.71" x2="428" y2="33.71" class="grid thin"/>
+<text x="48.9" y="39.55" class="s secf num" text-anchor="end">1.00</text>
+<line x1="58" y1="102.13" x2="428" y2="102.13" class="sec dash"/>
+<line x1="58" y1="242.73" x2="428" y2="242.73" class="grid thin"/>
+<text x="48.9" y="248.57" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="216.33" x2="428" y2="216.33" class="grid thin"/>
+<text x="48.9" y="222.17" class="s secf num" text-anchor="end">2</text>
+<line x1="58" y1="189.93" x2="428" y2="189.93" class="grid thin"/>
+<text x="48.9" y="195.77" class="s secf num" text-anchor="end">4 kW</text>
+<text x="58" y="263.59" class="s secf num" text-anchor="middle">0</text>
+<text x="116.73" y="263.59" class="s secf num" text-anchor="middle">10</text>
+<text x="175.46" y="263.59" class="s secf num" text-anchor="middle">20</text>
+<text x="234.19" y="263.59" class="s secf num" text-anchor="middle">30</text>
+<text x="292.92" y="263.59" class="s secf num" text-anchor="middle">40</text>
+<text x="351.65" y="263.59" class="s secf num" text-anchor="middle">50</text>
+<text x="410.38" y="263.59" class="s secf num" text-anchor="middle">60</text>
+<line x1="116.73" y1="20.03" x2="116.73" y2="242.73" class="zero thin"/>
+<polyline points="87.37,33.71 116.73,33.71 146.1,33.71 175.46,33.71 204.83,33.71 234.19,33.71 263.56,33.71 292.92,33.71 322.29,33.71 351.65,33.71 381.02,33.71 410.38,33.71" class="s1 thick"/>
+<polyline points="87.37,34.33 116.73,36.32 146.1,38.34 175.46,40.38 204.83,42.44 234.19,44.53 263.56,46.66 292.92,48.81 322.29,50.99 351.65,53.2 381.02,55.45 410.38,57.73" class="s2 thick"/>
+<polyline points="87.37,28.88 116.73,30.86 146.1,32.87 175.46,34.9 204.83,36.95 234.19,39.04 263.56,41.15 292.92,43.29 322.29,45.47 351.65,47.67 381.02,49.91 410.38,52.19" class="s4 thick"/>
+<polyline points="87.37,40.5 116.73,48.73 146.1,57.07 175.46,65.52 204.83,74.07 234.19,82.74 263.56,91.54 292.92,100.46 322.29,109.51 351.65,118.7 381.02,128.03 410.38,137.52" class="s3 thick"/>
+<polyline points="87.37,241.84 116.73,240.84 146.1,239.06 175.46,236.46 204.83,233.02 234.19,228.69 263.56,223.45 292.92,217.25 322.29,210.05 351.65,201.8 381.02,192.46 410.38,181.98" class="ink thick"/>
+<circle cx="116.73" cy="33.71" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="116.73" cy="36.32" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="116.73" cy="30.86" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="116.73" cy="48.73" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="116.73" cy="240.84" r="6.07" class="inkf" style="stroke:#ffffff;stroke-width:3.03"/>
+<line x1="58" y1="242.73" x2="428" y2="242.73" class="zero thin"/>
+<text x="6" y="301.14" class="num" text-anchor="start">load 10 kW: bus 3 at 0.989 pu</text>
+<text x="6" y="326.18" class="num" text-anchor="start">bus 3 inside the band</text>
+<text x="6" y="351.21" class="num" text-anchor="start">loss of the network: 0.14 kW</text>
+<text x="6" y="376.25" class="num" text-anchor="start">cable A: 16.2 A of 200 A</text>
+</g>
+<g transform="translate(0 649.71)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">bus 1</text>
+<line x1="109.21" y1="25.54" x2="142.59" y2="25.54" class="s2 thick"/>
+<text x="151.7" y="30.88" class="s">bus 2</text>
+<line x1="212.43" y1="25.54" x2="245.81" y2="25.54" class="s3 thick"/>
+<text x="254.91" y="30.88" class="s">bus 3</text>
+<line x1="315.64" y1="25.54" x2="349.02" y2="25.54" class="s4 thick"/>
+<text x="358.12" y="30.88" class="s">bus 4</text>
+<line x1="6" y1="51.4" x2="39.38" y2="51.4" class="ink thick"/>
+<text x="48.48" y="56.74" class="s">loss</text>
+<line x1="6" y1="77.27" x2="39.38" y2="77.27" class="sec dash thick"/>
+<text x="48.48" y="82.61" class="s">lower edge of the assumed band, 0.95 pu</text>
+</g>
+</svg>

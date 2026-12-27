@@ -126,6 +126,19 @@ class TheCourseNetwork(unittest.TestCase):
         self.assertAlmostEqual(multiplier(network.FEEDER_OPERATING_TIME, network.FEEDER_PICKUP), 0.363, places=3)
         self.assertAlmostEqual(multiplier(network.FEEDER_OPERATING_TIME + network.GRADING_MARGIN, network.INCOMER_PICKUP), 0.376, places=3)
         self.assertEqual(network.design()["limits"]["feeder_operating_time"], {"value": 0.3, "unit": "s"})
+        # Graded at the fault at the far end, the two relays are too close at the largest current both see, the fault at
+        # bus 2: two inverse-time relays are graded there, and the plan's worked example says so.
+        def seconds(tms, pickup, current):
+            return tms * network.RELAY_A / (current / pickup - 1.0)
+        near = network.fault_current(2)
+        feeder = multiplier(network.FEEDER_OPERATING_TIME, network.FEEDER_PICKUP)
+        loose = multiplier(network.FEEDER_OPERATING_TIME + network.GRADING_MARGIN, network.INCOMER_PICKUP)
+        self.assertAlmostEqual(seconds(loose, network.INCOMER_PICKUP, near) - seconds(feeder, network.FEEDER_PICKUP, near), 0.107, places=3)
+        graded = (seconds(feeder, network.FEEDER_PICKUP, near) + network.GRADING_MARGIN) * (near / network.INCOMER_PICKUP - 1.0) / network.RELAY_A
+        self.assertAlmostEqual(graded, 0.703, places=3)
+        plan = (ROOT / "docs/course-plans/power-systems.md").read_text(encoding="utf-8")
+        for quoted in ("(time setting 0.363)", "(0.376)", "only 0.107 s apart", "graded there (0.703)"):
+            self.assertIn(quoted, plan)
         # The PLL is a second-order loop: the design gives its natural frequency and its damping, the lesson its gains.
         self.assertEqual((network.PLL_BANDWIDTH, network.PLL_DAMPING), (20.0, 0.707))
         self.assertAlmostEqual(2.0 * network.PLL_DAMPING * 2.0 * math.pi * network.PLL_BANDWIDTH, 177.7, places=1)

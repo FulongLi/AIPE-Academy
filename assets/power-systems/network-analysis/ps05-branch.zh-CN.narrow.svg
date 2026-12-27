@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 708.21" width="290" height="466.77" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一条支路写入四个位置：对角线上两次加上它的导纳，对角线旁两次减去它的导纳</title>
+<desc id="figure-desc">上图是上方的母线 2 与下方的母线 3 之间导纳为 11.76 − j2.94 标幺值的一条支路，箭头表示从母线 2 流向母线 3 的电流。旁边是两行两列的方格：对角线上是 11.76 − j2.94，非对角线上是 −11.76 + j2.94。下图是四个四乘四的小方格图。前三个用颜色标出变压器、电缆 A 和电缆 B 各自写入的四个位置；第四个把它们合在一起：10 个填色的方格，六个空格。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一条支路写入四个位置：对角线上两次加上它的</text>
+<text x="6" y="51.28" class="t">导纳，对角线旁两次减去它的导纳</text>
+<text x="6" y="75.48" class="s secf">上：母线 2 与母线 3 之间的电缆 A，以及它加到第 2、</text>
+<text x="6" y="99.68" class="s secf">3 行和第 2、3 列的量，以 100 kVA 为基准的标幺值。</text>
+<text x="6" y="123.88" class="s secf">下：每条支路写入的位置，以及三条支路合在一起。由假</text>
+<text x="6" y="148.08" class="s secf">设数据计算，不是测量值</text>
+<g transform="translate(0 155.6)">
+<polyline points="172,24 172,39" class="ink"/>
+<polyline points="172,99 172,114" class="ink"/>
+<rect x="127" y="21.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="127" y="111.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 172 39 L 172 50.25" class="s2"/>
+<path d="M 172 87.75 L 172 99" class="s2"/>
+<path d="M 166 50.25 L 178 50.25 L 178 87.75 L 166 87.75 Z" class="s2"/>
+<line x1="149.5" y1="46.5" x2="149.5" y2="80.88" class="s2 thick"/>
+<polygon points="149.5,91.5 153.96,80.88 145.04,80.88" class="s2f" style="stroke:none"/>
+<text x="224.5" y="30.26" class="" text-anchor="start">母线 2</text>
+<text x="187" y="64.83" class="" text-anchor="start"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="76%">A</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="187" y="85.69" class="secf" text-anchor="start">11.76 − j2.94</text>
+<text x="224.5" y="120.26" class="" text-anchor="start">母线 3</text>
+<text x="144.25" y="75.26" class="s secf" text-anchor="end"><tspan font-style="italic">I</tspan></text>
+<text x="153" y="161.15" class="s secf num" text-anchor="middle">2</text>
+<text x="303" y="161.15" class="s secf num" text-anchor="middle">3</text>
+<text x="68.9" y="210.04" class="s secf num" text-anchor="end">2</text>
+<rect x="80" y="173.16" width="146" height="62.08" rx="4.55" class="accent"/>
+<rect x="83" y="176.16" width="8.34" height="8.34" rx="1.52" class="s2f" style="stroke:none"/>
+<text x="153" y="202.37" class="s num" text-anchor="middle">11.76</text>
+<text x="153" y="224.07" class="s num" text-anchor="middle">− j2.94</text>
+<rect x="230" y="173.16" width="146" height="62.08" rx="4.55" class="neutral f"/>
+<rect x="233" y="176.16" width="8.34" height="8.34" rx="1.52" class="s2f" style="stroke:none"/>
+<text x="303" y="202.37" class="s num" text-anchor="middle">−11.76</text>
+<text x="303" y="224.07" class="s num" text-anchor="middle">+ j2.94</text>
+<text x="68.9" y="276.13" class="s secf num" text-anchor="end">3</text>
+<rect x="80" y="239.24" width="146" height="62.08" rx="4.55" class="neutral f"/>
+<rect x="83" y="242.24" width="8.34" height="8.34" rx="1.52" class="s2f" style="stroke:none"/>
+<text x="153" y="268.45" class="s num" text-anchor="middle">−11.76</text>
+<text x="153" y="290.15" class="s num" text-anchor="middle">+ j2.94</text>
+<rect x="230" y="239.24" width="146" height="62.08" rx="4.55" class="accent"/>
+<rect x="233" y="242.24" width="8.34" height="8.34" rx="1.52" class="s2f" style="stroke:none"/>
+<text x="303" y="268.45" class="s num" text-anchor="middle">11.76</text>
+<text x="303" y="290.15" class="s num" text-anchor="middle">− j2.94</text>
+<rect x="7" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="7" y="337.71" width="13" height="13" rx="2.28" class="s1f" style="stroke:none"/>
+<rect x="22" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="22" y="337.71" width="13" height="13" rx="2.28" class="s1f" style="stroke:none"/>
+<rect x="37" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="52" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="7" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="7" y="352.71" width="13" height="13" rx="2.28" class="s1f" style="stroke:none"/>
+<rect x="22" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="22" y="352.71" width="13" height="13" rx="2.28" class="s1f" style="stroke:none"/>
+<rect x="37" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="52" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="7" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="22" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="37" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="52" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="7" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="22" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="37" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="52" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<text x="97.33" y="372.55" class="" text-anchor="middle">+</text>
+<text x="36" y="418.4" class="s" text-anchor="middle">T1</text>
+<rect x="129.67" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="144.67" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="159.67" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="174.67" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="129.67" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="144.67" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="144.67" y="352.71" width="13" height="13" rx="2.28" class="s2f" style="stroke:none"/>
+<rect x="159.67" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="159.67" y="352.71" width="13" height="13" rx="2.28" class="s2f" style="stroke:none"/>
+<rect x="174.67" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="129.67" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="144.67" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="144.67" y="367.71" width="13" height="13" rx="2.28" class="s2f" style="stroke:none"/>
+<rect x="159.67" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="159.67" y="367.71" width="13" height="13" rx="2.28" class="s2f" style="stroke:none"/>
+<rect x="174.67" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="129.67" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="144.67" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="159.67" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="174.67" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<text x="220" y="372.55" class="" text-anchor="middle">+</text>
+<text x="158.67" y="418.4" class="s" text-anchor="middle">A</text>
+<rect x="252.33" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="267.33" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="282.33" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="297.33" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="252.33" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="267.33" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="267.33" y="352.71" width="13" height="13" rx="2.28" class="s3f" style="stroke:none"/>
+<rect x="282.33" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="297.33" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="297.33" y="352.71" width="13" height="13" rx="2.28" class="s3f" style="stroke:none"/>
+<rect x="252.33" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="267.33" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="282.33" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="297.33" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="252.33" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="267.33" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="267.33" y="382.71" width="13" height="13" rx="2.28" class="s3f" style="stroke:none"/>
+<rect x="282.33" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="297.33" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="297.33" y="382.71" width="13" height="13" rx="2.28" class="s3f" style="stroke:none"/>
+<text x="342.67" y="372.55" class="" text-anchor="middle">=</text>
+<text x="281.33" y="418.4" class="s" text-anchor="middle">B</text>
+<rect x="375" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="375" y="337.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="390" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="390" y="337.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="405" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="420" y="337.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="375" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="375" y="352.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="390" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="390" y="352.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="405" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="405" y="352.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="420" y="352.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="420" y="352.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="375" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="390" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="390" y="367.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="405" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="405" y="367.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="420" y="367.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="375" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="390" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="390" y="382.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<rect x="405" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="420" y="382.71" width="13" height="13" rx="2.28" class="neutral f"/>
+<rect x="420" y="382.71" width="13" height="13" rx="2.28" class="inkf" style="stroke:none"/>
+<text x="434" y="418.4" class="s num" text-anchor="end">16 个中的 10 个</text>
+</g>
+<g transform="translate(0 589.79)">
+<text x="6" y="32.54" class="s secf">从母线 2 流向母线 3 的电流等于导纳乘以两个电压之</text>
+<text x="6" y="56.74" class="s secf">差。它离开母线 2、进入母线 3，四个符号由此而来。小</text>
+<text x="6" y="80.94" class="s secf">方格图的行和列是母线 1 到 4；前三个下面写的是支</text>
+<text x="6" y="105.14" class="s secf">路。</text>
+</g>
+</svg>

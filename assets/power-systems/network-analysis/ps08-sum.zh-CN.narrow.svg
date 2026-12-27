@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 453.29" width="290" height="298.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">三组按相相加，就还原出负载：a 相是全部电流，b 相和 c 相为零</title>
+<desc id="figure-desc">三条箭头链。a 相的三个 21.4 A 箭头首尾相接排在一条直线上，总长 64.2 A。b 相的三个箭头依次转过 120 度，围成一个闭合的三角形：它们的和为零。c 相的三个箭头围成与之镜像的三角形，和也为零。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">三组按相相加，就还原出负载：a 相是全部电</text>
+<text x="6" y="51.28" class="t">流，b 相和 c 相为零</text>
+<text x="6" y="75.48" class="s secf">每一相的零序、正序和负序电流首尾相接地画出，对应只</text>
+<text x="6" y="99.68" class="s secf">有 a 相有 64.2 A（有效值）的情况；比例相同。基于假</text>
+<text x="6" y="123.88" class="s secf">设数据的计算结果，不是测量值</text>
+<g transform="translate(0 138.9)">
+<text x="6" y="18.02" class="num" text-anchor="start">a 相：3 × 21.4 A = 64.2 A</text>
+<line x1="139.81" y1="51.81" x2="182.65" y2="51.81" class="s1 thick"/>
+<polygon points="193.27,51.81 182.65,47.35 182.65,56.27" class="s1f" style="stroke:none"/>
+<line x1="193.27" y1="51.81" x2="236.11" y2="51.81" class="s1 thick"/>
+<polygon points="246.73,51.81 236.11,47.35 236.11,56.27" class="s1f" style="stroke:none"/>
+<line x1="246.73" y1="51.81" x2="289.57" y2="51.81" class="s1 thick"/>
+<polygon points="300.19,51.81 289.57,47.35 289.57,56.27" class="s1f" style="stroke:none"/>
+<text x="166.54" y="72.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="72.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="273.46" y="72.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="108.22" class="num" text-anchor="start">b 相：和为零</text>
+<line x1="83.27" y1="137.79" x2="126.11" y2="137.79" class="s2 thick"/>
+<polygon points="136.73,137.79 126.11,133.32 126.11,142.25" class="s2f" style="stroke:none"/>
+<line x1="136.73" y1="137.79" x2="115.31" y2="174.88" class="s2 thick"/>
+<polygon points="110,184.08 119.17,177.11 111.45,172.65" class="s2f" style="stroke:none"/>
+<line x1="110" y1="184.08" x2="88.58" y2="146.98" class="s2 thick"/>
+<polygon points="83.27,137.79 84.72,149.21 92.44,144.75" class="s2f" style="stroke:none"/>
+<text x="110" y="128.38" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="144.09" y="178.74" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="75.91" y="178.74" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="222" y="108.22" class="num" text-anchor="start">c 相：和为零</text>
+<line x1="299.27" y1="184.04" x2="342.11" y2="184.04" class="s3 thick"/>
+<polygon points="352.73,184.04 342.11,179.58 342.11,188.5" class="s3f" style="stroke:none"/>
+<line x1="352.73" y1="184.04" x2="331.31" y2="146.94" class="s3 thick"/>
+<polygon points="326,137.74 327.45,149.17 335.17,144.71" class="s3f" style="stroke:none"/>
+<line x1="326" y1="137.74" x2="304.58" y2="174.84" class="s3 thick"/>
+<polygon points="299.27,184.04 308.44,177.07 300.72,172.61" class="s3f" style="stroke:none"/>
+<text x="326" y="205.13" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="360.09" y="154.77" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="291.91" y="154.77" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 354.07)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">a 相</text>
+<line x1="97.86" y1="25.54" x2="131.24" y2="25.54" class="s2 thick"/>
+<text x="140.35" y="30.88" class="s">b 相</text>
+<line x1="189.73" y1="25.54" x2="223.11" y2="25.54" class="s3 thick"/>
+<text x="232.21" y="30.88" class="s">c 相</text>
+<text x="6" y="61.75" class="s secf">每条链从零序箭头开始，再接上正序和负序箭头。三角形</text>
+<text x="6" y="85.95" class="s secf">闭合，是因为 1 + a + a² = 0。</text>
+</g>
+</svg>

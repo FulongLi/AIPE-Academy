@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 517.54" width="720" height="846.89" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Three branches fill ten of the sixteen places of the matrix; where no branch joins two buses the entry is zero</title>
+<desc id="figure-desc">Above, a network from top to bottom: the grid and bus 1, the slack bus, joined through the transformer T1 with an admittance of 6.25 − j24.21 per unit to bus 2; from bus 2 cable A with 11.76 − j2.94 leads to bus 3 and the load, and cable B with 23.53 − j5.88 leads to bus 4 and the converter. Below, a grid of four rows and four columns of complex numbers. The diagonal holds the sum of the admittances at each bus, 41.54 − j33.03 at bus 2. Off the diagonal stands the negative admittance of the branch between the two buses. The six places between buses that no branch joins hold zero. A small coloured square in each cell names the branch it comes from.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Three branches fill ten of the sixteen places of the matrix; where no branch joins</text>
+<text x="6" y="23.83" class="t">two buses the entry is zero</text>
+<text x="6" y="34.47" class="s secf">Above: the course network with the admittance of each branch. Below: its bus admittance matrix, real</text>
+<text x="6" y="45.1" class="s secf">part over imaginary part; row and column are bus numbers. Per unit on 100 kVA, calculated from assumed</text>
+<text x="6" y="55.73" class="s secf">data, not a measurement</text>
+<g transform="translate(0 34.28)">
+<polyline points="181,63 181,76" class="ink"/>
+<polyline points="181,128 181,141" class="ink"/>
+<polyline points="155,141 155,154" class="ink"/>
+<polyline points="155,206 155,219" class="ink"/>
+<polyline points="259,141 259,154" class="ink"/>
+<polyline points="259,206 259,219" class="ink"/>
+<polyline points="259,219 259,232" class="ink"/>
+<rect x="142" y="61.62" width="78" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="103" y="139.62" width="208" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="129" y="217.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<rect x="233" y="217.62" width="52" height="2.75" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 181 63 L 181 56.5" class="ink"/>
+<path d="M 194 56.5 L 168 56.5 L 168 30.5 L 194 30.5 Z" class="ink"/>
+<path d="M 194 43.5 L 181 56.5" class="ink"/>
+<path d="M 194 30.5 L 168 56.5" class="ink"/>
+<path d="M 181 30.5 L 168 43.5" class="ink"/>
+<path d="M 181 56.5 L 168 43.5" class="ink"/>
+<path d="M 194 56.5 L 168 30.5" class="ink"/>
+<path d="M 194 43.5 L 181 30.5" class="ink"/>
+<path d="M 181 76 L 181 85.75" class="s1"/>
+<path d="M 181 118.25 L 181 128" class="s1"/>
+<path d="M 175.8 85.75 L 186.2 85.75 L 186.2 118.25 L 175.8 118.25 Z" class="s1"/>
+<path d="M 155 154 L 155 163.75" class="s2"/>
+<path d="M 155 196.25 L 155 206" class="s2"/>
+<path d="M 149.8 163.75 L 160.2 163.75 L 160.2 196.25 L 149.8 196.25 Z" class="s2"/>
+<path d="M 155 219 L 155 234.6" class="ink"/>
+<path d="M 155 245 L 150.84 234.6 L 159.16 234.6 Z" class="inkf" style="stroke:none"/>
+<path d="M 259 154 L 259 163.75" class="s3"/>
+<path d="M 259 196.25 L 259 206" class="s3"/>
+<path d="M 253.8 163.75 L 264.2 163.75 L 264.2 196.25 L 253.8 196.25 Z" class="s3"/>
+<path d="M 259 232 L 259 235.25" class="ink"/>
+<path d="M 259 280.75 L 259 284" class="ink"/>
+<path d="M 236.25 235.25 L 281.75 235.25 L 281.75 280.75 L 236.25 280.75 Z" class="ink"/>
+<path d="M 236.25 235.25 L 281.75 280.75" class="ink"/>
+<text x="276.8" y="243.39" class="s" text-anchor="middle">~</text>
+<text x="241.2" y="277.89" class="s" text-anchor="middle">=</text>
+<text x="160.2" y="49.73" class="" text-anchor="end">grid</text>
+<text x="226.5" y="61.01" class="" text-anchor="start">bus 1</text>
+<text x="226.5" y="70.94" class="secf" text-anchor="start">slack</text>
+<text x="194" y="100.01" class="" text-anchor="start"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="76%">T</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="194" y="109.94" class="secf" text-anchor="start">6.25 − j24.21</text>
+<text x="317.5" y="143.98" class="" text-anchor="start">bus 2</text>
+<text x="168" y="178.01" class="" text-anchor="start"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="76%">A</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="168" y="187.94" class="secf" text-anchor="start">11.76 − j2.94</text>
+<text x="122.5" y="221.98" class="" text-anchor="end">bus 3</text>
+<text x="168" y="234.98" class="" text-anchor="start">load</text>
+<text x="272" y="178.01" class="" text-anchor="start"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="76%">B</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="272" y="187.94" class="secf" text-anchor="start">23.53 − j5.88</text>
+<text x="291.5" y="221.98" class="" text-anchor="start">bus 4</text>
+<text x="289.55" y="260.98" class="" text-anchor="start">converter</text>
+<text x="77" y="300.87" class="s secf num" text-anchor="middle">1</text>
+<text x="179" y="300.87" class="s secf num" text-anchor="middle">2</text>
+<text x="281" y="300.87" class="s secf num" text-anchor="middle">3</text>
+<text x="383" y="300.87" class="s secf num" text-anchor="middle">4</text>
+<text x="22.33" y="324.03" class="s secf num" text-anchor="end">1</text>
+<rect x="28" y="307.27" width="98" height="28.4" rx="1.83" class="accent"/>
+<rect x="31" y="310.27" width="3.67" height="3.67" rx="0.61" class="s1f" style="stroke:none"/>
+<text x="77" y="320.1" class="s num" text-anchor="middle">6.25</text>
+<text x="77" y="329.63" class="s num" text-anchor="middle">− j24.21</text>
+<rect x="130" y="307.27" width="98" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="133" y="310.27" width="3.67" height="3.67" rx="0.61" class="s1f" style="stroke:none"/>
+<text x="179" y="320.1" class="s num" text-anchor="middle">−6.25</text>
+<text x="179" y="329.63" class="s num" text-anchor="middle">+ j24.21</text>
+<text x="281" y="324.03" class="s secf num" text-anchor="middle">0</text>
+<text x="383" y="324.03" class="s secf num" text-anchor="middle">0</text>
+<text x="22.33" y="356.43" class="s secf num" text-anchor="end">2</text>
+<rect x="28" y="339.67" width="98" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="31" y="342.67" width="3.67" height="3.67" rx="0.61" class="s1f" style="stroke:none"/>
+<text x="77" y="352.5" class="s num" text-anchor="middle">−6.25</text>
+<text x="77" y="362.03" class="s num" text-anchor="middle">+ j24.21</text>
+<rect x="130" y="339.67" width="98" height="28.4" rx="1.83" class="accent"/>
+<rect x="133" y="342.67" width="3.67" height="3.67" rx="0.61" class="s1f" style="stroke:none"/>
+<rect x="137.89" y="342.67" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<rect x="142.78" y="342.67" width="3.67" height="3.67" rx="0.61" class="s3f" style="stroke:none"/>
+<text x="179" y="352.5" class="s num" text-anchor="middle">41.54</text>
+<text x="179" y="362.03" class="s num" text-anchor="middle">− j33.03</text>
+<rect x="232" y="339.67" width="98" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="235" y="342.67" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="281" y="352.5" class="s num" text-anchor="middle">−11.76</text>
+<text x="281" y="362.03" class="s num" text-anchor="middle">+ j2.94</text>
+<rect x="334" y="339.67" width="98" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="337" y="342.67" width="3.67" height="3.67" rx="0.61" class="s3f" style="stroke:none"/>
+<text x="383" y="352.5" class="s num" text-anchor="middle">−23.53</text>
+<text x="383" y="362.03" class="s num" text-anchor="middle">+ j5.88</text>
+<text x="22.33" y="388.83" class="s secf num" text-anchor="end">3</text>
+<text x="77" y="388.83" class="s secf num" text-anchor="middle">0</text>
+<rect x="130" y="372.07" width="98" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="133" y="375.07" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="179" y="384.9" class="s num" text-anchor="middle">−11.76</text>
+<text x="179" y="394.43" class="s num" text-anchor="middle">+ j2.94</text>
+<rect x="232" y="372.07" width="98" height="28.4" rx="1.83" class="accent"/>
+<rect x="235" y="375.07" width="3.67" height="3.67" rx="0.61" class="s2f" style="stroke:none"/>
+<text x="281" y="384.9" class="s num" text-anchor="middle">11.76</text>
+<text x="281" y="394.43" class="s num" text-anchor="middle">− j2.94</text>
+<text x="383" y="388.83" class="s secf num" text-anchor="middle">0</text>
+<text x="22.33" y="421.23" class="s secf num" text-anchor="end">4</text>
+<text x="77" y="421.23" class="s secf num" text-anchor="middle">0</text>
+<rect x="130" y="404.47" width="98" height="28.4" rx="1.83" class="neutral f"/>
+<rect x="133" y="407.47" width="3.67" height="3.67" rx="0.61" class="s3f" style="stroke:none"/>
+<text x="179" y="417.3" class="s num" text-anchor="middle">−23.53</text>
+<text x="179" y="426.83" class="s num" text-anchor="middle">+ j5.88</text>
+<text x="281" y="421.23" class="s secf num" text-anchor="middle">0</text>
+<rect x="334" y="404.47" width="98" height="28.4" rx="1.83" class="accent"/>
+<rect x="337" y="407.47" width="3.67" height="3.67" rx="0.61" class="s3f" style="stroke:none"/>
+<text x="383" y="417.3" class="s num" text-anchor="middle">23.53</text>
+<text x="383" y="426.83" class="s num" text-anchor="middle">− j5.88</text>
+</g>
+<g transform="translate(0 472.81)">
+<rect x="6" y="9.39" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="15.03" class="s">from transformer T1</text>
+<rect x="108.29" y="9.39" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="118.56" y="15.03" class="s">from cable A</text>
+<rect x="181.84" y="9.39" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="192.11" y="15.03" class="s">from cable B</text>
+<text x="6" y="28.6" class="s secf">10 of 16 entries are not zero. Each row adds up to zero, because no branch of this model leads to earth.</text>
+<text x="6" y="39.23" class="s secf">An assumed network that describes no real site.</text>
+</g>
+</svg>

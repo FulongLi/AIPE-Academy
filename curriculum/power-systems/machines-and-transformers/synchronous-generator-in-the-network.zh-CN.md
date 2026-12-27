@@ -139,4 +139,4 @@ python labs/power-systems/ps_generator.py --power 24e3 --power-factor 1.0 --no-s
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电网中的变压器：联结方式、联结组别与分接头](three-phase-transformer-connections.zh-CN.md)。
+上一课：[电网中的变压器：联结方式、联结组别与分接头](three-phase-transformer-connections.zh-CN.md)。下一课：[潮流问题与节点导纳矩阵](../network-analysis/power-flow-problem-and-bus-admittance.zh-CN.md)。

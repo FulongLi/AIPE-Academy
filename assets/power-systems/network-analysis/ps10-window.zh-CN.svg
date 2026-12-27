@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210.24" width="720" height="344.03" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每个动作电流都高于最大负载电流，并远低于最小短路电流</title>
+<desc id="figure-desc">电流对数刻度（10 A 到 10 kA）上的两行。电缆 A 的继电器：负载电流条形止于 64.2 A，动作电流标记在 100 A，短路电流条形从 0.76 kA 到 3.22 kA。进线继电器：负载条形止于 144.3 A，标记在 180 A，短路电流条形相同。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">每个动作电流都高于最大负载电流，并远低于最小短路电流</text>
+<text x="6" y="22.55" class="s secf">400 V 侧的相电流有效值，对数刻度，每台继电器一行：直到最大值的负载电流、动作电流，以及由电网供电的电缆 A 短路电流。</text>
+<text x="6" y="33.18" class="s secf">由假设数据计算，不是测量值</text>
+<g transform="translate(0 36.36)">
+<line x1="20" y1="10.27" x2="20" y2="114.27" class="grid thin"/>
+<line x1="153.33" y1="10.27" x2="153.33" y2="114.27" class="grid thin"/>
+<line x1="286.67" y1="10.27" x2="286.67" y2="114.27" class="grid thin"/>
+<line x1="420" y1="10.27" x2="420" y2="114.27" class="grid thin"/>
+<text x="20" y="123.43" class="s secf num" text-anchor="middle">10 A</text>
+<text x="153.33" y="123.43" class="s secf num" text-anchor="middle">100 A</text>
+<text x="286.67" y="123.43" class="s secf num" text-anchor="middle">1 kA</text>
+<text x="420" y="123.43" class="s secf num" text-anchor="middle">10 kA</text>
+<line x1="20" y1="114.27" x2="420" y2="114.27" class="zero thin"/>
+<text x="20" y="17.6" class="s num" text-anchor="start">电缆 A 的继电器：64.2 A &lt; 100 A &lt; 0.76 kA</text>
+<rect x="20" y="21.27" width="107.63" height="27" rx="0" class="s3f" style="stroke:none"/>
+<rect x="271.13" y="21.27" width="83.21" height="27" rx="0" class="s2f" style="stroke:none"/>
+<line x1="153.33" y1="20.27" x2="153.33" y2="53.27" class="s1 thick"/>
+<circle cx="153.33" cy="34.77" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="20" y="69.6" class="s num" text-anchor="start">进线继电器：144.3 A &lt; 180 A &lt; 0.76 kA</text>
+<rect x="20" y="73.27" width="154.58" height="27" rx="0" class="s3f" style="stroke:none"/>
+<rect x="271.13" y="73.27" width="83.21" height="27" rx="0" class="s2f" style="stroke:none"/>
+<line x1="187.37" y1="72.27" x2="187.37" y2="105.27" class="s1 thick"/>
+<circle cx="187.37" cy="86.77" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 166.24)">
+<rect x="6" y="8.65" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="16.27" y="14.3" class="s">负载电流，直到最大值</text>
+<circle cx="106.9" cy="11.95" r="2.44" class="s1f" style="stroke:none"/>
+<text x="113.87" y="14.3" class="s">动作电流</text>
+<rect x="157.2" y="8.65" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="167.47" y="14.3" class="s">电网供电的短路电流</text>
+<text x="6" y="27.87" class="s secf">最大负载：电缆 A 按额定电压计算，进线按 T1 的额定电流计算。短路电流从母线 3 单相接地的 0.76 kA 到母线 2 三相短路的</text>
+<text x="6" y="38.5" class="s secf">3.22 kA。</text>
+</g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 577.74" width="290" height="380.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从母线 3 看，课程网络是三个互不相连的电路，其中零序网络止于 T1 的三角形绕组</title>
+<desc id="figure-desc">上下排列的三个电路，每个都从左边的参考母线画到右边的母线 3。正序网络中有一个 1 标幺值的电压源，然后是电网、变压器 T1 和电缆 A 串联：0.09 + j0.0637 标幺值。负序网络有同样的三个阻抗，但没有电源。零序网络中，电网用灰色画出，与任何元件都不相连：T1 直接接到参考点，电缆 A 按 4 倍计，得到 0.33 + j0.1187 标幺值。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">从母线 3 看，课程网络是三个互不相连的电路，</text>
+<text x="6" y="51.28" class="t">其中零序网络止于 T1 的三角形绕组</text>
+<text x="6" y="75.48" class="s secf">参考点与母线 3 之间的正序、负序和零序网络，各画一</text>
+<text x="6" y="99.68" class="s secf">相，以 100 kVA 为基准的标幺值；发电机组断开。由假</text>
+<text x="6" y="123.88" class="s secf">设数据计算，不是测量值</text>
+<g transform="translate(0 136.33)">
+<rect x="308.33" y="256" width="69" height="12" rx="6.07" class="accent f"/>
+<polyline points="282.83,52 312.83,52" class="ink"/>
+<polyline points="372.83,52 399.53,52" class="ink"/>
+<polyline points="192.83,52 222.83,52" class="ink"/>
+<polyline points="27.83,52 42.83,52" class="ink"/>
+<polyline points="102.83,52 132.83,52" class="ink"/>
+<polyline points="282.83,157 312.83,157" class="ink"/>
+<polyline points="372.83,157 399.53,157" class="ink"/>
+<polyline points="192.83,157 222.83,157" class="ink"/>
+<polyline points="27.83,157 132.83,157" class="ink"/>
+<polyline points="282.83,262 312.83,262" class="ink"/>
+<polyline points="372.83,262 399.53,262" class="ink"/>
+<polyline points="27.83,292 222.83,292 222.83,262" class="ink"/>
+<rect x="24.87" y="37" width="5.92" height="30" rx="0" class="inkf" style="stroke:none"/>
+<rect x="24.87" y="142" width="5.92" height="30" rx="0" class="inkf" style="stroke:none"/>
+<rect x="24.87" y="247" width="5.92" height="45" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 222.83 52 L 234.08 52" class="ink"/>
+<path d="M 271.58 52 L 282.83 52" class="ink"/>
+<path d="M 234.08 58 L 234.08 46 L 271.58 46 L 271.58 58 Z" class="ink"/>
+<path d="M 312.83 52 L 324.08 52" class="ink"/>
+<path d="M 361.58 52 L 372.83 52" class="ink"/>
+<path d="M 324.08 58 L 324.08 46 L 361.58 46 L 361.58 58 Z" class="ink"/>
+<path d="M 132.83 52 L 144.08 52" class="ink"/>
+<path d="M 181.58 52 L 192.83 52" class="ink"/>
+<path d="M 144.08 58 L 144.08 46 L 181.58 46 L 181.58 58 Z" class="ink"/>
+<path d="M 87.83 52 L 102.83 52" class="ink"/>
+<path d="M 72.83 37 C 81.11 37 87.83 43.72 87.83 52 C 87.83 60.28 81.11 67 72.83 67 C 64.55 67 57.83 60.28 57.83 52 C 57.83 43.72 64.55 37 72.83 37 Z" class="ink"/>
+<path d="M 42.83 52 L 57.83 52" class="ink"/>
+<path d="M 72.83 60.25 C 63.53 57.55 63.53 54.7 72.83 52 C 82.13 49.3 82.13 46.45 72.83 43.75" class="ink"/>
+<path d="M 222.83 157 L 234.08 157" class="ink"/>
+<path d="M 271.58 157 L 282.83 157" class="ink"/>
+<path d="M 234.08 163 L 234.08 151 L 271.58 151 L 271.58 163 Z" class="ink"/>
+<path d="M 312.83 157 L 324.08 157" class="ink"/>
+<path d="M 361.58 157 L 372.83 157" class="ink"/>
+<path d="M 324.08 163 L 324.08 151 L 361.58 151 L 361.58 163 Z" class="ink"/>
+<path d="M 132.83 157 L 144.08 157" class="ink"/>
+<path d="M 181.58 157 L 192.83 157" class="ink"/>
+<path d="M 144.08 163 L 144.08 151 L 181.58 151 L 181.58 163 Z" class="ink"/>
+<path d="M 222.83 262 L 234.08 262" class="ink"/>
+<path d="M 271.58 262 L 282.83 262" class="ink"/>
+<path d="M 234.08 268 L 234.08 256 L 271.58 256 L 271.58 268 Z" class="ink"/>
+<path d="M 312.83 262 L 324.08 262" class="ink"/>
+<path d="M 361.58 262 L 372.83 262" class="ink"/>
+<path d="M 324.08 268 L 324.08 256 L 361.58 256 L 361.58 268 Z" class="ink"/>
+<path d="M 132.83 262 L 144.08 262" class="sec"/>
+<path d="M 181.58 262 L 192.83 262" class="sec"/>
+<path d="M 144.08 268 L 144.08 256 L 181.58 256 L 181.58 268 Z" class="sec"/>
+<circle cx="402.83" cy="52" r="3.3" class="ink white"/>
+<circle cx="402.83" cy="157" r="3.3" class="ink white"/>
+<circle cx="402.83" cy="262" r="3.3" class="ink white"/>
+<text x="27.83" y="25.33" class="" text-anchor="middle">正序</text>
+<text x="252.83" y="32.83" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="342.83" y="32.83" class="" text-anchor="middle">电缆 A</text>
+<text x="402.83" y="82.19" class="" text-anchor="middle">母线 3</text>
+<text x="162.83" y="32.83" class="" text-anchor="middle">电网</text>
+<text x="72.83" y="92.69" class="" text-anchor="middle">1.0 pu</text>
+<text x="27.83" y="130.33" class="" text-anchor="middle">负序</text>
+<text x="252.83" y="137.83" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="342.83" y="137.83" class="" text-anchor="middle">电缆 A</text>
+<text x="402.83" y="187.19" class="" text-anchor="middle">母线 3</text>
+<text x="162.83" y="137.83" class="" text-anchor="middle">电网</text>
+<text x="27.83" y="235.33" class="" text-anchor="middle">零序</text>
+<text x="252.83" y="242.83" class="" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="342.83" y="242.83" class="" text-anchor="middle">4 × 电缆 A</text>
+<text x="402.83" y="292.19" class="" text-anchor="middle">母线 3</text>
+<text x="162.83" y="242.83" class="s secf" text-anchor="middle">电网</text>
+</g>
+<g transform="translate(0 443.47)">
+<text x="6" y="24.2" class="s secf">标幺值：电网 j0.005，T1 0.01 + j0.0387，电缆 A</text>
+<text x="6" y="48.4" class="s secf">0.08 + j0.02。正序和负序：0.09 + j0.0637 pu，模</text>
+<text x="6" y="72.6" class="s secf">为 0.110 pu。零序：0.33 + j0.1187 pu，模为</text>
+<text x="6" y="96.8" class="s secf">0.351 pu。粗线是各序网络的参考点；T1 的三角形绕组</text>
+<text x="6" y="121" class="s secf">就是通向它的路径，并把电网挡在外面。</text>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 569.87" width="290" height="375.6" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Each pick-up current lies above the largest load current and well below the smallest fault current</title>
+<desc id="figure-desc">Two rows on a logarithmic scale of current from 10 A to 10 kA. For the relay of cable A a bar of load currents ends at 64.2 A, a mark stands at the pick-up current of 100 A, and a bar of fault currents runs from 0.76 kA to 3.22 kA. For the relay of the incomer the load bar ends at 144.3 A, the mark stands at 180 A, and the fault bar is the same.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Each pick-up current lies above the</text>
+<text x="6" y="51.28" class="t">largest load current and well below</text>
+<text x="6" y="76.92" class="t">the smallest fault current</text>
+<text x="6" y="101.12" class="s secf">RMS phase currents at 400 V on a logarithmic</text>
+<text x="6" y="125.32" class="s secf">scale, for each relay: the load currents up</text>
+<text x="6" y="149.52" class="s secf">to the largest, the pick-up current, and the</text>
+<text x="6" y="173.72" class="s secf">fault currents on cable A fed by the grid.</text>
+<text x="6" y="197.92" class="s secf">Calculated from assumed data, not measured</text>
+<g transform="translate(0 205.66)">
+<line x1="20" y1="23.37" x2="20" y2="127.37" class="grid thin"/>
+<line x1="153.33" y1="23.37" x2="153.33" y2="127.37" class="grid thin"/>
+<line x1="286.67" y1="23.37" x2="286.67" y2="127.37" class="grid thin"/>
+<line x1="420" y1="23.37" x2="420" y2="127.37" class="grid thin"/>
+<text x="20" y="148.23" class="s secf num" text-anchor="middle">10 A</text>
+<text x="153.33" y="148.23" class="s secf num" text-anchor="middle">100 A</text>
+<text x="286.67" y="148.23" class="s secf num" text-anchor="middle">1 kA</text>
+<text x="430.01" y="148.23" class="s secf num" text-anchor="end">10 kA</text>
+<line x1="20" y1="127.37" x2="420" y2="127.37" class="zero thin"/>
+<text x="20" y="40.06" class="s num" text-anchor="start">relay of cable A: 64.2 A &lt; 100 A &lt; 0.76 kA</text>
+<rect x="20" y="48.4" width="107.63" height="12.97" rx="0" class="s3f" style="stroke:none"/>
+<rect x="271.13" y="48.4" width="83.21" height="12.97" rx="0" class="s2f" style="stroke:none"/>
+<line x1="153.33" y1="47.4" x2="153.33" y2="66.37" class="s1 thick"/>
+<circle cx="153.33" cy="54.88" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="20" y="92.06" class="s num" text-anchor="start">relay of the incomer: 144.3 A &lt; 180 A &lt; 0.76 kA</text>
+<rect x="20" y="100.4" width="154.58" height="12.97" rx="0" class="s3f" style="stroke:none"/>
+<rect x="271.13" y="100.4" width="83.21" height="12.97" rx="0" class="s2f" style="stroke:none"/>
+<line x1="187.37" y1="99.4" x2="187.37" y2="118.37" class="s1 thick"/>
+<circle cx="187.37" cy="106.88" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 368.83)">
+<rect x="6" y="19.69" width="15.02" height="15.02" rx="3.03" class="s3f f"/>
+<text x="30.12" y="32.54" class="s">load currents, up to the largest</text>
+<circle cx="13.51" cy="53.07" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="58.41" class="s">pick-up current</text>
+<rect x="6" y="71.43" width="15.02" height="15.02" rx="3.03" class="s2f f"/>
+<text x="30.12" y="84.28" class="s">fault currents fed by the grid</text>
+<text x="6" y="115.16" class="s secf">Largest load: cable A at nominal voltage, the</text>
+<text x="6" y="139.36" class="s secf">incomer at the rated current of T1. Fault</text>
+<text x="6" y="163.56" class="s secf">currents from 0.76 kA, one phase to earth at</text>
+<text x="6" y="187.76" class="s secf">bus 3, to 3.22 kA, three phases at bus 2.</text>
+</g>
+</svg>
