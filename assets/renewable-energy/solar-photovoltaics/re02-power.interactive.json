@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "figure": "re02-power",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "shade",
+    "kind": "range",
+    "label": {
+      "en": "Irradiance on the shaded module",
+      "zh-CN": "被遮挡组件上的辐照度"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "re02-power.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 W/m²",
+        "zh-CN": "0 W/m²"
+      },
+      "alt": {
+        "en": "With 0 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and there is no second maximum. Without bypass diodes the string would give 0.33 kW at most.",
+        "zh-CN": "被遮挡的组件上为 0 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，没有第二个极大值。没有旁路二极管时，组串最多只能输出 0.33 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "none",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f02",
+      "number": 100.0,
+      "value": {
+        "en": "100 W/m²",
+        "zh-CN": "100 W/m²"
+      },
+      "alt": {
+        "en": "With 100 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and there is no second maximum. Without bypass diodes the string would give 0.67 kW at most.",
+        "zh-CN": "被遮挡的组件上为 100 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，没有第二个极大值。没有旁路二极管时，组串最多只能输出 0.67 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "none",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f03",
+      "number": 200.0,
+      "value": {
+        "en": "200 W/m²",
+        "zh-CN": "200 W/m²"
+      },
+      "alt": {
+        "en": "With 200 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and there is no second maximum. Without bypass diodes the string would give 1.12 kW at most.",
+        "zh-CN": "被遮挡的组件上为 200 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，没有第二个极大值。没有旁路二极管时，组串最多只能输出 1.12 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "none",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f04",
+      "number": 300.0,
+      "value": {
+        "en": "300 W/m²",
+        "zh-CN": "300 W/m²"
+      },
+      "alt": {
+        "en": "With 300 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and a second maximum stands at 1.66 kW at 632 V. Without bypass diodes the string would give 1.66 kW at most.",
+        "zh-CN": "被遮挡的组件上为 300 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，第二个极大值是 632 V 处 1.66 kW。没有旁路二极管时，组串最多只能输出 1.66 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "1.66 kW at 632 V",
+            "zh-CN": "632 V 处 1.66 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f05",
+      "number": 400.0,
+      "value": {
+        "en": "400 W/m²",
+        "zh-CN": "400 W/m²"
+      },
+      "alt": {
+        "en": "With 400 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and a second maximum stands at 2.20 kW at 624 V. Without bypass diodes the string would give 2.20 kW at most.",
+        "zh-CN": "被遮挡的组件上为 400 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，第二个极大值是 624 V 处 2.20 kW。没有旁路二极管时，组串最多只能输出 2.20 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "2.20 kW at 624 V",
+            "zh-CN": "624 V 处 2.20 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power",
+      "number": 500.0,
+      "value": {
+        "en": "500 W/m²",
+        "zh-CN": "500 W/m²"
+      },
+      "alt": {
+        "en": "With 500 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and a second maximum stands at 2.71 kW at 614 V. Without bypass diodes the string would give 2.71 kW at most.",
+        "zh-CN": "被遮挡的组件上为 500 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，第二个极大值是 614 V 处 2.71 kW。没有旁路二极管时，组串最多只能输出 2.71 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "2.71 kW at 614 V",
+            "zh-CN": "614 V 处 2.71 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f07",
+      "number": 600.0,
+      "value": {
+        "en": "600 W/m²",
+        "zh-CN": "600 W/m²"
+      },
+      "alt": {
+        "en": "With 600 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and a second maximum stands at 3.20 kW at 602 V. Without bypass diodes the string would give 3.20 kW at most.",
+        "zh-CN": "被遮挡的组件上为 600 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，第二个极大值是 602 V 处 3.20 kW。没有旁路二极管时，组串最多只能输出 3.20 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "3.20 kW at 602 V",
+            "zh-CN": "602 V 处 3.20 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f08",
+      "number": 700.0,
+      "value": {
+        "en": "700 W/m²",
+        "zh-CN": "700 W/m²"
+      },
+      "alt": {
+        "en": "With 700 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and a second maximum stands at 3.65 kW at 589 V. Without bypass diodes the string would give 3.65 kW at most.",
+        "zh-CN": "被遮挡的组件上为 700 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，第二个极大值是 589 V 处 3.65 kW。没有旁路二极管时，组串最多只能输出 3.65 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "3.65 kW at 589 V",
+            "zh-CN": "589 V 处 3.65 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f09",
+      "number": 800.0,
+      "value": {
+        "en": "800 W/m²",
+        "zh-CN": "800 W/m²"
+      },
+      "alt": {
+        "en": "With 800 W/m² on the shaded module the largest maximum of the string is 4.17 kW at 504 V, and a second maximum stands at 4.04 kW at 571 V. Without bypass diodes the string would give 4.04 kW at most.",
+        "zh-CN": "被遮挡的组件上为 800 W/m² 时，组串最大的极大值是 504 V 处 4.17 kW，第二个极大值是 571 V 处 4.04 kW。没有旁路二极管时，组串最多只能输出 4.04 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "4.04 kW at 571 V",
+            "zh-CN": "571 V 处 4.04 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f10",
+      "number": 900.0,
+      "value": {
+        "en": "900 W/m²",
+        "zh-CN": "900 W/m²"
+      },
+      "alt": {
+        "en": "With 900 W/m² on the shaded module the largest maximum of the string is 4.34 kW at 546 V, and a second maximum stands at 4.17 kW at 504 V. Without bypass diodes the string would give 4.34 kW at most.",
+        "zh-CN": "被遮挡的组件上为 900 W/m² 时，组串最大的极大值是 546 V 处 4.34 kW，第二个极大值是 504 V 处 4.17 kW。没有旁路二极管时，组串最多只能输出 4.34 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.34 kW at 546 V",
+            "zh-CN": "546 V 处 4.34 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "4.17 kW at 504 V",
+            "zh-CN": "504 V 处 4.17 kW"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re02-power.f11",
+      "number": 1000.0,
+      "value": {
+        "en": "1000 W/m²",
+        "zh-CN": "1000 W/m²"
+      },
+      "alt": {
+        "en": "With 1000 W/m² on the shaded module the largest maximum of the string is 4.42 kW at 533 V, and there is no second maximum. Without bypass diodes the string would give 4.42 kW at most.",
+        "zh-CN": "被遮挡的组件上为 1000 W/m² 时，组串最大的极大值是 533 V 处 4.42 kW，没有第二个极大值。没有旁路二极管时，组串最多只能输出 4.42 kW。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Largest maximum",
+            "zh-CN": "最大的极大值"
+          },
+          "value": {
+            "en": "4.42 kW at 533 V",
+            "zh-CN": "533 V 处 4.42 kW"
+          }
+        },
+        {
+          "label": {
+            "en": "Second maximum",
+            "zh-CN": "第二个极大值"
+          },
+          "value": {
+            "en": "none",
+            "zh-CN": "无"
+          }
+        }
+      ]
+    }
+  ]
+}
