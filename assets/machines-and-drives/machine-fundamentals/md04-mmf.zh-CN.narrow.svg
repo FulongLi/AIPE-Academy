@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 636.72" width="290" height="419.66" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">一个线圈沿气隙产生方波；几个线圈并排，就更接近正弦</title>
+<desc id="figure-desc">气隙一周（−180° 到 +180°）内的两幅曲线。上图是一个线圈的磁动势：在轴线两侧 90° 以内为 +1，其余为 −1，是方波；虚线余弦是它的基波，峰值 1.27。下图是 3 个线圈并排，彼此相隔 20°：波形每侧分 3 级上升，更贴近虚线所示的基波，基波峰值 1.22。五次谐波占基波的比例，一个线圈时为 20 %，3 个线圈时为 4.5 %；三次谐波分别为 33 % 和 23 %。图下的说明指出：电流对称时，三相的三次谐波在合成中互相抵消。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">一个线圈沿气隙产生方波；几个线圈并排，就更</text>
+<text x="6" y="51.28" class="t">接近正弦</text>
+<text x="6" y="75.48" class="s secf">磁动势随气隙圆周角度的变化，角度从绕组轴线算起，磁</text>
+<text x="6" y="99.68" class="s secf">动势以波的高度为 1。上：一个线圈。下：3 个线圈并</text>
+<text x="6" y="123.88" class="s secf">排，彼此相隔 20°</text>
+<g transform="translate(0 138.9)">
+<line x1="58" y1="105.33" x2="418" y2="105.33" class="grid thin"/>
+<text x="48.9" y="111.17" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="72" x2="418" y2="72" class="grid thin"/>
+<text x="48.9" y="77.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="38.67" x2="418" y2="38.67" class="grid thin"/>
+<text x="48.9" y="44.51" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="72" x2="418" y2="72" class="zero thin"/>
+<line x1="58" y1="22" x2="58" y2="122" class="grid thin"/>
+<line x1="148" y1="22" x2="148" y2="122" class="grid thin"/>
+<line x1="238" y1="22" x2="238" y2="122" class="grid thin"/>
+<line x1="328" y1="22" x2="328" y2="122" class="grid thin"/>
+<line x1="418" y1="22" x2="418" y2="122" class="grid thin"/>
+<polyline points="58,114.44 61,114.38 64,114.21 67,113.92 70,113.51 73,113 76,112.36 79,111.62 82,110.77 85,109.82 88,108.76 91,107.59 94,106.34 97,104.98 100,103.54 103,102.01 106,100.4 109,98.71 112,96.95 115,95.12 118,93.22 121,91.27 124,89.26 127,87.21 130,85.12 133,82.98 136,80.82 139,78.64 142,76.44 145,74.22 148,72 151,69.78 154,67.56 157,65.36 160,63.18 163,61.02 166,58.88 169,56.79 172,54.74 175,52.73 178,50.78 181,48.88 184,47.05 187,45.29 190,43.6 193,41.99 196,40.46 199,39.02 202,37.66 205,36.41 208,35.24 211,34.18 214,33.23 217,32.38 220,31.64 223,31 226,30.49 229,30.08 232,29.79 235,29.62 238,29.56 241,29.62 244,29.79 247,30.08 250,30.49 253,31 256,31.64 259,32.38 262,33.23 265,34.18 268,35.24 271,36.41 274,37.66 277,39.02 280,40.46 283,41.99 286,43.6 289,45.29 292,47.05 295,48.88 298,50.78 301,52.73 304,54.74 307,56.79 310,58.88 313,61.02 316,63.18 319,65.36 322,67.56 325,69.78 328,72 331,74.22 334,76.44 337,78.64 340,80.82 343,82.98 346,85.12 349,87.21 352,89.26 355,91.27 358,93.22 361,95.12 364,96.95 367,98.71 370,100.4 373,102.01 376,103.54 379,104.98 382,106.34 385,107.59 388,108.76 391,109.82 394,110.77 397,111.62 400,112.36 403,113 406,113.51 409,113.92 412,114.21 415,114.38 418,114.44" class="sec dash"/>
+<polyline points="58,105.33 148,105.33 148,38.67 328,38.67 328,105.33 418,105.33" class="s1 thick"/>
+<circle cx="238" cy="29.56" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="250.14" y="25.01" class="s" text-anchor="start">1.27</text>
+<text x="58" y="14.41" class="s secf" text-anchor="start">一个线圈</text>
+<line x1="58" y1="259.33" x2="418" y2="259.33" class="grid thin"/>
+<text x="48.9" y="265.17" class="s secf num" text-anchor="end">−1</text>
+<line x1="58" y1="226" x2="418" y2="226" class="grid thin"/>
+<text x="48.9" y="231.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="192.67" x2="418" y2="192.67" class="grid thin"/>
+<text x="48.9" y="198.51" class="s secf num" text-anchor="end">1</text>
+<line x1="58" y1="226" x2="418" y2="226" class="zero thin"/>
+<line x1="58" y1="176" x2="58" y2="276" class="grid thin"/>
+<line x1="148" y1="176" x2="148" y2="276" class="grid thin"/>
+<line x1="238" y1="176" x2="238" y2="276" class="grid thin"/>
+<line x1="328" y1="176" x2="328" y2="276" class="grid thin"/>
+<line x1="418" y1="176" x2="418" y2="276" class="grid thin"/>
+<polyline points="58,266.73 61,266.68 64,266.51 67,266.23 70,265.84 73,265.35 76,264.74 79,264.03 82,263.21 85,262.3 88,261.28 91,260.16 94,258.96 97,257.66 100,256.27 103,254.8 106,253.26 109,251.64 112,249.94 115,248.19 118,246.37 121,244.49 124,242.57 127,240.6 130,238.59 133,236.54 136,234.47 139,232.37 142,230.26 145,228.13 148,226 151,223.87 154,221.74 157,219.63 160,217.53 163,215.46 166,213.41 169,211.4 172,209.43 175,207.51 178,205.63 181,203.81 184,202.06 187,200.36 190,198.74 193,197.2 196,195.73 199,194.34 202,193.04 205,191.84 208,190.72 211,189.7 214,188.79 217,187.97 220,187.26 223,186.65 226,186.16 229,185.77 232,185.49 235,185.32 238,185.27 241,185.32 244,185.49 247,185.77 250,186.16 253,186.65 256,187.26 259,187.97 262,188.79 265,189.7 268,190.72 271,191.84 274,193.04 277,194.34 280,195.73 283,197.2 286,198.74 289,200.36 292,202.06 295,203.81 298,205.63 301,207.51 304,209.43 307,211.4 310,213.41 313,215.46 316,217.53 319,219.63 322,221.74 325,223.87 328,226 331,228.13 334,230.26 337,232.37 340,234.47 343,236.54 346,238.59 349,240.6 352,242.57 355,244.49 358,246.37 361,248.19 364,249.94 367,251.64 370,253.26 373,254.8 376,256.27 379,257.66 382,258.96 385,260.16 388,261.28 391,262.3 394,263.21 397,264.03 400,264.74 403,265.35 406,265.84 409,266.23 412,266.51 415,266.68 418,266.73" class="sec dash"/>
+<polyline points="58,259.33 128,259.33 128,237.11 148,237.11 148,214.89 168,214.89 168,192.67 308,192.67 308,214.89 328,214.89 328,237.11 348,237.11 348,259.33 418,259.33" class="s1 thick"/>
+<circle cx="238" cy="185.27" r="6.07" class="secf" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="250.14" y="180.71" class="s" text-anchor="start">1.22</text>
+<text x="58" y="168.41" class="s secf" text-anchor="start">3 个线圈并排</text>
+<text x="58" y="296.86" class="s secf num" text-anchor="middle">−180°</text>
+<text x="148" y="296.86" class="s secf num" text-anchor="middle">−90°</text>
+<text x="238" y="296.86" class="s secf num" text-anchor="middle">0°</text>
+<text x="328" y="296.86" class="s secf num" text-anchor="middle">90°</text>
+<text x="418" y="296.86" class="s secf num" text-anchor="middle">180°</text>
+</g>
+<g transform="translate(0 450.71)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s1 thick"/>
+<text x="48.48" y="40.89" class="s">绕组的磁动势</text>
+<line x1="162.62" y1="35.55" x2="196" y2="35.55" class="sec dash thick"/>
+<text x="205.1" y="40.89" class="s">它的基波</text>
+<text x="6" y="71.77" class="s secf">3 个线圈彼此相隔 20°。占基波的比例，一个线圈和 3</text>
+<text x="6" y="95.97" class="s secf">个线圈依次为：三次谐波 33 % 和 23 %，五次谐波 20</text>
+<text x="6" y="120.17" class="s secf"> % 和 4.5 %。</text>
+<text x="6" y="148.54" class="s secf">三次谐波在一相中仍然存在；电流对称时，三相的三次谐</text>
+<text x="6" y="172.74" class="s secf">波在合成中互相抵消。</text>
+</g>
+</svg>

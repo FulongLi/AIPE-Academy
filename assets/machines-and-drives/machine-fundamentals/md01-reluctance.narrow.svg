@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 623.3" width="290" height="410.81" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Where the inductance of a coil depends on the angle, the current alone makes a torque: towards the larger inductance</title>
+<desc id="figure-desc">Two curves over half a turn of a rotor that is longer in one direction than in the other. Above, the inductance of the coil: 10 mH when the long axis lies along the coil's axis, 6 mH a quarter turn later, and back. Below, the torque at 20 A: zero at both of these positions, −0.8 N m at 45 degrees and plus 0.8 N m at 135 degrees. It always pushes the rotor towards the position of the larger inductance.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Where the inductance of a coil depends</text>
+<text x="6" y="51.28" class="t">on the angle, the current alone makes</text>
+<text x="6" y="76.92" class="t">a torque: towards the larger</text>
+<text x="6" y="102.57" class="t">inductance</text>
+<text x="6" y="126.77" class="s secf">Above: inductance in mH against the angle of</text>
+<text x="6" y="150.97" class="s secf">the rotor's long axis from the axis of the</text>
+<text x="6" y="175.17" class="s secf">coil. Below: torque in N m at 20 A</text>
+<g transform="translate(0 190.19)">
+<line x1="58" y1="106" x2="418" y2="106" class="grid thin"/>
+<text x="48.9" y="111.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="59.92" x2="418" y2="59.92" class="grid thin"/>
+<text x="48.9" y="65.76" class="s secf num" text-anchor="end">6</text>
+<line x1="58" y1="29.2" x2="418" y2="29.2" class="grid thin"/>
+<text x="48.9" y="35.04" class="s secf num" text-anchor="end">10</text>
+<line x1="58" y1="106" x2="418" y2="106" class="zero thin"/>
+<line x1="58" y1="10" x2="58" y2="106" class="grid thin"/>
+<line x1="148" y1="10" x2="148" y2="106" class="grid thin"/>
+<line x1="238" y1="10" x2="238" y2="106" class="grid thin"/>
+<line x1="328" y1="10" x2="328" y2="106" class="grid thin"/>
+<line x1="418" y1="10" x2="418" y2="106" class="grid thin"/>
+<polyline points="58,29.2 68,29.43 78,30.13 88,31.26 98,32.79 108,34.69 118,36.88 128,39.31 138,41.89 148,44.56 158,47.23 168,49.81 178,52.24 188,54.43 198,56.33 208,57.86 218,58.99 228,59.69 238,59.92 248,59.69 258,58.99 268,57.86 278,56.33 288,54.43 298,52.24 308,49.81 318,47.23 328,44.56 338,41.89 348,39.31 358,36.88 368,34.69 378,32.79 388,31.26 398,30.13 408,29.43 418,29.2" class="s2 thick"/>
+<line x1="58" y1="222" x2="418" y2="222" class="grid thin"/>
+<text x="48.9" y="227.84" class="s secf num" text-anchor="end">−0.8</text>
+<line x1="58" y1="190" x2="418" y2="190" class="grid thin"/>
+<text x="48.9" y="195.84" class="s secf num" text-anchor="end">0</text>
+<line x1="58" y1="158" x2="418" y2="158" class="grid thin"/>
+<text x="48.9" y="163.84" class="s secf num" text-anchor="end">0.8</text>
+<line x1="58" y1="190" x2="418" y2="190" class="zero thin"/>
+<line x1="58" y1="142" x2="58" y2="238" class="grid thin"/>
+<line x1="148" y1="142" x2="148" y2="238" class="grid thin"/>
+<line x1="238" y1="142" x2="238" y2="238" class="grid thin"/>
+<line x1="328" y1="142" x2="328" y2="238" class="grid thin"/>
+<line x1="418" y1="142" x2="418" y2="238" class="grid thin"/>
+<text x="58" y="258.86" class="s secf num" text-anchor="middle">0°</text>
+<text x="148" y="258.86" class="s secf num" text-anchor="middle">45°</text>
+<text x="238" y="258.86" class="s secf num" text-anchor="middle">90°</text>
+<text x="328" y="258.86" class="s secf num" text-anchor="middle">135°</text>
+<text x="418" y="258.86" class="s secf num" text-anchor="middle">180°</text>
+<polyline points="58,190 68,195.56 78,200.94 88,206 98,210.57 108,214.51 118,217.71 128,220.07 138,221.51 148,222 158,221.51 168,220.07 178,217.71 188,214.51 198,210.57 208,206 218,200.94 228,195.56 238,190 248,184.44 258,179.06 268,174 278,169.43 288,165.49 298,162.29 308,159.93 318,158.49 328,158 338,158.49 348,159.93 358,162.29 368,165.49 378,169.43 388,174 398,179.06 408,184.44 418,190" class="s1 thick"/>
+<circle cx="148" cy="222" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="328" cy="158" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+</g>
+<g transform="translate(0 463.99)">
+<line x1="6" y1="35.55" x2="39.38" y2="35.55" class="s2 thick"/>
+<text x="48.48" y="40.89" class="s">inductance of the coil</text>
+<line x1="6" y1="61.42" x2="39.38" y2="61.42" class="s1 thick"/>
+<text x="48.48" y="66.76" class="s">torque <tspan font-style="italic">T</tspan> = ½<tspan font-style="italic">i</tspan>² d<tspan font-style="italic">L</tspan>/d<tspan font-style="italic">θ</tspan></text>
+<text x="6" y="97.63" class="s secf">The two inductances are those of the</text>
+<text x="6" y="121.83" class="s secf">permanent-magnet machine of the course drive,</text>
+<text x="6" y="146.03" class="s secf">used here on one coil; assumed values.</text>
+</g>
+</svg>

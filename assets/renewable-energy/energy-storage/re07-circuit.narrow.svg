@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 347.79" width="290" height="229.23" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The battery as a circuit: a voltage that depends on the charge, a resistance, and a resistance with a capacitor beside it</title>
+<desc id="figure-desc">A circuit. A voltage source, the open-circuit voltage, is followed in the upper line by a resistor and then by a second resistor with a capacitor in parallel. The upper line ends at the positive terminal, the lower line runs from the source to the negative terminal, and the terminal voltage is marked between the two.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">The battery as a circuit: a voltage</text>
+<text x="6" y="51.28" class="t">that depends on the charge, a</text>
+<text x="6" y="76.92" class="t">resistance, and a resistance with a</text>
+<text x="6" y="102.57" class="t">capacitor beside it</text>
+<text x="6" y="126.77" class="s secf">Equivalent circuit of the pack of 128 cells:</text>
+<text x="6" y="150.97" class="s secf">384 mΩ in series, 256 mΩ with 117 F</text>
+<g transform="translate(0 160.49)">
+<polyline points="57.91,82 57.91,67 102.91,67" class="ink"/>
+<polyline points="162.91,67 192.91,67" class="ink"/>
+<polyline points="192.91,67 192.91,37 207.91,37" class="ink"/>
+<polyline points="192.91,67 192.91,97 207.91,97" class="ink"/>
+<polyline points="267.91,37 282.91,37 282.91,67" class="ink"/>
+<polyline points="267.91,97 282.91,97 282.91,67" class="ink"/>
+<polyline points="282.91,67 339.61,67" class="ink"/>
+<polyline points="57.91,142 57.91,157 339.61,157" class="ink"/>
+<path d="M 57.91 127 L 57.91 142" class="ink"/>
+<path d="M 72.91 112 C 72.91 120.28 66.19 127 57.91 127 C 49.63 127 42.91 120.28 42.91 112 C 42.91 103.72 49.63 97 57.91 97 C 66.19 97 72.91 103.72 72.91 112 Z" class="ink"/>
+<path d="M 57.91 82 L 57.91 97" class="ink"/>
+<path d="M 53.41 105.25 L 62.41 105.25" class="ink"/>
+<path d="M 57.91 100.75 L 57.91 109.75" class="ink"/>
+<path d="M 53.41 118.75 L 62.41 118.75" class="ink"/>
+<path d="M 162.91 67 L 147.91 67" class="ink"/>
+<path d="M 117.91 67 L 102.91 67" class="ink"/>
+<path d="M 132.91 74.5 L 117.91 74.5 L 117.91 59.5 L 147.91 59.5 L 147.91 74.5 L 132.91 74.5" class="ink"/>
+<path d="M 267.91 37 L 252.91 37" class="ink"/>
+<path d="M 222.91 37 L 207.91 37" class="ink"/>
+<path d="M 237.91 44.5 L 222.91 44.5 L 222.91 29.5 L 252.91 29.5 L 252.91 44.5 L 237.91 44.5" class="ink"/>
+<path d="M 207.91 97 L 233.41 97" class="ink"/>
+<path d="M 242.41 97 L 267.91 97" class="ink"/>
+<path d="M 233.41 112 L 233.41 82" class="ink"/>
+<path d="M 242.41 112 L 242.41 82" class="ink"/>
+<line x1="297.91" y1="52" x2="317.29" y2="52" class="s2 thick"/>
+<polygon points="327.91,52 317.29,47.54 317.29,56.46" class="s2f" style="stroke:none"/>
+<line x1="372.91" y1="157" x2="372.91" y2="77.62" class="sec"/>
+<polygon points="372.91,67 368.45,77.62 377.37,77.62" class="secf" style="stroke:none"/>
+<line x1="342.91" y1="157" x2="372.91" y2="157" class="sec dot"/>
+<line x1="342.91" y1="67" x2="372.91" y2="67" class="sec dot"/>
+<circle cx="192.91" cy="67" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="282.91" cy="67" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="342.91" cy="67" r="3.3" class="ink white"/>
+<circle cx="342.91" cy="157" r="3.3" class="ink white"/>
+<text x="81.91" y="118.26" class="" text-anchor="start"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">oc</tspan><tspan dy="-0.21em">&#8203;</tspan>(<tspan font-style="italic">s</tspan>)</text>
+<text x="132.91" y="46.33" class="" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="276.91" y="28.26" class="" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="237.91" y="137.69" class="" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="356.41" y="73.26" class="" text-anchor="start">+</text>
+<text x="356.41" y="163.26" class="" text-anchor="start">−</text>
+<text x="387.91" y="56.83" class="" text-anchor="middle"><tspan font-style="italic">v</tspan></text>
+<text x="312.91" y="42.58" class="s secf" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+</g>
+<g transform="translate(0 338.69)">
+
+</g>
+</svg>

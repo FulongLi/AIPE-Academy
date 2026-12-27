@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215.91" width="720" height="353.3" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Peak-sun hours: the day's sun as hours of standard irradiance</title>
+<desc id="figure-desc">A plot over 24 hours. The irradiance rises from zero at six, reaches 1000 watts per square metre at noon and is back at zero at eighteen. A rectangle 6.68 hours wide at 1000 watts per square metre has the same area as the curve, 6.68 kilowatt-hours per square metre.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Peak-sun hours: the day's sun as hours of standard irradiance</text>
+<text x="6" y="22.55" class="s secf">Irradiance in the plane of the array in W/m² over the synthetic day of the course plant; the rectangle</text>
+<text x="6" y="33.18" class="s secf">stands at 1000 W/m²</text>
+<g transform="translate(0 30.63)">
+<line x1="40" y1="131.91" x2="420" y2="131.91" class="grid thin"/>
+<text x="36.33" y="134.48" class="s secf num" text-anchor="end">250</text>
+<line x1="40" y1="97.82" x2="420" y2="97.82" class="grid thin"/>
+<text x="36.33" y="100.38" class="s secf num" text-anchor="end">500</text>
+<line x1="40" y1="63.73" x2="420" y2="63.73" class="grid thin"/>
+<text x="36.33" y="66.29" class="s secf num" text-anchor="end">750</text>
+<line x1="40" y1="29.64" x2="420" y2="29.64" class="grid thin"/>
+<text x="36.33" y="32.2" class="s secf num" text-anchor="end">1000 </text>
+<line x1="40" y1="166" x2="420" y2="166" class="zero thin"/>
+<line x1="40" y1="166" x2="420" y2="166" class="zero thin"/>
+<text x="40" y="175.17" class="s secf num" text-anchor="middle">0</text>
+<text x="135" y="175.17" class="s secf num" text-anchor="middle">6</text>
+<text x="230" y="175.17" class="s secf num" text-anchor="middle">12</text>
+<text x="325" y="175.17" class="s secf num" text-anchor="middle">18</text>
+<text x="420" y="175.17" class="s secf num" text-anchor="middle">24 h</text>
+<rect x="177.14" y="29.64" width="105.72" height="136.36" rx="0" class="accent f"/>
+<polygon points="40,166 40,166 43.96,166 47.92,166 51.88,166 55.83,166 59.79,166 63.75,166 67.71,166 71.67,166 75.62,166 79.58,166 83.54,166 87.5,166 91.46,166 95.42,166 99.38,166 103.33,166 107.29,166 111.25,166 115.21,166 119.17,166 123.12,166 127.08,166 131.04,166 135,166 138.96,163.72 142.92,159.57 146.88,154.25 150.83,148.04 154.79,141.15 158.75,133.72 162.71,125.89 166.67,117.79 170.62,109.53 174.58,101.23 178.54,92.99 182.5,84.92 186.46,77.1 190.42,69.64 194.38,62.61 198.33,56.1 202.29,50.18 206.25,44.91 210.21,40.35 214.17,36.55 218.12,33.55 222.08,31.38 226.04,30.07 230,29.64 233.96,30.07 237.92,31.38 241.88,33.55 245.83,36.55 249.79,40.35 253.75,44.91 257.71,50.18 261.67,56.1 265.62,62.61 269.58,69.64 273.54,77.1 277.5,84.92 281.46,92.99 285.42,101.23 289.38,109.53 293.33,117.79 297.29,125.89 301.25,133.72 305.21,141.15 309.17,148.04 313.12,154.25 317.08,159.57 321.04,163.72 325,166 328.96,166 332.92,166 336.88,166 340.83,166 344.79,166 348.75,166 352.71,166 356.67,166 360.62,166 364.58,166 368.54,166 372.5,166 376.46,166 380.42,166 384.38,166 388.33,166 392.29,166 396.25,166 400.21,166 404.17,166 408.12,166 412.08,166 416.04,166 420,166 420,166" class="t2" style="stroke:none"/>
+<polyline points="40,166 43.96,166 47.92,166 51.88,166 55.83,166 59.79,166 63.75,166 67.71,166 71.67,166 75.62,166 79.58,166 83.54,166 87.5,166 91.46,166 95.42,166 99.38,166 103.33,166 107.29,166 111.25,166 115.21,166 119.17,166 123.12,166 127.08,166 131.04,166 135,166 138.96,163.72 142.92,159.57 146.88,154.25 150.83,148.04 154.79,141.15 158.75,133.72 162.71,125.89 166.67,117.79 170.62,109.53 174.58,101.23 178.54,92.99 182.5,84.92 186.46,77.1 190.42,69.64 194.38,62.61 198.33,56.1 202.29,50.18 206.25,44.91 210.21,40.35 214.17,36.55 218.12,33.55 222.08,31.38 226.04,30.07 230,29.64 233.96,30.07 237.92,31.38 241.88,33.55 245.83,36.55 249.79,40.35 253.75,44.91 257.71,50.18 261.67,56.1 265.62,62.61 269.58,69.64 273.54,77.1 277.5,84.92 281.46,92.99 285.42,101.23 289.38,109.53 293.33,117.79 297.29,125.89 301.25,133.72 305.21,141.15 309.17,148.04 313.12,154.25 317.08,159.57 321.04,163.72 325,166 328.96,166 332.92,166 336.88,166 340.83,166 344.79,166 348.75,166 352.71,166 356.67,166 360.62,166 364.58,166 368.54,166 372.5,166 376.46,166 380.42,166 384.38,166 388.33,166 392.29,166 396.25,166 400.21,166 404.17,166 408.12,166 412.08,166 416.04,166 420,166" class="s2 thick"/>
+<text x="44" y="18.93" class="s" text-anchor="start">6.68 kWh/m² = 1000 W/m² × 6.68 h</text>
+</g>
+<g transform="translate(0 212.24)">
+
+</g>
+</svg>

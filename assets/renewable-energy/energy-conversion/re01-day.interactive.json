@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "figure": "re01-day",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "hour",
+    "kind": "range",
+    "label": {
+      "en": "Hour of the day",
+      "zh-CN": "一天中的时刻"
+    }
+  },
+  "default": 11,
+  "steps": [
+    {
+      "frame": "re01-day.f01",
+      "number": 2.0,
+      "value": {
+        "en": "2 h",
+        "zh-CN": "2 时"
+      },
+      "alt": {
+        "en": "At 2 h the array delivers 0.00 kW, the turbine 1.33 kW and the load takes 2.40 kW. Since midnight the array has gathered 0.0 kWh, the turbine 3.5 kWh, and the load has taken 4.9 kWh.",
+        "zh-CN": "2 时，阵列输出 0.00 kW，风力机输出 1.33 kW，负载消耗 2.40 kW。从零时起，阵列累计 0.0 kWh，风力机累计 3.5 kWh，负载累计消耗 4.9 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "0.0 kWh",
+            "zh-CN": "0.0 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "3.5 kWh",
+            "zh-CN": "3.5 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "4.9 kWh",
+            "zh-CN": "4.9 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f02",
+      "number": 4.0,
+      "value": {
+        "en": "4 h",
+        "zh-CN": "4 时"
+      },
+      "alt": {
+        "en": "At 4 h the array delivers 0.00 kW, the turbine 0.38 kW and the load takes 2.46 kW. Since midnight the array has gathered 0.0 kWh, the turbine 5.0 kWh, and the load has taken 9.7 kWh.",
+        "zh-CN": "4 时，阵列输出 0.00 kW，风力机输出 0.38 kW，负载消耗 2.46 kW。从零时起，阵列累计 0.0 kWh，风力机累计 5.0 kWh，负载累计消耗 9.7 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "0.0 kWh",
+            "zh-CN": "0.0 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "5.0 kWh",
+            "zh-CN": "5.0 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "9.7 kWh",
+            "zh-CN": "9.7 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f03",
+      "number": 6.0,
+      "value": {
+        "en": "6 h",
+        "zh-CN": "6 时"
+      },
+      "alt": {
+        "en": "At 6 h the array delivers 0.00 kW, the turbine 0.67 kW and the load takes 4.23 kW. Since midnight the array has gathered 0.0 kWh, the turbine 6.1 kWh, and the load has taken 15.6 kWh.",
+        "zh-CN": "6 时，阵列输出 0.00 kW，风力机输出 0.67 kW，负载消耗 4.23 kW。从零时起，阵列累计 0.0 kWh，风力机累计 6.1 kWh，负载累计消耗 15.6 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "0.0 kWh",
+            "zh-CN": "0.0 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "6.1 kWh",
+            "zh-CN": "6.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "15.6 kWh",
+            "zh-CN": "15.6 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f04",
+      "number": 8.0,
+      "value": {
+        "en": "8 h",
+        "zh-CN": "8 时"
+      },
+      "alt": {
+        "en": "At 8 h the array delivers 2.97 kW, the turbine 0.13 kW and the load takes 6.07 kW. Since midnight the array has gathered 2.0 kWh, the turbine 6.9 kWh, and the load has taken 26.8 kWh.",
+        "zh-CN": "8 时，阵列输出 2.97 kW，风力机输出 0.13 kW，负载消耗 6.07 kW。从零时起，阵列累计 2.0 kWh，风力机累计 6.9 kWh，负载累计消耗 26.8 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "2.0 kWh",
+            "zh-CN": "2.0 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "6.9 kWh",
+            "zh-CN": "6.9 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "26.8 kWh",
+            "zh-CN": "26.8 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f05",
+      "number": 10.0,
+      "value": {
+        "en": "10 h",
+        "zh-CN": "10 时"
+      },
+      "alt": {
+        "en": "At 10 h the array delivers 6.51 kW, the turbine 0.37 kW and the load takes 2.86 kW. Since midnight the array has gathered 11.3 kWh, the turbine 7.2 kWh, and the load has taken 35.9 kWh.",
+        "zh-CN": "10 时，阵列输出 6.51 kW，风力机输出 0.37 kW，负载消耗 2.86 kW。从零时起，阵列累计 11.3 kWh，风力机累计 7.2 kWh，负载累计消耗 35.9 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "11.3 kWh",
+            "zh-CN": "11.3 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "7.2 kWh",
+            "zh-CN": "7.2 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "35.9 kWh",
+            "zh-CN": "35.9 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f06",
+      "number": 12.0,
+      "value": {
+        "en": "12 h",
+        "zh-CN": "12 时"
+      },
+      "alt": {
+        "en": "At 12 h the array delivers 7.77 kW, the turbine 0.37 kW and the load takes 2.41 kW. Since midnight the array has gathered 25.8 kWh, the turbine 8.2 kWh, and the load has taken 40.9 kWh.",
+        "zh-CN": "12 时，阵列输出 7.77 kW，风力机输出 0.37 kW，负载消耗 2.41 kW。从零时起，阵列累计 25.8 kWh，风力机累计 8.2 kWh，负载累计消耗 40.9 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "25.8 kWh",
+            "zh-CN": "25.8 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "8.2 kWh",
+            "zh-CN": "8.2 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "40.9 kWh",
+            "zh-CN": "40.9 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f07",
+      "number": 14.0,
+      "value": {
+        "en": "14 h",
+        "zh-CN": "14 时"
+      },
+      "alt": {
+        "en": "At 14 h the array delivers 6.37 kW, the turbine 0.48 kW and the load takes 2.55 kW. Since midnight the array has gathered 40.6 kWh, the turbine 8.8 kWh, and the load has taken 45.8 kWh.",
+        "zh-CN": "14 时，阵列输出 6.37 kW，风力机输出 0.48 kW，负载消耗 2.55 kW。从零时起，阵列累计 40.6 kWh，风力机累计 8.8 kWh，负载累计消耗 45.8 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "40.6 kWh",
+            "zh-CN": "40.6 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "8.8 kWh",
+            "zh-CN": "8.8 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "45.8 kWh",
+            "zh-CN": "45.8 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f08",
+      "number": 16.0,
+      "value": {
+        "en": "16 h",
+        "zh-CN": "16 时"
+      },
+      "alt": {
+        "en": "At 16 h the array delivers 2.86 kW, the turbine 1.55 kW and the load takes 4.15 kW. Since midnight the array has gathered 50.5 kWh, the turbine 10.9 kWh, and the load has taken 51.8 kWh.",
+        "zh-CN": "16 时，阵列输出 2.86 kW，风力机输出 1.55 kW，负载消耗 4.15 kW。从零时起，阵列累计 50.5 kWh，风力机累计 10.9 kWh，负载累计消耗 51.8 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "50.5 kWh",
+            "zh-CN": "50.5 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "10.9 kWh",
+            "zh-CN": "10.9 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "51.8 kWh",
+            "zh-CN": "51.8 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f09",
+      "number": 18.0,
+      "value": {
+        "en": "18 h",
+        "zh-CN": "18 时"
+      },
+      "alt": {
+        "en": "At 18 h the array delivers 0.00 kW, the turbine 1.02 kW and the load takes 8.40 kW. Since midnight the array has gathered 53.1 kWh, the turbine 13.4 kWh, and the load has taken 63.7 kWh.",
+        "zh-CN": "18 时，阵列输出 0.00 kW，风力机输出 1.02 kW，负载消耗 8.40 kW。从零时起，阵列累计 53.1 kWh，风力机累计 13.4 kWh，负载累计消耗 63.7 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "53.1 kWh",
+            "zh-CN": "53.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "13.4 kWh",
+            "zh-CN": "13.4 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "63.7 kWh",
+            "zh-CN": "63.7 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f10",
+      "number": 20.0,
+      "value": {
+        "en": "20 h",
+        "zh-CN": "20 时"
+      },
+      "alt": {
+        "en": "At 20 h the array delivers 0.00 kW, the turbine 2.62 kW and the load takes 8.40 kW. Since midnight the array has gathered 53.1 kWh, the turbine 16.6 kWh, and the load has taken 81.8 kWh.",
+        "zh-CN": "20 时，阵列输出 0.00 kW，风力机输出 2.62 kW，负载消耗 8.40 kW。从零时起，阵列累计 53.1 kWh，风力机累计 16.6 kWh，负载累计消耗 81.8 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "53.1 kWh",
+            "zh-CN": "53.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "16.6 kWh",
+            "zh-CN": "16.6 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "81.8 kWh",
+            "zh-CN": "81.8 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day.f11",
+      "number": 22.0,
+      "value": {
+        "en": "22 h",
+        "zh-CN": "22 时"
+      },
+      "alt": {
+        "en": "At 22 h the array delivers 0.00 kW, the turbine 1.58 kW and the load takes 4.15 kW. Since midnight the array has gathered 53.1 kWh, the turbine 21.4 kWh, and the load has taken 94.8 kWh.",
+        "zh-CN": "22 时，阵列输出 0.00 kW，风力机输出 1.58 kW，负载消耗 4.15 kW。从零时起，阵列累计 53.1 kWh，风力机累计 21.4 kWh，负载累计消耗 94.8 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "53.1 kWh",
+            "zh-CN": "53.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "21.4 kWh",
+            "zh-CN": "21.4 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "94.8 kWh",
+            "zh-CN": "94.8 kWh"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re01-day",
+      "number": 24.0,
+      "value": {
+        "en": "24 h",
+        "zh-CN": "24 时"
+      },
+      "alt": {
+        "en": "At 24 h the array delivers 0.00 kW, the turbine 1.57 kW and the load takes 2.55 kW. Since midnight the array has gathered 53.1 kWh, the turbine 24.1 kWh, and the load has taken 101.2 kWh.",
+        "zh-CN": "24 时，阵列输出 0.00 kW，风力机输出 1.57 kW，负载消耗 2.55 kW。从零时起，阵列累计 53.1 kWh，风力机累计 24.1 kWh，负载累计消耗 101.2 kWh。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Array, energy so far",
+            "zh-CN": "阵列累计能量"
+          },
+          "value": {
+            "en": "53.1 kWh",
+            "zh-CN": "53.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Turbine, energy so far",
+            "zh-CN": "风力机累计能量"
+          },
+          "value": {
+            "en": "24.1 kWh",
+            "zh-CN": "24.1 kWh"
+          }
+        },
+        {
+          "label": {
+            "en": "Load, energy so far",
+            "zh-CN": "负载累计能量"
+          },
+          "value": {
+            "en": "101.2 kWh",
+            "zh-CN": "101.2 kWh"
+          }
+        }
+      ]
+    }
+  ]
+}

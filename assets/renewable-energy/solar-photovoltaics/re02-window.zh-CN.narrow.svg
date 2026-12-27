@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 395.38" width="290" height="260.59" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">电池片越冷电压越高：组串的开路电压必须低于母线电压</title>
+<desc id="figure-desc">两条随电池片温度（−10 到 70 摄氏度）下降的直线：组串的开路电压从 749 伏降到 578 伏，其下方是最大功率点电压。800 伏处的虚线表示直流母线，在两条线之上。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">电池片越冷电压越高：组串的开路电压必须低于</text>
+<text x="6" y="51.28" class="t">母线电压</text>
+<text x="6" y="75.48" class="s secf">1000 W/m² 下组串的开路电压和最大功率点电压随电池片</text>
+<text x="6" y="99.68" class="s secf">温度的变化</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="164" x2="420" y2="164" class="grid thin"/>
+<text x="48.9" y="169.84" class="s secf num" text-anchor="end">400</text>
+<line x1="58" y1="130.67" x2="420" y2="130.67" class="grid thin"/>
+<text x="48.9" y="136.51" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="97.33" x2="420" y2="97.33" class="grid thin"/>
+<text x="48.9" y="103.17" class="s secf num" text-anchor="end">600</text>
+<line x1="58" y1="64" x2="420" y2="64" class="grid thin"/>
+<text x="48.9" y="69.84" class="s secf num" text-anchor="end">700</text>
+<line x1="58" y1="30.67" x2="420" y2="30.67" class="grid thin"/>
+<text x="48.9" y="36.51" class="s secf num" text-anchor="end">800</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="30.67" x2="420" y2="30.67" class="sec dash"/>
+<text x="64.07" y="23.16" class="s secf" text-anchor="start">直流母线</text>
+<polyline points="58,47.65 103.25,54.65 148.5,61.69 193.75,68.78 239,75.9 284.25,83.05 329.5,90.24 374.75,97.47 420,104.73" class="s1 thick"/>
+<polyline points="58,93.75 103.25,101.15 148.5,108.53 193.75,115.88 239,123.2 284.25,130.48 329.5,137.73 374.75,144.93 420,152.09" class="s2 thick"/>
+<circle cx="58" cy="47.65" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="60" y="71.65" class="s" text-anchor="start">749 V</text>
+<circle cx="330.27" cy="137.85" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="336.27" y="130.85" class="s" text-anchor="start">478 V</text>
+<text x="58" y="184.86" class="s secf num" text-anchor="middle">−10</text>
+<text x="148.5" y="184.86" class="s secf num" text-anchor="middle">10</text>
+<text x="239" y="184.86" class="s secf num" text-anchor="middle">30</text>
+<text x="329.5" y="184.86" class="s secf num" text-anchor="middle">50</text>
+<text x="430.01" y="184.86" class="s secf num" text-anchor="end">70 °C</text>
+</g>
+<g transform="translate(0 314.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">开路电压</text>
+<line x1="129.24" y1="33.88" x2="162.62" y2="33.88" class="s2 thick"/>
+<text x="171.72" y="39.22" class="s">最大功率点电压</text>
+<line x1="6" y1="59.75" x2="39.38" y2="59.75" class="sec dash thick"/>
+<text x="48.48" y="65.09" class="s">直流母线，800 V</text>
+<circle cx="200.17" cy="59.75" r="6.07" class="s2f" style="stroke:none"/>
+<text x="216.79" y="65.09" class="s">合成日中电池片最热的时刻</text>
+</g>
+</svg>

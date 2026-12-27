@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 461.51" width="290" height="304.18" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">组串：每块组件流过同一个电流，每块组件旁并联一只旁路二极管</title>
+<desc id="figure-desc">一个电路。三块光伏组件自上而下串联，上端是正端子，下端是负端子。每块组件两端并联一只方向朝上的二极管。中间的组件被标为受遮挡，电流路径经过上下两块组件，并从中间那块组件的二极管流过。每只二极管的阴极接在组件的正极一侧。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">组串：每块组件流过同一个电流，每块组件旁并</text>
+<text x="6" y="51.28" class="t">联一只旁路二极管</text>
+<text x="6" y="75.48" class="s secf">图中画出一个组串 18 块组件中的 3 块；中间一块被遮</text>
+<text x="6" y="99.68" class="s secf">挡，组串电流从它的旁路二极管流过</text>
+<g transform="translate(0 109.2)">
+<rect x="174.19" y="149.5" width="60" height="45" rx="6.07" class="accent f"/>
+<polyline points="195.19,37 195.19,52" class="s2 thick"/>
+<polyline points="195.19,112 195.19,127" class="s2 thick"/>
+<polyline points="195.19,37 285.19,37 285.19,52" class="ink"/>
+<polyline points="195.19,127 285.19,127 285.19,112" class="ink"/>
+<polyline points="195.19,127 195.19,142" class="s2 thick"/>
+<polyline points="195.19,202 195.19,217" class="s2 thick"/>
+<polyline points="195.19,127 285.19,127 285.19,142" class="s2 thick"/>
+<polyline points="195.19,217 285.19,217 285.19,202" class="s2 thick"/>
+<polyline points="195.19,217 195.19,232" class="s2 thick"/>
+<polyline points="195.19,292 195.19,307" class="s2 thick"/>
+<polyline points="195.19,217 285.19,217 285.19,232" class="ink"/>
+<polyline points="195.19,307 285.19,307 285.19,292" class="ink"/>
+<polyline points="195.19,25.3 195.19,37" class="s2 thick"/>
+<polyline points="195.19,307 195.19,318.7" class="s2 thick"/>
+<path d="M 195.19 52 L 195.19 59.5" class="ink"/>
+<path d="M 195.19 104.5 L 195.19 112" class="ink"/>
+<path d="M 211.69 59.5 L 178.69 59.5 L 178.69 104.5 L 211.69 104.5 Z" class="ink"/>
+<path d="M 211.69 59.5 L 195.19 76 L 178.69 59.5" class="ink"/>
+<path d="M 211.69 85 L 178.69 85" class="ink"/>
+<path d="M 211.69 94.75 L 178.69 94.75" class="ink"/>
+<path d="M 195.19 85 L 195.19 104.5" class="ink"/>
+<path d="M 229.69 60.25 L 221.95 66.17" class="ink"/>
+<path d="M 216.94 70 L 223.48 68.17 L 220.42 64.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 229.69 73.75 L 221.95 79.68" class="ink"/>
+<path d="M 216.94 83.5 L 223.48 81.67 L 220.42 77.66 Z" class="inkf" style="stroke:none"/>
+<path d="M 285.19 74.5 L 292.69 89.5" class="ink"/>
+<path d="M 277.69 89.5 L 285.19 74.5" class="ink"/>
+<path d="M 292.69 89.5 L 277.69 89.5" class="ink"/>
+<path d="M 277.69 74.5 L 292.69 74.5" class="ink"/>
+<path d="M 285.19 52 L 285.19 112" class="ink"/>
+<path d="M 195.19 142 L 195.19 149.5" class="ink"/>
+<path d="M 195.19 194.5 L 195.19 202" class="ink"/>
+<path d="M 211.69 149.5 L 178.69 149.5 L 178.69 194.5 L 211.69 194.5 Z" class="ink"/>
+<path d="M 211.69 149.5 L 195.19 166 L 178.69 149.5" class="ink"/>
+<path d="M 211.69 175 L 178.69 175" class="ink"/>
+<path d="M 211.69 184.75 L 178.69 184.75" class="ink"/>
+<path d="M 195.19 175 L 195.19 194.5" class="ink"/>
+<path d="M 229.69 150.25 L 221.95 156.18" class="ink"/>
+<path d="M 216.94 160 L 223.48 158.17 L 220.42 154.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 229.69 163.75 L 221.95 169.68" class="ink"/>
+<path d="M 216.94 173.5 L 223.48 171.67 L 220.42 167.66 Z" class="inkf" style="stroke:none"/>
+<path d="M 285.19 164.5 L 292.69 179.5" class="s2 thick"/>
+<path d="M 277.69 179.5 L 285.19 164.5" class="s2 thick"/>
+<path d="M 292.69 179.5 L 277.69 179.5" class="s2 thick"/>
+<path d="M 277.69 164.5 L 292.69 164.5" class="s2 thick"/>
+<path d="M 285.19 142 L 285.19 202" class="s2 thick"/>
+<path d="M 195.19 232 L 195.19 239.5" class="ink"/>
+<path d="M 195.19 284.5 L 195.19 292" class="ink"/>
+<path d="M 211.69 239.5 L 178.69 239.5 L 178.69 284.5 L 211.69 284.5 Z" class="ink"/>
+<path d="M 211.69 239.5 L 195.19 256 L 178.69 239.5" class="ink"/>
+<path d="M 211.69 265 L 178.69 265" class="ink"/>
+<path d="M 211.69 274.75 L 178.69 274.75" class="ink"/>
+<path d="M 195.19 265 L 195.19 284.5" class="ink"/>
+<path d="M 229.69 240.25 L 221.95 246.18" class="ink"/>
+<path d="M 216.94 250 L 223.48 248.17 L 220.42 244.16 Z" class="inkf" style="stroke:none"/>
+<path d="M 229.69 253.75 L 221.95 259.68" class="ink"/>
+<path d="M 216.94 263.5 L 223.48 261.67 L 220.42 257.66 Z" class="inkf" style="stroke:none"/>
+<path d="M 285.19 254.5 L 292.69 269.5" class="ink"/>
+<path d="M 277.69 269.5 L 285.19 254.5" class="ink"/>
+<path d="M 292.69 269.5 L 277.69 269.5" class="ink"/>
+<path d="M 277.69 254.5 L 292.69 254.5" class="ink"/>
+<path d="M 285.19 232 L 285.19 292" class="ink"/>
+<line x1="150.19" y1="262" x2="150.19" y2="212.62" class="s2 thick"/>
+<polygon points="150.19,202 145.73,212.62 154.65,212.62" class="s2f" style="stroke:none"/>
+<circle cx="195.19" cy="37" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="195.19" cy="127" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="285.19" cy="127" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="195.19" cy="217" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="285.19" cy="217" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="195.19" cy="307" r="2.55" class="inkf" style="stroke:none"/>
+<circle cx="195.19" cy="22" r="3.3" class="ink white"/>
+<circle cx="195.19" cy="322" r="3.3" class="ink white"/>
+<text x="181.69" y="28.26" class="" text-anchor="end">+</text>
+<text x="181.69" y="328.26" class="" text-anchor="end">−</text>
+<text x="169.69" y="88.26" class="" text-anchor="end">受光</text>
+<text x="301.69" y="88.26" class="" text-anchor="start"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="169.69" y="178.26" class="" text-anchor="end">被遮挡</text>
+<text x="301.69" y="178.26" class="" text-anchor="start"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="169.69" y="283.26" class="" text-anchor="end">受光</text>
+<text x="301.69" y="268.26" class="" text-anchor="start"><tspan font-style="italic">D</tspan><tspan dy="0.28em" font-size="76%">3</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="144.94" y="238.26" class="s secf" text-anchor="end"><tspan font-style="italic">I</tspan></text>
+</g>
+<g transform="translate(0 452.41)">
+
+</g>
+</svg>

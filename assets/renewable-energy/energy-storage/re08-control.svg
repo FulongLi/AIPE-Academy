@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 109.36" width="720" height="178.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One controller for both phases: a voltage loop whose output may not exceed the charging current</title>
+<desc id="figure-desc">A block diagram in one line. The voltage limit of the cell and the measured cell voltage meet at a summing junction. The error passes a PI controller and a limiter, whose output is the reference of the battery current. A second junction compares it with the measured current; a PI controller gives the duty cycle of the converter, which sets the battery current, and the battery turns that current into its voltage. The current returns to the second junction and the voltage to the first.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">One controller for both phases: a voltage loop whose output may not exceed the</text>
+<text x="6" y="23.83" class="t">charging current</text>
+<text x="6" y="34.47" class="s secf">The control of the bidirectional converter during a charge</text>
+<g transform="translate(0 -1.45)">
+<line x1="29.76" y1="62" x2="54.25" y2="62" class="ink"/>
+<polygon points="58.53,62 54.25,60.2 54.25,63.8" class="inkf" style="stroke:none"/>
+<text x="42.31" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">max</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="69.53" y1="62" x2="78.7" y2="62" class="ink"/>
+<polygon points="82.98,62 78.7,60.2 78.7,63.8" class="inkf" style="stroke:none"/>
+<line x1="126.98" y1="62" x2="136.14" y2="62" class="ink"/>
+<polygon points="140.42,62 136.14,60.2 136.14,63.8" class="inkf" style="stroke:none"/>
+<line x1="177.09" y1="62" x2="189.11" y2="62" class="ink"/>
+<polygon points="193.39,62 189.11,60.2 189.11,63.8" class="inkf" style="stroke:none"/>
+<text x="183.41" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">*</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="204.39" y1="62" x2="213.56" y2="62" class="ink"/>
+<polygon points="217.84,62 213.56,60.2 213.56,63.8" class="inkf" style="stroke:none"/>
+<line x1="261.84" y1="62" x2="271.52" y2="62" class="ink"/>
+<polygon points="275.79,62 271.52,60.2 271.52,63.8" class="inkf" style="stroke:none"/>
+<text x="266.98" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<line x1="334.46" y1="62" x2="343.63" y2="62" class="ink"/>
+<polygon points="347.91,62 343.63,60.2 343.63,63.8" class="inkf" style="stroke:none"/>
+<text x="339.35" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan></text>
+<line x1="391.91" y1="62" x2="405.96" y2="62" class="ink"/>
+<polygon points="410.24,62 405.96,60.2 405.96,63.8" class="inkf" style="stroke:none"/>
+<text x="399.24" y="58.33" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan></text>
+<circle cx="64.03" cy="62" r="5.5" class="ink white"/>
+<text x="56.09" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="67.09" y="74.47" class="s secf" text-anchor="start">−</text>
+<rect x="82.98" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="104.98" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="104.98" y="69.49" class="s secf" text-anchor="middle">voltage</text>
+<rect x="140.42" y="44.97" width="36.67" height="34.07" rx="3.06" class="accent f"/>
+<polyline points="150.81,58.15 155.09,58.15 162.42,50.81 166.7,50.81" class="ink"/>
+<text x="158.75" y="69.49" class="s secf" text-anchor="middle">limit</text>
+<circle cx="198.89" cy="62" r="5.5" class="ink white"/>
+<text x="190.95" y="69.7" class="s secf" text-anchor="end">+</text>
+<text x="201.95" y="74.47" class="s secf" text-anchor="start">−</text>
+<rect x="217.84" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="239.84" y="59.59" class="" text-anchor="middle">PI</text>
+<text x="239.84" y="69.49" class="s secf" text-anchor="middle">current</text>
+<rect x="275.79" y="44.97" width="58.67" height="34.07" rx="3.06" class="neutral f"/>
+<text x="305.13" y="64.78" class="" text-anchor="middle">converter</text>
+<rect x="347.91" y="44.97" width="44" height="34.07" rx="3.06" class="neutral f"/>
+<text x="369.91" y="64.78" class="" text-anchor="middle">battery</text>
+<circle cx="341.18" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="341.18,62 341.18,90.03 198.89,90.03" class="ink"/>
+<line x1="198.89" y1="90.03" x2="198.89" y2="71.78" class="ink"/>
+<polygon points="198.89,67.5 197.1,71.78 200.69,71.78" class="inkf" style="stroke:none"/>
+<circle cx="397.41" cy="62" r="1.59" class="inkf" style="stroke:none"/>
+<polyline points="397.41,62 397.41,103.48 64.03,103.48" class="ink"/>
+<line x1="64.03" y1="103.48" x2="64.03" y2="71.78" class="ink"/>
+<polygon points="64.03,67.5 62.24,71.78 65.83,71.78" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 105.69)">
+
+</g>
+</svg>

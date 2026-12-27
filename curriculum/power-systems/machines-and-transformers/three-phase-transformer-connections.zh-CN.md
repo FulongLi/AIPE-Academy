@@ -132,4 +132,4 @@ python labs/power-systems/ps_transformer.py --load-power 50e3
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[线路与电缆：电阻、电抗与电压降](../ac-power-networks/lines-and-cables.zh-CN.md)。下一课：[电网中的同步发电机：电抗后的电动势](synchronous-generator-in-the-network.zh-CN.md)。
+上一课：[线路与电缆：电阻、电抗与电压降落](../ac-power-networks/lines-and-cables.zh-CN.md)。下一课：[电网中的同步发电机：电抗后的电动势](synchronous-generator-in-the-network.zh-CN.md)。

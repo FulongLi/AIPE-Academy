@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "md03-load",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "load",
+    "kind": "range",
+    "label": {
+      "en": "Load",
+      "zh-CN": "负载"
+    }
+  },
+  "default": 8,
+  "steps": [
+    {
+      "frame": "md03-load.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 %",
+        "zh-CN": "0 %"
+      },
+      "alt": {
+        "en": "At 0 % of the rating the efficiency is 0.0 %: the no-load loss is 200 W and the load loss 0 W, 200 W in all. Nothing is delivered, so the efficiency is zero and lies under the axis of the plot.",
+        "zh-CN": "负载为额定值的 0 % 时，效率为 0.0 %：空载损耗 200 W，负载损耗 0 W，合计 200 W。没有输出功率，所以效率为零，落在图中纵轴范围以下。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "0.0 %",
+            "zh-CN": "0.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "0 W",
+            "zh-CN": "0 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "200 W",
+            "zh-CN": "200 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f02",
+      "number": 12.5,
+      "value": {
+        "en": "12.5 %",
+        "zh-CN": "12.5 %"
+      },
+      "alt": {
+        "en": "At 12.5 % of the rating the efficiency is 98.1 %: the no-load loss is 200 W and the load loss 15.6 W, 215.6 W in all.",
+        "zh-CN": "负载为额定值的 12.5 % 时，效率为 98.1 %：空载损耗 200 W，负载损耗 15.6 W，合计 215.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.1 %",
+            "zh-CN": "98.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "15.6 W",
+            "zh-CN": "15.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "215.6 W",
+            "zh-CN": "215.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f03",
+      "number": 25.0,
+      "value": {
+        "en": "25 %",
+        "zh-CN": "25 %"
+      },
+      "alt": {
+        "en": "At 25 % of the rating the efficiency is 98.8 %: the no-load loss is 200 W and the load loss 62.5 W, 262.5 W in all.",
+        "zh-CN": "负载为额定值的 25 % 时，效率为 98.8 %：空载损耗 200 W，负载损耗 62.5 W，合计 262.5 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.8 %",
+            "zh-CN": "98.8 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "62.5 W",
+            "zh-CN": "62.5 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "262.5 W",
+            "zh-CN": "262.5 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f04",
+      "number": 37.5,
+      "value": {
+        "en": "37.5 %",
+        "zh-CN": "37.5 %"
+      },
+      "alt": {
+        "en": "At 37.5 % of the rating the efficiency is 99.0 %: the no-load loss is 200 W and the load loss 140.6 W, 340.6 W in all.",
+        "zh-CN": "负载为额定值的 37.5 % 时，效率为 99.0 %：空载损耗 200 W，负载损耗 140.6 W，合计 340.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.0 %",
+            "zh-CN": "99.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "140.6 W",
+            "zh-CN": "140.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "340.6 W",
+            "zh-CN": "340.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f05",
+      "number": 50.0,
+      "value": {
+        "en": "50 %",
+        "zh-CN": "50 %"
+      },
+      "alt": {
+        "en": "At 50 % of the rating the efficiency is 99.0 %: the no-load loss is 200 W and the load loss 250 W, 450 W in all.",
+        "zh-CN": "负载为额定值的 50 % 时，效率为 99.0 %：空载损耗 200 W，负载损耗 250 W，合计 450 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.0 %",
+            "zh-CN": "99.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "250 W",
+            "zh-CN": "250 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "450 W",
+            "zh-CN": "450 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f06",
+      "number": 62.5,
+      "value": {
+        "en": "62.5 %",
+        "zh-CN": "62.5 %"
+      },
+      "alt": {
+        "en": "At 62.5 % of the rating the efficiency is 99.0 %: the no-load loss is 200 W and the load loss 390.6 W, 590.6 W in all.",
+        "zh-CN": "负载为额定值的 62.5 % 时，效率为 99.0 %：空载损耗 200 W，负载损耗 390.6 W，合计 590.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "99.0 %",
+            "zh-CN": "99.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "390.6 W",
+            "zh-CN": "390.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "590.6 W",
+            "zh-CN": "590.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f07",
+      "number": 75.0,
+      "value": {
+        "en": "75 %",
+        "zh-CN": "75 %"
+      },
+      "alt": {
+        "en": "At 75 % of the rating the efficiency is 98.9 %: the no-load loss is 200 W and the load loss 562.5 W, 762.5 W in all.",
+        "zh-CN": "负载为额定值的 75 % 时，效率为 98.9 %：空载损耗 200 W，负载损耗 562.5 W，合计 762.5 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.9 %",
+            "zh-CN": "98.9 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "562.5 W",
+            "zh-CN": "562.5 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "762.5 W",
+            "zh-CN": "762.5 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f08",
+      "number": 87.5,
+      "value": {
+        "en": "87.5 %",
+        "zh-CN": "87.5 %"
+      },
+      "alt": {
+        "en": "At 87.5 % of the rating the efficiency is 98.8 %: the no-load loss is 200 W and the load loss 765.6 W, 965.6 W in all.",
+        "zh-CN": "负载为额定值的 87.5 % 时，效率为 98.8 %：空载损耗 200 W，负载损耗 765.6 W，合计 965.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.8 %",
+            "zh-CN": "98.8 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "765.6 W",
+            "zh-CN": "765.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "965.6 W",
+            "zh-CN": "965.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load",
+      "number": 100.0,
+      "value": {
+        "en": "100 %",
+        "zh-CN": "100 %"
+      },
+      "alt": {
+        "en": "At 100 % of the rating the efficiency is 98.7 %: the no-load loss is 200 W and the load loss 1000 W, 1200 W in all.",
+        "zh-CN": "负载为额定值的 100 % 时，效率为 98.7 %：空载损耗 200 W，负载损耗 1000 W，合计 1200 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.7 %",
+            "zh-CN": "98.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "1000 W",
+            "zh-CN": "1000 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "1200 W",
+            "zh-CN": "1200 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f10",
+      "number": 112.5,
+      "value": {
+        "en": "112.5 %",
+        "zh-CN": "112.5 %"
+      },
+      "alt": {
+        "en": "At 112.5 % of the rating the efficiency is 98.6 %: the no-load loss is 200 W and the load loss 1265.6 W, 1465.6 W in all.",
+        "zh-CN": "负载为额定值的 112.5 % 时，效率为 98.6 %：空载损耗 200 W，负载损耗 1265.6 W，合计 1465.6 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.6 %",
+            "zh-CN": "98.6 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "1265.6 W",
+            "zh-CN": "1265.6 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "1465.6 W",
+            "zh-CN": "1465.6 W"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "md03-load.f11",
+      "number": 125.0,
+      "value": {
+        "en": "125 %",
+        "zh-CN": "125 %"
+      },
+      "alt": {
+        "en": "At 125 % of the rating the efficiency is 98.5 %: the no-load loss is 200 W and the load loss 1562.5 W, 1762.5 W in all.",
+        "zh-CN": "负载为额定值的 125 % 时，效率为 98.5 %：空载损耗 200 W，负载损耗 1562.5 W，合计 1762.5 W。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Efficiency",
+            "zh-CN": "效率"
+          },
+          "value": {
+            "en": "98.5 %",
+            "zh-CN": "98.5 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Load loss",
+            "zh-CN": "负载损耗"
+          },
+          "value": {
+            "en": "1562.5 W",
+            "zh-CN": "1562.5 W"
+          }
+        },
+        {
+          "label": {
+            "en": "Loss in all",
+            "zh-CN": "总损耗"
+          },
+          "value": {
+            "en": "1762.5 W",
+            "zh-CN": "1762.5 W"
+          }
+        }
+      ]
+    }
+  ]
+}

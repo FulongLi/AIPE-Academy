@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 237.66" width="290" height="156.64" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">直流母线是一个小小的储能：进来的比出去的多，电压就上升</title>
+<desc id="figure-desc">一行排开的框图。测得的直流电压与给定值在求和点相遇。误差经过 PI 控制器，得到有功电流的给定值。电流环把它变成送入电网的功率。在第二个求和点，从上方进入的阵列功率减去这个功率，差值给电容充电，电容电压回到第一个求和点。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">直流母线是一个小小的储能：进来的比出去的</text>
+<text x="6" y="51.28" class="t">多，电压就上升</text>
+<text x="6" y="75.48" class="s secf">逆变器的电压环；1 mF 的电容在 800 V 下储存 320 J</text>
+<g transform="translate(0 90.5)">
+<line x1="5.15" y1="70" x2="41.69" y2="70" class="ink"/>
+<polygon points="52.31,70 41.69,65.54 41.69,74.46" class="inkf" style="stroke:none"/>
+<text x="24.18" y="60.9" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="76.58" y1="70" x2="81.13" y2="70" class="ink"/>
+<polygon points="91.76,70 81.13,65.54 81.13,74.46" class="inkf" style="stroke:none"/>
+<line x1="140.31" y1="70" x2="163.16" y2="70" class="ink"/>
+<polygon points="173.78,70 163.16,65.54 163.16,74.46" class="inkf" style="stroke:none"/>
+<text x="152.49" y="60.9" class="s" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="0.28em" font-size="76%">d</tspan><tspan dy="-0.21em">*</tspan></text>
+<line x1="239.02" y1="70" x2="275.55" y2="70" class="ink"/>
+<polygon points="286.17,70 275.55,65.54 275.55,74.46" class="inkf" style="stroke:none"/>
+<text x="258.04" y="60.9" class="s" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="0.28em" font-size="76%">out</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<line x1="310.45" y1="70" x2="315" y2="70" class="ink"/>
+<polygon points="325.62,70 315,65.54 315,74.46" class="inkf" style="stroke:none"/>
+<line x1="397.21" y1="70" x2="424.23" y2="70" class="ink"/>
+<polygon points="434.85,70 424.23,65.54 424.23,74.46" class="inkf" style="stroke:none"/>
+<text x="411.48" y="60.9" class="s" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan dy="0.28em" font-size="76%">dc</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="64.44" cy="70" r="12.14" class="ink white"/>
+<text x="46.24" y="87.52" class="s secf" text-anchor="end">−</text>
+<text x="72.03" y="97.99" class="s secf" text-anchor="start">+</text>
+<rect x="91.76" y="38.37" width="48.55" height="63.27" rx="7.59" class="accent f"/>
+<text x="116.03" y="64.08" class="" text-anchor="middle">PI</text>
+<text x="116.03" y="86.61" class="s secf" text-anchor="middle">电压</text>
+<rect x="173.78" y="38.37" width="65.24" height="63.27" rx="7.59" class="neutral f"/>
+<text x="206.4" y="64.08" class="" text-anchor="middle">电流环</text>
+<text x="206.4" y="86.61" class="s secf" text-anchor="middle">逆变器</text>
+<circle cx="298.31" cy="70" r="12.14" class="ink white"/>
+<text x="280.11" y="87.52" class="s secf" text-anchor="end">−</text>
+<text x="305.9" y="53.31" class="s secf" text-anchor="start">+</text>
+<rect x="325.62" y="38.37" width="71.58" height="63.27" rx="7.59" class="neutral f"/>
+<text x="361.41" y="64.08" class="" text-anchor="middle">1/(<tspan font-style="italic">C</tspan><tspan font-style="italic">v</tspan><tspan font-style="italic">s</tspan>)</text>
+<text x="361.41" y="86.61" class="s secf" text-anchor="middle">电容</text>
+<line x1="298.31" y1="14.09" x2="298.31" y2="47.24" class="ink"/>
+<polygon points="298.31,57.86 302.77,47.24 293.85,47.24" class="inkf" style="stroke:none"/>
+<text x="298.31" y="6.5" class="s" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="0.28em" font-size="76%">in</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<circle cx="410.86" cy="70" r="3.94" class="inkf" style="stroke:none"/>
+<polyline points="410.86,70 410.86,128.94 64.44,128.94" class="ink"/>
+<line x1="64.44" y1="128.94" x2="64.44" y2="92.76" class="ink"/>
+<polygon points="64.44,82.14 59.98,92.76 68.91,92.76" class="inkf" style="stroke:none"/>
+</g>
+<g transform="translate(0 228.55)">
+
+</g>
+</svg>

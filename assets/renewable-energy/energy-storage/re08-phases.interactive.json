@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "figure": "re08-phases",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "charging-current",
+    "kind": "range",
+    "label": {
+      "en": "Charging current",
+      "zh-CN": "充电电流"
+    }
+  },
+  "default": 9,
+  "steps": [
+    {
+      "frame": "re08-phases.f01",
+      "number": 2.5,
+      "value": {
+        "en": "2.5 A",
+        "zh-CN": "2.5 A"
+      },
+      "alt": {
+        "en": "Charging at 2.5 A, the cell meets its voltage limit at a state of charge of 99.6 %. The pack is full after 18.01 h, of which 0.00 h pass at constant voltage.",
+        "zh-CN": "以 2.5 A 充电时，单体在荷电状态为 99.6 % 时达到电压上限。电池组在 18.01 h 后充满，其中恒压阶段占 0.00 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "18.01 h",
+            "zh-CN": "18.01 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.00 h",
+            "zh-CN": "0.00 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "99.6 %",
+            "zh-CN": "99.6 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f02",
+      "number": 5.0,
+      "value": {
+        "en": "5 A",
+        "zh-CN": "5 A"
+      },
+      "alt": {
+        "en": "Charging at 5 A, the cell meets its voltage limit at a state of charge of 99.2 %. The pack is full after 9.02 h, of which 0.06 h pass at constant voltage.",
+        "zh-CN": "以 5 A 充电时，单体在荷电状态为 99.2 % 时达到电压上限。电池组在 9.02 h 后充满，其中恒压阶段占 0.06 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "9.02 h",
+            "zh-CN": "9.02 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.06 h",
+            "zh-CN": "0.06 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "99.2 %",
+            "zh-CN": "99.2 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f03",
+      "number": 7.5,
+      "value": {
+        "en": "7.5 A",
+        "zh-CN": "7.5 A"
+      },
+      "alt": {
+        "en": "Charging at 7.5 A, the cell meets its voltage limit at a state of charge of 98.8 %. The pack is full after 6.04 h, of which 0.09 h pass at constant voltage.",
+        "zh-CN": "以 7.5 A 充电时，单体在荷电状态为 98.8 % 时达到电压上限。电池组在 6.04 h 后充满，其中恒压阶段占 0.09 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "6.04 h",
+            "zh-CN": "6.04 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.09 h",
+            "zh-CN": "0.09 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "98.8 %",
+            "zh-CN": "98.8 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f04",
+      "number": 10.0,
+      "value": {
+        "en": "10 A",
+        "zh-CN": "10 A"
+      },
+      "alt": {
+        "en": "Charging at 10 A, the cell meets its voltage limit at a state of charge of 98.3 %. The pack is full after 4.56 h, of which 0.12 h pass at constant voltage.",
+        "zh-CN": "以 10 A 充电时，单体在荷电状态为 98.3 % 时达到电压上限。电池组在 4.56 h 后充满，其中恒压阶段占 0.12 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "4.56 h",
+            "zh-CN": "4.56 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.12 h",
+            "zh-CN": "0.12 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "98.3 %",
+            "zh-CN": "98.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f05",
+      "number": 12.5,
+      "value": {
+        "en": "12.5 A",
+        "zh-CN": "12.5 A"
+      },
+      "alt": {
+        "en": "Charging at 12.5 A, the cell meets its voltage limit at a state of charge of 97.9 %. The pack is full after 3.67 h, of which 0.14 h pass at constant voltage.",
+        "zh-CN": "以 12.5 A 充电时，单体在荷电状态为 97.9 % 时达到电压上限。电池组在 3.67 h 后充满，其中恒压阶段占 0.14 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "3.67 h",
+            "zh-CN": "3.67 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.14 h",
+            "zh-CN": "0.14 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "97.9 %",
+            "zh-CN": "97.9 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f06",
+      "number": 15.0,
+      "value": {
+        "en": "15 A",
+        "zh-CN": "15 A"
+      },
+      "alt": {
+        "en": "Charging at 15 A, the cell meets its voltage limit at a state of charge of 97.5 %. The pack is full after 3.08 h, of which 0.15 h pass at constant voltage.",
+        "zh-CN": "以 15 A 充电时，单体在荷电状态为 97.5 % 时达到电压上限。电池组在 3.08 h 后充满，其中恒压阶段占 0.15 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "3.08 h",
+            "zh-CN": "3.08 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.15 h",
+            "zh-CN": "0.15 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "97.5 %",
+            "zh-CN": "97.5 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f07",
+      "number": 17.5,
+      "value": {
+        "en": "17.5 A",
+        "zh-CN": "17.5 A"
+      },
+      "alt": {
+        "en": "Charging at 17.5 A, the cell meets its voltage limit at a state of charge of 97.1 %. The pack is full after 2.67 h, of which 0.17 h pass at constant voltage.",
+        "zh-CN": "以 17.5 A 充电时，单体在荷电状态为 97.1 % 时达到电压上限。电池组在 2.67 h 后充满，其中恒压阶段占 0.17 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "2.67 h",
+            "zh-CN": "2.67 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.17 h",
+            "zh-CN": "0.17 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "97.1 %",
+            "zh-CN": "97.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f08",
+      "number": 20.0,
+      "value": {
+        "en": "20 A",
+        "zh-CN": "20 A"
+      },
+      "alt": {
+        "en": "Charging at 20 A, the cell meets its voltage limit at a state of charge of 96.7 %. The pack is full after 2.35 h, of which 0.18 h pass at constant voltage.",
+        "zh-CN": "以 20 A 充电时，单体在荷电状态为 96.7 % 时达到电压上限。电池组在 2.35 h 后充满，其中恒压阶段占 0.18 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "2.35 h",
+            "zh-CN": "2.35 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.18 h",
+            "zh-CN": "0.18 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "96.7 %",
+            "zh-CN": "96.7 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases.f09",
+      "number": 22.5,
+      "value": {
+        "en": "22.5 A",
+        "zh-CN": "22.5 A"
+      },
+      "alt": {
+        "en": "Charging at 22.5 A, the cell meets its voltage limit at a state of charge of 96.3 %. The pack is full after 2.11 h, of which 0.19 h pass at constant voltage.",
+        "zh-CN": "以 22.5 A 充电时，单体在荷电状态为 96.3 % 时达到电压上限。电池组在 2.11 h 后充满，其中恒压阶段占 0.19 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "2.11 h",
+            "zh-CN": "2.11 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.19 h",
+            "zh-CN": "0.19 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "96.3 %",
+            "zh-CN": "96.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re08-phases",
+      "number": 25.0,
+      "value": {
+        "en": "25 A",
+        "zh-CN": "25 A"
+      },
+      "alt": {
+        "en": "Charging at 25 A, the cell meets its voltage limit at a state of charge of 95.8 %. The pack is full after 1.92 h, of which 0.20 h pass at constant voltage.",
+        "zh-CN": "以 25 A 充电时，单体在荷电状态为 95.8 % 时达到电压上限。电池组在 1.92 h 后充满，其中恒压阶段占 0.20 h。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Time to full",
+            "zh-CN": "充满所需时间"
+          },
+          "value": {
+            "en": "1.92 h",
+            "zh-CN": "1.92 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Of which at constant voltage",
+            "zh-CN": "其中恒压阶段"
+          },
+          "value": {
+            "en": "0.20 h",
+            "zh-CN": "0.20 h"
+          }
+        },
+        {
+          "label": {
+            "en": "Voltage limit met at",
+            "zh-CN": "达到电压上限时的荷电状态"
+          },
+          "value": {
+            "en": "95.8 %",
+            "zh-CN": "95.8 %"
+          }
+        }
+      ]
+    }
+  ]
+}
