@@ -649,7 +649,8 @@
         {
           "id": "re.energy-management",
           "lessons": [
-            "rule-based-and-optimal-dispatch"
+            "rule-based-and-optimal-dispatch",
+            "rule-based-and-optimal-dispatch-zh"
           ]
         },
         {
@@ -1563,18 +1564,6 @@
       "prerequisites": [
         "pv-inverter-architectures",
         "lines-and-cables"
-      ]
-    },
-    {
-      "slug": "rule-based-and-optimal-dispatch",
-      "kind": "planned",
-      "title": "Energy management: a rule, and something better than a rule",
-      "module": "re.energy-management",
-      "language": "en",
-      "learning_objective": "Schedule storage against a tariff with a rule and with a small optimisation.",
-      "prerequisites": [
-        "pv-storage-hybrid-system",
-        "python-for-engineering-calculations"
       ]
     },
     {

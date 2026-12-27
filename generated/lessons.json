@@ -6431,7 +6431,9 @@
       ],
       "level": "undergraduate",
       "module": "re.hybrid-systems",
-      "next": [],
+      "next": [
+        "rule-based-and-optimal-dispatch"
+      ],
       "prerequisites": [
         "variability-ramps-and-smoothing",
         "battery-management-and-charging",
@@ -6440,7 +6442,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "4ced744b9f6dceaa47d9c0b32f15924b5bddf96d06749ec543ad512459c17b32",
+      "sha256": "14b55380e0cf5eb61f00b2b4d0125276245c1fddf91885364254da593b23b6e7",
       "slug": "pv-storage-hybrid-system",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.md",
       "sources_verification": "not-verified-online",
@@ -6483,7 +6485,9 @@
       ],
       "level": "undergraduate",
       "module": "re.hybrid-systems",
-      "next": [],
+      "next": [
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "prerequisites": [
         "variability-ramps-and-smoothing-zh",
         "battery-management-and-charging-zh",
@@ -6492,7 +6496,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "cec9e2682fa8004de29a89ebbae3f26fb92d8646e5819c71054b5297ff847fb2",
+      "sha256": "e2cb6fb356eed6d08b322a8c78820ee31d68722d7c0008a7cce5506101afc771",
       "slug": "pv-storage-hybrid-system-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -7015,6 +7019,108 @@
       },
       "type": "lesson",
       "url": "/academy/foundations/rlc-circuits-and-resonance-zh/"
+    },
+    {
+      "academic_references": [
+        "mit-15-031j-2012",
+        "mit-6-061-2011"
+      ],
+      "concept": "rule-based-and-optimal-dispatch",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_dispatch.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "State the dispatch problem: what is decided, what constrains it and what it costs",
+        "Apply a rule and compute the cost of the day under a tariff",
+        "Pose a small optimisation with the tariff in view, solve it by a search in plain Python, and say what a forecast adds and what a wrong one costs"
+      ],
+      "level": "undergraduate",
+      "module": "re.energy-management",
+      "next": [],
+      "prerequisites": [
+        "pv-storage-hybrid-system",
+        "python-for-engineering-calculations"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "faa2379891e38f1934c90eba1bb1b79bbf5bfed4ad6a4b588154e8f7903846c6",
+      "slug": "rule-based-and-optimal-dispatch",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Energy management: a rule, and something better than a rule",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "rule-based-and-optimal-dispatch",
+        "zh-CN": "rule-based-and-optimal-dispatch-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch/"
+    },
+    {
+      "academic_references": [
+        "mit-15-031j-2012",
+        "mit-6-061-2011"
+      ],
+      "concept": "rule-based-and-optimal-dispatch",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 50,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_dispatch.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "说清调度问题：决定什么，受什么约束，代价是什么",
+        "应用一条规则，并计算给定电价下一天的费用",
+        "结合电价提出一个小型优化问题，用纯 Python 的搜索求解，并说出预测带来什么、预测错了要付出什么"
+      ],
+      "level": "undergraduate",
+      "module": "re.energy-management",
+      "next": [],
+      "prerequisites": [
+        "pv-storage-hybrid-system-zh",
+        "python-for-engineering-calculations-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "605ce350b8e95b7d1c2c4f870519aff41f6b094589b66f2c3f95e4fd1b46676e",
+      "slug": "rule-based-and-optimal-dispatch-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "能量管理：规则调度与优化调度",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "rule-based-and-optimal-dispatch",
+        "zh-CN": "rule-based-and-optimal-dispatch-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/"
     },
     {
       "academic_references": [

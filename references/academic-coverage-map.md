@@ -90,7 +90,7 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 | Wind Energy | `re.wind` Wind energy | draft | `wind-turbine-power-and-control-regions` (draft); `wind-turbine-power-and-control-regions-zh` (draft) | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `re.conversion`, `md.induction-machines`, `pe.rectifiers` |
 | Grid Integration and Energy Systems | `re.integration` Grid integration and stability | draft | `variability-ramps-and-smoothing` (draft); `variability-ramps-and-smoothing-zh` (draft) | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
 | Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | draft | `pv-storage-hybrid-system` (draft); `pv-storage-hybrid-system-zh` (draft) | — | `re.integration`, `re.batteries`, `re.wind` |
-| Grid Integration and Energy Systems | `re.energy-management` Energy management | planned | — | MIT EC.S07 (introductory) | `re.hybrid-systems`, `f.computation` |
+| Grid Integration and Energy Systems | `re.energy-management` Energy management | draft | `rule-based-and-optimal-dispatch` (draft); `rule-based-and-optimal-dispatch-zh` (draft) | MIT EC.S07 (introductory) | `re.hybrid-systems`, `f.computation` |
 | Grid Integration and Energy Systems | `re.system-design` Renewable energy system design | planned | — | MIT EC.S07 (core); MIT 15.031J (partial); MIT 2.627 (partial); MIT 22.081J (partial); MIT 2.60J (introductory) | `re.pv-systems`, `re.storage`, `re.integration` |
 
 ## 2. MIT course → MIT topic → AIPE module
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 34 |
+| draft | 35 |
 | outline | 1 |
-| planned | 28 |
+| planned | 27 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

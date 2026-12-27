@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 182,
+  "lesson_count": 184,
   "modules": [
     {
       "academic_references": [],
@@ -3332,7 +3332,10 @@
       "domain": "renewable-energy",
       "id": "re.energy-management",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "related": [
         "ps.grid-control"
       ],
@@ -3340,7 +3343,7 @@
         "re.hybrid-systems",
         "f.computation"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Forecasting, scheduling and control of energy flows in renewable and storage systems.",
         "zh": "可再生能源与储能系统中能量流的预测、调度与控制。"

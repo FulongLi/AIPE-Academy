@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 169,
+    "draft": 171,
     "external": 34,
     "outline": 8,
-    "planned": 40
+    "planned": 39
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6441,8 +6441,8 @@
     {
       "counts": {
         "available": 1,
-        "draft": 22,
-        "planned": 4
+        "draft": 24,
+        "planned": 3
       },
       "domain": "renewable-energy",
       "modules": [
@@ -7235,19 +7235,54 @@
           "id": "re.energy-management",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_dispatch.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Schedule storage against a tariff with a rule and with a small optimisation."
+                "State the dispatch problem: what is decided, what constrains it and what it costs",
+                "Apply a rule and compute the cost of the day under a tariff",
+                "Pose a small optimisation with the tariff in view, solve it by a search in plain Python, and say what a forecast adds and what a wrong one costs"
               ],
               "prerequisites": [
                 "pv-storage-hybrid-system",
                 "python-for-engineering-calculations"
               ],
               "slug": "rule-based-and-optimal-dispatch",
-              "title": "Energy management: a rule, and something better than a rule"
+              "title": "Energy management: a rule, and something better than a rule",
+              "translations": {
+                "zh-CN": "rule-based-and-optimal-dispatch-zh"
+              },
+              "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_dispatch.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说清调度问题：决定什么，受什么约束，代价是什么",
+                "应用一条规则，并计算给定电价下一天的费用",
+                "结合电价提出一个小型优化问题，用纯 Python 的搜索求解，并说出预测带来什么、预测错了要付出什么"
+              ],
+              "prerequisites": [
+                "pv-storage-hybrid-system-zh",
+                "python-for-engineering-calculations-zh"
+              ],
+              "slug": "rule-based-and-optimal-dispatch-zh",
+              "title": "能量管理：规则调度与优化调度",
+              "translations": {
+                "en": "rule-based-and-optimal-dispatch"
+              },
+              "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/"
             }
           ],
           "requires": [

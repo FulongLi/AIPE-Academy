@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 22 | 0 | 0 | 4 |
-| **All** | 71 | 5 | 169 | 8 | 34 | 40 |
+| Renewable Energy | 11 | 1 | 24 | 0 | 0 | 3 |
+| **All** | 71 | 5 | 171 | 8 | 34 | 39 |
 
 ## 1. Foundations
 
@@ -998,14 +998,12 @@ Requires: `re.integration`, `re.batteries`, `re.wind`.
 
 Requires: `re.hybrid-systems`, `f.computation`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Energy management: a rule, and something better than a rule: Schedule storage against a tariff with a rule and with a small optimisation.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Energy management: a rule, and something better than a rule (`/academy/renewable-energy/rule-based-and-optimal-dispatch/`, en) | lesson | draft | State the dispatch problem: what is decided, what constrains it and what it costs | `pv-storage-hybrid-system`, `python-for-engineering-calculations` |
+| 能量管理：规则调度与优化调度 (`/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/`, zh-CN) | lesson | draft | 说清调度问题：决定什么，受什么约束，代价是什么 | `pv-storage-hybrid-system-zh`, `python-for-engineering-calculations-zh` |
 
 ### 5.11 Renewable energy system design (`re.system-design`)
 

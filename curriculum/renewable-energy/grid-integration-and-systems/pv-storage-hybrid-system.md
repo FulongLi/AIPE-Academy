@@ -128,4 +128,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Variability: ramps, smoothing and curtailment](variability-ramps-and-smoothing.md).
+Previous: [Variability: ramps, smoothing and curtailment](variability-ramps-and-smoothing.md). Next: [Energy management: a rule, and something better than a rule](rule-based-and-optimal-dispatch.md).
