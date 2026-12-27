@@ -17,10 +17,13 @@ reproducible calculations and simulations.
 - A [curriculum map](generated/curriculum-map.md) that puts every module and lesson in teaching order,
   places the technical articles of the AIPE website in the learning path and says of every lesson whether it
   is written or planned
-- Courses in Power Systems, Electric Machines and Drives and Renewable Energy that are being written batch
-  by batch, as picture-first lessons in English and Chinese (draft), from the plans in
-  [docs/course-plans/](docs/course-plans/README.md): 51 lessons in all, each around one running design; the
-  map marks the ones that are still planned
+- Courses in Power Systems (20 lessons), Electric Machines and Drives (16) and Renewable Energy (15):
+  51 picture-first lessons, each in English and Chinese (draft; the Chinese editions are machine
+  translations, and the sources are not yet verified online), written from the plans in
+  [docs/course-plans/](docs/course-plans/README.md). Each course computes with one running design, a
+  small network, a drive and a plant built around the inverter of the power-electronics course; every
+  number of a worked example is printed by a lab and asserted by a test, and each lesson has one figure
+  that can be stepped through on the website
 - A course in power electronics of 73 picture-first lessons, each in English and Chinese (draft; the
   Chinese editions are machine translations, and the sources are not yet verified online): 18 Foundations
   lessons from quantities and DC circuits to feedback and magnetic circuits, and 55 Power Electronics
@@ -72,7 +75,7 @@ the labs with you and keeps progress in a local, never-committed `learning/` fol
 - Version: 0.2.0 (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`)
 - Status: Prototype (`aipe.yaml`: `active` / `prototype`); the Foundations and Power Electronics lessons
   are drafts awaiting review, three reference lessons are available, and the courses in Power Systems,
-  Electric Machines and Drives and Renewable Energy are being written (drafts; the map marks what is planned)
+  Electric Machines and Drives and Renewable Energy are written as drafts awaiting review
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: CC BY 4.0 ([LICENSE.md](LICENSE.md)) for the content, code and metadata here. External academic

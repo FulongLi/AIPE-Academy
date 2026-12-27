@@ -1,7 +1,9 @@
 # Course plans: three courses, three writers
 
-Power Systems, Electric Machines and Drives and Renewable Energy are written at the same time, by one writer each,
-from three plans:
+Power Systems, Electric Machines and Drives and Renewable Energy were written at the same time, by one writer each,
+from three plans. All 51 lessons are written and merged, as drafts in English and Chinese. The plans stay as the
+record of what each lesson teaches, with the running design it computes with, and this page stays as the way a
+lesson is added to one of the three courses or a fourth course is written beside them.
 
 | Subject | Plan | Lessons | Running design |
 | --- | --- | --- | --- |
@@ -149,6 +151,12 @@ writer does so that it does not happen again.
 
 ## Open points
 
+- The lessons are drafts. No source has been verified online, the Chinese editions are machine translations that no
+  native reader has gone through, and the pages have not been looked at on the website.
+- The schematic kit has no open state for the breaker and no machine symbol with a second electrical port. Two
+  single-line diagrams of Power Systems draw the open breaker with a label, and one figure of Renewable Energy draws
+  the doubly-fed generator with a marked rotor terminal on the machine symbol. When the kit has the symbols, those
+  figures are redrawn with them.
 - The two reference lessons `three-phase-fundamentals` and `solar-pv-fundamentals` are in the thirteen-section form
   and have no Chinese edition; the tutor workflow and the entry documents are built on them, and they keep the status
   `available`. They stay as they are. A Chinese reader of the two courses is therefore sent to an English page at the

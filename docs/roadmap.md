@@ -1,12 +1,14 @@
 # Roadmap: lessons that are not planned for now
 
-The curriculum map (`curriculum/map.json`) lists as `planned` what the courses being written are meant to contain.
+The curriculum map (`curriculum/map.json`) lists as `planned` what a course that is being written is meant to contain;
+at present every lesson it planned is written, and it holds no planned entry.
 The lessons below were planned entries of the map, or lessons thought of for a subject while it was deferred, and are
 not in the map now. They are kept here so that the thinking is not lost. None of them is promised.
 
 Power Systems, Electric Machines and Drives and Renewable Energy were deferred until December 2026, with their lessons
-listed here. They are now planned in the map, and `docs/course-plans/` holds the plan of each. The lessons of the
-earlier lists that the plans did not take up are in the second table.
+listed here. They were then planned in the map, lesson by lesson, and are written: 20, 16 and 15 lessons.
+`docs/course-plans/` holds the plan of each. The lessons of the earlier lists that the plans did not take up are in
+the second table.
 
 ## Removed because another lesson covers them
 
