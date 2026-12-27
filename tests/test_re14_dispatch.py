@@ -21,7 +21,7 @@ SLUG = "rule-based-and-optimal-dispatch"
 
 class Dispatch(LessonChecks, unittest.TestCase):
     SLUG, FOLDER, MODULE = SLUG, "curriculum/renewable-energy/grid-integration-and-systems", "re.energy-management"
-    FIGURES, LEAST_DELIMITERS, INTERACTIVE = re14_dispatch, 10, ("re14-price",)
+    FIGURES, LEAST_DELIMITERS, INTERACTIVE = re14_dispatch, 10, ("re14-capacity",)
     GIVEN: list[str] = []
 
     def quoted(self):
@@ -35,6 +35,7 @@ class Dispatch(LessonChecks, unittest.TestCase):
             f(v(d["best"]["charged_from_the_network"]) / 1e3, 1, "kWh"),
             f(v(forecast["plan_for_the_clear_day"]), 2), f(v(forecast["plan_for_the_day_with_the_cloud"]), 2), f(v(forecast["rule"]), 2),
             f(v(forecast["cost_of_the_wrong_forecast"]), 2),
+            f(lab.PRICES[-1], 2), f(v(d["against_peak_price"][0]["best_saves_over_the_rule"]), 2), f(v(d["against_peak_price"][-1]["best_saves_over_the_rule"]), 2),
         ]
 
     def test_the_tariff_and_the_rule_are_those_of_the_design(self):
@@ -134,12 +135,33 @@ class Dispatch(LessonChecks, unittest.TestCase):
         result = lesson_checks.lab_runs_and_refuses(self, "labs/renewable-energy/re_dispatch.py", ["--peak-price", "1.0"])
         self.assertAlmostEqual(result["best"]["cost"]["value"], 6.53, places=2)
 
-    def test_price_frames_show_what_the_lab_computes(self):
-        rows = []
-        for row in lab.analyse()["against_peak_price"]:
+    def test_against_the_capacity(self):
+        d = lab.analyse()
+        rows = d["against_capacity"]
+        self.assertEqual([v(r["size"]) for r in rows], list(lab.SIZES))
+        self.assertEqual(len(rows), 7)                       # the plan: seven steps from none to about twice the design's
+        self.assertEqual((v(rows[0]["usable_capacity"]), v(rows[3]["usable_capacity"]), v(rows[-1]["usable_capacity"])),
+                         (0.0, hybrid.PACK["usable_energy"], 2.0 * hybrid.PACK["usable_energy"]))
+        # With no battery there is nothing to schedule; the design's row is the lesson's day; the best never costs more than the rule.
+        self.assertEqual((v(rows[0]["rule"]), v(rows[0]["best"])), (v(d["without_battery"]["cost"]),) * 2)
+        self.assertAlmostEqual(v(rows[3]["rule"]), v(d["rule"]["cost"]), places=9)
+        self.assertAlmostEqual(v(rows[3]["best"]), v(d["best"]["cost"]), places=9)
+        for row in rows:
+            self.assertGreaterEqual(v(row["best_saves_over_the_rule"]), 0.0)
+        best = [v(r["best"]) for r in rows]
+        self.assertEqual(best, sorted(best, reverse=True))  # a larger battery never makes the best schedule dearer
+        for size in lab.SIZES[1:]:                           # every schedule ends where it began and stays in its window
+            runs = lab.at_size(size)
+            self.assertAlmostEqual(runs["best"]["end"], hybrid.START)
+            self.assertAlmostEqual(runs["rule"]["end"], hybrid.START, places=3)
+
+    def test_capacity_frames_show_what_the_lab_computes(self):
+        rows, values = [], []
+        for row in lab.analyse()["against_capacity"]:
             wanted = [f(v(row["rule"]), 2), f(v(row["best"]), 2), f(v(row["best_saves_over_the_rule"]), 2)]
-            rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted + [f(v(row["peak_price"]), 2)]})
-        self.frames_show("re14-price", [f"{p:.2f}" for p in lab.PRICES], rows)
+            values.append(f(v(row["usable_capacity"]) / 1e3, 1, "kWh"))
+            rows.append({"readouts": {"en": wanted, "zh-CN": wanted}, "drawn": wanted + [values[-1]]})
+        self.frames_show("re14-capacity", values, rows)
 
 
 if __name__ == "__main__":
