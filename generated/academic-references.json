@@ -252,7 +252,10 @@
         "Written Assignments",
         "Instructor Insights"
       ],
-      "lessons": [],
+      "lessons": [
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -1553,8 +1556,14 @@
       "lessons": [
         "energy-power-and-conversion-efficiency",
         "energy-power-and-conversion-efficiency-zh",
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh",
         "storage-technologies-and-sizing",
-        "storage-technologies-and-sizing-zh"
+        "storage-technologies-and-sizing-zh",
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh",
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
       ],
       "level": [
         "Undergraduate",
@@ -2676,6 +2685,10 @@
         "phasors-impedance-and-ac-power-zh",
         "power-flow-problem-and-bus-admittance",
         "power-flow-problem-and-bus-admittance-zh",
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh",
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh",
         "symmetrical-components",
         "symmetrical-components-zh",
         "symmetrical-fault-currents",
@@ -2686,7 +2699,9 @@
         "three-phase-transformer-connections",
         "three-phase-transformer-connections-zh",
         "unbalanced-faults",
-        "unbalanced-faults-zh"
+        "unbalanced-faults-zh",
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh"
       ],
       "level": [
         "Undergraduate"
@@ -4649,7 +4664,9 @@
       ],
       "lessons": [
         "energy-power-and-conversion-efficiency",
-        "energy-power-and-conversion-efficiency-zh"
+        "energy-power-and-conversion-efficiency-zh",
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
       ],
       "level": [
         "Undergraduate"
