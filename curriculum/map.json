@@ -659,6 +659,7 @@
           "id": "re.integration",
           "lessons": [
             "hosting-capacity-and-voltage-rise",
+            "hosting-capacity-and-voltage-rise-zh",
             "variability-ramps-and-smoothing",
             "variability-ramps-and-smoothing-zh"
           ]
@@ -680,7 +681,8 @@
         {
           "id": "re.system-design",
           "lessons": [
-            "renewable-system-design-study"
+            "renewable-system-design-study",
+            "renewable-system-design-study-zh"
           ]
         }
       ]
@@ -1465,31 +1467,6 @@
         "induction-machine-slip-and-equivalent-circuit",
         "force-torque-and-back-emf",
         "two-level-inverter-switching-states"
-      ]
-    },
-    {
-      "slug": "hosting-capacity-and-voltage-rise",
-      "kind": "planned",
-      "title": "Voltage rise and hosting capacity: how much a feeder can take",
-      "module": "re.integration",
-      "language": "en",
-      "learning_objective": "Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.",
-      "prerequisites": [
-        "pv-inverter-architectures",
-        "lines-and-cables"
-      ]
-    },
-    {
-      "slug": "renewable-system-design-study",
-      "kind": "planned",
-      "title": "A design study: sizing array, battery and inverter for a site",
-      "module": "re.system-design",
-      "language": "en",
-      "learning_objective": "Size PV, storage and converter ratings for a site from load and resource data.",
-      "prerequisites": [
-        "rule-based-and-optimal-dispatch",
-        "hosting-capacity-and-voltage-rise",
-        "converter-specification-to-design-review"
       ]
     },
     {

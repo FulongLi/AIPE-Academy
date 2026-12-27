@@ -6,6 +6,8 @@ import functools
 import plant_design as plant  # noqa: E402
 import re_dispatch as lab  # noqa: E402
 from figure_tools import Figure, Plot, size, T, both, v, unit
+
+size_of = size
 from _plant import BATTERY, synthetic
 
 OUT = "assets/renewable-energy/grid-integration-and-systems"
@@ -135,39 +137,49 @@ def fig_cost() -> Figure:
     return fig
 
 
-def texts(peak: float) -> tuple[str, str, str]:
-    row = next(r for r in data()["against_peak_price"] if abs(v(r["peak_price"]) - peak) < 1e-9)
-    return money(v(row["rule"])), money(v(row["best"])), money(v(row["best_saves_over_the_rule"]))
+def texts(size: float) -> tuple[str, str, str, str]:
+    row = next(r for r in data()["against_capacity"] if abs(v(r["size"]) - size) < 1e-9)
+    return f"{v(row['usable_capacity']) / 1e3:.1f} kWh", money(v(row["rule"])), money(v(row["best"])), money(v(row["best_saves_over_the_rule"]))
 
 
-def fig_price(peak: float = PEAK) -> Figure:
-    rule, optimum, saves = texts(peak)
-    small = size("small")
+def fig_capacity(size: float = 1.0) -> Figure:
+    capacity, rule, optimum, saves = texts(size)
+    small = size_of("small")
     head = small * 4.9
+    low, high = (100 * x for x in plant.SOC_WINDOW)
     fig = Figure(head + 120.0 + small * 2.0,
-                 T("Once the peak is dearer than stored energy, the schedule is settled and only its saving grows", "高峰电价一旦高过储存电能的成本，计划就定下来了，只是省得越来越多"),
-                 T(f"State of charge in % over the {synthetic()}: the best schedule for one price of the peak hours, against the rule",
-                   f"{synthetic()}中的荷电状态（%）：对应某一高峰电价的最优计划，与规则对比"),
-                 T("A plot of state of charge over 24 hours with a band from seventeen to twenty-one hours. The rule gives the same curve at "
-                   "every price. The best schedule is drawn for one price of the peak hours.",
-                   "一幅 24 小时的荷电状态图，17 时到 21 时有一条色带。规则在任何电价下都给出同一条曲线。最优计划按某一个高峰电价画出。"), fixed=True)
-    fig.text(6.0, small * 1.0, T(f"Peak price {peak:.2f} per kWh", f"高峰电价每 kWh {peak:.2f}"), "s")
+                 T("The larger the battery, the more a schedule can do that a rule cannot", "电池越大，计划比规则多做到的就越多"),
+                 T(f"State of charge in % over the {synthetic()}, under the rule and under the best schedule, for one usable capacity of the battery",
+                   f"{synthetic()}中的荷电状态（%）：按规则和按最优计划，对应电池的某一个可用容量"),
+                 T("A plot of state of charge over 24 hours with a band from seventeen to twenty-one hours and two curves, one for the rule and "
+                   "one for the best schedule, for one size of the battery. With no battery there is no curve.",
+                   "一幅 24 小时的荷电状态图，17 时到 21 时有一条色带，并有两条曲线，分别对应规则和最优计划，按电池的某一个大小画出。没有电池时没有曲线。"), fixed=True)
+    fig.text(6.0, small * 1.0, T(f"Usable capacity {capacity}", f"可用容量 {capacity}"), "s")
     fig.text(6.0, small * 2.3, T(f"cost: rule {rule}, best schedule {optimum}", f"费用：规则 {rule}，最优计划 {optimum}"), "s")
     fig.text(6.0, small * 3.6, T(f"the search saves {saves}", f"搜索省下 {saves}"), "s")
-    soc_plot(fig, head, 120.0, peak)
+    plot = Plot(fig, 40, head, 380, 120.0, (0.0, 24.0), (0.0, 100.0))
+    plot.band(*plant.TARIFF_PEAK)
+    plot.grid([low, 50.0, high], [f"{low:.0f}", "50", unit(f"{high:.0f}", "%")])
+    plot.xaxis()
+    if size > 0.0:
+        runs = lab.at_size(size)
+        for name, cls in (("rule", RULE), ("best", BATTERY + " thick")):
+            rows = runs[name]["rows"]
+            plot.curve([(0.0, 100 * lab.hybrid.START)] + [(row["hour"] + lab.STEP, 100 * row["soc"]) for row in rows], cls)
+    plot.xticks([0.0, 6.0, 12.0, 18.0, 24.0], ["0", "6", "12", "18", "24 h"])
     fig.cursor = small * 0.4
     soc_legend(fig)
     return fig
 
 
-def price_step(peak: float) -> dict:
-    rule, optimum, saves = texts(peak)
+def capacity_step(size: float) -> dict:
+    capacity, rule, optimum, saves = texts(size)
     return {
-        "number": peak,
-        "value": both(lambda: f"{peak:.2f}"),
-        "alt": both(lambda: T(f"With {peak:.2f} per kWh in the peak hours the day costs {rule} with the rule and {optimum} with the best schedule: "
+        "number": round(v(next(r for r in data()["against_capacity"] if abs(v(r["size"]) - size) < 1e-9)["usable_capacity"]) / 1e3, 1),
+        "value": both(lambda: capacity),
+        "alt": both(lambda: T(f"With a usable capacity of {capacity} the day costs {rule} with the rule and {optimum} with the best schedule: "
                               f"the search saves {saves}.",
-                              f"高峰时段每 kWh {peak:.2f} 时，全天费用按规则为 {rule}，按最优计划为 {optimum}：搜索省下 {saves}。")),
+                              f"可用容量为 {capacity} 时，全天费用按规则为 {rule}，按最优计划为 {optimum}：搜索省下 {saves}。")),
         "readouts": [
             {"label": both(lambda: T("Cost with the rule", "按规则的费用")), "value": both(lambda: rule)},
             {"label": both(lambda: T("Cost with the best schedule", "按最优计划的费用")), "value": both(lambda: optimum)},
@@ -193,9 +205,9 @@ def fig_forecast() -> Figure:
     return fig
 
 
-FIGURES = {"re14-schedules": fig_schedules, "re14-problem": fig_problem, "re14-cost": fig_cost, "re14-price": fig_price, "re14-forecast": fig_forecast}
+FIGURES = {"re14-schedules": fig_schedules, "re14-problem": fig_problem, "re14-cost": fig_cost, "re14-capacity": fig_capacity, "re14-forecast": fig_forecast}
 
 INTERACTIVE = {
-    "re14-price": {"parameter": {"id": "peak-price", "kind": "range", "label": lambda: T("Price in the peak hours, per kWh", "高峰时段电价（每 kWh）")},
-                   "steps": lab.PRICES, "default": PEAK, "frame": fig_price, "describe": price_step},
+    "re14-capacity": {"parameter": {"id": "usable-capacity", "kind": "range", "label": lambda: T("Usable capacity of the battery", "电池的可用容量")},
+                      "steps": lab.SIZES, "default": 1.0, "frame": fig_capacity, "describe": capacity_step},
 }

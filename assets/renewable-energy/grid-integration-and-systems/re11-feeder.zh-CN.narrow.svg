@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 503.41" width="290" height="331.79" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">沿馈线向上送回的功率会抬高并网点的电压</title>
+<desc id="figure-desc">一幅自上而下的单线图：电网、母线 1、变压器 T1 和母线 2。从母线 2 出发，电缆 A 通向接有负载的母线 3，电缆 B 通向接有电站的母线 4。电缆 B 旁的箭头从电站向上指向母线 2。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">沿馈线向上送回的功率会抬高并网点的电压</text>
+<text x="6" y="49.84" class="s secf">课程电网的单线图；电站接在母线 4，电网稳住母线 1</text>
+<text x="6" y="74.04" class="s secf">的电压</text>
+<g transform="translate(0 65.63)">
+<polyline points="220.97,67 220.97,82" class="ink"/>
+<polyline points="220.97,82 220.97,97" class="ink"/>
+<polyline points="220.97,157 220.97,187" class="ink"/>
+<polyline points="145.97,187 145.97,202" class="ink"/>
+<polyline points="145.97,262 145.97,277" class="ink"/>
+<polyline points="295.97,187 295.97,202" class="ink"/>
+<polyline points="295.97,262 295.97,277" class="ink"/>
+<polyline points="295.97,277 295.97,307" class="ink"/>
+<rect x="175.97" y="79.04" width="90" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="115.97" y="184.04" width="210" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="115.97" y="274.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="265.97" y="274.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 220.97 67 L 220.97 59.5" class="ink"/>
+<path d="M 235.97 59.5 L 205.97 59.5 L 205.97 29.5 L 235.97 29.5 Z" class="ink"/>
+<path d="M 235.97 44.5 L 220.97 59.5" class="ink"/>
+<path d="M 235.97 29.5 L 205.97 59.5" class="ink"/>
+<path d="M 220.97 29.5 L 205.97 44.5" class="ink"/>
+<path d="M 220.97 59.5 L 205.97 44.5" class="ink"/>
+<path d="M 235.97 59.5 L 205.97 29.5" class="ink"/>
+<path d="M 235.97 44.5 L 220.97 29.5" class="ink"/>
+<path d="M 239.72 115.75 C 239.72 126.1 231.32 134.5 220.97 134.5 C 210.62 134.5 202.22 126.1 202.22 115.75 C 202.22 105.4 210.62 97 220.97 97 C 231.32 97 239.72 105.4 239.72 115.75" class="ink"/>
+<path d="M 239.72 138.25 C 239.72 148.6 231.32 157 220.97 157 C 210.62 157 202.22 148.6 202.22 138.25 C 202.22 127.9 210.62 119.5 220.97 119.5 C 231.32 119.5 239.72 127.9 239.72 138.25" class="ink"/>
+<path d="M 145.97 262 L 145.97 250.75" class="ink"/>
+<path d="M 145.97 213.25 L 145.97 202" class="ink"/>
+<path d="M 151.97 250.75 L 139.97 250.75 L 139.97 213.25 L 151.97 213.25 Z" class="ink"/>
+<path d="M 295.97 262 L 295.97 250.75" class="ink"/>
+<path d="M 295.97 213.25 L 295.97 202" class="ink"/>
+<path d="M 301.97 250.75 L 289.97 250.75 L 289.97 213.25 L 301.97 213.25 Z" class="ink"/>
+<path d="M 145.97 277 L 145.97 295" class="ink"/>
+<path d="M 145.97 307 L 141.17 295 L 150.77 295 Z" class="inkf" style="stroke:none"/>
+<path d="M 295.97 307 L 295.97 310.75" class="ink"/>
+<path d="M 295.97 363.25 L 295.97 367" class="ink"/>
+<path d="M 269.72 310.75 L 322.22 310.75 L 322.22 363.25 L 269.72 363.25 Z" class="ink"/>
+<path d="M 269.72 310.75 L 322.22 363.25" class="ink"/>
+<text x="309.15" y="326.07" class="s" text-anchor="middle">3~</text>
+<text x="277.77" y="359.95" class="s" text-anchor="middle">=</text>
+<line x1="340.97" y1="262" x2="340.97" y2="212.62" class="s2 thick"/>
+<polygon points="340.97,202 336.51,212.62 345.43,212.62" class="s2f" style="stroke:none"/>
+<text x="244.97" y="54.51" class="" text-anchor="start">电网</text>
+<text x="168.47" y="88.26" class="" text-anchor="end">母线 1</text>
+<text x="248.72" y="133.26" class="" text-anchor="start">T1</text>
+<text x="108.47" y="193.26" class="" text-anchor="end">母线 2</text>
+<text x="130.97" y="238.26" class="" text-anchor="end">电缆 A</text>
+<text x="280.97" y="238.26" class="" text-anchor="end">电缆 B</text>
+<text x="108.47" y="283.26" class="" text-anchor="end">母线 3</text>
+<text x="258.47" y="283.26" class="" text-anchor="end">母线 4</text>
+<text x="160.97" y="313.26" class="" text-anchor="start">负载</text>
+<text x="260.72" y="343.26" class="" text-anchor="end">电站</text>
+<text x="346.22" y="238.26" class="s secf" text-anchor="start"><tspan font-style="italic">P</tspan>, <tspan font-style="italic">Q</tspan></text>
+</g>
+<g transform="translate(0 441.73)">
+<text x="6" y="24.2" class="s secf">T1：0.016 + j0.062 Ω；电缆 B：0.064 + j0.016</text>
+<text x="6" y="48.4" class="s secf">Ω，均折算到 400 V</text>
+</g>
+</svg>

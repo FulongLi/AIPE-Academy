@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
 | Electric Machines and Drives | 11 | 0 | 18 | 0 | 0 | 7 |
-| Renewable Energy | 11 | 1 | 24 | 0 | 0 | 3 |
-| **All** | 71 | 5 | 219 | 8 | 34 | 15 |
+| Renewable Energy | 11 | 1 | 28 | 0 | 0 | 1 |
+| **All** | 71 | 5 | 223 | 8 | 34 | 13 |
 
 ## 1. Foundations
 
@@ -949,18 +949,14 @@ Requires: `re.conversion`, `md.induction-machines`, `pe.rectifiers`.
 
 Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
+| Voltage rise and hosting capacity: how much a feeder can take (`/academy/renewable-energy/hosting-capacity-and-voltage-rise/`, en) | lesson | draft | Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder | `pv-inverter-architectures`, `lines-and-cables` |
+| 电压抬升与承载力：一条馈线能接纳多少 (`/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/`, zh-CN) | lesson | draft | 根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升 | `pv-inverter-architectures-zh`, `lines-and-cables-zh` |
 | Variability: ramps, smoothing and curtailment (`/academy/renewable-energy/variability-ramps-and-smoothing/`, en) | lesson | draft | Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes | `pv-inverter-architectures`, `storage-technologies-and-sizing` |
 | 波动性：功率爬坡、平滑与限电 (`/academy/renewable-energy/variability-ramps-and-smoothing-zh/`, zh-CN) | lesson | draft | 用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡 | `pv-inverter-architectures-zh`, `storage-technologies-and-sizing-zh` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Voltage rise and hosting capacity: how much a feeder can take: Estimate the voltage rise a plant causes on a feeder and how reactive power limits it.
-
-</details>
 
 ### 5.9 Microgrids and hybrid energy systems (`re.hybrid-systems`)
 
@@ -988,11 +984,9 @@ Requires: `re.hybrid-systems`, `f.computation`.
 
 Requires: `re.pv-systems`, `re.storage`, `re.integration`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- A design study: sizing array, battery and inverter for a site: Size PV, storage and converter ratings for a site from load and resource data.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| A design study: sizing array, battery and inverter for a site (`/academy/renewable-energy/renewable-system-design-study/`, en) | lesson | draft | Turn a load profile and a resource into requirements: energy, peak power and a share to be covered | `rule-based-and-optimal-dispatch`, `hosting-capacity-and-voltage-rise`, `converter-specification-to-design-review` |
+| 设计研究：为一个场址确定光伏、电池与逆变器容量 (`/academy/renewable-energy/renewable-system-design-study-zh/`, zh-CN) | lesson | draft | 把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额 | `rule-based-and-optimal-dispatch-zh`, `hosting-capacity-and-voltage-rise-zh`, `converter-specification-to-design-review-zh` |
