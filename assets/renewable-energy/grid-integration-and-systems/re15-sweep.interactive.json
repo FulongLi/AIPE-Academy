@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "figure": "re15-sweep",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "parameter": {
+    "id": "battery-capacity",
+    "kind": "range",
+    "label": {
+      "en": "Capacity of the battery",
+      "zh-CN": "电池容量"
+    }
+  },
+  "default": 5,
+  "steps": [
+    {
+      "frame": "re15-sweep.f01",
+      "number": 0.0,
+      "value": {
+        "en": "0 kWh",
+        "zh-CN": "0 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 0 kWh the self-sufficiency of the day is 42.3 % with 1 string, 47.2 % with 2 strings and 50.1 % with 3 strings.",
+        "zh-CN": "电池为 0 kWh 时，这一天的自给率：1 个组串 42.3 %，2 个组串 47.2 %，3 个组串 50.1 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "42.3 %",
+            "zh-CN": "42.3 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "47.2 %",
+            "zh-CN": "47.2 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "50.1 %",
+            "zh-CN": "50.1 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f02",
+      "number": 4.0,
+      "value": {
+        "en": "4 kWh",
+        "zh-CN": "4 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 4 kWh the self-sufficiency of the day is 45.4 % with 1 string, 50.3 % with 2 strings and 53.2 % with 3 strings.",
+        "zh-CN": "电池为 4 kWh 时，这一天的自给率：1 个组串 45.4 %，2 个组串 50.3 %，3 个组串 53.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "45.4 %",
+            "zh-CN": "45.4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "50.3 %",
+            "zh-CN": "50.3 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "53.2 %",
+            "zh-CN": "53.2 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f03",
+      "number": 8.0,
+      "value": {
+        "en": "8 kWh",
+        "zh-CN": "8 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 8 kWh the self-sufficiency of the day is 48.5 % with 1 string, 53.4 % with 2 strings and 56.3 % with 3 strings.",
+        "zh-CN": "电池为 8 kWh 时，这一天的自给率：1 个组串 48.5 %，2 个组串 53.4 %，3 个组串 56.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "48.5 %",
+            "zh-CN": "48.5 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "53.4 %",
+            "zh-CN": "53.4 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "56.3 %",
+            "zh-CN": "56.3 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f04",
+      "number": 12.0,
+      "value": {
+        "en": "12 kWh",
+        "zh-CN": "12 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 12 kWh the self-sufficiency of the day is 49.0 % with 1 string, 56.5 % with 2 strings and 59.4 % with 3 strings.",
+        "zh-CN": "电池为 12 kWh 时，这一天的自给率：1 个组串 49.0 %，2 个组串 56.5 %，3 个组串 59.4 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.0 %",
+            "zh-CN": "49.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "56.5 %",
+            "zh-CN": "56.5 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "59.4 %",
+            "zh-CN": "59.4 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f05",
+      "number": 16.0,
+      "value": {
+        "en": "16 kWh",
+        "zh-CN": "16 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 16 kWh the self-sufficiency of the day is 49.0 % with 1 string, 59.6 % with 2 strings and 62.5 % with 3 strings.",
+        "zh-CN": "电池为 16 kWh 时，这一天的自给率：1 个组串 49.0 %，2 个组串 59.6 %，3 个组串 62.5 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.0 %",
+            "zh-CN": "49.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "59.6 %",
+            "zh-CN": "59.6 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "62.5 %",
+            "zh-CN": "62.5 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep",
+      "number": 20.0,
+      "value": {
+        "en": "20 kWh",
+        "zh-CN": "20 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 20 kWh the self-sufficiency of the day is 49.0 % with 1 string, 62.7 % with 2 strings and 65.6 % with 3 strings.",
+        "zh-CN": "电池为 20 kWh 时，这一天的自给率：1 个组串 49.0 %，2 个组串 62.7 %，3 个组串 65.6 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.0 %",
+            "zh-CN": "49.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "62.7 %",
+            "zh-CN": "62.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "65.6 %",
+            "zh-CN": "65.6 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f07",
+      "number": 24.0,
+      "value": {
+        "en": "24 kWh",
+        "zh-CN": "24 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 24 kWh the self-sufficiency of the day is 49.1 % with 1 string, 65.9 % with 2 strings and 68.8 % with 3 strings.",
+        "zh-CN": "电池为 24 kWh 时，这一天的自给率：1 个组串 49.1 %，2 个组串 65.9 %，3 个组串 68.8 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.1 %",
+            "zh-CN": "49.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "65.9 %",
+            "zh-CN": "65.9 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "68.8 %",
+            "zh-CN": "68.8 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f08",
+      "number": 28.0,
+      "value": {
+        "en": "28 kWh",
+        "zh-CN": "28 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 28 kWh the self-sufficiency of the day is 49.1 % with 1 string, 69.0 % with 2 strings and 71.9 % with 3 strings.",
+        "zh-CN": "电池为 28 kWh 时，这一天的自给率：1 个组串 49.1 %，2 个组串 69.0 %，3 个组串 71.9 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.1 %",
+            "zh-CN": "49.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "69.0 %",
+            "zh-CN": "69.0 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "71.9 %",
+            "zh-CN": "71.9 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f09",
+      "number": 32.0,
+      "value": {
+        "en": "32 kWh",
+        "zh-CN": "32 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 32 kWh the self-sufficiency of the day is 49.1 % with 1 string, 72.1 % with 2 strings and 75.0 % with 3 strings.",
+        "zh-CN": "电池为 32 kWh 时，这一天的自给率：1 个组串 49.1 %，2 个组串 72.1 %，3 个组串 75.0 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.1 %",
+            "zh-CN": "49.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "72.1 %",
+            "zh-CN": "72.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "75.0 %",
+            "zh-CN": "75.0 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f10",
+      "number": 36.0,
+      "value": {
+        "en": "36 kWh",
+        "zh-CN": "36 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 36 kWh the self-sufficiency of the day is 49.1 % with 1 string, 73.6 % with 2 strings and 78.2 % with 3 strings.",
+        "zh-CN": "电池为 36 kWh 时，这一天的自给率：1 个组串 49.1 %，2 个组串 73.6 %，3 个组串 78.2 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.1 %",
+            "zh-CN": "49.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "73.6 %",
+            "zh-CN": "73.6 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "78.2 %",
+            "zh-CN": "78.2 %"
+          }
+        }
+      ]
+    },
+    {
+      "frame": "re15-sweep.f11",
+      "number": 40.0,
+      "value": {
+        "en": "40 kWh",
+        "zh-CN": "40 kWh"
+      },
+      "alt": {
+        "en": "With a battery of 40 kWh the self-sufficiency of the day is 49.1 % with 1 string, 73.7 % with 2 strings and 81.3 % with 3 strings.",
+        "zh-CN": "电池为 40 kWh 时，这一天的自给率：1 个组串 49.1 %，2 个组串 73.7 %，3 个组串 81.3 %。"
+      },
+      "readouts": [
+        {
+          "label": {
+            "en": "Self-sufficiency, 1 string",
+            "zh-CN": "自给率，1 个组串"
+          },
+          "value": {
+            "en": "49.1 %",
+            "zh-CN": "49.1 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 2 strings",
+            "zh-CN": "自给率，2 个组串"
+          },
+          "value": {
+            "en": "73.7 %",
+            "zh-CN": "73.7 %"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-sufficiency, 3 strings",
+            "zh-CN": "自给率，3 个组串"
+          },
+          "value": {
+            "en": "81.3 %",
+            "zh-CN": "81.3 %"
+          }
+        }
+      ]
+    }
+  ]
+}

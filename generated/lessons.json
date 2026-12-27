@@ -4515,6 +4515,112 @@
       "url": "/academy/power-electronics/high-side-driving-and-isolation-zh/"
     },
     {
+      "academic_references": [
+        "mit-6-061-2011",
+        "mit-22-081j-2010"
+      ],
+      "concept": "hosting-capacity-and-voltage-rise",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_hosting_capacity.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder",
+        "Find the hosting capacity of a feeder for a voltage band, and say what else limits it",
+        "Show how absorbing reactive power or curtailing active power lowers the rise and what each costs, and explain why the case to check is the least load with the most generation"
+      ],
+      "level": "undergraduate",
+      "module": "re.integration",
+      "next": [
+        "variability-ramps-and-smoothing"
+      ],
+      "prerequisites": [
+        "pv-inverter-architectures",
+        "lines-and-cables"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "d52bda195c50458918f5b242cc5d2cc5e9b01ae2b149324abe752ba5854aa63f",
+      "slug": "hosting-capacity-and-voltage-rise",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "Voltage rise and hosting capacity: how much a feeder can take",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "hosting-capacity-and-voltage-rise",
+        "zh-CN": "hosting-capacity-and-voltage-rise-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise/"
+    },
+    {
+      "academic_references": [
+        "mit-6-061-2011",
+        "mit-22-081j-2010"
+      ],
+      "concept": "hosting-capacity-and-voltage-rise",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 45,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_hosting_capacity.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升",
+        "针对给定的电压带求馈线的承载力，并说出还有什么在限制它",
+        "说明吸收无功功率或限制有功功率怎样降低电压抬升、各自的代价是什么，并解释为什么要校核的是负载最小、发电最大的情况"
+      ],
+      "level": "undergraduate",
+      "module": "re.integration",
+      "next": [
+        "variability-ramps-and-smoothing-zh"
+      ],
+      "prerequisites": [
+        "pv-inverter-architectures-zh",
+        "lines-and-cables-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "619e0d763d36893384272f146cbbd4a0d34408b05feb9687a01ba9f21f34389f",
+      "slug": "hosting-capacity-and-voltage-rise-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "电压抬升与承载力：一条馈线能接纳多少",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "hosting-capacity-and-voltage-rise",
+        "zh-CN": "hosting-capacity-and-voltage-rise-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/"
+    },
+    {
       "academic_references": [],
       "concept": "induction-machine-slip-and-equivalent-circuit",
       "covers": [],
@@ -8070,7 +8176,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "93523cbb81cd399c936722579b238834d467090d55437b44e5cad8074acab581",
+      "sha256": "ae2fdd549277f7fc00adbf44035a9cee1f4a5665b7a440e0662e5b2680b20188",
       "slug": "pv-storage-hybrid-system",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.md",
       "sources_verification": "not-verified-online",
@@ -8124,7 +8230,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "7d509d83b562ff2a27b92131b31fce411b7ef175cc7197c364034f6842a4d977",
+      "sha256": "64238aa88f050e89b20f5d2fad2f678d5850d96ba1a1d719c1cf65ad8248c37d",
       "slug": "pv-storage-hybrid-system-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -8548,6 +8654,110 @@
     },
     {
       "academic_references": [
+        "mit-22-081j-2010",
+        "mit-15-031j-2012"
+      ],
+      "concept": "renewable-system-design-study",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_design_study.py"
+      ],
+      "language": "en",
+      "learning_objectives": [
+        "Turn a load profile and a resource into requirements: energy, peak power and a share to be covered",
+        "Size array, battery and inverter by sweeping them and reading where more adds little, by self-sufficiency and by the cost of the day",
+        "Check the design against the limits met in the course, and write it as a table of requirement, value, margin and evidence"
+      ],
+      "level": "undergraduate",
+      "module": "re.system-design",
+      "next": [],
+      "prerequisites": [
+        "rule-based-and-optimal-dispatch",
+        "hosting-capacity-and-voltage-rise",
+        "converter-specification-to-design-review"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "d43a2edb53ff56288241b9bfbebed1171a1724ca6b2c7f489a087de2547145bd",
+      "slug": "renewable-system-design-study",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "A design study: sizing array, battery and inverter for a site",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "original",
+      "translations": {
+        "en": "renewable-system-design-study",
+        "zh-CN": "renewable-system-design-study-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/renewable-system-design-study/"
+    },
+    {
+      "academic_references": [
+        "mit-22-081j-2010",
+        "mit-15-031j-2012"
+      ],
+      "concept": "renewable-system-design-study",
+      "covers": [],
+      "domain": "renewable-energy",
+      "estimated_time": 55,
+      "format": "aipe-lesson-v3",
+      "labs": [
+        "labs/renewable-energy/re_design_study.py"
+      ],
+      "language": "zh-CN",
+      "learning_objectives": [
+        "把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额",
+        "通过扫描参数确定阵列、电池和逆变器的大小，按自给率和全天费用读出再加大也收益不多的地方",
+        "对照课程中遇到的各个限值校核设计，并把它写成一张需求、数值、裕量和依据的表"
+      ],
+      "level": "undergraduate",
+      "module": "re.system-design",
+      "next": [],
+      "prerequisites": [
+        "rule-based-and-optimal-dispatch-zh",
+        "hosting-capacity-and-voltage-rise-zh",
+        "converter-specification-to-design-review-zh"
+      ],
+      "references": [
+        "references/mit-ocw-catalogue.json"
+      ],
+      "sha256": "b28236df66379c7662ee42a8f6ae9151b635a08dc18281010b7062baced4e02b",
+      "slug": "renewable-system-design-study-zh",
+      "source": "curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.zh-CN.md",
+      "sources_verification": "not-verified-online",
+      "status": "draft",
+      "title": "设计研究：为一个场址确定光伏、电池与逆变器容量",
+      "tools": [
+        {
+          "id": "python",
+          "licence_class": "open_source",
+          "optional": false
+        }
+      ],
+      "track": "grid-integration-and-systems",
+      "translation_status": "machine-translation",
+      "translations": {
+        "en": "renewable-system-design-study",
+        "zh-CN": "renewable-system-design-study-zh"
+      },
+      "type": "lesson",
+      "url": "/academy/renewable-energy/renewable-system-design-study-zh/"
+    },
+    {
+      "academic_references": [
         "mit-6-002-2007"
       ],
       "concept": "rlc-circuits-and-resonance",
@@ -8669,7 +8879,9 @@
       ],
       "level": "undergraduate",
       "module": "re.energy-management",
-      "next": [],
+      "next": [
+        "renewable-system-design-study"
+      ],
       "prerequisites": [
         "pv-storage-hybrid-system",
         "python-for-engineering-calculations"
@@ -8677,7 +8889,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "2218a72977e35168b73e5408712840b524e95d2f045edb8b7599ca137970a204",
+      "sha256": "b3cb484e11b481119ede391a1573ce59211ea9cd00e2532a365cd6ce619cc475",
       "slug": "rule-based-and-optimal-dispatch",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.md",
       "sources_verification": "not-verified-online",
@@ -8720,7 +8932,9 @@
       ],
       "level": "undergraduate",
       "module": "re.energy-management",
-      "next": [],
+      "next": [
+        "renewable-system-design-study-zh"
+      ],
       "prerequisites": [
         "pv-storage-hybrid-system-zh",
         "python-for-engineering-calculations-zh"
@@ -8728,7 +8942,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "942769b626134178abc96f8c4e3e4fb44e28f19f4a88a5da4e10a854d7fd83e2",
+      "sha256": "de354f5ecd4121a68b3900201301cb83de44580d94839c1b043bd139f2614601",
       "slug": "rule-based-and-optimal-dispatch-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -11552,7 +11766,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "1a4560f395ce9914bfc3f9d0f50b8f7ee72ac48adcbacdf1f83de73377ed3f99",
+      "sha256": "d23dc183aa362542652188bbeea5843569193e4c0d46de010f3dcdea6aadebf0",
       "slug": "variability-ramps-and-smoothing",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.md",
       "sources_verification": "not-verified-online",
@@ -11605,7 +11819,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "b985f59efa4065b226c87eb614041d1f416ffac4de5cabc0cf2a7c80ccdd51e0",
+      "sha256": "899aa3bff312ddf8dfe2299249e1fd2219064008c55bff3cdcad33ab869181d3",
       "slug": "variability-ramps-and-smoothing-zh",
       "source": "curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.zh-CN.md",
       "sources_verification": "not-verified-online",
@@ -12063,7 +12277,7 @@
       "level": "undergraduate",
       "module": "re.wind",
       "next": [
-        "variability-ramps-and-smoothing"
+        "hosting-capacity-and-voltage-rise"
       ],
       "prerequisites": [
         "energy-power-and-conversion-efficiency"
@@ -12071,7 +12285,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "ea4fca65422e60e1d2fdf99fc90f01057d8151040a23bda017049ad74095fe1c",
+      "sha256": "c15f348756bd173823b00614bbf155a3f83cab59965beb1a0fe0a29636a7732e",
       "slug": "wind-turbine-power-and-control-regions",
       "source": "curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.md",
       "sources_verification": "not-verified-online",
@@ -12115,7 +12329,7 @@
       "level": "undergraduate",
       "module": "re.wind",
       "next": [
-        "variability-ramps-and-smoothing-zh"
+        "hosting-capacity-and-voltage-rise-zh"
       ],
       "prerequisites": [
         "energy-power-and-conversion-efficiency-zh"
@@ -12123,7 +12337,7 @@
       "references": [
         "references/mit-ocw-catalogue.json"
       ],
-      "sha256": "3016681b75178ebace5c258707b6a97fc8266c85259821f8579a74798f13ff2d",
+      "sha256": "fa47fe525c40d4f916bd706a993a40f681726ec3a1b9eae526e0b83cccbbeeb0",
       "slug": "wind-turbine-power-and-control-regions-zh",
       "source": "curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.zh-CN.md",
       "sources_verification": "not-verified-online",

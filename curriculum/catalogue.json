@@ -4211,7 +4211,7 @@
       "energy-power-and-conversion-efficiency"
     ],
     "next": [
-      "variability-ramps-and-smoothing"
+      "hosting-capacity-and-voltage-rise"
     ],
     "learning_objectives": [
       "Compute the power of the wind through a rotor and the share a turbine can take, with its limit",
@@ -4256,7 +4256,7 @@
       "energy-power-and-conversion-efficiency-zh"
     ],
     "next": [
-      "variability-ramps-and-smoothing-zh"
+      "hosting-capacity-and-voltage-rise-zh"
     ],
     "learning_objectives": [
       "计算风通过风轮的功率，以及风力机能取走的份额和它的极限",
@@ -4487,7 +4487,9 @@
       "pv-storage-hybrid-system",
       "python-for-engineering-calculations"
     ],
-    "next": [],
+    "next": [
+      "renewable-system-design-study"
+    ],
     "learning_objectives": [
       "State the dispatch problem: what is decided, what constrains it and what it costs",
       "Apply a rule and compute the cost of the day under a tariff",
@@ -4531,7 +4533,9 @@
       "pv-storage-hybrid-system-zh",
       "python-for-engineering-calculations-zh"
     ],
-    "next": [],
+    "next": [
+      "renewable-system-design-study-zh"
+    ],
     "learning_objectives": [
       "说清调度问题：决定什么，受什么约束，代价是什么",
       "应用一条规则，并计算给定电价下一天的费用",
@@ -4548,6 +4552,188 @@
       "labs/renewable-energy/re_dispatch.py"
     ],
     "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Voltage rise and hosting capacity: how much a feeder can take",
+    "slug": "hosting-capacity-and-voltage-rise",
+    "domain": "renewable-energy",
+    "track": "grid-integration-and-systems",
+    "module": "re.integration",
+    "concept": "hosting-capacity-and-voltage-rise",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.md",
+    "language": "en",
+    "prerequisites": [
+      "pv-inverter-architectures",
+      "lines-and-cables"
+    ],
+    "next": [
+      "variability-ramps-and-smoothing"
+    ],
+    "learning_objectives": [
+      "Compute the voltage rise at a connection point from the injected active and reactive power and the impedance of the feeder",
+      "Find the hosting capacity of a feeder for a voltage band, and say what else limits it",
+      "Show how absorbing reactive power or curtailing active power lowers the rise and what each costs, and explain why the case to check is the least load with the most generation"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_hosting_capacity.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电压抬升与承载力：一条馈线能接纳多少",
+    "slug": "hosting-capacity-and-voltage-rise-zh",
+    "domain": "renewable-energy",
+    "track": "grid-integration-and-systems",
+    "module": "re.integration",
+    "concept": "hosting-capacity-and-voltage-rise",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "pv-inverter-architectures-zh",
+      "lines-and-cables-zh"
+    ],
+    "next": [
+      "variability-ramps-and-smoothing-zh"
+    ],
+    "learning_objectives": [
+      "根据注入的有功功率、无功功率和馈线阻抗，计算并网点的电压抬升",
+      "针对给定的电压带求馈线的承载力，并说出还有什么在限制它",
+      "说明吸收无功功率或限制有功功率怎样降低电压抬升、各自的代价是什么，并解释为什么要校核的是负载最小、发电最大的情况"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-061-2011",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_hosting_capacity.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "A design study: sizing array, battery and inverter for a site",
+    "slug": "renewable-system-design-study",
+    "domain": "renewable-energy",
+    "track": "grid-integration-and-systems",
+    "module": "re.system-design",
+    "concept": "renewable-system-design-study",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.md",
+    "language": "en",
+    "prerequisites": [
+      "rule-based-and-optimal-dispatch",
+      "hosting-capacity-and-voltage-rise",
+      "converter-specification-to-design-review"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Turn a load profile and a resource into requirements: energy, peak power and a share to be covered",
+      "Size array, battery and inverter by sweeping them and reading where more adds little, by self-sufficiency and by the cost of the day",
+      "Check the design against the limits met in the course, and write it as a table of requirement, value, margin and evidence"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-15-031j-2012"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_design_study.py"
+    ],
+    "estimated_time": 55,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "设计研究：为一个场址确定光伏、电池与逆变器容量",
+    "slug": "renewable-system-design-study-zh",
+    "domain": "renewable-energy",
+    "track": "grid-integration-and-systems",
+    "module": "re.system-design",
+    "concept": "renewable-system-design-study",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "rule-based-and-optimal-dispatch-zh",
+      "hosting-capacity-and-voltage-rise-zh",
+      "converter-specification-to-design-review-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "把负荷曲线和资源转化为需求：能量、峰值功率和要覆盖的份额",
+      "通过扫描参数确定阵列、电池和逆变器的大小，按自给率和全天费用读出再加大也收益不多的地方",
+      "对照课程中遇到的各个限值校核设计，并把它写成一张需求、数值、裕量和依据的表"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-15-031j-2012"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_design_study.py"
+    ],
+    "estimated_time": 55,
     "tools": [
       {
         "id": "python",
