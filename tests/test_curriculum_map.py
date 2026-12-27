@@ -191,36 +191,35 @@ class CurriculumMapTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "states the plan"):
             curriculum_map.build(self.root)
 
-        # Power Systems is emptied, because it holds every kind of thing a subject can hold: a written lesson that
-        # lessons of another subject require, planned entries and articles. All of it goes, from the map and from what
-        # names it in the catalogue and the learning paths, so that the one thing left to refuse is the claim.
-        gone = set()
-
-        def empty(data):
+        # The other claim is tested on a subject that exists only in the copy: one domain, one track and one module
+        # that holds nothing. No real subject is emptied, so nothing a real subject comes to hold (records, learning
+        # paths, figures, interactive manifests) can be met before the claim is.
+        def restore(data):
             next(s for s in data["subjects"] if s["domain"] == "machines-and-drives")["plan"] = "active"
-            subject = next(s for s in data["subjects"] if s["domain"] == "power-systems")
-            gone.update(slug for module in subject["modules"] for slug in module["lessons"])
-            data["entries"] = [e for e in data["entries"] if e["slug"] not in gone]
-            for entry in data["entries"]:
-                entry["prerequisites"] = [p for p in entry["prerequisites"] if p not in gone]
-            for module in subject["modules"]:
-                module["lessons"] = []
-        self.mutate(empty)
-        records = self.root / "curriculum/catalogue.json"
-        rows = [row for row in json.loads(records.read_text(encoding="utf-8")) if row["slug"] not in gone]
-        for row in rows:
-            for key in ("prerequisites", "next"):
-                row[key] = [slug for slug in row.get(key, []) if slug not in gone]
-        records.write_text(json.dumps(rows), encoding="utf-8")
+            data["subjects"].append({
+                "domain": "made-up-subject", "plan": "active", "overview": [],
+                "order_rationale": "A subject of the test only: one module, and nothing in it.",
+                "modules": [{"id": "mu.nothing", "lessons": []}],
+            })
+        self.mutate(restore)
         paths = self.root / "curriculum/taxonomy.json"
         taxonomy = json.loads(paths.read_text(encoding="utf-8"))
-        for path in taxonomy["learning_paths"]:
-            for stage in path["stages"]:
-                stage["lessons"] = [slug for slug in stage["lessons"] if slug not in gone]
+        words = {"en": "Made-up subject", "zh": "虚构学科"}
+        taxonomy["domains"].append({**taxonomy["domains"][-1], "id": "made-up-subject", "order": 1 + max(d["order"] for d in taxonomy["domains"]), "title": words, "summary": words})
+        taxonomy["tracks"].append({"id": "made-up-track", "domain": "made-up-subject", "order": 1, "title": words, "summary": words})
+        taxonomy["modules"].append({"id": "mu.nothing", "domain": "made-up-subject", "track": "made-up-track", "title": words, "summary": words, "requires": [], "related": []})
         paths.write_text(json.dumps(taxonomy), encoding="utf-8")
-        self.assertIn("three-phase-fundamentals", gone)
-        with self.assertRaisesRegex(ValueError, "Subject power-systems states the plan 'active'"):
+        with self.assertRaisesRegex(ValueError, "Subject made-up-subject states the plan 'active', and its modules show 'deferred'"):
             curriculum_map.build(self.root)
+
+        # The same subject may say that it is deferred, and the map then gives it one line instead of an empty module.
+        def defer(data):
+            data["subjects"][-1]["plan"] = "deferred"
+        self.mutate(defer)
+        outputs = curriculum_map.build(self.root)
+        subject = json.loads(outputs[curriculum_map.MAP_JSON])["subjects"][-1]
+        self.assertEqual((subject["domain"], subject["plan"], subject["modules_deferred"]), ("made-up-subject", "deferred", 1))
+        self.assertEqual(outputs[curriculum_map.MAP_MD].count("**Deferred.**"), 1)
 
     def test_stage_outline_pages_list_the_modules_of_their_stage(self):
         path = next(p for p in curriculum_map.catalogue.load_taxonomy(ROOT)["learning_paths"] if p["id"] == "power-electronics-core")

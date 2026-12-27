@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 337.38" width="720" height="552.08" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">The efficiency is best where the load loss has grown to equal the no-load loss</title>
+<desc id="figure-desc">Drawn at a load of 112.5 %. Lines of text give the efficiency, 98.6 %, the no-load loss, 200 W, the load loss, 1265.6 W, and their sum, 1465.6 W. Above, the efficiency against the load: it rises steeply from zero at no load, peaks at 99.0 % at 45 % of the rating and falls slowly beyond; the axis runs from 97 to 100 per cent, so the curve enters it from below. Below, the no-load loss is a level line and the load loss a parabola that crosses it at the load of best efficiency, which a dashed line marks in both plots. A dot on each curve marks the load.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">The efficiency is best where the load loss has grown to equal the no-load loss</text>
+<text x="6" y="22.55" class="s secf">T1 at power factor 0.9. Above: efficiency in per cent against the load in per cent of the rating. Below:</text>
+<text x="6" y="33.18" class="s secf">the two losses in W</text>
+<g transform="translate(0 39.78)">
+<text x="46" y="17.53" class="" text-anchor="start">Load: 112.5 %</text>
+<text x="236" y="17.53" class="" text-anchor="start">Efficiency: 98.6 %</text>
+<text x="46" y="29.45" class="" text-anchor="start">Load loss: 1265.6 W</text>
+<text x="236" y="29.45" class="" text-anchor="start">Loss in all: 1465.6 W</text>
+<line x1="46" y1="132.63" x2="418" y2="132.63" class="grid thin"/>
+<text x="42.33" y="135.2" class="s secf num" text-anchor="end">97</text>
+<line x1="46" y1="101.97" x2="418" y2="101.97" class="grid thin"/>
+<text x="42.33" y="104.53" class="s secf num" text-anchor="end">98</text>
+<line x1="46" y1="71.3" x2="418" y2="71.3" class="grid thin"/>
+<text x="42.33" y="73.87" class="s secf num" text-anchor="end">99</text>
+<line x1="46" y1="40.63" x2="418" y2="40.63" class="grid thin"/>
+<text x="42.33" y="43.2" class="s secf num" text-anchor="end">100 %</text>
+<line x1="46" y1="245.9" x2="418" y2="245.9" class="grid thin"/>
+<text x="42.33" y="248.47" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="218.84" x2="418" y2="218.84" class="grid thin"/>
+<text x="42.33" y="221.41" class="s secf num" text-anchor="end">500</text>
+<line x1="46" y1="191.78" x2="418" y2="191.78" class="grid thin"/>
+<text x="42.33" y="194.35" class="s secf num" text-anchor="end">1000</text>
+<line x1="46" y1="164.72" x2="418" y2="164.72" class="grid thin"/>
+<text x="42.33" y="167.29" class="s secf num" text-anchor="end">1500 W</text>
+<line x1="46" y1="245.9" x2="418" y2="245.9" class="zero thin"/>
+<line x1="46" y1="40.63" x2="46" y2="132.63" class="grid thin"/>
+<line x1="120.4" y1="40.63" x2="120.4" y2="132.63" class="grid thin"/>
+<line x1="194.8" y1="40.63" x2="194.8" y2="132.63" class="grid thin"/>
+<line x1="269.2" y1="40.63" x2="269.2" y2="132.63" class="grid thin"/>
+<line x1="343.6" y1="40.63" x2="343.6" y2="132.63" class="grid thin"/>
+<line x1="418" y1="40.63" x2="418" y2="132.63" class="grid thin"/>
+<line x1="179.09" y1="40.63" x2="179.09" y2="132.63" class="sec dash"/>
+<line x1="46" y1="153.9" x2="46" y2="245.9" class="grid thin"/>
+<line x1="120.4" y1="153.9" x2="120.4" y2="245.9" class="grid thin"/>
+<line x1="194.8" y1="153.9" x2="194.8" y2="245.9" class="grid thin"/>
+<line x1="269.2" y1="153.9" x2="269.2" y2="245.9" class="grid thin"/>
+<line x1="343.6" y1="153.9" x2="343.6" y2="245.9" class="grid thin"/>
+<line x1="418" y1="153.9" x2="418" y2="245.9" class="grid thin"/>
+<line x1="179.09" y1="153.9" x2="179.09" y2="245.9" class="sec dash"/>
+<text x="46" y="255.07" class="s secf num" text-anchor="middle">0</text>
+<text x="120.4" y="255.07" class="s secf num" text-anchor="middle">25</text>
+<text x="194.8" y="255.07" class="s secf num" text-anchor="middle">50</text>
+<text x="269.2" y="255.07" class="s secf num" text-anchor="middle">75</text>
+<text x="343.6" y="255.07" class="s secf num" text-anchor="middle">100</text>
+<text x="418" y="255.07" class="s secf num" text-anchor="middle">125 %</text>
+<polyline points="68.32,131.29 69.81,126.09 71.3,121.51 72.78,117.45 74.27,113.82 75.76,110.56 77.25,107.62 78.74,104.96 80.22,102.54 81.71,100.33 83.2,98.31 84.69,96.45 86.18,94.74 87.66,93.17 89.15,91.71 90.64,90.36 92.13,89.1 93.62,87.94 95.1,86.85 96.59,85.84 98.08,84.89 99.57,84 101.06,83.18 102.54,82.4 104.03,81.67 105.52,80.98 107.01,80.34 108.5,79.74 109.98,79.17 111.47,78.63 112.96,78.12 114.45,77.65 115.94,77.2 117.42,76.78 118.91,76.38 120.4,76 121.89,75.64 123.38,75.31 124.86,74.99 126.35,74.69 127.84,74.41 129.33,74.14 130.82,73.89 132.3,73.65 133.79,73.43 135.28,73.22 136.77,73.02 138.26,72.84 139.74,72.66 141.23,72.5 142.72,72.34 144.21,72.2 145.7,72.07 147.18,71.94 148.67,71.82 150.16,71.71 151.65,71.61 153.14,71.52 154.62,71.43 156.11,71.35 157.6,71.27 159.09,71.21 160.58,71.15 162.06,71.09 163.55,71.04 165.04,71 166.53,70.96 168.02,70.92 169.5,70.89 170.99,70.87 172.48,70.85 173.97,70.83 175.46,70.82 176.94,70.81 178.43,70.81 179.92,70.81 181.41,70.81 182.9,70.82 184.38,70.83 185.87,70.85 187.36,70.86 188.85,70.89 190.34,70.91 191.82,70.94 193.31,70.96 194.8,71 196.29,71.03 197.78,71.07 199.26,71.11 200.75,71.15 202.24,71.2 203.73,71.24 205.22,71.29 206.7,71.34 208.19,71.4 209.68,71.45 211.17,71.51 212.66,71.57 214.14,71.63 215.63,71.69 217.12,71.76 218.61,71.83 220.1,71.89 221.58,71.96 223.07,72.04 224.56,72.11 226.05,72.18 227.54,72.26 229.02,72.34 230.51,72.42 232,72.5 233.49,72.58 234.98,72.66 236.46,72.75 237.95,72.83 239.44,72.92 240.93,73.01 242.42,73.1 243.9,73.19 245.39,73.28 246.88,73.38 248.37,73.47 249.86,73.57 251.34,73.66 252.83,73.76 254.32,73.86 255.81,73.96 257.3,74.06 258.78,74.16 260.27,74.26 261.76,74.36 263.25,74.47 264.74,74.57 266.22,74.68 267.71,74.78 269.2,74.89 270.69,75 272.18,75.1 273.66,75.21 275.15,75.32 276.64,75.43 278.13,75.55 279.62,75.66 281.1,75.77 282.59,75.88 284.08,76 285.57,76.11 287.06,76.23 288.54,76.34 290.03,76.46 291.52,76.58 293.01,76.7 294.5,76.81 295.98,76.93 297.47,77.05 298.96,77.17 300.45,77.29 301.94,77.41 303.42,77.54 304.91,77.66 306.4,77.78 307.89,77.9 309.38,78.03 310.86,78.15 312.35,78.28 313.84,78.4 315.33,78.53 316.82,78.65 318.3,78.78 319.79,78.91 321.28,79.03 322.77,79.16 324.26,79.29 325.74,79.42 327.23,79.54 328.72,79.67 330.21,79.8 331.7,79.93 333.18,80.06 334.67,80.19 336.16,80.32 337.65,80.46 339.14,80.59 340.62,80.72 342.11,80.85 343.6,80.98 345.09,81.12 346.58,81.25 348.06,81.38 349.55,81.52 351.04,81.65 352.53,81.79 354.02,81.92 355.5,82.06 356.99,82.19 358.48,82.33 359.97,82.46 361.46,82.6 362.94,82.74 364.43,82.87 365.92,83.01 367.41,83.15 368.9,83.28 370.38,83.42 371.87,83.56 373.36,83.7 374.85,83.84 376.34,83.97 377.82,84.11 379.31,84.25 380.8,84.39 382.29,84.53 383.78,84.67 385.26,84.81 386.75,84.95 388.24,85.09 389.73,85.23 391.22,85.37 392.7,85.51 394.19,85.65 395.68,85.8 397.17,85.94 398.66,86.08 400.14,86.22 401.63,86.36 403.12,86.5 404.61,86.65 406.1,86.79 407.58,86.93 409.07,87.08 410.56,87.22 412.05,87.36 413.54,87.51 415.02,87.65 416.51,87.79 418,87.94" class="s1 thick"/>
+<circle cx="380.8" cy="84.39" r="2.44" class="s1f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="182.15" y="48.7" class="s secf" text-anchor="start">best: 45 %</text>
+<polyline points="46,235.08 418,235.08" class="s2 thick"/>
+<polyline points="46,245.9 49.72,245.89 53.44,245.87 57.16,245.82 60.88,245.76 64.6,245.69 68.32,245.6 72.04,245.49 75.76,245.36 79.48,245.22 83.2,245.05 86.92,244.88 90.64,244.68 94.36,244.47 98.08,244.24 101.8,244 105.52,243.74 109.24,243.46 112.96,243.16 116.68,242.85 120.4,242.52 124.12,242.17 127.84,241.81 131.56,241.43 135.28,241.03 139,240.62 142.72,240.18 146.44,239.74 150.16,239.27 153.88,238.79 157.6,238.29 161.32,237.77 165.04,237.24 168.76,236.69 172.48,236.12 176.2,235.54 179.92,234.94 183.64,234.32 187.36,233.69 191.08,233.04 194.8,232.37 198.52,231.69 202.24,230.98 205.96,230.27 209.68,229.53 213.4,228.78 217.12,228.01 220.84,227.22 224.56,226.42 228.28,225.6 232,224.76 235.72,223.91 239.44,223.04 243.16,222.15 246.88,221.24 250.6,220.32 254.32,219.38 258.04,218.43 261.76,217.45 265.48,216.47 269.2,215.46 272.92,214.44 276.64,213.4 280.36,212.34 284.08,211.26 287.8,210.17 291.52,209.07 295.24,207.94 298.96,206.8 302.68,205.64 306.4,204.47 310.12,203.27 313.84,202.06 317.56,200.84 321.28,199.6 325,198.34 328.72,197.06 332.44,195.77 336.16,194.45 339.88,193.13 343.6,191.78 347.32,190.42 351.04,189.04 354.76,187.65 358.48,186.24 362.2,184.81 365.92,183.36 369.64,181.9 373.36,180.42 377.08,178.92 380.8,177.41 384.52,175.88 388.24,174.33 391.96,172.77 395.68,171.18 399.4,169.59 403.12,167.97 406.84,166.34 410.56,164.69 414.28,163.02 418,161.34" class="s3 thick"/>
+<circle cx="380.8" cy="235.08" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="380.8" cy="177.41" r="2.44" class="s3f" style="stroke:#ffffff;stroke-width:1.22"/>
+</g>
+<g transform="translate(0 300.35)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s1 thick"/>
+<text x="23.11" y="17.97" class="s">efficiency</text>
+<line x1="78.18" y1="15.62" x2="91.62" y2="15.62" class="s2 thick"/>
+<text x="95.29" y="17.97" class="s">no-load loss, 200 W</text>
+<line x1="187.32" y1="15.62" x2="200.76" y2="15.62" class="s3 thick"/>
+<text x="204.43" y="17.97" class="s">load loss</text>
+<text x="6" y="31.53" class="s secf">Below about 7 % of the rating the efficiency lies under this axis; with no load at all it is 0 %.</text>
+</g>
+</svg>

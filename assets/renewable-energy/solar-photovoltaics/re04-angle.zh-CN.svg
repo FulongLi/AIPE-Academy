@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 205.27" width="720" height="335.9" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">偏离太阳的平面接收得更少：份额随入射角的余弦下降</title>
+<desc id="figure-desc">一条曲线：入射角为零时是 100 %，起初下降缓慢，然后加快，到 90 度时为零。30 度时为 86.6 %。60 度时为 50.0 %。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">偏离太阳的平面接收得更少：份额随入射角的余弦下降</text>
+<text x="6" y="22.55" class="s secf">平面接收到的直射光的份额（%）随光线与平面法线夹角的变化</text>
+<g transform="translate(0 21.99)">
+<line x1="40" y1="129.91" x2="420" y2="129.91" class="grid thin"/>
+<text x="36.33" y="132.48" class="s secf num" text-anchor="end">25</text>
+<line x1="40" y1="95.82" x2="420" y2="95.82" class="grid thin"/>
+<text x="36.33" y="98.38" class="s secf num" text-anchor="end">50</text>
+<line x1="40" y1="61.73" x2="420" y2="61.73" class="grid thin"/>
+<text x="36.33" y="64.29" class="s secf num" text-anchor="end">75</text>
+<line x1="40" y1="27.64" x2="420" y2="27.64" class="grid thin"/>
+<text x="36.33" y="30.2" class="s secf num" text-anchor="end">100 %</text>
+<line x1="40" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="40" y1="164" x2="420" y2="164" class="zero thin"/>
+<polyline points="40,27.64 44.22,27.66 48.44,27.72 52.67,27.82 56.89,27.97 61.11,28.16 65.33,28.38 69.56,28.65 73.78,28.96 78,29.32 82.22,29.71 86.44,30.14 90.67,30.62 94.89,31.13 99.11,31.69 103.33,32.28 107.56,32.92 111.78,33.59 116,34.31 120.22,35.07 124.44,35.86 128.67,36.69 132.89,37.57 137.11,38.48 141.33,39.43 145.56,40.41 149.78,41.44 154,42.5 158.22,43.6 162.44,44.73 166.67,45.91 170.89,47.11 175.11,48.36 179.33,49.64 183.56,50.95 187.78,52.3 192,53.68 196.22,55.1 200.44,56.54 204.67,58.03 208.89,59.54 213.11,61.09 217.33,62.66 221.56,64.27 225.78,65.91 230,67.58 234.22,69.27 238.44,71 242.67,72.75 246.89,74.54 251.11,76.35 255.33,78.18 259.56,80.05 263.78,81.93 268,83.85 272.22,85.79 276.44,87.75 280.67,89.73 284.89,91.74 289.11,93.77 293.33,95.82 297.56,97.89 301.78,99.98 306,102.09 310.22,104.22 314.44,106.37 318.67,108.54 322.89,110.72 327.11,112.92 331.33,115.13 335.56,117.36 339.78,119.6 344,121.86 348.22,124.13 352.44,126.41 356.67,128.71 360.89,131.01 365.11,133.32 369.33,135.65 373.56,137.98 377.78,140.32 382,142.67 386.22,145.02 390.44,147.38 394.67,149.75 398.89,152.12 403.11,154.49 407.33,156.86 411.56,159.24 415.78,161.62 420,164" class="s2 thick"/>
+<circle cx="166.67" cy="45.91" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="174.67" y="41.91" class="s" text-anchor="start">86.6 %</text>
+<circle cx="293.33" cy="95.82" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="301.33" y="91.82" class="s" text-anchor="start">50.0 %</text>
+<text x="40" y="173.17" class="s secf num" text-anchor="middle">0</text>
+<text x="166.67" y="173.17" class="s secf num" text-anchor="middle">30</text>
+<text x="293.33" y="173.17" class="s secf num" text-anchor="middle">60</text>
+<text x="420" y="173.17" class="s secf num" text-anchor="middle">90°</text>
+</g>
+<g transform="translate(0 201.61)">
+
+</g>
+</svg>

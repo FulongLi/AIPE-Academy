@@ -2205,7 +2205,7 @@
     "sources_verification": "not-verified-online"
   },
   {
-    "title": "线路与电缆：电阻、电抗与电压降",
+    "title": "线路与电缆：电阻、电抗与电压降落",
     "slug": "lines-and-cables-zh",
     "domain": "power-systems",
     "track": "ac-power-networks",
@@ -3429,7 +3429,9 @@
       "Predict and simulate the effect of irradiance and temperature with a single-diode model",
       "Explain why a converter and an MPPT algorithm are needed and demonstrate perturb-and-observe"
     ],
-    "next": [],
+    "next": [
+      "pv-modules-strings-and-partial-shading"
+    ],
     "estimated_time": 120,
     "tools": [
       {
@@ -3452,6 +3454,740 @@
     ],
     "source": "curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md",
     "language": "en"
+  },
+  {
+    "title": "Energy, power and efficiency: counting what a source delivers",
+    "slug": "energy-power-and-conversion-efficiency",
+    "domain": "renewable-energy",
+    "track": "energy-conversion",
+    "module": "re.conversion",
+    "concept": "energy-power-and-conversion-efficiency",
+    "translation_status": "original",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.md",
+    "language": "en",
+    "prerequisites": [
+      "quantities-units-and-estimation",
+      "rates-areas-and-first-order-equations"
+    ],
+    "next": [
+      "pv-modules-strings-and-partial-shading"
+    ],
+    "learning_objectives": [
+      "Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source",
+      "Estimate what sunlight and wind offer per square metre",
+      "Multiply the efficiencies along a conversion chain and find its weakest link"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-8-21-2009"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_energy_and_efficiency.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "能量、功率与效率：衡量一个电源能提供多少",
+    "slug": "energy-power-and-conversion-efficiency-zh",
+    "domain": "renewable-energy",
+    "track": "energy-conversion",
+    "module": "re.conversion",
+    "concept": "energy-power-and-conversion-efficiency",
+    "translation_status": "machine-translation",
+    "level": "beginner",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "quantities-units-and-estimation-zh",
+      "rates-areas-and-first-order-equations-zh"
+    ],
+    "next": [
+      "pv-modules-strings-and-partial-shading-zh"
+    ],
+    "learning_objectives": [
+      "由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数",
+      "估算阳光和风在每平方米上能提供多少功率",
+      "把一条转换链上各环节的效率相乘，并找出最弱的一环"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-8-21-2009"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_energy_and_efficiency.py"
+    ],
+    "estimated_time": 40,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Modules, strings and shade",
+    "slug": "pv-modules-strings-and-partial-shading",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv",
+    "concept": "pv-modules-strings-and-partial-shading",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.md",
+    "language": "en",
+    "prerequisites": [
+      "solar-pv-fundamentals",
+      "diodes-and-transistors-as-switches"
+    ],
+    "next": [
+      "maximum-power-point-tracking"
+    ],
+    "learning_objectives": [
+      "Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot",
+      "Predict the curve of a string with one shaded module, with and without bypass diodes, and its two maxima",
+      "Estimate what the mismatch costs and what a shaded cell has to stand"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_pv_string_shading.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "组件、组串与遮挡",
+    "slug": "pv-modules-strings-and-partial-shading-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv",
+    "concept": "pv-modules-strings-and-partial-shading",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "solar-pv-fundamentals",
+      "diodes-and-transistors-as-switches-zh"
+    ],
+    "next": [
+      "maximum-power-point-tracking-zh"
+    ],
+    "learning_objectives": [
+      "由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较",
+      "预测有一块组件被遮挡时组串的曲线（有旁路二极管和没有旁路二极管），以及它的两个极大值",
+      "估算失配的代价，以及被遮挡的电池片要承受什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_pv_string_shading.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Maximum power point tracking: how the converter finds the point and stays on it",
+    "slug": "maximum-power-point-tracking",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.mppt",
+    "concept": "maximum-power-point-tracking",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.md",
+    "language": "en",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading",
+      "boost-converter-fundamentals"
+    ],
+    "next": [
+      "solar-resource-and-array-yield"
+    ],
+    "learning_objectives": [
+      "Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage",
+      "Follow perturb and observe step by step, compute what its steady oscillation costs, and compare it with incremental conductance",
+      "Show how tracking fails: on a local maximum under shade, and during a fast change of irradiance"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-ec-s07-2004",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_mppt_tracking.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "最大功率点跟踪：变换器如何找到并守住最大功率点",
+    "slug": "maximum-power-point-tracking-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.mppt",
+    "concept": "maximum-power-point-tracking",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading-zh",
+      "boost-converter-fundamentals-zh"
+    ],
+    "next": [
+      "solar-resource-and-array-yield-zh"
+    ],
+    "learning_objectives": [
+      "解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压",
+      "一步一步跟随扰动观察法，计算它的稳态振荡损失多少功率，并与电导增量法比较",
+      "说明跟踪怎样失败：遮挡下停在局部极大值上，以及辐照度快速变化时走偏"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-ec-s07-2004",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_mppt_tracking.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Sun on the array: resource, temperature and yield",
+    "slug": "solar-resource-and-array-yield",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv-systems",
+    "concept": "solar-resource-and-array-yield",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.md",
+    "language": "en",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading",
+      "energy-power-and-conversion-efficiency"
+    ],
+    "next": [
+      "pv-inverter-architectures"
+    ],
+    "learning_objectives": [
+      "Say what tilt, orientation and season change in the irradiance an array receives",
+      "Compute the energy of a day from an irradiance curve and the rating of an array, in peak-sun hours",
+      "Correct for cell temperature and the losses on the way with the performance ratio, and say what a real yield estimate needs that a synthetic day does not have"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_array_yield.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "阵列上的阳光：资源、温度与发电量",
+    "slug": "solar-resource-and-array-yield-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv-systems",
+    "concept": "solar-resource-and-array-yield",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "pv-modules-strings-and-partial-shading-zh",
+      "energy-power-and-conversion-efficiency-zh"
+    ],
+    "next": [
+      "pv-inverter-architectures-zh"
+    ],
+    "learning_objectives": [
+      "说出倾角、朝向和季节怎样改变阵列接收到的辐照度",
+      "由辐照度曲线和阵列的额定功率计算一天的能量，用峰值日照小时数表示",
+      "用性能比修正电池片温度和沿途的损耗，并说出实际的发电量估算还需要哪些合成日所没有的东西"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-2-627-2013",
+      "mit-ec-s07-2004"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_array_yield.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "From array to grid: system architectures and the DC link",
+    "slug": "pv-inverter-architectures",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv-systems",
+    "concept": "pv-inverter-architectures",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.md",
+    "language": "en",
+    "prerequisites": [
+      "solar-resource-and-array-yield",
+      "maximum-power-point-tracking",
+      "dq-frame-and-current-loop",
+      "cascaded-loops-limits-and-anti-windup"
+    ],
+    "next": [
+      "storage-technologies-and-sizing"
+    ],
+    "learning_objectives": [
+      "Compare central, string and module-level conversion by what each tracks and what shade costs in each",
+      "Size an array against an inverter: voltage window, current, the ratio of the two ratings and clipping",
+      "Explain the voltage loop of the DC link and list what the grid-side inverter does besides delivering power"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-ec-s07-2004",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_pv_inverter_sizing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "从阵列到电网：系统结构与直流母线",
+    "slug": "pv-inverter-architectures-zh",
+    "domain": "renewable-energy",
+    "track": "solar-photovoltaics",
+    "module": "re.pv-systems",
+    "concept": "pv-inverter-architectures",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "solar-resource-and-array-yield-zh",
+      "maximum-power-point-tracking-zh",
+      "dq-frame-and-current-loop-zh",
+      "cascaded-loops-limits-and-anti-windup-zh"
+    ],
+    "next": [
+      "storage-technologies-and-sizing-zh"
+    ],
+    "learning_objectives": [
+      "比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少",
+      "按逆变器配置阵列：电压窗口、电流、两个额定功率之比和限功率",
+      "解释直流母线的电压环，并列出并网侧逆变器除了送出功率之外还要做什么"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-ec-s07-2004",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_pv_inverter_sizing.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Storage: energy, power and how often",
+    "slug": "storage-technologies-and-sizing",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.storage",
+    "concept": "storage-technologies-and-sizing",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.md",
+    "language": "en",
+    "prerequisites": [
+      "energy-power-and-conversion-efficiency",
+      "steady-state-equivalent-circuit-and-efficiency"
+    ],
+    "next": [
+      "battery-models-and-state-of-charge"
+    ],
+    "learning_objectives": [
+      "Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration",
+      "Size a store for a duty: moving the surplus of a day into the evening",
+      "Compute the round-trip efficiency of the battery path of a plant, link by link"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_storage_sizing.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "储能：能量、功率与循环次数",
+    "slug": "storage-technologies-and-sizing-zh",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.storage",
+    "concept": "storage-technologies-and-sizing",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "energy-power-and-conversion-efficiency-zh",
+      "steady-state-equivalent-circuit-and-efficiency-zh"
+    ],
+    "next": [
+      "battery-models-and-state-of-charge-zh"
+    ],
+    "learning_objectives": [
+      "用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上",
+      "为一项任务确定储能的大小：把一天的富余电能搬到晚上",
+      "逐个环节计算电站电池通路的往返效率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-22-081j-2010"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_storage_sizing.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
+    "slug": "battery-models-and-state-of-charge",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-models-and-state-of-charge",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.md",
+    "language": "en",
+    "prerequisites": [
+      "storage-technologies-and-sizing",
+      "capacitors-inductors-and-rc-rl-transients"
+    ],
+    "next": [
+      "battery-management-and-charging"
+    ],
+    "learning_objectives": [
+      "Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for",
+      "Compute the terminal voltage through a current pulse, read the three parameters back from it, and compute heat and efficiency at a current",
+      "Estimate the state of charge by counting charge, explain why that drifts, and correct it at rest with the open-circuit voltage"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_model.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "把电池看成电路：开路电压、内阻与荷电状态",
+    "slug": "battery-models-and-state-of-charge-zh",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-models-and-state-of-charge",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "storage-technologies-and-sizing-zh",
+      "capacitors-inductors-and-rc-rl-transients-zh"
+    ],
+    "next": [
+      "battery-management-and-charging-zh"
+    ],
+    "learning_objectives": [
+      "用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么",
+      "计算电流脉冲过程中的端电压，从中读回三个参数，并计算给定电流下的发热和效率",
+      "用计数电荷的办法估计荷电状态，解释它为什么会漂移，并在静置时用开路电压修正"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_model.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Battery management: limits, balancing and charging",
+    "slug": "battery-management-and-charging",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-management-and-charging",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.md",
+    "language": "en",
+    "prerequisites": [
+      "battery-models-and-state-of-charge",
+      "cascaded-loops-limits-and-anti-windup"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "State what a battery management system watches and what it does at a limit",
+      "Follow a full charge at constant current and then constant voltage, and compute how long each phase lasts",
+      "Explain why cells in series drift apart, compute how long passive balancing takes, and describe how the converter carries out the charge"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_charging.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电池管理：限值、均衡与充电",
+    "slug": "battery-management-and-charging-zh",
+    "domain": "renewable-energy",
+    "track": "energy-storage",
+    "module": "re.batteries",
+    "concept": "battery-management-and-charging",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/energy-storage/battery-management-and-charging.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "battery-models-and-state-of-charge-zh",
+      "cascaded-loops-limits-and-anti-windup-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说出电池管理系统监视什么，以及到了限值时它做什么",
+      "跟随一次先恒流、后恒压的完整充电，并计算每个阶段持续多久",
+      "解释串联的单体为什么会逐渐分化，计算被动均衡需要多长时间，并说明变换器怎样执行充电"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-10-626-2014",
+      "mit-6-622-2023"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_battery_charging.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
   },
   {
     "title": "From DC to three-phase AC: the two-level bridge",
@@ -8391,6 +9127,362 @@
       "labs/power-electronics/layout_commutation_loop.py"
     ],
     "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Force, torque and back-EMF: one coil in a field",
+    "slug": "force-torque-and-back-emf",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.electromechanics",
+    "concept": "force-torque-and-back-emf",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.md",
+    "language": "en",
+    "prerequisites": [
+      "fields-flux-and-induction",
+      "magnetic-circuits-and-inductance"
+    ],
+    "next": [
+      "losses-efficiency-and-ratings-of-machines"
+    ],
+    "learning_objectives": [
+      "Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number",
+      "Tell a motor from a generator by the direction of the power",
+      "Compute the torque of an inductance that changes with angle"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_force_torque.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "力、转矩与反电动势：磁场中的一个线圈",
+    "slug": "force-torque-and-back-emf-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.electromechanics",
+    "concept": "force-torque-and-back-emf",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "fields-flux-and-induction-zh",
+      "magnetic-circuits-and-inductance-zh"
+    ],
+    "next": [
+      "losses-efficiency-and-ratings-of-machines-zh"
+    ],
+    "learning_objectives": [
+      "计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数",
+      "根据功率的方向区分电动机和发电机",
+      "计算电感随角度变化时产生的转矩"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_force_torque.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Losses, efficiency and ratings: what a nameplate promises",
+    "slug": "losses-efficiency-and-ratings-of-machines",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.electromechanics",
+    "concept": "losses-efficiency-and-ratings-of-machines",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.md",
+    "language": "en",
+    "prerequisites": [
+      "force-torque-and-back-emf",
+      "thermal-networks-and-heatsink-selection"
+    ],
+    "next": [
+      "transformer-tests-losses-and-regulation"
+    ],
+    "learning_objectives": [
+      "Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load",
+      "Say what each rating limits: temperature, insulation, saturation or mechanical strength",
+      "Compute from a thermal time constant how long an overload may last"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_losses_ratings.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "损耗、效率与额定值：铭牌承诺了什么",
+    "slug": "losses-efficiency-and-ratings-of-machines-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.electromechanics",
+    "concept": "losses-efficiency-and-ratings-of-machines",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "force-torque-and-back-emf-zh",
+      "thermal-networks-and-heatsink-selection-zh"
+    ],
+    "next": [
+      "transformer-tests-losses-and-regulation-zh"
+    ],
+    "learning_objectives": [
+      "区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率",
+      "说出每个额定值限制的是什么：温度、绝缘、饱和还是机械强度",
+      "根据热时间常数计算过载可以持续多久"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_losses_ratings.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "The power transformer: tests, losses and regulation",
+    "slug": "transformer-tests-losses-and-regulation",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.transformers",
+    "concept": "transformer-tests-losses-and-regulation",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.md",
+    "language": "en",
+    "prerequisites": [
+      "transformer-design-for-converters",
+      "phasors-impedance-and-ac-power"
+    ],
+    "next": [
+      "windings-mmf-and-the-rotating-field"
+    ],
+    "learning_objectives": [
+      "Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test",
+      "Compute the efficiency against the load and find the load of best efficiency",
+      "Compute the voltage regulation at a power factor"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_transformer_tests.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "电力变压器：试验、损耗与电压调整率",
+    "slug": "transformer-tests-losses-and-regulation-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.transformers",
+    "concept": "transformer-tests-losses-and-regulation",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "transformer-design-for-converters-zh",
+      "phasors-impedance-and-ac-power-zh"
+    ],
+    "next": [
+      "windings-mmf-and-the-rotating-field-zh"
+    ],
+    "learning_objectives": [
+      "把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数",
+      "计算效率随负载的变化，找出效率最高的负载",
+      "计算给定功率因数下的电压调整率"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [],
+    "labs": [
+      "labs/machines-and-drives/md_transformer_tests.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "Windings and the rotating field",
+    "slug": "windings-mmf-and-the-rotating-field",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.rotating-fields",
+    "concept": "windings-mmf-and-the-rotating-field",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md",
+    "language": "en",
+    "prerequisites": [
+      "three-phase-fundamentals",
+      "magnetic-circuits-and-inductance",
+      "force-torque-and-back-emf",
+      "two-level-inverter-switching-states"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental",
+      "Show that three windings 120° apart with balanced currents make a field of constant size that turns, and relate it to the space vector of the inverter lessons",
+      "Compute the synchronous speed from frequency and pole pairs, and reverse the field by swapping two phases"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_rotating_field.py"
+    ],
+    "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "绕组与旋转磁场",
+    "slug": "windings-mmf-and-the-rotating-field-zh",
+    "domain": "machines-and-drives",
+    "track": "machine-fundamentals",
+    "module": "md.rotating-fields",
+    "concept": "windings-mmf-and-the-rotating-field",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "three-phase-fundamentals",
+      "magnetic-circuits-and-inductance-zh",
+      "force-torque-and-back-emf-zh",
+      "two-level-inverter-switching-states-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "画出一相绕组沿气隙圆周的磁动势，并指出它的基波",
+      "说明相隔 120° 的三个绕组通入对称电流后，合成一个大小不变的旋转磁场，并把它与逆变器各课的空间矢量联系起来",
+      "由频率和极对数计算同步转速，并通过对调两相使磁场反转"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-6-685-2013"
+    ],
+    "labs": [
+      "labs/machines-and-drives/md_rotating_field.py"
+    ],
+    "estimated_time": 45,
     "tools": [
       {
         "id": "python",

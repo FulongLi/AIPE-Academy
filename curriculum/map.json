@@ -516,19 +516,23 @@
           "id": "md.electromechanics",
           "lessons": [
             "force-torque-and-back-emf",
-            "losses-efficiency-and-ratings-of-machines"
+            "force-torque-and-back-emf-zh",
+            "losses-efficiency-and-ratings-of-machines",
+            "losses-efficiency-and-ratings-of-machines-zh"
           ]
         },
         {
           "id": "md.transformers",
           "lessons": [
-            "transformer-tests-losses-and-regulation"
+            "transformer-tests-losses-and-regulation",
+            "transformer-tests-losses-and-regulation-zh"
           ]
         },
         {
           "id": "md.rotating-fields",
           "lessons": [
-            "windings-mmf-and-the-rotating-field"
+            "windings-mmf-and-the-rotating-field",
+            "windings-mmf-and-the-rotating-field-zh"
           ]
         },
         {
@@ -594,40 +598,48 @@
         {
           "id": "re.conversion",
           "lessons": [
-            "energy-power-and-conversion-efficiency"
+            "energy-power-and-conversion-efficiency",
+            "energy-power-and-conversion-efficiency-zh"
           ]
         },
         {
           "id": "re.pv",
           "lessons": [
             "solar-pv-fundamentals",
-            "pv-modules-strings-and-partial-shading"
+            "pv-modules-strings-and-partial-shading",
+            "pv-modules-strings-and-partial-shading-zh"
           ]
         },
         {
           "id": "re.mppt",
           "lessons": [
-            "maximum-power-point-tracking"
+            "maximum-power-point-tracking",
+            "maximum-power-point-tracking-zh"
           ]
         },
         {
           "id": "re.pv-systems",
           "lessons": [
             "solar-resource-and-array-yield",
-            "pv-inverter-architectures"
+            "solar-resource-and-array-yield-zh",
+            "pv-inverter-architectures",
+            "pv-inverter-architectures-zh"
           ]
         },
         {
           "id": "re.storage",
           "lessons": [
-            "storage-technologies-and-sizing"
+            "storage-technologies-and-sizing",
+            "storage-technologies-and-sizing-zh"
           ]
         },
         {
           "id": "re.batteries",
           "lessons": [
             "battery-models-and-state-of-charge",
-            "battery-management-and-charging"
+            "battery-models-and-state-of-charge-zh",
+            "battery-management-and-charging",
+            "battery-management-and-charging-zh"
           ]
         },
         {
@@ -688,56 +700,6 @@
       "note": "An announcement rather than a technical article; placed here because it explains how a learner brings AIPE tools into an AI assistant.",
       "source_path": "_posts/2026-07-16-one-link-for-your-ai-agent.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "force-torque-and-back-emf",
-      "kind": "planned",
-      "title": "Force, torque and back-EMF: one coil in a field",
-      "module": "md.electromechanics",
-      "language": "en",
-      "learning_objective": "Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.",
-      "prerequisites": [
-        "fields-flux-and-induction",
-        "magnetic-circuits-and-inductance"
-      ]
-    },
-    {
-      "slug": "losses-efficiency-and-ratings-of-machines",
-      "kind": "planned",
-      "title": "Losses, efficiency and ratings: what a nameplate promises",
-      "module": "md.electromechanics",
-      "language": "en",
-      "learning_objective": "Separate the losses of a machine and say what its ratings limit.",
-      "prerequisites": [
-        "force-torque-and-back-emf",
-        "thermal-networks-and-heatsink-selection"
-      ]
-    },
-    {
-      "slug": "transformer-tests-losses-and-regulation",
-      "kind": "planned",
-      "title": "The power transformer: tests, losses and regulation",
-      "module": "md.transformers",
-      "language": "en",
-      "learning_objective": "Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.",
-      "prerequisites": [
-        "transformer-design-for-converters",
-        "phasors-impedance-and-ac-power"
-      ]
-    },
-    {
-      "slug": "windings-mmf-and-the-rotating-field",
-      "kind": "planned",
-      "title": "Windings and the rotating field",
-      "module": "md.rotating-fields",
-      "language": "en",
-      "learning_objective": "Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.",
-      "prerequisites": [
-        "three-phase-fundamentals",
-        "magnetic-circuits-and-inductance",
-        "force-torque-and-back-emf",
-        "two-level-inverter-switching-states"
-      ]
     },
     {
       "slug": "dc-machine-model-and-torque-speed-curve",
@@ -1542,104 +1504,6 @@
       "estimated_time": 10,
       "source_path": "_posts/2026-09-10-mission-profile-lifetime-estimation.md",
       "objective_basis": "headings-and-description"
-    },
-    {
-      "slug": "energy-power-and-conversion-efficiency",
-      "kind": "planned",
-      "title": "Energy, power and efficiency: counting what a source delivers",
-      "module": "re.conversion",
-      "language": "en",
-      "learning_objective": "Compare sources by energy, capacity factor and conversion efficiency.",
-      "prerequisites": [
-        "quantities-units-and-estimation",
-        "rates-areas-and-first-order-equations"
-      ]
-    },
-    {
-      "slug": "pv-modules-strings-and-partial-shading",
-      "kind": "planned",
-      "title": "Modules, strings and shade",
-      "module": "re.pv",
-      "language": "en",
-      "learning_objective": "Predict the I-V curve of a string, also with a shaded module and bypass diodes.",
-      "prerequisites": [
-        "solar-pv-fundamentals",
-        "diodes-and-transistors-as-switches"
-      ]
-    },
-    {
-      "slug": "maximum-power-point-tracking",
-      "kind": "planned",
-      "title": "Maximum power point tracking: how the converter finds the point and stays on it",
-      "module": "re.mppt",
-      "language": "en",
-      "learning_objective": "Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "boost-converter-fundamentals"
-      ]
-    },
-    {
-      "slug": "solar-resource-and-array-yield",
-      "kind": "planned",
-      "title": "Sun on the array: resource, temperature and yield",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Estimate the energy an array yields in a day from irradiance and temperature.",
-      "prerequisites": [
-        "pv-modules-strings-and-partial-shading",
-        "energy-power-and-conversion-efficiency"
-      ]
-    },
-    {
-      "slug": "pv-inverter-architectures",
-      "kind": "planned",
-      "title": "From array to grid: system architectures and the DC link",
-      "module": "re.pv-systems",
-      "language": "en",
-      "learning_objective": "Compare string, central and module-level conversion and state what the grid-side inverter controls.",
-      "prerequisites": [
-        "solar-resource-and-array-yield",
-        "maximum-power-point-tracking",
-        "dq-frame-and-current-loop",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
-    },
-    {
-      "slug": "storage-technologies-and-sizing",
-      "kind": "planned",
-      "title": "Storage: energy, power and how often",
-      "module": "re.storage",
-      "language": "en",
-      "learning_objective": "Describe a store by energy, power and duration and size one for a duty.",
-      "prerequisites": [
-        "energy-power-and-conversion-efficiency",
-        "steady-state-equivalent-circuit-and-efficiency"
-      ]
-    },
-    {
-      "slug": "battery-models-and-state-of-charge",
-      "kind": "planned",
-      "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
-      "module": "re.batteries",
-      "language": "en",
-      "learning_objective": "Describe a battery by an equivalent circuit and estimate its state of charge.",
-      "prerequisites": [
-        "storage-technologies-and-sizing",
-        "capacitors-inductors-and-rc-rl-transients"
-      ]
-    },
-    {
-      "slug": "battery-management-and-charging",
-      "kind": "planned",
-      "title": "Battery management: limits, balancing and charging",
-      "module": "re.batteries",
-      "language": "en",
-      "learning_objective": "Explain what a battery management system watches and follow a charge at constant current and constant voltage.",
-      "prerequisites": [
-        "battery-models-and-state-of-charge",
-        "cascaded-loops-limits-and-anti-windup"
-      ]
     },
     {
       "slug": "wind-turbine-power-and-control-regions",

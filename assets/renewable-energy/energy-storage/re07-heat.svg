@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 239.41" width="720" height="391.76" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Heat grows with the square of the current, so the efficiency falls in a straight line</title>
+<desc id="figure-desc">Two curves against the current up to 25 amperes. The heat rises as a parabola to 400 watts. The efficiency falls in a straight line from 100 per cent to 96.2 per cent.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Heat grows with the square of the current, so the efficiency falls in a straight</text>
+<text x="6" y="23.83" class="t">line</text>
+<text x="6" y="34.47" class="s secf">Heat in the pack in W and efficiency on discharge in % against the current, at a state of charge of 50 %</text>
+<g transform="translate(0 34.09)">
+<line x1="40" y1="59.33" x2="420" y2="59.33" class="grid thin"/>
+<text x="36.33" y="61.9" class="s secf num" text-anchor="end">150</text>
+<line x1="40" y1="36.67" x2="420" y2="36.67" class="grid thin"/>
+<text x="36.33" y="39.23" class="s secf num" text-anchor="end">300</text>
+<line x1="40" y1="14" x2="420" y2="14" class="grid thin"/>
+<text x="36.33" y="16.57" class="s secf num" text-anchor="end">450 W</text>
+<line x1="40" y1="82" x2="420" y2="82" class="zero thin"/>
+<line x1="40" y1="82" x2="420" y2="82" class="zero thin"/>
+<polyline points="40,82 47.31,81.98 54.62,81.9 61.92,81.78 69.23,81.61 76.54,81.4 83.85,81.13 91.15,80.82 98.46,80.45 105.77,80.04 113.08,79.58 120.38,79.07 127.69,78.52 135,77.91 142.31,77.26 149.62,76.56 156.92,75.81 164.23,75.01 171.54,74.17 178.85,73.27 186.15,72.33 193.46,71.34 200.77,70.3 208.08,69.21 215.38,68.07 222.69,66.89 230,65.66 237.31,64.37 244.62,63.04 251.92,61.67 259.23,60.24 266.54,58.77 273.85,57.24 281.15,55.67 288.46,54.05 295.77,52.38 303.08,50.67 310.38,48.9 317.69,47.09 325,45.23 332.31,43.32 339.62,41.36 346.92,39.35 354.23,37.3 361.54,35.19 368.85,33.04 376.15,30.84 383.46,28.59 390.77,26.29 398.08,23.95 405.38,21.56" class="s2 thick"/>
+<circle cx="405.38" cy="21.56" r="2.44" class="s2f" style="stroke:#ffffff;stroke-width:1.22"/>
+<line x1="40" y1="149.09" x2="420" y2="149.09" class="grid thin"/>
+<text x="36.33" y="151.66" class="s secf num" text-anchor="end">96</text>
+<line x1="40" y1="127.27" x2="420" y2="127.27" class="grid thin"/>
+<text x="36.33" y="129.84" class="s secf num" text-anchor="end">98</text>
+<line x1="40" y1="105.45" x2="420" y2="105.45" class="grid thin"/>
+<text x="36.33" y="108.02" class="s secf num" text-anchor="end">100 %</text>
+<line x1="40" y1="160" x2="420" y2="160" class="zero thin"/>
+<polyline points="40,105.45 47.31,106.28 54.62,107.11 61.92,107.93 69.23,108.76 76.54,109.59 83.85,110.41 91.15,111.24 98.46,112.07 105.77,112.89 113.08,113.72 120.38,114.55 127.69,115.37 135,116.2 142.31,117.02 149.62,117.85 156.92,118.68 164.23,119.5 171.54,120.33 178.85,121.16 186.15,121.98 193.46,122.81 200.77,123.64 208.08,124.46 215.38,125.29 222.69,126.12 230,126.94 237.31,127.77 244.62,128.6 251.92,129.42 259.23,130.25 266.54,131.07 273.85,131.9 281.15,132.73 288.46,133.55 295.77,134.38 303.08,135.21 310.38,136.03 317.69,136.86 325,137.69 332.31,138.51 339.62,139.34 346.92,140.17 354.23,140.99 361.54,141.82 368.85,142.64 376.15,143.47 383.46,144.3 390.77,145.12 398.08,145.95 405.38,146.78" class="s4 thick"/>
+<circle cx="113.08" cy="113.72" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="186.15" cy="121.98" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="259.23" cy="130.25" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="332.31" cy="138.51" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="405.38" cy="146.78" r="2.44" class="s4f" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="40" y="169.17" class="s secf num" text-anchor="middle">0</text>
+<text x="113.08" y="169.17" class="s secf num" text-anchor="middle">5</text>
+<text x="186.15" y="169.17" class="s secf num" text-anchor="middle">10</text>
+<text x="259.23" y="169.17" class="s secf num" text-anchor="middle">15</text>
+<text x="332.31" y="169.17" class="s secf num" text-anchor="middle">20</text>
+<text x="405.38" y="169.17" class="s secf num" text-anchor="middle">25 A</text>
+</g>
+<g transform="translate(0 209.71)">
+<line x1="6" y1="20.75" x2="19.44" y2="20.75" class="s2 thick"/>
+<text x="23.11" y="23.1" class="s">heat, 400 W at 25 A</text>
+<line x1="115.14" y1="20.75" x2="128.58" y2="20.75" class="s4 thick"/>
+<text x="132.25" y="23.1" class="s">efficiency on discharge, 96.2 % at 25 A</text>
+</g>
+</svg>

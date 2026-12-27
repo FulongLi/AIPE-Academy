@@ -81,12 +81,12 @@ brief treatment; `background` assumed or tangential. Lesson statuses: `available
 
 | Track | Module | AIPE status | AIPE lessons | MIT courses covering it | Prerequisite modules |
 | --- | --- | --- | --- | --- | --- |
-| Energy Conversion Fundamentals | `re.conversion` Energy conversion fundamentals | planned | — | MIT 2.60J (core); MIT 22.081J (core); MIT 8.21 (core); MIT 10.626 (partial); MIT 2.627 (partial); MIT EC.S07 (partial); MIT 15.031J (introductory) | `f.quantities`, `f.calculus` |
-| Solar Photovoltaics | `re.pv` Solar PV fundamentals | available | `solar-pv-fundamentals` (available) | MIT 2.627 (core); MIT 8.21 (partial); MIT EC.S07 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory) | `f.electronics`, `f.dc-circuits` |
-| Solar Photovoltaics | `re.mppt` Maximum power point tracking | available | `solar-pv-fundamentals` (available) | MIT EC.S07 (introductory) | `re.pv`, `pe.buck` |
-| Solar Photovoltaics | `re.pv-systems` PV systems, inverters and grid interfaces | planned | — | MIT EC.S07 (core); MIT 2.627 (introductory) | `re.pv`, `re.mppt`, `pe.inverters`, `pe.control` |
-| Energy Storage | `re.storage` Energy storage | planned | — | MIT 10.626 (partial); MIT 2.60J (partial); MIT 22.081J (partial); MIT EC.S07 (partial); MIT 8.21 (introductory) | `pe.topologies` |
-| Energy Storage | `re.batteries` Battery technologies and management | planned | — | MIT 10.626 (core); MIT 2.60J (partial); MIT 22.081J (introductory); MIT EC.S07 (introductory) | `re.storage` |
+| Energy Conversion Fundamentals | `re.conversion` Energy conversion fundamentals | draft | `energy-power-and-conversion-efficiency` (draft); `energy-power-and-conversion-efficiency-zh` (draft) | MIT 2.60J (core); MIT 22.081J (core); MIT 8.21 (core); MIT 10.626 (partial); MIT 2.627 (partial); MIT EC.S07 (partial); MIT 15.031J (introductory) | `f.quantities`, `f.calculus` |
+| Solar Photovoltaics | `re.pv` Solar PV fundamentals | available | `pv-modules-strings-and-partial-shading` (draft); `pv-modules-strings-and-partial-shading-zh` (draft); `solar-pv-fundamentals` (available) | MIT 2.627 (core); MIT 8.21 (partial); MIT EC.S07 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory) | `f.electronics`, `f.dc-circuits` |
+| Solar Photovoltaics | `re.mppt` Maximum power point tracking | available | `maximum-power-point-tracking` (draft); `maximum-power-point-tracking-zh` (draft); `solar-pv-fundamentals` (available) | MIT EC.S07 (introductory) | `re.pv`, `pe.buck` |
+| Solar Photovoltaics | `re.pv-systems` PV systems, inverters and grid interfaces | draft | `pv-inverter-architectures` (draft); `pv-inverter-architectures-zh` (draft); `solar-resource-and-array-yield` (draft); `solar-resource-and-array-yield-zh` (draft) | MIT EC.S07 (core); MIT 2.627 (introductory) | `re.pv`, `re.mppt`, `pe.inverters`, `pe.control` |
+| Energy Storage | `re.storage` Energy storage | draft | `storage-technologies-and-sizing` (draft); `storage-technologies-and-sizing-zh` (draft) | MIT 10.626 (partial); MIT 2.60J (partial); MIT 22.081J (partial); MIT EC.S07 (partial); MIT 8.21 (introductory) | `pe.topologies` |
+| Energy Storage | `re.batteries` Battery technologies and management | draft | `battery-management-and-charging` (draft); `battery-management-and-charging-zh` (draft); `battery-models-and-state-of-charge` (draft); `battery-models-and-state-of-charge-zh` (draft) | MIT 10.626 (core); MIT 2.60J (partial); MIT 22.081J (introductory); MIT EC.S07 (introductory) | `re.storage` |
 | Wind Energy | `re.wind` Wind energy | planned | — | MIT 8.21 (partial); MIT 2.60J (introductory); MIT 22.081J (introductory); MIT 6.685 (introductory) | `re.conversion`, `md.induction-machines`, `pe.rectifiers` |
 | Grid Integration and Energy Systems | `re.integration` Grid integration and stability | planned | — | MIT EC.S07 (introductory) | `re.pv-systems`, `re.storage`, `ps.components` |
 | Grid Integration and Energy Systems | `re.hybrid-systems` Microgrids and hybrid energy systems | planned | — | — | `re.integration`, `re.batteries`, `re.wind` |
@@ -3373,8 +3373,8 @@ Relationships the course structures imply, stated against the taxonomy's module 
 | AIPE module status | Modules |
 | --- | --- |
 | available | 8 |
-| draft | 35 |
+| draft | 42 |
 | outline | 1 |
-| planned | 27 |
+| planned | 20 |
 
 52 of 71 modules have at least one MIT course mapped to them; 8 have an available AIPE lesson. Academic coverage does not imply content completion.

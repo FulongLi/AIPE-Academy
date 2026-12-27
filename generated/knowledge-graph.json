@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 190,
+  "lesson_count": 214,
   "modules": [
     {
       "academic_references": [],
@@ -3004,6 +3004,8 @@
       "id": "re.pv",
       "legacy": {},
       "lessons": [
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
         "solar-pv-fundamentals"
       ],
       "related": [
@@ -3035,6 +3037,8 @@
       "id": "re.mppt",
       "legacy": {},
       "lessons": [
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
         "solar-pv-fundamentals"
       ],
       "parent": "re.pv",
@@ -3070,7 +3074,12 @@
       "domain": "renewable-energy",
       "id": "re.pv-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
+      ],
       "related": [
         "re.system-design",
         "ps.grid-converters"
@@ -3081,7 +3090,7 @@
         "pe.inverters",
         "pe.control"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Arrays, string and central inverters, grid-connected and off-grid PV systems.",
         "zh": "阵列、组串式与集中式逆变器、并网与离网光伏系统。"
@@ -3161,12 +3170,15 @@
       "domain": "renewable-energy",
       "id": "re.storage",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "related": [],
       "requires": [
         "pe.topologies"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Storage technologies and their roles, energy and power ratings, round-trip efficiency, and bidirectional converter interfaces.",
         "zh": "储能技术及其作用、能量与功率额定值、充放电效率，以及双向变换器接口。"
@@ -3199,13 +3211,18 @@
       "domain": "renewable-energy",
       "id": "re.batteries",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
+        "battery-models-and-state-of-charge",
+        "battery-models-and-state-of-charge-zh"
+      ],
       "parent": "re.storage",
       "related": [],
       "requires": [
         "re.storage"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Electrochemical cells, battery chemistries, state of charge, ageing and battery management systems.",
         "zh": "电化学电池、电池体系、荷电状态、老化与电池管理系统。"
@@ -3250,7 +3267,10 @@
       "domain": "renewable-energy",
       "id": "re.conversion",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
       "related": [
         "re.pv",
         "re.wind",
@@ -3260,7 +3280,7 @@
         "f.quantities",
         "f.calculus"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Energy, power and efficiency across physical conversion processes; the resources and limits of renewable energy.",
         "zh": "各类物理转换过程中的能量、功率与效率；可再生能源的资源与极限。"
@@ -3474,14 +3494,19 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.electromechanics",
-      "lessons": [],
+      "lessons": [
+        "force-torque-and-back-emf",
+        "force-torque-and-back-emf-zh",
+        "losses-efficiency-and-ratings-of-machines",
+        "losses-efficiency-and-ratings-of-machines-zh"
+      ],
       "related": [
         "f.electromagnetism"
       ],
       "requires": [
         "f.magnetism"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.",
         "zh": "磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。"
@@ -3496,7 +3521,10 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.transformers",
-      "lessons": [],
+      "lessons": [
+        "transformer-tests-losses-and-regulation",
+        "transformer-tests-losses-and-regulation-zh"
+      ],
       "related": [
         "ps.transformers",
         "pe.magnetics"
@@ -3505,7 +3533,7 @@
         "f.magnetism",
         "f.ac"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.",
         "zh": "理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。"
@@ -3520,13 +3548,16 @@
       "academic_references": [],
       "domain": "machines-and-drives",
       "id": "md.rotating-fields",
-      "lessons": [],
+      "lessons": [
+        "windings-mmf-and-the-rotating-field",
+        "windings-mmf-and-the-rotating-field-zh"
+      ],
       "related": [],
       "requires": [
         "md.electromechanics",
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.",
         "zh": "分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。"

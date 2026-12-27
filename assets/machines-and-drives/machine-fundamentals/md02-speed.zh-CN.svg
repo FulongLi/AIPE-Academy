@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226.36" width="720" height="370.4" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">摩擦和铁耗随转速变化；静止时铜耗和励磁照样消耗功率</title>
+<desc id="figure-desc">四层损耗叠加，横轴为转速，从静止到 1496 rpm。励磁 200 W 和电枢铜耗 384 W 是高度不变的带：静止时合计 584 W，而此时转轴没有任何输出。其上，摩擦损耗与转速成正比，增至 157 W；铁耗随转速的平方增大，增至 150 W。1496 rpm 时合计 891 W。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">摩擦和铁耗随转速变化；静止时铜耗和励磁照样消耗功率</text>
+<text x="6" y="22.55" class="s secf">额定电流 16 A 下，各项损耗（W）叠加后随转速（rpm）的变化</text>
+<g transform="translate(0 24.18)">
+<line x1="46" y1="162" x2="406" y2="162" class="grid thin"/>
+<text x="42.33" y="164.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="87" x2="406" y2="87" class="grid thin"/>
+<text x="42.33" y="89.57" class="s secf num" text-anchor="end">500</text>
+<line x1="46" y1="12" x2="406" y2="12" class="grid thin"/>
+<text x="42.33" y="14.57" class="s secf num" text-anchor="end">1000 W</text>
+<line x1="46" y1="162" x2="406" y2="162" class="zero thin"/>
+<polygon points="46,162 46,74.4 64,73.17 82,71.83 100,70.37 118,68.8 136,67.12 154,65.33 172,63.42 190,61.4 208,59.27 226,57.02 244,54.67 262,52.2 280,49.62 298,46.92 316,44.12 334,41.2 352,38.17 370,35.02 388,31.77 406,28.4 406,162" class="s4f" style="stroke:none"/>
+<polygon points="46,162 46,74.4 64,73.22 82,72.05 100,70.88 118,69.7 136,68.53 154,67.35 172,66.17 190,65 208,63.83 226,62.65 244,61.47 262,60.3 280,59.12 298,57.95 316,56.77 334,55.6 352,54.42 370,53.25 388,52.08 406,50.9 406,162" class="s3f" style="stroke:none"/>
+<polygon points="46,162 46,74.4 64,74.4 82,74.4 100,74.4 118,74.4 136,74.4 154,74.4 172,74.4 190,74.4 208,74.4 226,74.4 244,74.4 262,74.4 280,74.4 298,74.4 316,74.4 334,74.4 352,74.4 370,74.4 388,74.4 406,74.4 406,162" class="s2f" style="stroke:none"/>
+<polygon points="46,162 46,132 64,132 82,132 100,132 118,132 136,132 154,132 172,132 190,132 208,132 226,132 244,132 262,132 280,132 298,132 316,132 334,132 352,132 370,132 388,132 406,132 406,162" class="s1f" style="stroke:none"/>
+<polyline points="46,74.4 64,73.17 82,71.82 100,70.37 118,68.8 136,67.12 154,65.33 172,63.42 190,61.4 208,59.27 226,57.02 244,54.67 262,52.2 280,49.62 298,46.92 316,44.12 334,41.2 352,38.17 370,35.02 388,31.77 406,28.4" class="ink"/>
+<line x1="46" y1="162" x2="406" y2="162" class="zero thin"/>
+<text x="46" y="171.17" class="s secf num" text-anchor="middle">0</text>
+<text x="226" y="171.17" class="s secf num" text-anchor="middle">748</text>
+<text x="406" y="171.17" class="s secf num" text-anchor="middle">1496 rpm</text>
+<circle cx="46" cy="74.4" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<circle cx="406" cy="28.4" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="50.89" y="69.51" class="s num" text-anchor="start">584 W</text>
+<text x="401.11" y="23.51" class="s num" text-anchor="end">891 W</text>
+</g>
+<g transform="translate(0 201.79)">
+<rect x="6" y="12.32" width="6.6" height="6.6" rx="1.22" class="s4f f"/>
+<text x="16.27" y="17.97" class="s">铁耗</text>
+<rect x="44.93" y="12.32" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="55.2" y="17.97" class="s">摩擦</text>
+<rect x="83.87" y="12.32" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="94.13" y="17.97" class="s">电枢铜耗</text>
+<rect x="137.47" y="12.32" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="147.73" y="17.97" class="s">励磁</text>
+</g>
+</svg>

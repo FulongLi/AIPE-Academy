@@ -11,9 +11,9 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 30 | 0 | 4 | 5 |
-| Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
-| **All** | 71 | 5 | 177 | 8 | 34 | 36 |
+| Electric Machines and Drives | 11 | 0 | 8 | 0 | 0 | 12 |
+| Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
+| **All** | 71 | 5 | 201 | 8 | 34 | 24 |
 
 ## 1. Foundations
 
@@ -551,7 +551,7 @@ Requires: `ps.three-phase`.
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Lines and cables: resistance, reactance and voltage drop (`/academy/power-systems/lines-and-cables/`, en) | lesson | draft | Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out | `per-unit-network-and-single-line-diagram` |
-| 线路与电缆：电阻、电抗与电压降 (`/academy/power-systems/lines-and-cables-zh/`, zh-CN) | lesson | draft | 由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容 | `per-unit-network-and-single-line-diagram-zh` |
+| 线路与电缆：电阻、电抗与电压降落 (`/academy/power-systems/lines-and-cables-zh/`, zh-CN) | lesson | draft | 由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容 | `per-unit-network-and-single-line-diagram-zh` |
 
 ### 3.4 Transformers in power networks (`ps.transformers`)
 
@@ -718,41 +718,36 @@ Why this order: Torque and back-EMF from one coil first, with the losses and rat
 
 Requires: `f.magnetism`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Force, torque and back-EMF: one coil in a field: Compute the torque and the induced voltage of a simple machine and show that electrical and mechanical power balance.
-- Losses, efficiency and ratings: what a nameplate promises: Separate the losses of a machine and say what its ratings limit.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Force, torque and back-EMF: one coil in a field (`/academy/machines-and-drives/force-torque-and-back-emf/`, en) | lesson | draft | Compute the force on a conductor, the torque of a coil and the voltage induced in it, and show that the torque constant and the back-EMF constant are one number | `fields-flux-and-induction`, `magnetic-circuits-and-inductance` |
+| 力、转矩与反电动势：磁场中的一个线圈 (`/academy/machines-and-drives/force-torque-and-back-emf-zh/`, zh-CN) | lesson | draft | 计算导体受到的力、线圈的转矩和线圈中感应的电压，并说明转矩常数和反电动势常数是同一个数 | `fields-flux-and-induction-zh`, `magnetic-circuits-and-inductance-zh` |
+| Losses, efficiency and ratings: what a nameplate promises (`/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/`, en) | lesson | draft | Separate the copper, iron and mechanical losses of a machine, say how each grows with load and speed, and compute the efficiency at a load | `force-torque-and-back-emf`, `thermal-networks-and-heatsink-selection` |
+| 损耗、效率与额定值：铭牌承诺了什么 (`/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/`, zh-CN) | lesson | draft | 区分电机的铜耗、铁耗和机械损耗，说出每一项怎样随负载和转速变化，并计算某一负载下的效率 | `force-torque-and-back-emf-zh`, `thermal-networks-and-heatsink-selection-zh` |
 
 ### 4.2 Transformer principles (`md.transformers`)
 
 Requires: `f.magnetism`, `f.ac`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The power transformer: tests, losses and regulation: Obtain the equivalent circuit of a transformer from two tests and compute its efficiency and regulation.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The power transformer: tests, losses and regulation (`/academy/machines-and-drives/transformer-tests-losses-and-regulation/`, en) | lesson | draft | Refer the equivalent circuit of a transformer to one winding, state it in per cent of the rating, and obtain its parameters from the open-circuit test and the short-circuit test | `transformer-design-for-converters`, `phasors-impedance-and-ac-power` |
+| 电力变压器：试验、损耗与电压调整率 (`/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/`, zh-CN) | lesson | draft | 把变压器的等效电路折算到一个绕组，用额定值的百分数表示，并由空载试验和短路试验求出它的参数 | `transformer-design-for-converters-zh`, `phasors-impedance-and-ac-power-zh` |
 
 ### 4.3 Windings and rotating fields (`md.rotating-fields`)
 
 Requires: `md.electromechanics`, `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Windings and the rotating field: Show that three windings 120 degrees apart carrying balanced currents make a field that rotates at synchronous speed.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Windings and the rotating field (`/academy/machines-and-drives/windings-mmf-and-the-rotating-field/`, en) | lesson | draft | Sketch the magnetomotive force of one phase winding round the air gap and name its fundamental | `three-phase-fundamentals`, `magnetic-circuits-and-inductance`, `force-torque-and-back-emf`, `two-level-inverter-switching-states` |
+| 绕组与旋转磁场 (`/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/`, zh-CN) | lesson | draft | 画出一相绕组沿气隙圆周的磁动势，并指出它的基波 | `three-phase-fundamentals`, `magnetic-circuits-and-inductance-zh`, `force-torque-and-back-emf-zh`, `two-level-inverter-switching-states-zh` |
 
 ### 4.4 DC machines (`md.dc-machines`)
 
@@ -870,84 +865,72 @@ Why this order: Energy, power and efficiency first, because every later lesson c
 
 Requires: `f.quantities`, `f.calculus`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Energy, power and efficiency: counting what a source delivers: Compare sources by energy, capacity factor and conversion efficiency.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Energy, power and efficiency: counting what a source delivers (`/academy/renewable-energy/energy-power-and-conversion-efficiency/`, en) | lesson | draft | Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source | `quantities-units-and-estimation`, `rates-areas-and-first-order-equations` |
+| 能量、功率与效率：衡量一个电源能提供多少 (`/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/`, zh-CN) | lesson | draft | 由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数 | `quantities-units-and-estimation-zh`, `rates-areas-and-first-order-equations-zh` |
 
 ### 5.2 Solar PV fundamentals (`re.pv`)
 
 Requires: `f.electronics`, `f.dc-circuits`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Solar PV fundamentals: from photons to the maximum power point (`/academy/renewable-energy/solar-pv-fundamentals/`, en) | lesson | available | Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell | `dc-circuit-fundamentals`, `buck-converter-fundamentals` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Modules, strings and shade: Predict the I-V curve of a string, also with a shaded module and bypass diodes.
-
-</details>
+| Modules, strings and shade (`/academy/renewable-energy/pv-modules-strings-and-partial-shading/`, en) | lesson | draft | Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot | `solar-pv-fundamentals`, `diodes-and-transistors-as-switches` |
+| 组件、组串与遮挡 (`/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/`, zh-CN) | lesson | draft | 由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较 | `solar-pv-fundamentals`, `diodes-and-transistors-as-switches-zh` |
 
 ### 5.3 Maximum power point tracking (`re.mppt`)
 
 Requires: `re.pv`, `pe.buck`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Maximum power point tracking: how the converter finds the point and stays on it: Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Maximum power point tracking: how the converter finds the point and stays on it (`/academy/renewable-energy/maximum-power-point-tracking/`, en) | lesson | draft | Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage | `pv-modules-strings-and-partial-shading`, `boost-converter-fundamentals` |
+| 最大功率点跟踪：变换器如何找到并守住最大功率点 (`/academy/renewable-energy/maximum-power-point-tracking-zh/`, zh-CN) | lesson | draft | 解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压 | `pv-modules-strings-and-partial-shading-zh`, `boost-converter-fundamentals-zh` |
 
 ### 5.4 PV systems, inverters and grid interfaces (`re.pv-systems`)
 
 Requires: `re.pv`, `re.mppt`, `pe.inverters`, `pe.control`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Sun on the array: resource, temperature and yield: Estimate the energy an array yields in a day from irradiance and temperature.
-- From array to grid: system architectures and the DC link: Compare string, central and module-level conversion and state what the grid-side inverter controls.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Sun on the array: resource, temperature and yield (`/academy/renewable-energy/solar-resource-and-array-yield/`, en) | lesson | draft | Say what tilt, orientation and season change in the irradiance an array receives | `pv-modules-strings-and-partial-shading`, `energy-power-and-conversion-efficiency` |
+| 阵列上的阳光：资源、温度与发电量 (`/academy/renewable-energy/solar-resource-and-array-yield-zh/`, zh-CN) | lesson | draft | 说出倾角、朝向和季节怎样改变阵列接收到的辐照度 | `pv-modules-strings-and-partial-shading-zh`, `energy-power-and-conversion-efficiency-zh` |
+| From array to grid: system architectures and the DC link (`/academy/renewable-energy/pv-inverter-architectures/`, en) | lesson | draft | Compare central, string and module-level conversion by what each tracks and what shade costs in each | `solar-resource-and-array-yield`, `maximum-power-point-tracking`, `dq-frame-and-current-loop`, `cascaded-loops-limits-and-anti-windup` |
+| 从阵列到电网：系统结构与直流母线 (`/academy/renewable-energy/pv-inverter-architectures-zh/`, zh-CN) | lesson | draft | 比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少 | `solar-resource-and-array-yield-zh`, `maximum-power-point-tracking-zh`, `dq-frame-and-current-loop-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.5 Energy storage (`re.storage`)
 
 Requires: `pe.topologies`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Storage: energy, power and how often: Describe a store by energy, power and duration and size one for a duty.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Storage: energy, power and how often (`/academy/renewable-energy/storage-technologies-and-sizing/`, en) | lesson | draft | Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration | `energy-power-and-conversion-efficiency`, `steady-state-equivalent-circuit-and-efficiency` |
+| 储能：能量、功率与循环次数 (`/academy/renewable-energy/storage-technologies-and-sizing-zh/`, zh-CN) | lesson | draft | 用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上 | `energy-power-and-conversion-efficiency-zh`, `steady-state-equivalent-circuit-and-efficiency-zh` |
 
 ### 5.6 Battery technologies and management (`re.batteries`)
 
 Requires: `re.storage`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The battery as a circuit: open-circuit voltage, resistance and state of charge: Describe a battery by an equivalent circuit and estimate its state of charge.
-- Battery management: limits, balancing and charging: Explain what a battery management system watches and follow a charge at constant current and constant voltage.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The battery as a circuit: open-circuit voltage, resistance and state of charge (`/academy/renewable-energy/battery-models-and-state-of-charge/`, en) | lesson | draft | Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for | `storage-technologies-and-sizing`, `capacitors-inductors-and-rc-rl-transients` |
+| 把电池看成电路：开路电压、内阻与荷电状态 (`/academy/renewable-energy/battery-models-and-state-of-charge-zh/`, zh-CN) | lesson | draft | 用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么 | `storage-technologies-and-sizing-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Battery management: limits, balancing and charging (`/academy/renewable-energy/battery-management-and-charging/`, en) | lesson | draft | State what a battery management system watches and what it does at a limit | `battery-models-and-state-of-charge`, `cascaded-loops-limits-and-anti-windup` |
+| 电池管理：限值、均衡与充电 (`/academy/renewable-energy/battery-management-and-charging-zh/`, zh-CN) | lesson | draft | 说出电池管理系统监视什么，以及到了限值时它做什么 | `battery-models-and-state-of-charge-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.7 Wind energy (`re.wind`)
 

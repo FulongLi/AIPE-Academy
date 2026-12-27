@@ -13,7 +13,7 @@ Inputs (SI units)
     --reactive     reactive power reference in var, positive when the converter supplies it (default 0, the base case)
     --bandwidth    natural frequency of the PLL in Hz, which the design calls its bandwidth (default: the design's 20 Hz;
                    another value is a variation)
-    --damping      damping ratio of the PLL (default: network_design.PLL_DAMPING where the design holds it, else 0.707, assumed)
+    --damping      damping ratio of the PLL (default: network_design.PLL_DAMPING, 0.707, assumed)
     --jump-deg     phase jump of the grid voltage in degrees (default 20, the test signal of the lesson)
     --settle-band  the PLL counts as settled once the angle error stays within this part of the jump (default 0.02)
     --no-sweep     skip the rows against the bandwidth
@@ -65,7 +65,7 @@ from ps_network import finite, header, q, require, run_cli
 
 MODEL = "aipe-academy-ps-pll-1"
 BANDWIDTHS = (5.0, 7.0, 10.0, 15.0, 20.0, 30.0, 50.0, 100.0)   # Hz: the steps of the interactive figure
-DAMPING = getattr(nd, "PLL_DAMPING", 0.707)                    # the design's damping ratio; 0.707, assumed, until the design holds it
+DAMPING = nd.PLL_DAMPING                                       # the design's damping ratio, assumed
 ASSUMED = list(nd.ASSUMED) + [
     f"The damping ratio of the PLL, {DAMPING:g}, the phase jump of 20 degrees and the settling band of 2 % of the jump are assumed.",
     "The current loop is much faster than the PLL: the currents equal their references on the estimated axes.",

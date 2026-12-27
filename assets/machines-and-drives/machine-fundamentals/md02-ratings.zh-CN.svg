@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 259.27" width="720" height="424.27" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">额定值圈出电机可以长期工作的范围：每个额定值对应一种不同的限制</title>
+<desc id="figure-desc">电枢电流与转速的平面。阴影区域从静止向右、从零电流向上展开。上边界是额定电流 16 A，它对应绕组的温度。右边界略向左倾斜：这是额定电压 400 V 用尽的地方，无电流时为 1592 rpm，额定电流时为 1496 rpm，即额定转速；电压对应绝缘。两条边界的交点是额定点，转轴功率 5.71 kW。上边界以上的一条带标为过载，只允许有限的时间。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">额定值圈出电机可以长期工作的范围：每个额定值对应一种不同的限制</text>
+<text x="6" y="22.55" class="s secf">电枢电流（A）与转速（rpm）：课程传动系统直流电机可以连续运行的区域；假设值</text>
+<g transform="translate(0 23.99)">
+<polygon points="46,73.54 355.19,73.54 342.85,12 46,12" class="t2"/>
+<polygon points="46,172 374.92,172 355.19,73.54 46,73.54" class="t1"/>
+<line x1="46" y1="172" x2="418" y2="172" class="grid thin"/>
+<text x="42.33" y="174.57" class="s secf num" text-anchor="end">0</text>
+<line x1="46" y1="73.54" x2="418" y2="73.54" class="grid thin"/>
+<text x="42.33" y="76.11" class="s secf num" text-anchor="end">16 A</text>
+<line x1="46" y1="172" x2="418" y2="172" class="zero thin"/>
+<line x1="46" y1="172" x2="418" y2="172" class="zero thin"/>
+<text x="46" y="181.17" class="s secf num" text-anchor="middle">0</text>
+<text x="355.19" y="181.17" class="s secf num" text-anchor="middle">1496 rpm</text>
+<polyline points="46,73.54 355.19,73.54" class="s2 thick"/>
+<polyline points="374.92,172 355.19,73.54" class="s1 thick"/>
+<circle cx="355.19" cy="73.54" r="2.44" class="inkf" style="stroke:#ffffff;stroke-width:1.22"/>
+<text x="50.89" y="84.03" class="s" text-anchor="start">额定电流 16 A：</text>
+<text x="50.89" y="93.56" class="s secf" text-anchor="start">温度</text>
+<text x="346.63" y="156.75" class="s" text-anchor="end">额定电压 400 V：</text>
+<text x="346.63" y="166.28" class="s secf" text-anchor="end">绝缘</text>
+<text x="50.89" y="23.44" class="s secf" text-anchor="start">过载：只能持续有限时间</text>
+<text x="361.3" y="76.4" class="s num" text-anchor="start">5.71 kW</text>
+</g>
+<g transform="translate(0 211.61)">
+<line x1="6" y1="15.62" x2="19.44" y2="15.62" class="s2 thick"/>
+<text x="23.11" y="17.97" class="s">电流的限制</text>
+<line x1="73.78" y1="15.62" x2="87.22" y2="15.62" class="s1 thick"/>
+<text x="90.89" y="17.97" class="s">电压的限制</text>
+<text x="6" y="31.53" class="s secf">无电流时，额定电压在 1592 rpm 用尽；额定转速 1496 rpm 是额定电压与额定电流同时达到的转速。还有两种限制不是这个平面</text>
+<text x="6" y="42.17" class="s secf">上的线：额定励磁是铁心饱和之前所能承载的磁通；转子允许的最高转速是机械上的限制，本设计没有给出。</text>
+</g>
+</svg>

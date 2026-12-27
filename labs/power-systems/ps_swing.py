@@ -12,7 +12,7 @@ Purpose
 Inputs (SI units)
     --power             active power G delivers at bus 2 in W (default: its rated 48e3)
     --power-factor      power factor at bus 2 before the fault, lagging (default: its rated 0.8)
-    --terminal-voltage  voltage of bus 2 before the fault in per unit (default: 1.0, the nominal voltage)
+    --terminal-voltage  voltage of bus 2 before the fault in per unit (default: the design's 1.0 pu, which the set holds)
     --inertia-constant  inertia constant of G in s on its own rating (default: the design's 1.0; another value is a
                         variation, not the design)
     --clearing-time     also report the swing for this clearing time in s (default: none)
@@ -227,7 +227,7 @@ class Machine:
         return out
 
 
-def machine(power: float | None = None, power_factor: float = nd.G_POWER_FACTOR, terminal_voltage: float = 1.0,
+def machine(power: float | None = None, power_factor: float = nd.G_POWER_FACTOR, terminal_voltage: float = nd.G_VOLTAGE,
             inertia_constant: float = nd.G_INERTIA_CONSTANT) -> Machine:
     """The checked model. The default power is the rated power of the generator set."""
     rated = nd.G_RATING * nd.G_POWER_FACTOR
@@ -240,7 +240,7 @@ def machine(power: float | None = None, power_factor: float = nd.G_POWER_FACTOR,
     return Machine(power, power_factor, terminal_voltage, inertia_constant)
 
 
-def analyse(power: float | None = None, power_factor: float = nd.G_POWER_FACTOR, terminal_voltage: float = 1.0,
+def analyse(power: float | None = None, power_factor: float = nd.G_POWER_FACTOR, terminal_voltage: float = nd.G_VOLTAGE,
             inertia_constant: float = nd.G_INERTIA_CONSTANT, clearing_time: float | None = None, step: float = 1e-3, sweep: bool = True) -> dict:
     m = machine(power, power_factor, terminal_voltage, inertia_constant)
     finite("the time step", step, least=1e-5, most=5e-3)
@@ -319,7 +319,7 @@ def main() -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--power", type=float, default=None, help="active power at bus 2 in W (default: the rated power of the generator set)")
     parser.add_argument("--power-factor", type=float, default=nd.G_POWER_FACTOR, help="power factor at bus 2 before the fault, lagging (default: %(default)s)")
-    parser.add_argument("--terminal-voltage", type=float, default=1.0, help="voltage of bus 2 before the fault in per unit (default: %(default)s)")
+    parser.add_argument("--terminal-voltage", type=float, default=nd.G_VOLTAGE, help="voltage of bus 2 before the fault in per unit (default: %(default)s)")
     parser.add_argument("--inertia-constant", type=float, default=nd.G_INERTIA_CONSTANT, help="inertia constant in s on the rating of G (default: %(default)s)")
     parser.add_argument("--clearing-time", type=float, default=None, help="also report this clearing time in s (default: none)")
     parser.add_argument("--step", type=float, default=1e-3, help="time step of the simulation in s (default: %(default)s)")
