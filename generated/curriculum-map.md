@@ -10,10 +10,10 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | --- | --- | --- | --- | --- | --- | --- |
 | Foundations | 12 | 1 | 36 | 3 | 1 | 0 |
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
-| Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
+| Power Systems | 15 | 1 | 20 | 0 | 4 | 10 |
 | Electric Machines and Drives | 11 | 0 | 24 | 0 | 0 | 4 |
-| Renewable Energy | 11 | 1 | 0 | 0 | 0 | 15 |
-| **All** | 71 | 5 | 171 | 8 | 34 | 39 |
+| Renewable Energy | 11 | 1 | 16 | 0 | 0 | 7 |
+| **All** | 71 | 5 | 207 | 8 | 34 | 21 |
 
 ## 1. Foundations
 
@@ -535,95 +535,84 @@ Requires: `f.ac`.
 
 Requires: `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The network in per unit: from single-line diagram to impedance diagram: Turn the single-line diagram of a network with two voltage levels into one per-unit impedance diagram.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The network in per unit: from single-line diagram to impedance diagram (`/academy/power-systems/per-unit-network-and-single-line-diagram/`, en) | lesson | draft | Read a single-line diagram: buses, transformer, cables, load, generator, converter and breakers | `three-phase-fundamentals` |
+| 标幺制下的电网：从单线图到阻抗图 (`/academy/power-systems/per-unit-network-and-single-line-diagram-zh/`, zh-CN) | lesson | draft | 读懂单线图：母线、变压器、电缆、负载、发电机、变换器和断路器 | `three-phase-fundamentals` |
 
 ### 3.3 Power system components, transmission and distribution (`ps.components`)
 
 Requires: `ps.three-phase`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Lines and cables: resistance, reactance and voltage drop: Find the voltage drop and the loss of a feeder from the power it carries.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Lines and cables: resistance, reactance and voltage drop (`/academy/power-systems/lines-and-cables/`, en) | lesson | draft | Compute the series impedance and the charging power of a cable from its data per kilometre, and decide when the capacitance may be left out | `per-unit-network-and-single-line-diagram` |
+| 线路与电缆：电阻、电抗与电压降落 (`/academy/power-systems/lines-and-cables-zh/`, zh-CN) | lesson | draft | 由每千米的数据算出电缆的串联阻抗和充电功率，并判断何时可以忽略电容 | `per-unit-network-and-single-line-diagram-zh` |
 
 ### 3.4 Transformers in power networks (`ps.transformers`)
 
 Requires: `ps.three-phase`, `ps.per-unit`, `f.magnetism`, `pe.isolated`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Transformers in the network: connections, vector groups and taps: Predict the ratio and the phase shift of a three-phase transformer, place it in the network and choose a tap.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Transformers in the network: connections, vector groups and taps (`/academy/power-systems/three-phase-transformer-connections/`, en) | lesson | draft | Predict the ratio and the phase shift of star and delta connections and read a vector group such as Dyn11 | `lines-and-cables`, `transformer-design-for-converters` |
+| 电网中的变压器：联结方式、联结组别与分接头 (`/academy/power-systems/three-phase-transformer-connections-zh/`, zh-CN) | lesson | draft | 预测星形和三角形联结的变比与相移，读懂 Dyn11 这样的联结组别 | `lines-and-cables-zh`, `transformer-design-for-converters-zh` |
 
 ### 3.5 Machines in power systems (`ps.machines`)
 
 Requires: `ps.transformers`, `f.magnetism`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- The synchronous generator in the network: a voltage behind a reactance: Find the power angle, the excitation and the reactive power of a generator from its model as a voltage behind a reactance.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The synchronous generator in the network: a voltage behind a reactance (`/academy/power-systems/synchronous-generator-in-the-network/`, en) | lesson | draft | Represent a round-rotor generator as an EMF behind its synchronous reactance and draw its phasor diagram at a given P and Q | `per-unit-network-and-single-line-diagram`, `phasors-impedance-and-ac-power` |
+| 电网中的同步发电机：电抗后的电动势 (`/academy/power-systems/synchronous-generator-in-the-network-zh/`, zh-CN) | lesson | draft | 把隐极发电机表示为同步电抗后的电动势，并画出给定 P 和 Q 下的相量图 | `per-unit-network-and-single-line-diagram-zh`, `phasors-impedance-and-ac-power-zh` |
 
 ### 3.6 Power flow (`ps.power-flow`)
 
 Requires: `ps.three-phase`, `ps.per-unit`, `f.computation`, `f.linear-algebra`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The power-flow problem and the bus admittance matrix: Build the bus admittance matrix of a small network and write the power-flow equations.
-- Newton-Raphson power flow: voltages, flows and losses: Solve the course network in Python and interpret voltages, flows and losses.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The power-flow problem and the bus admittance matrix (`/academy/power-systems/power-flow-problem-and-bus-admittance/`, en) | lesson | draft | Build the bus admittance matrix of a small network from its branches | `lines-and-cables`, `three-phase-transformer-connections`, `vectors-matrices-and-state-space` |
+| 潮流问题与节点导纳矩阵 (`/academy/power-systems/power-flow-problem-and-bus-admittance-zh/`, zh-CN) | lesson | draft | 由支路建立小型电网的节点导纳矩阵 | `lines-and-cables-zh`, `three-phase-transformer-connections-zh`, `vectors-matrices-and-state-space-zh` |
+| Newton-Raphson power flow: voltages, flows and losses (`/academy/power-systems/newton-raphson-power-flow/`, en) | lesson | draft | Explain one Newton step: mismatch, Jacobian matrix, correction | `power-flow-problem-and-bus-admittance`, `synchronous-generator-in-the-network`, `python-for-engineering-calculations` |
+| 牛顿-拉夫逊潮流：电压、潮流与损耗 (`/academy/power-systems/newton-raphson-power-flow-zh/`, zh-CN) | lesson | draft | 解释牛顿法的一步：不平衡量、雅可比矩阵、修正量 | `power-flow-problem-and-bus-admittance-zh`, `synchronous-generator-in-the-network-zh`, `python-for-engineering-calculations-zh` |
 
 ### 3.7 Fault analysis and symmetrical components (`ps.faults`)
 
 Requires: `ps.power-flow`.
 
-**0 of 3 lessons written** · 0 website articles · 3 planned
+**3 of 3 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 3</summary>
-
-- Three-phase faults and the short-circuit level: Compute the three-phase fault current and the short-circuit level at a bus from a Thévenin equivalent.
-- Symmetrical components: three balanced sets for one unbalanced one: Decompose an unbalanced set into positive, negative and zero sequence and draw the sequence networks.
-- Unbalanced faults: one phase to earth, two phases, two phases to earth: Compute the currents of the unbalanced faults from the connected sequence networks.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Three-phase faults and the short-circuit level (`/academy/power-systems/symmetrical-fault-currents/`, en) | lesson | draft | Reduce the network seen from a fault to one source behind one impedance and compute the fault current | `lines-and-cables`, `three-phase-transformer-connections`, `synchronous-generator-in-the-network`, `capacitors-inductors-and-rc-rl-transients` |
+| 三相短路与短路容量 (`/academy/power-systems/symmetrical-fault-currents-zh/`, zh-CN) | lesson | draft | 把从故障点看进去的电网化简为一个阻抗后面的一个电源，并计算短路电流 | `lines-and-cables-zh`, `three-phase-transformer-connections-zh`, `synchronous-generator-in-the-network-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Symmetrical components: three balanced sets for one unbalanced one (`/academy/power-systems/symmetrical-components/`, en) | lesson | draft | Decompose three unbalanced phasors into positive-, negative- and zero-sequence sets and put them together again | `three-phase-transformer-connections`, `complex-numbers-for-ac-circuits` |
+| 对称分量法：把一组不对称量分解为三组对称量 (`/academy/power-systems/symmetrical-components-zh/`, zh-CN) | lesson | draft | 把三个不对称相量分解为正序、负序和零序三组，再把它们合成回去 | `three-phase-transformer-connections-zh`, `complex-numbers-for-ac-circuits-zh` |
+| Unbalanced faults: one phase to earth, two phases, two phases to earth (`/academy/power-systems/unbalanced-faults/`, en) | lesson | draft | Connect the sequence networks for each kind of fault and compute the fault currents | `symmetrical-components`, `symmetrical-fault-currents` |
+| 不对称故障：单相接地、两相短路与两相接地 (`/academy/power-systems/unbalanced-faults-zh/`, zh-CN) | lesson | draft | 按每种故障类型连接序网络并计算短路电流 | `symmetrical-components-zh`, `symmetrical-fault-currents-zh` |
 
 ### 3.8 Protection and relaying (`ps.protection`)
 
 Requires: `ps.faults`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Overcurrent protection: seeing a fault and clearing it in order: Set and grade two overcurrent relays on a radial feeder.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Overcurrent protection: seeing a fault and clearing it in order (`/academy/power-systems/overcurrent-protection-and-coordination/`, en) | lesson | draft | State what protection has to do and name its parts: instrument transformer, relay, breaker, fuse | `symmetrical-fault-currents`, `unbalanced-faults` |
+| 过电流保护：发现故障并按顺序切除 (`/academy/power-systems/overcurrent-protection-and-coordination-zh/`, zh-CN) | lesson | draft | 说出保护要完成什么任务，并说出它的组成部分：互感器、继电器、断路器、熔断器 | `symmetrical-fault-currents-zh`, `unbalanced-faults-zh` |
 
 ### 3.9 Power system stability and dynamics (`ps.stability`)
 
@@ -817,8 +806,8 @@ Requires: `md.rotating-fields`, `ps.machines`.
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
-| The synchronous machine: a rotor locked to the field (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/`, en) | lesson | draft | Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed | `windings-mmf-and-the-rotating-field` |
-| 同步电机：与旋转磁场同步的转子 (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/`, zh-CN) | lesson | draft | 说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转 | `windings-mmf-and-the-rotating-field-zh` |
+| The synchronous machine: a rotor locked to the field (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/`, en) | lesson | draft | Explain how the fields of rotor and stator make a torque that depends on the angle between them, and why the rotor must turn at synchronous speed | `windings-mmf-and-the-rotating-field`, `synchronous-generator-in-the-network` |
+| 同步电机：与旋转磁场同步的转子 (`/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/`, zh-CN) | lesson | draft | 说明转子磁场和定子磁场怎样产生随两者夹角变化的转矩，以及转子为什么必须以同步转速旋转 | `windings-mmf-and-the-rotating-field-zh`, `synchronous-generator-in-the-network-zh` |
 
 ### 4.9 Permanent-magnet synchronous machines (`md.pmsm`)
 
@@ -867,84 +856,72 @@ Why this order: Energy, power and efficiency first, because every later lesson c
 
 Requires: `f.quantities`, `f.calculus`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Energy, power and efficiency: counting what a source delivers: Compare sources by energy, capacity factor and conversion efficiency.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Energy, power and efficiency: counting what a source delivers (`/academy/renewable-energy/energy-power-and-conversion-efficiency/`, en) | lesson | draft | Compute the energy of a day from a power curve, and from it the full-load hours and the capacity factor of a source | `quantities-units-and-estimation`, `rates-areas-and-first-order-equations` |
+| 能量、功率与效率：衡量一个电源能提供多少 (`/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/`, zh-CN) | lesson | draft | 由功率曲线计算一天的能量，并由此得到一个电源的满发小时数和容量系数 | `quantities-units-and-estimation-zh`, `rates-areas-and-first-order-equations-zh` |
 
 ### 5.2 Solar PV fundamentals (`re.pv`)
 
 Requires: `f.electronics`, `f.dc-circuits`.
 
-**1 of 2 lessons written** · 0 website articles · 1 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
 | Lesson | Kind | Availability | After this you can | Needs |
 | --- | --- | --- | --- | --- |
 | Solar PV fundamentals: from photons to the maximum power point (`/academy/renewable-energy/solar-pv-fundamentals/`, en) | lesson | available | Explain photovoltaic energy conversion and the current-source-plus-diode picture of a solar cell | `dc-circuit-fundamentals`, `buck-converter-fundamentals` |
-
-<details><summary>Planned, not written: 1</summary>
-
-- Modules, strings and shade: Predict the I-V curve of a string, also with a shaded module and bypass diodes.
-
-</details>
+| Modules, strings and shade (`/academy/renewable-energy/pv-modules-strings-and-partial-shading/`, en) | lesson | draft | Build the curve of a string and of an array from the curve of a module, and check the string against the voltage of its converter, cold and hot | `solar-pv-fundamentals`, `diodes-and-transistors-as-switches` |
+| 组件、组串与遮挡 (`/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/`, zh-CN) | lesson | draft | 由组件的曲线得到组串和阵列的曲线，并在低温和高温下把组串电压与变换器的电压作比较 | `solar-pv-fundamentals`, `diodes-and-transistors-as-switches-zh` |
 
 ### 5.3 Maximum power point tracking (`re.mppt`)
 
 Requires: `re.pv`, `pe.buck`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Maximum power point tracking: how the converter finds the point and stays on it: Follow perturb-and-observe and incremental-conductance tracking on a converter-fed array.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Maximum power point tracking: how the converter finds the point and stays on it (`/academy/renewable-energy/maximum-power-point-tracking/`, en) | lesson | draft | Explain why a fixed load misses the maximum power point and how the duty cycle of a boost converter sets the array voltage | `pv-modules-strings-and-partial-shading`, `boost-converter-fundamentals` |
+| 最大功率点跟踪：变换器如何找到并守住最大功率点 (`/academy/renewable-energy/maximum-power-point-tracking-zh/`, zh-CN) | lesson | draft | 解释为什么固定负载对不准最大功率点，以及 Boost 变换器的占空比怎样决定阵列电压 | `pv-modules-strings-and-partial-shading-zh`, `boost-converter-fundamentals-zh` |
 
 ### 5.4 PV systems, inverters and grid interfaces (`re.pv-systems`)
 
 Requires: `re.pv`, `re.mppt`, `pe.inverters`, `pe.control`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- Sun on the array: resource, temperature and yield: Estimate the energy an array yields in a day from irradiance and temperature.
-- From array to grid: system architectures and the DC link: Compare string, central and module-level conversion and state what the grid-side inverter controls.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Sun on the array: resource, temperature and yield (`/academy/renewable-energy/solar-resource-and-array-yield/`, en) | lesson | draft | Say what tilt, orientation and season change in the irradiance an array receives | `pv-modules-strings-and-partial-shading`, `energy-power-and-conversion-efficiency` |
+| 阵列上的阳光：资源、温度与发电量 (`/academy/renewable-energy/solar-resource-and-array-yield-zh/`, zh-CN) | lesson | draft | 说出倾角、朝向和季节怎样改变阵列接收到的辐照度 | `pv-modules-strings-and-partial-shading-zh`, `energy-power-and-conversion-efficiency-zh` |
+| From array to grid: system architectures and the DC link (`/academy/renewable-energy/pv-inverter-architectures/`, en) | lesson | draft | Compare central, string and module-level conversion by what each tracks and what shade costs in each | `solar-resource-and-array-yield`, `maximum-power-point-tracking`, `dq-frame-and-current-loop`, `cascaded-loops-limits-and-anti-windup` |
+| 从阵列到电网：系统结构与直流母线 (`/academy/renewable-energy/pv-inverter-architectures-zh/`, zh-CN) | lesson | draft | 比较集中式、组串式和组件级变换：各自跟踪什么，遮挡在其中各损失多少 | `solar-resource-and-array-yield-zh`, `maximum-power-point-tracking-zh`, `dq-frame-and-current-loop-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.5 Energy storage (`re.storage`)
 
 Requires: `pe.topologies`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- Storage: energy, power and how often: Describe a store by energy, power and duration and size one for a duty.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| Storage: energy, power and how often (`/academy/renewable-energy/storage-technologies-and-sizing/`, en) | lesson | draft | Describe a store by its energy, its power, its duration and its round-trip efficiency, and place the kinds of storage on a map of power against duration | `energy-power-and-conversion-efficiency`, `steady-state-equivalent-circuit-and-efficiency` |
+| 储能：能量、功率与循环次数 (`/academy/renewable-energy/storage-technologies-and-sizing-zh/`, zh-CN) | lesson | draft | 用能量、功率、持续时间和往返效率描述一个储能，并把各类储能放到功率与持续时间的图上 | `energy-power-and-conversion-efficiency-zh`, `steady-state-equivalent-circuit-and-efficiency-zh` |
 
 ### 5.6 Battery technologies and management (`re.batteries`)
 
 Requires: `re.storage`.
 
-**0 of 2 lessons written** · 0 website articles · 2 planned
+**2 of 2 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 2</summary>
-
-- The battery as a circuit: open-circuit voltage, resistance and state of charge: Describe a battery by an equivalent circuit and estimate its state of charge.
-- Battery management: limits, balancing and charging: Explain what a battery management system watches and follow a charge at constant current and constant voltage.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| The battery as a circuit: open-circuit voltage, resistance and state of charge (`/academy/renewable-energy/battery-models-and-state-of-charge/`, en) | lesson | draft | Describe a cell by its open-circuit voltage against state of charge, a series resistance and one RC pair, and say what each stands for | `storage-technologies-and-sizing`, `capacitors-inductors-and-rc-rl-transients` |
+| 把电池看成电路：开路电压、内阻与荷电状态 (`/academy/renewable-energy/battery-models-and-state-of-charge-zh/`, zh-CN) | lesson | draft | 用随荷电状态变化的开路电压、一个串联电阻和一个 RC 环节描述单体，并说出各自代表什么 | `storage-technologies-and-sizing-zh`, `capacitors-inductors-and-rc-rl-transients-zh` |
+| Battery management: limits, balancing and charging (`/academy/renewable-energy/battery-management-and-charging/`, en) | lesson | draft | State what a battery management system watches and what it does at a limit | `battery-models-and-state-of-charge`, `cascaded-loops-limits-and-anti-windup` |
+| 电池管理：限值、均衡与充电 (`/academy/renewable-energy/battery-management-and-charging-zh/`, zh-CN) | lesson | draft | 说出电池管理系统监视什么，以及到了限值时它做什么 | `battery-models-and-state-of-charge-zh`, `cascaded-loops-limits-and-anti-windup-zh` |
 
 ### 5.7 Wind energy (`re.wind`)
 

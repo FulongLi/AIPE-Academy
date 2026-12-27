@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 302.96" width="720" height="495.75" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">A solution balances: what enters a bus leaves it, and what enters the network is used or lost</title>
+<desc id="figure-desc">Four horizontal bars on a scale from 0 to 50 kW. Into bus 2 come 31.79 kW from the transformer and 9.96 kW from cable B, 41.75 kW together; out of bus 2 go 41.75 kW into cable A, the same. Into the network come 31.93 kW from the grid and 10.00 kW from the converter, 41.93 kW together; out of it go 40.00 kW to the load and 1.93 kW of losses, the same.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">A solution balances: what enters a bus leaves it, and what enters the network is</text>
+<text x="6" y="23.83" class="t">used or lost</text>
+<text x="6" y="34.47" class="s secf">Active power in kW of the base case: into and out of bus 2, and into and out of the whole network. A</text>
+<text x="6" y="45.1" class="s secf">calculation on assumed data, not a measurement</text>
+<g transform="translate(0 48.28)">
+<line x1="58" y1="6.27" x2="58" y2="186.27" class="grid thin"/>
+<line x1="125.64" y1="6.27" x2="125.64" y2="186.27" class="grid thin"/>
+<line x1="193.27" y1="6.27" x2="193.27" y2="186.27" class="grid thin"/>
+<line x1="260.91" y1="6.27" x2="260.91" y2="186.27" class="grid thin"/>
+<line x1="328.55" y1="6.27" x2="328.55" y2="186.27" class="grid thin"/>
+<line x1="396.18" y1="6.27" x2="396.18" y2="186.27" class="grid thin"/>
+<text x="58" y="195.43" class="s secf num" text-anchor="middle">0</text>
+<text x="125.64" y="195.43" class="s secf num" text-anchor="middle">10</text>
+<text x="193.27" y="195.43" class="s secf num" text-anchor="middle">20</text>
+<text x="260.91" y="195.43" class="s secf num" text-anchor="middle">30</text>
+<text x="328.55" y="195.43" class="s secf num" text-anchor="middle">40</text>
+<text x="396.18" y="195.43" class="s secf num" text-anchor="middle">50 kW</text>
+<line x1="58" y1="186.27" x2="430" y2="186.27" class="zero thin"/>
+<text x="58" y="17.6" class="s num" text-anchor="start">into bus 2: 31.79 kW + 9.96 kW</text>
+<rect x="58" y="21.27" width="214" height="25" rx="0" class="s1f" style="stroke:none"/>
+<rect x="273" y="21.27" width="66.36" height="25" rx="0" class="s2f" style="stroke:none"/>
+<text x="344.02" y="36.33" class="s num" text-anchor="start">41.75 kW</text>
+<text x="58" y="61.6" class="s num" text-anchor="start">out of bus 2, into cable A</text>
+<rect x="58" y="65.27" width="281.36" height="25" rx="0" class="s3f" style="stroke:none"/>
+<text x="344.02" y="80.33" class="s num" text-anchor="start">41.75 kW</text>
+<text x="58" y="105.6" class="s num" text-anchor="start">into the network: 31.93 kW + 10.00 kW</text>
+<rect x="58" y="109.27" width="214.97" height="25" rx="0" class="s1f" style="stroke:none"/>
+<rect x="273.97" y="109.27" width="66.64" height="25" rx="0" class="s2f" style="stroke:none"/>
+<text x="345.27" y="124.33" class="s num" text-anchor="start">41.93 kW</text>
+<text x="58" y="149.6" class="s num" text-anchor="start">out: load 40.00 kW + losses 1.93 kW</text>
+<rect x="58" y="153.27" width="269.55" height="25" rx="0" class="s3f" style="stroke:none"/>
+<rect x="328.55" y="153.27" width="12.06" height="25" rx="0" class="s4f" style="stroke:none"/>
+<text x="345.27" y="168.33" class="s num" text-anchor="start">41.93 kW</text>
+</g>
+<g transform="translate(0 250.16)">
+<rect x="6" y="17.45" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="23.1" class="s">from the grid, through T1</text>
+<rect x="132.93" y="17.45" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="143.2" y="23.1" class="s">from the converter</text>
+<rect x="231.12" y="17.45" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="241.39" y="23.1" class="s">towards the load</text>
+<rect x="321.09" y="17.45" width="6.6" height="6.6" rx="1.22" class="s4f f"/>
+<text x="331.36" y="23.1" class="s">losses</text>
+<text x="6" y="36.67" class="s secf">Reactive power balances in the same way: 20.38 kvar from the grid is 19.37 kvar of the load and</text>
+<text x="6" y="47.3" class="s secf">1.00 kvar taken by the reactances.</text>
+</g>
+</svg>

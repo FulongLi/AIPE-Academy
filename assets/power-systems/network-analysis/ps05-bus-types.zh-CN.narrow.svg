@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 753.99" width="290" height="496.95" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">每条母线有四个量，其中两个是给定的；母线的类型决定是哪两个</title>
+<desc id="figure-desc">两张表，各四行（每条母线一行）、四列：有功功率、无功功率、电压幅值和相角。基本工况下母线 1 是平衡节点，给定电压 1 和相角 0；母线 2、3、4 是 PQ 节点，两个功率都给定，剩下 6 个圆圈，对应 6 个方程。发电机组投入后，母线 2 变成 PV 节点，给定有功功率和电压幅值：5 个圆圈，对应 5 个方程。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">每条母线有四个量，其中两个是给定的；母线的</text>
+<text x="6" y="51.28" class="t">类型决定是哪两个</text>
+<text x="6" y="75.48" class="s secf">课程网络各母线的注入有功功率 P、无功功率 Q（以</text>
+<text x="6" y="99.68" class="s secf">100 kVA 为基准的标幺值）、电压幅值（标幺值）和相</text>
+<text x="6" y="123.88" class="s secf">角：给定的量写出数值，要由方程求出的量画圆圈，事后</text>
+<text x="6" y="148.08" class="s secf">才得到的量画短横。假设数据，不是测量值</text>
+<g transform="translate(0 157.49)">
+<text x="6" y="26.7" class="s" text-anchor="start">基本工况：发电机组断开</text>
+<text x="185.5" y="56.74" class="s secf" text-anchor="middle"><tspan font-style="italic">P</tspan></text>
+<text x="256.5" y="56.74" class="s secf" text-anchor="middle"><tspan font-style="italic">Q</tspan></text>
+<text x="327.5" y="56.74" class="s secf" text-anchor="middle">|<tspan font-style="italic">V</tspan>|</text>
+<text x="398.5" y="56.74" class="s secf" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="6" y1="65.09" x2="434" y2="65.09" class="zero thin"/>
+<text x="6" y="90.12" class="s" text-anchor="start">母线 1 · 平衡</text>
+<line x1="176.4" y1="84.28" x2="194.6" y2="84.28" class="sec"/>
+<line x1="247.4" y1="84.28" x2="265.6" y2="84.28" class="sec"/>
+<text x="327.5" y="90.12" class="s num" text-anchor="middle">1</text>
+<text x="398.5" y="90.12" class="s num" text-anchor="middle">0°</text>
+<text x="6" y="123.5" class="s" text-anchor="start">母线 2 · PQ</text>
+<text x="185.5" y="123.5" class="s num" text-anchor="middle">0</text>
+<text x="256.5" y="123.5" class="s num" text-anchor="middle">0</text>
+<circle cx="327.5" cy="117.66" r="6.83" class="s2"/>
+<circle cx="398.5" cy="117.66" r="6.83" class="s2"/>
+<text x="6" y="156.88" class="s" text-anchor="start">母线 3 · PQ</text>
+<text x="185.5" y="156.88" class="s num" text-anchor="middle">−0.4</text>
+<text x="256.5" y="156.88" class="s num" text-anchor="middle">−0.194</text>
+<circle cx="327.5" cy="151.04" r="6.83" class="s2"/>
+<circle cx="398.5" cy="151.04" r="6.83" class="s2"/>
+<text x="6" y="190.26" class="s" text-anchor="start">母线 4 · PQ</text>
+<text x="185.5" y="190.26" class="s num" text-anchor="middle">0.1</text>
+<text x="256.5" y="190.26" class="s num" text-anchor="middle">0</text>
+<circle cx="327.5" cy="184.42" r="6.83" class="s2"/>
+<circle cx="398.5" cy="184.42" r="6.83" class="s2"/>
+<text x="6" y="216.97" class="num" text-anchor="start">圆圈：6 个 · 母线 2 到 4 给定的功率：6 个</text>
+<text x="6" y="260.36" class="s" text-anchor="start">发电机组投入，维持母线 2 的电压</text>
+<text x="185.5" y="290.4" class="s secf" text-anchor="middle"><tspan font-style="italic">P</tspan></text>
+<text x="256.5" y="290.4" class="s secf" text-anchor="middle"><tspan font-style="italic">Q</tspan></text>
+<text x="327.5" y="290.4" class="s secf" text-anchor="middle">|<tspan font-style="italic">V</tspan>|</text>
+<text x="398.5" y="290.4" class="s secf" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+<line x1="6" y1="298.74" x2="434" y2="298.74" class="zero thin"/>
+<text x="6" y="323.78" class="s" text-anchor="start">母线 1 · 平衡</text>
+<line x1="176.4" y1="317.94" x2="194.6" y2="317.94" class="sec"/>
+<line x1="247.4" y1="317.94" x2="265.6" y2="317.94" class="sec"/>
+<text x="327.5" y="323.78" class="s num" text-anchor="middle">1</text>
+<text x="398.5" y="323.78" class="s num" text-anchor="middle">0°</text>
+<rect x="3" y="333.13" width="434" height="32.71" rx="4.55" class="accent"/>
+<text x="6" y="357.16" class="s" text-anchor="start">母线 2 · PV</text>
+<text x="185.5" y="357.16" class="s num" text-anchor="middle">0.3</text>
+<line x1="247.4" y1="351.32" x2="265.6" y2="351.32" class="sec"/>
+<text x="327.5" y="357.16" class="s num" text-anchor="middle">1</text>
+<circle cx="398.5" cy="351.32" r="6.83" class="s2"/>
+<text x="6" y="390.54" class="s" text-anchor="start">母线 3 · PQ</text>
+<text x="185.5" y="390.54" class="s num" text-anchor="middle">−0.4</text>
+<text x="256.5" y="390.54" class="s num" text-anchor="middle">−0.194</text>
+<circle cx="327.5" cy="384.7" r="6.83" class="s2"/>
+<circle cx="398.5" cy="384.7" r="6.83" class="s2"/>
+<text x="6" y="423.92" class="s" text-anchor="start">母线 4 · PQ</text>
+<text x="185.5" y="423.92" class="s num" text-anchor="middle">0.1</text>
+<text x="256.5" y="423.92" class="s num" text-anchor="middle">0</text>
+<circle cx="327.5" cy="418.08" r="6.83" class="s2"/>
+<circle cx="398.5" cy="418.08" r="6.83" class="s2"/>
+<text x="6" y="450.62" class="num" text-anchor="start">圆圈：5 个 · 母线 2 到 4 给定的功率：5 个</text>
+<circle cx="13.59" cy="484.83" r="6.83" class="s2"/>
+<text x="27.24" y="490.68" class="s" text-anchor="start">方程的未知量</text>
+<line x1="6" y1="511.54" x2="24.21" y2="511.54" class="sec"/>
+<text x="33.31" y="517.38" class="s" text-anchor="start">电压求出后才得到</text>
+</g>
+<g transform="translate(0 690.65)">
+<text x="6" y="25.87" class="s secf">功率指注入功率：负载为负。母线 3 的负载和母线 4 的</text>
+<text x="6" y="50.07" class="s secf">变换器取自假设的课程设计。</text>
+</g>
+</svg>

@@ -84,7 +84,14 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
+        "battery-models-and-state-of-charge",
+        "battery-models-and-state-of-charge-zh",
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "level": [
         "Graduate"
       ],
@@ -1364,7 +1371,11 @@
         "Problem Set Solutions"
       ],
       "lessons": [
-        "solar-pv-fundamentals"
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
+        "solar-pv-fundamentals",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
       ],
       "level": [
         "Undergraduate"
@@ -1539,7 +1550,12 @@
         "Written Assignments",
         "Problem Sets"
       ],
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh",
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "level": [
         "Undergraduate",
         "Graduate"
@@ -2646,11 +2662,31 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "lines-and-cables",
+        "lines-and-cables-zh",
         "magnetic-circuits-and-inductance",
         "magnetic-circuits-and-inductance-zh",
+        "newton-raphson-power-flow",
+        "newton-raphson-power-flow-zh",
+        "overcurrent-protection-and-coordination",
+        "overcurrent-protection-and-coordination-zh",
+        "per-unit-network-and-single-line-diagram",
+        "per-unit-network-and-single-line-diagram-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
-        "three-phase-fundamentals"
+        "power-flow-problem-and-bus-admittance",
+        "power-flow-problem-and-bus-admittance-zh",
+        "symmetrical-components",
+        "symmetrical-components-zh",
+        "symmetrical-fault-currents",
+        "symmetrical-fault-currents-zh",
+        "synchronous-generator-in-the-network",
+        "synchronous-generator-in-the-network-zh",
+        "three-phase-fundamentals",
+        "three-phase-transformer-connections",
+        "three-phase-transformer-connections-zh",
+        "unbalanced-faults",
+        "unbalanced-faults-zh"
       ],
       "level": [
         "Undergraduate"
@@ -3533,6 +3569,8 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
         "boost-converter-fundamentals",
         "boost-converter-fundamentals-zh",
         "buck-boost-converter-fundamentals",
@@ -3576,6 +3614,8 @@
         "llc-gain-curve-fundamentals-zh",
         "loss-breakdown-and-efficiency-curves",
         "loss-breakdown-and-efficiency-curves-zh",
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
         "mosfet-and-igbt-structure",
         "mosfet-and-igbt-structure-zh",
         "multilevel-inverters",
@@ -3586,6 +3626,8 @@
         "power-diodes-and-reverse-recovery-zh",
         "power-factor-correction-boost-rectifier",
         "power-factor-correction-boost-rectifier-zh",
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
         "reading-a-power-device-datasheet",
         "reading-a-power-device-datasheet-zh",
         "safe-operating-area",
@@ -4602,7 +4644,10 @@
       "learning_resource_types": [
         "Lecture Notes"
       ],
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -4791,7 +4836,15 @@
         "Activity Assignments"
       ],
       "lessons": [
-        "solar-pv-fundamentals"
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
+        "solar-pv-fundamentals",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
       ],
       "level": [
         "Undergraduate"

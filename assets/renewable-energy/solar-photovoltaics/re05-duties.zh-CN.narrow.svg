@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 376.78" width="290" height="248.33" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">除了传递功率，逆变器还要跟随电网、限制电流，并在必要时脱开</title>
+<desc id="figure-desc">一幅自左向右的单线图：直流母线、逆变器、滤波器、断路器和电网。下方名为控制器的方框取得断路器电网侧的电压和逆变器电流，向逆变器发出开关信号，向断路器发出指令。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">除了传递功率，逆变器还要跟随电网、限制电</text>
+<text x="6" y="51.28" class="t">流，并在必要时脱开</text>
+<text x="6" y="75.48" class="s secf">电站并网侧的单线图，以及控制器取得和给出的信号</text>
+<g transform="translate(0 85.68)">
+<rect x="106.47" y="157" width="255" height="75" rx="6.07" class="accent f"/>
+<text x="233.97" y="179.48" class="s" text-anchor="middle">控制器</text>
+<text x="233.97" y="200.34" class="s secf" text-anchor="middle">同步、限流</text>
+<text x="233.97" y="221.2" class="s secf" text-anchor="middle">脱网</text>
+<polyline points="46.47,67 91.47,67" class="ink"/>
+<polyline points="151.47,67 181.47,67" class="ink"/>
+<polyline points="241.47,67 271.47,67" class="ink"/>
+<polyline points="331.47,67 376.47,67" class="ink"/>
+<rect x="43.51" y="22" width="5.92" height="90" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 91.47 67 L 95.22 67" class="ink"/>
+<path d="M 147.72 67 L 151.47 67" class="ink"/>
+<path d="M 95.22 93.25 L 95.22 40.75 L 147.72 40.75 L 147.72 93.25 Z" class="ink"/>
+<path d="M 95.22 93.25 L 147.72 40.75" class="ink"/>
+<text x="103.28" y="56.07" class="s" text-anchor="middle">=</text>
+<text x="134.66" y="89.95" class="s" text-anchor="middle">3~</text>
+<path d="M 181.47 67 L 192.72 67" class="ink"/>
+<path d="M 230.22 67 L 241.47 67" class="ink"/>
+<path d="M 192.72 73 L 192.72 61 L 230.22 61 L 230.22 73 Z" class="ink"/>
+<path d="M 271.47 67 L 292.47 67" class="ink"/>
+<path d="M 310.47 67 L 331.47 67" class="ink"/>
+<path d="M 292.47 76 L 292.47 58 L 310.47 58 L 310.47 76 Z" class="ink"/>
+<path d="M 376.47 67 L 383.97 67" class="ink"/>
+<path d="M 383.97 82 L 383.97 52 L 413.97 52 L 413.97 82 Z" class="ink"/>
+<path d="M 398.97 82 L 383.97 67" class="ink"/>
+<path d="M 413.97 82 L 383.97 52" class="ink"/>
+<path d="M 413.97 67 L 398.97 52" class="ink"/>
+<path d="M 383.97 67 L 398.97 52" class="ink"/>
+<path d="M 383.97 82 L 413.97 52" class="ink"/>
+<path d="M 398.97 82 L 413.97 67" class="ink"/>
+<line x1="166.47" y1="67" x2="166.47" y2="146.38" class="s2"/>
+<polygon points="166.47,157 170.93,146.38 162.01,146.38" class="s2f" style="stroke:none"/>
+<line x1="346.47" y1="67" x2="346.47" y2="146.38" class="s2"/>
+<polygon points="346.47,157 350.93,146.38 342.01,146.38" class="s2f" style="stroke:none"/>
+<line x1="121.47" y1="157" x2="121.47" y2="107.62" class="s1"/>
+<polygon points="121.47,97 117.01,107.62 125.93,107.62" class="s1f" style="stroke:none"/>
+<line x1="301.47" y1="157" x2="301.47" y2="92.62" class="s1"/>
+<polygon points="301.47,82 297.01,92.62 305.93,92.62" class="s1f" style="stroke:none"/>
+<text x="61.47" y="136.19" class="" text-anchor="middle">直流母线</text>
+<text x="121.47" y="27.58" class="" text-anchor="middle">逆变器</text>
+<text x="211.47" y="47.83" class="" text-anchor="middle">滤波器</text>
+<text x="301.47" y="44.83" class="" text-anchor="middle">断路器</text>
+<text x="395.22" y="38.83" class="" text-anchor="middle">电网</text>
+<text x="161.22" y="118.26" class="s secf" text-anchor="end"><tspan font-style="italic">i</tspan></text>
+<text x="351.72" y="118.26" class="s secf" text-anchor="start"><tspan font-style="italic">v</tspan></text>
+</g>
+<g transform="translate(0 326.79)">
+<line x1="6" y1="28.87" x2="39.38" y2="28.87" class="s2 thick"/>
+<text x="48.48" y="34.21" class="s">测量值</text>
+<line x1="112.55" y1="28.87" x2="145.93" y2="28.87" class="s1 thick"/>
+<text x="155.03" y="34.21" class="s">开关信号和分闸指令</text>
+</g>
+</svg>

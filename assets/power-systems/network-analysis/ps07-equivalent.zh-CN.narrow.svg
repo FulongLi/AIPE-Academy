@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 583" width="290" height="384.25" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">从故障点看进去，整个电网就是一个阻抗后面的一个电源</title>
+<desc id="figure-desc">左右并排的两个电路。左边，1 标幺值的电压源自上而下经过电网电抗 j0.005、母线 1、变压器阻抗 0.01 + j0.0387、母线 2、电缆 A 的阻抗 0.08 + j0.02 到母线 3，短路把母线 3 接到参考点。右边，同一个电源经过一个 0.09 + j0.0637 标幺值的阻抗（三者之和）接到母线 3 的短路点。短路电流为 1.31 kA。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">从故障点看进去，整个电网就是一个阻抗后面的</text>
+<text x="6" y="51.28" class="t">一个电源</text>
+<text x="6" y="75.48" class="s secf">母线 3 三相短路：左边是这条路径的阻抗图，以</text>
+<text x="6" y="99.68" class="s secf">100 kVA 为基准的标幺值；右边是化简成一个阻抗后的电</text>
+<text x="6" y="123.88" class="s secf">路。取一相，忽略负载，故障前为 1 pu。由假设数据计</text>
+<text x="6" y="148.08" class="s secf">算</text>
+<g transform="translate(0 130.17)">
+<rect x="356.57" y="151.5" width="21" height="45" rx="6.07" class="accent f"/>
+<polyline points="37.07,39 112.07,39 112.07,54" class="ink"/>
+<polyline points="112.07,114 112.07,129" class="ink"/>
+<polyline points="112.07,129 112.07,144" class="ink"/>
+<polyline points="112.07,204 112.07,219" class="ink"/>
+<polyline points="112.07,219 112.07,234" class="ink"/>
+<polyline points="112.07,294 112.07,309" class="ink"/>
+<polyline points="112.07,309 112.07,339" class="ink"/>
+<polyline points="292.07,129 367.07,129 367.07,144" class="ink"/>
+<polyline points="367.07,204 367.07,219" class="ink"/>
+<polyline points="367.07,219 367.07,249" class="ink"/>
+<rect x="82.07" y="126.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="82.07" y="216.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="82.07" y="306.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<rect x="337.07" y="216.04" width="60" height="5.92" rx="0" class="inkf" style="stroke:none"/>
+<path d="M 37.07 84 L 37.07 99" class="ink"/>
+<path d="M 52.07 69 C 52.07 77.28 45.35 84 37.07 84 C 28.79 84 22.07 77.28 22.07 69 C 22.07 60.72 28.79 54 37.07 54 C 45.35 54 52.07 60.72 52.07 69 Z" class="ink"/>
+<path d="M 37.07 39 L 37.07 54" class="ink"/>
+<path d="M 28.82 69 C 31.52 59.7 34.37 59.7 37.07 69 C 39.77 78.3 42.62 78.3 45.32 69" class="ink"/>
+<path d="M 29.57 106.5 L 44.57 106.5" class="ink"/>
+<path d="M 32.57 109.5 L 41.57 109.5" class="ink"/>
+<path d="M 35.57 112.5 L 38.57 112.5" class="ink"/>
+<path d="M 37.07 99 L 37.07 106.5" class="ink"/>
+<path d="M 112.07 54 L 112.07 65.25" class="ink"/>
+<path d="M 112.07 102.75 L 112.07 114" class="ink"/>
+<path d="M 106.07 65.25 L 118.07 65.25 L 118.07 102.75 L 106.07 102.75 Z" class="ink"/>
+<path d="M 112.07 144 L 112.07 155.25" class="ink"/>
+<path d="M 112.07 192.75 L 112.07 204" class="ink"/>
+<path d="M 106.07 155.25 L 118.07 155.25 L 118.07 192.75 L 106.07 192.75 Z" class="ink"/>
+<path d="M 112.07 234 L 112.07 245.25" class="ink"/>
+<path d="M 112.07 282.75 L 112.07 294" class="ink"/>
+<path d="M 106.07 245.25 L 118.07 245.25 L 118.07 282.75 L 106.07 282.75 Z" class="ink"/>
+<path d="M 104.57 346.5 L 119.57 346.5" class="ink"/>
+<path d="M 107.57 349.5 L 116.57 349.5" class="ink"/>
+<path d="M 110.57 352.5 L 113.57 352.5" class="ink"/>
+<path d="M 112.07 339 L 112.07 346.5" class="ink"/>
+<path d="M 292.07 174 L 292.07 189" class="ink"/>
+<path d="M 307.07 159 C 307.07 167.28 300.35 174 292.07 174 C 283.79 174 277.07 167.28 277.07 159 C 277.07 150.72 283.79 144 292.07 144 C 300.35 144 307.07 150.72 307.07 159 Z" class="ink"/>
+<path d="M 292.07 129 L 292.07 144" class="ink"/>
+<path d="M 283.82 159 C 286.52 149.7 289.37 149.7 292.07 159 C 294.77 168.3 297.62 168.3 300.32 159" class="ink"/>
+<path d="M 284.57 196.5 L 299.57 196.5" class="ink"/>
+<path d="M 287.57 199.5 L 296.57 199.5" class="ink"/>
+<path d="M 290.57 202.5 L 293.57 202.5" class="ink"/>
+<path d="M 292.07 189 L 292.07 196.5" class="ink"/>
+<path d="M 367.07 144 L 367.07 155.25" class="ink"/>
+<path d="M 367.07 192.75 L 367.07 204" class="ink"/>
+<path d="M 361.07 155.25 L 373.07 155.25 L 373.07 192.75 L 361.07 192.75 Z" class="ink"/>
+<path d="M 359.57 256.5 L 374.57 256.5" class="ink"/>
+<path d="M 362.57 259.5 L 371.57 259.5" class="ink"/>
+<path d="M 365.57 262.5 L 368.57 262.5" class="ink"/>
+<path d="M 367.07 249 L 367.07 256.5" class="ink"/>
+<text x="61.07" y="75.26" class="" text-anchor="start">1 pu</text>
+<text x="127.07" y="79.83" class="" text-anchor="start">电网</text>
+<text x="127.07" y="100.69" class="secf" text-anchor="start">j0.005</text>
+<text x="74.57" y="135.26" class="" text-anchor="end">母线 1</text>
+<text x="127.07" y="169.83" class="" text-anchor="start"><tspan font-style="italic">T</tspan><tspan dy="0.28em" font-size="76%">1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="127.07" y="190.69" class="secf" text-anchor="start">0.01 + j0.0387</text>
+<text x="74.57" y="225.26" class="" text-anchor="end">母线 2</text>
+<text x="127.07" y="259.83" class="" text-anchor="start">电缆 A</text>
+<text x="127.07" y="280.69" class="secf" text-anchor="start">0.08 + j0.02</text>
+<text x="74.57" y="315.26" class="" text-anchor="end">母线 3</text>
+<text x="128.57" y="352.01" class="" text-anchor="start">短路</text>
+<text x="268.07" y="135.26" class="" text-anchor="end">1 pu</text>
+<text x="352.07" y="96.47" class="" text-anchor="middle"><tspan font-style="italic">z</tspan></text>
+<text x="352.07" y="117.33" class="secf" text-anchor="middle">0.09 + j0.0637</text>
+<text x="329.57" y="225.26" class="" text-anchor="end">母线 3</text>
+<text x="350.57" y="251.58" class="" text-anchor="end">短路</text>
+<text x="350.57" y="272.44" class="secf" text-anchor="end">1.31 kA</text>
+</g>
+<g transform="translate(0 497.13)">
+<text x="6" y="24.2" class="s secf">串联阻抗相加：0.09 + j0.0637 pu，模为</text>
+<text x="6" y="48.4" class="s secf">0.1103 pu。短路电流等于 1 pu 除以它：9.07 pu，在</text>
+<text x="6" y="72.6" class="s secf">400 V 下为 1.31 kA（有效值，周期分量）。</text>
+</g>
+</svg>

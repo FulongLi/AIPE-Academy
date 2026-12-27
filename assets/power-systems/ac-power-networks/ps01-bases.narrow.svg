@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 622.03" width="290" height="409.98" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One per-unit value, two values in ohms: each voltage level has its own base impedance</title>
+<desc id="figure-desc">Three horizontal logarithmic scales, one above the other. The upper one is in per unit from 0.001 to 10. The middle one is in ohms at 400 V, where 1 per unit is 1.60 ohms; the lower one is in ohms at 11 kV, where 1 per unit is 1210 ohms. The transformer stands at 0.04 per unit, which is 0.064 ohms on the 400 V scale and 48.4 ohms on the 11 kV scale. The grid, cable A and the generator set are marked at their per-unit values.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">One per-unit value, two values in</text>
+<text x="6" y="51.28" class="t">ohms: each voltage level has its own</text>
+<text x="6" y="76.92" class="t">base impedance</text>
+<text x="6" y="101.12" class="s secf">Three logarithmic scales of impedance that</text>
+<text x="6" y="125.32" class="s secf">share one position: per unit on 100 kVA, ohms</text>
+<text x="6" y="149.52" class="s secf">at 400 V (base 1.60 Ω) and ohms at 11 kV</text>
+<text x="6" y="173.72" class="s secf">(base 1210 Ω). A calculation, not a</text>
+<text x="6" y="197.92" class="s secf">measurement</text>
+<g transform="translate(0 205.66)">
+<line x1="122.65" y1="63.37" x2="122.65" y2="183.37" class="s1 thin dash"/>
+<line x1="206.19" y1="63.37" x2="206.19" y2="123.37" class="s2 thin dash"/>
+<line x1="206.19" y1="63.37" x2="206.19" y2="183.37" class="s2 thin dash"/>
+<line x1="235.25" y1="63.37" x2="235.25" y2="123.37" class="s3 thin dash"/>
+<line x1="300.33" y1="63.37" x2="300.33" y2="123.37" class="s4 thin dash"/>
+<line x1="58" y1="63.37" x2="428" y2="63.37" class="zero thin"/>
+<text x="428" y="29.99" class="s secf" text-anchor="end">per unit</text>
+<line x1="58" y1="60.37" x2="58" y2="66.37" class="sec thin"/>
+<text x="58" y="53.35" class="s secf num" text-anchor="middle">0.001</text>
+<line x1="150.5" y1="60.37" x2="150.5" y2="66.37" class="sec thin"/>
+<text x="150.5" y="53.35" class="s secf num" text-anchor="middle">0.01</text>
+<line x1="243" y1="60.37" x2="243" y2="66.37" class="sec thin"/>
+<text x="243" y="53.35" class="s secf num" text-anchor="middle">0.1</text>
+<line x1="335.5" y1="60.37" x2="335.5" y2="66.37" class="sec thin"/>
+<text x="335.5" y="53.35" class="s secf num" text-anchor="middle">1</text>
+<line x1="428" y1="60.37" x2="428" y2="66.37" class="sec thin"/>
+<text x="428" y="53.35" class="s secf num" text-anchor="middle">10</text>
+<line x1="58" y1="123.37" x2="428" y2="123.37" class="zero thin"/>
+<text x="428" y="106.03" class="s secf" text-anchor="end">Ω at 400 V</text>
+<line x1="224.12" y1="120.37" x2="224.12" y2="126.37" class="sec thin"/>
+<text x="224.12" y="144.23" class="s secf num" text-anchor="middle">0.1</text>
+<line x1="316.62" y1="120.37" x2="316.62" y2="126.37" class="sec thin"/>
+<text x="316.62" y="144.23" class="s secf num" text-anchor="middle">1</text>
+<line x1="409.12" y1="120.37" x2="409.12" y2="126.37" class="sec thin"/>
+<text x="409.12" y="144.23" class="s secf num" text-anchor="middle">10</text>
+<line x1="131.62" y1="120.37" x2="131.62" y2="126.37" class="sec thin"/>
+<line x1="58" y1="183.37" x2="428" y2="183.37" class="zero thin"/>
+<text x="428" y="166.03" class="s secf" text-anchor="end">Ω at 11 kV</text>
+<line x1="142.84" y1="180.37" x2="142.84" y2="186.37" class="sec thin"/>
+<text x="142.84" y="204.23" class="s secf num" text-anchor="middle">10</text>
+<line x1="235.34" y1="180.37" x2="235.34" y2="186.37" class="sec thin"/>
+<text x="235.34" y="204.23" class="s secf num" text-anchor="middle">100</text>
+<line x1="327.84" y1="180.37" x2="327.84" y2="186.37" class="sec thin"/>
+<text x="327.84" y="204.23" class="s secf num" text-anchor="middle">1000</text>
+<line x1="420.34" y1="180.37" x2="420.34" y2="186.37" class="sec thin"/>
+<circle cx="122.65" cy="63.37" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="122.65" cy="183.37" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="206.19" cy="63.37" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="206.19" cy="123.37" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="206.19" cy="63.37" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="206.19" cy="183.37" r="6.07" class="s2f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="235.25" cy="63.37" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="235.25" cy="123.37" r="6.07" class="s3f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="300.33" cy="63.37" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<circle cx="300.33" cy="123.37" r="6.07" class="s4f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="195.57" y="111.23" class="s num" text-anchor="end">0.064 Ω</text>
+<text x="195.57" y="171.23" class="s num" text-anchor="end">48.4 Ω</text>
+</g>
+<g transform="translate(0 417.66)">
+<circle cx="13.51" cy="30.54" r="6.07" class="s1f" style="stroke:none"/>
+<text x="30.12" y="35.88" class="s">grid: 0.005 pu</text>
+<circle cx="182.48" cy="30.54" r="6.07" class="s2f" style="stroke:none"/>
+<text x="199.1" y="35.88" class="s">transformer T1: 0.04 pu</text>
+<circle cx="13.51" cy="56.41" r="6.07" class="s3f" style="stroke:none"/>
+<text x="30.12" y="61.75" class="s">cable A: 0.0825 pu</text>
+<circle cx="13.51" cy="82.28" r="6.07" class="s4f" style="stroke:none"/>
+<text x="30.12" y="87.62" class="s">generator set, transient: 0.4167 pu</text>
+<text x="6" y="118.5" class="s secf">Magnitudes of the impedances on the common</text>
+<text x="6" y="142.7" class="s secf">base. A dashed line joins each element to the</text>
+<text x="6" y="166.9" class="s secf">scale of the level it is connected at; the</text>
+<text x="6" y="191.1" class="s secf">transformer belongs to both.</text>
+</g>
+</svg>

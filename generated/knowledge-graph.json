@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 184,
+  "lesson_count": 220,
   "modules": [
     {
       "academic_references": [],
@@ -2492,6 +2492,8 @@
       "id": "ps.per-unit",
       "legacy": {},
       "lessons": [
+        "per-unit-network-and-single-line-diagram",
+        "per-unit-network-and-single-line-diagram-zh",
         "three-phase-fundamentals"
       ],
       "related": [
@@ -2533,14 +2535,17 @@
       "domain": "power-systems",
       "id": "ps.components",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "lines-and-cables",
+        "lines-and-cables-zh"
+      ],
       "related": [
         "ps.transformers"
       ],
       "requires": [
         "ps.three-phase"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Lines, cables, buses and loads; transmission and distribution structure and line models.",
         "zh": "线路、电缆、母线与负荷；输配电结构与线路模型。"
@@ -2577,7 +2582,10 @@
       "domain": "power-systems",
       "id": "ps.transformers",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "three-phase-transformer-connections",
+        "three-phase-transformer-connections-zh"
+      ],
       "related": [
         "md.transformers"
       ],
@@ -2587,7 +2595,7 @@
         "f.magnetism",
         "pe.isolated"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Power transformers as network components: three-phase connections and vector groups, per-unit equivalent circuits, tap changers.",
         "zh": "作为网络元件的电力变压器：三相接法与联结组别、标幺值等效电路、分接开关。"
@@ -2624,7 +2632,10 @@
       "domain": "power-systems",
       "id": "ps.machines",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "synchronous-generator-in-the-network",
+        "synchronous-generator-in-the-network-zh"
+      ],
       "related": [
         "re.wind",
         "md.synchronous-machines"
@@ -2633,7 +2644,7 @@
         "ps.transformers",
         "f.magnetism"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Synchronous generators and induction machines as seen by the network: machine models for power-flow, fault and stability studies.",
         "zh": "从电网角度看同步发电机与感应电机：用于潮流、故障与稳定性研究的电机模型。"
@@ -2658,7 +2669,12 @@
       "domain": "power-systems",
       "id": "ps.power-flow",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "newton-raphson-power-flow",
+        "newton-raphson-power-flow-zh",
+        "power-flow-problem-and-bus-admittance",
+        "power-flow-problem-and-bus-admittance-zh"
+      ],
       "related": [],
       "requires": [
         "ps.three-phase",
@@ -2666,7 +2682,7 @@
         "f.computation",
         "f.linear-algebra"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Network models and the power-flow problem: bus voltages, line flows and losses in a grid.",
         "zh": "电网模型与潮流问题：母线电压、线路潮流与网络损耗。"
@@ -2691,14 +2707,21 @@
       "domain": "power-systems",
       "id": "ps.faults",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "symmetrical-components",
+        "symmetrical-components-zh",
+        "symmetrical-fault-currents",
+        "symmetrical-fault-currents-zh",
+        "unbalanced-faults",
+        "unbalanced-faults-zh"
+      ],
       "related": [
         "ps.protection"
       ],
       "requires": [
         "ps.power-flow"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Balanced and unbalanced faults, sequence networks and fault currents.",
         "zh": "对称与不对称故障、序网络与故障电流。"
@@ -2723,12 +2746,15 @@
       "domain": "power-systems",
       "id": "ps.protection",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "overcurrent-protection-and-coordination",
+        "overcurrent-protection-and-coordination-zh"
+      ],
       "related": [],
       "requires": [
         "ps.faults"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Protection principles, relays, coordination and the challenges of converter-fed faults.",
         "zh": "保护原理、继电器、配合，以及变换器馈电故障带来的挑战。"
@@ -2966,6 +2992,8 @@
       "id": "re.pv",
       "legacy": {},
       "lessons": [
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
         "solar-pv-fundamentals"
       ],
       "related": [
@@ -2997,6 +3025,8 @@
       "id": "re.mppt",
       "legacy": {},
       "lessons": [
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
         "solar-pv-fundamentals"
       ],
       "parent": "re.pv",
@@ -3032,7 +3062,12 @@
       "domain": "renewable-energy",
       "id": "re.pv-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
+      ],
       "related": [
         "re.system-design",
         "ps.grid-converters"
@@ -3043,7 +3078,7 @@
         "pe.inverters",
         "pe.control"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Arrays, string and central inverters, grid-connected and off-grid PV systems.",
         "zh": "阵列、组串式与集中式逆变器、并网与离网光伏系统。"
@@ -3123,12 +3158,15 @@
       "domain": "renewable-energy",
       "id": "re.storage",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "related": [],
       "requires": [
         "pe.topologies"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Storage technologies and their roles, energy and power ratings, round-trip efficiency, and bidirectional converter interfaces.",
         "zh": "储能技术及其作用、能量与功率额定值、充放电效率，以及双向变换器接口。"
@@ -3161,13 +3199,18 @@
       "domain": "renewable-energy",
       "id": "re.batteries",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
+        "battery-models-and-state-of-charge",
+        "battery-models-and-state-of-charge-zh"
+      ],
       "parent": "re.storage",
       "related": [],
       "requires": [
         "re.storage"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Electrochemical cells, battery chemistries, state of charge, ageing and battery management systems.",
         "zh": "电化学电池、电池体系、荷电状态、老化与电池管理系统。"
@@ -3212,7 +3255,10 @@
       "domain": "renewable-energy",
       "id": "re.conversion",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh"
+      ],
       "related": [
         "re.pv",
         "re.wind",
@@ -3222,7 +3268,7 @@
         "f.quantities",
         "f.calculus"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Energy, power and efficiency across physical conversion processes; the resources and limits of renewable energy.",
         "zh": "各类物理转换过程中的能量、功率与效率；可再生能源的资源与极限。"

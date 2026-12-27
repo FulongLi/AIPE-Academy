@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 575.74" width="290" height="379.46" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Added phase by phase, the three sets give the load back: a full current in phase a, nothing in b and c</title>
+<desc id="figure-desc">Three chains of arrows. For phase a the three arrows of 21.4 A lie in one line, one after the other, and reach 64.2 A. For phase b the three arrows turn by 120 degrees from one to the next and close a triangle: their sum is zero. For phase c they close the mirror image of that triangle, and their sum is zero as well.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">Added phase by phase, the three sets</text>
+<text x="6" y="51.28" class="t">give the load back: a full current in</text>
+<text x="6" y="76.92" class="t">phase a, nothing in b and c</text>
+<text x="6" y="101.12" class="s secf">The zero-, positive- and negative-sequence</text>
+<text x="6" y="125.32" class="s secf">currents of each phase drawn tip to tail, for</text>
+<text x="6" y="149.52" class="s secf">64.2 A RMS on phase a alone; one scale. A</text>
+<text x="6" y="173.72" class="s secf">calculation on assumed data, not a</text>
+<text x="6" y="197.92" class="s secf">measurement</text>
+<g transform="translate(0 212.94)">
+<text x="6" y="18.02" class="num" text-anchor="start">phase a: 3 × 21.4 A = 64.2 A</text>
+<line x1="139.81" y1="51.81" x2="182.65" y2="51.81" class="s1 thick"/>
+<polygon points="193.27,51.81 182.65,47.35 182.65,56.27" class="s1f" style="stroke:none"/>
+<line x1="193.27" y1="51.81" x2="236.11" y2="51.81" class="s1 thick"/>
+<polygon points="246.73,51.81 236.11,47.35 236.11,56.27" class="s1f" style="stroke:none"/>
+<line x1="246.73" y1="51.81" x2="289.57" y2="51.81" class="s1 thick"/>
+<polygon points="300.19,51.81 289.57,47.35 289.57,56.27" class="s1f" style="stroke:none"/>
+<text x="166.54" y="72.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="220" y="72.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="273.46" y="72.9" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">a2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="6" y="108.22" class="num" text-anchor="start">phase b: sum zero</text>
+<line x1="83.27" y1="137.79" x2="126.11" y2="137.79" class="s2 thick"/>
+<polygon points="136.73,137.79 126.11,133.32 126.11,142.25" class="s2f" style="stroke:none"/>
+<line x1="136.73" y1="137.79" x2="115.31" y2="174.88" class="s2 thick"/>
+<polygon points="110,184.08 119.17,177.11 111.45,172.65" class="s2f" style="stroke:none"/>
+<line x1="110" y1="184.08" x2="88.58" y2="146.98" class="s2 thick"/>
+<polygon points="83.27,137.79 84.72,149.21 92.44,144.75" class="s2f" style="stroke:none"/>
+<text x="110" y="128.38" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="144.09" y="178.74" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="75.91" y="178.74" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">b2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="222" y="108.22" class="num" text-anchor="start">phase c: sum zero</text>
+<line x1="299.27" y1="184.04" x2="342.11" y2="184.04" class="s3 thick"/>
+<polygon points="352.73,184.04 342.11,179.58 342.11,188.5" class="s3f" style="stroke:none"/>
+<line x1="352.73" y1="184.04" x2="331.31" y2="146.94" class="s3 thick"/>
+<polygon points="326,137.74 327.45,149.17 335.17,144.71" class="s3f" style="stroke:none"/>
+<line x1="326" y1="137.74" x2="304.58" y2="174.84" class="s3 thick"/>
+<polygon points="299.27,184.04 308.44,177.07 300.72,172.61" class="s3f" style="stroke:none"/>
+<text x="326" y="205.13" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c0</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="360.09" y="154.77" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c1</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+<text x="291.91" y="154.77" class="" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="76%">c2</tspan><tspan dy="-0.21em">&#8203;</tspan></text>
+</g>
+<g transform="translate(0 428.11)">
+<line x1="6" y1="25.54" x2="39.38" y2="25.54" class="s1 thick"/>
+<text x="48.48" y="30.88" class="s">phase a</text>
+<line x1="127.91" y1="25.54" x2="161.29" y2="25.54" class="s2 thick"/>
+<text x="170.39" y="30.88" class="s">phase b</text>
+<line x1="249.81" y1="25.54" x2="283.19" y2="25.54" class="s3 thick"/>
+<text x="292.3" y="30.88" class="s">phase c</text>
+<text x="6" y="61.75" class="s secf">Each chain starts with the zero-sequence</text>
+<text x="6" y="85.95" class="s secf">arrow and adds the positive- and the</text>
+<text x="6" y="110.15" class="s secf">negative-sequence one. The triangles close</text>
+<text x="6" y="134.35" class="s secf">because 1 + a + a² = 0.</text>
+</g>
+</svg>

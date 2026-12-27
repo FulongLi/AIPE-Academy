@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 369.51" width="290" height="243.54" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">风的功率与风速的三次方成正比；充足的阳光则有一个固定的上限</title>
+<desc id="figure-desc">一条每平方米风功率随风速变化的曲线，起初平缓，然后越来越陡，在 6、8、10 米每秒处有标记。1000 瓦每平方米处有一条水平虚线，表示正午的阳光；曲线在 11.8 米每秒处与它相交。</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:16.69px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:19.72px;font-weight:600}.s{font-size:16.69px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:1.97}.thin{stroke-width:1.52}.thick{stroke-width:2.58}.dash{stroke-dasharray:9.1 6.07}.dot{stroke-dasharray:2.28 6.07}</style>
+<text x="6" y="25.64" class="t">风的功率与风速的三次方成正比；充足的阳光则</text>
+<text x="6" y="51.28" class="t">有一个固定的上限</text>
+<text x="6" y="75.48" class="s secf">每平方米的功率，单位 W/m²：风的功率随风速的变化，</text>
+<text x="6" y="99.68" class="s secf">以及晴天正午的阳光</text>
+<g transform="translate(0 114.7)">
+<line x1="58" y1="135.15" x2="420" y2="135.15" class="grid thin"/>
+<text x="48.9" y="141" class="s secf num" text-anchor="end">250</text>
+<line x1="58" y1="106.31" x2="420" y2="106.31" class="grid thin"/>
+<text x="48.9" y="112.15" class="s secf num" text-anchor="end">500</text>
+<line x1="58" y1="77.46" x2="420" y2="77.46" class="grid thin"/>
+<text x="48.9" y="83.3" class="s secf num" text-anchor="end">750</text>
+<line x1="58" y1="48.62" x2="420" y2="48.62" class="grid thin"/>
+<text x="48.9" y="54.46" class="s secf num" text-anchor="end">1000</text>
+<line x1="58" y1="19.77" x2="420" y2="19.77" class="grid thin"/>
+<text x="48.9" y="25.61" class="s secf num" text-anchor="end">1250</text>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="164" x2="420" y2="164" class="zero thin"/>
+<line x1="58" y1="48.62" x2="420" y2="48.62" class="sec dash"/>
+<text x="64.07" y="41.11" class="s secf" text-anchor="start">正午的阳光</text>
+<polyline points="58,164 60.59,164 63.17,164 65.76,164 68.34,164 70.93,163.99 73.51,163.98 76.1,163.98 78.69,163.96 81.27,163.95 83.86,163.93 86.44,163.91 89.03,163.88 91.61,163.84 94.2,163.81 96.79,163.76 99.37,163.71 101.96,163.65 104.54,163.59 107.13,163.52 109.71,163.43 112.3,163.35 114.89,163.25 117.47,163.14 120.06,163.02 122.64,162.9 125.23,162.76 127.81,162.61 130.4,162.45 132.99,162.28 135.57,162.09 138.16,161.89 140.74,161.68 143.33,161.46 145.91,161.22 148.5,160.97 151.09,160.7 153.67,160.42 156.26,160.12 158.84,159.81 161.43,159.48 164.01,159.13 166.6,158.76 169.19,158.38 171.77,157.98 174.36,157.56 176.94,157.12 179.53,156.66 182.11,156.18 184.7,155.69 187.29,155.17 189.87,154.63 192.46,154.06 195.04,153.48 197.63,152.87 200.21,152.24 202.8,151.59 205.39,150.91 207.97,150.21 210.56,149.49 213.14,148.73 215.73,147.96 218.31,147.16 220.9,146.33 223.49,145.47 226.07,144.59 228.66,143.68 231.24,142.74 233.83,141.78 236.41,140.78 239,139.76 241.59,138.71 244.17,137.62 246.76,136.51 249.34,135.36 251.93,134.18 254.51,132.98 257.1,131.74 259.69,130.46 262.27,129.16 264.86,127.82 267.44,126.44 270.03,125.03 272.61,123.59 275.2,122.11 277.79,120.6 280.37,119.05 282.96,117.46 285.54,115.84 288.13,114.18 290.71,112.48 293.3,110.74 295.89,108.97 298.47,107.15 301.06,105.3 303.64,103.41 306.23,101.47 308.81,99.5 311.4,97.48 313.99,95.43 316.57,93.33 319.16,91.19 321.74,89 324.33,86.77 326.91,84.5 329.5,82.19 332.09,79.83 334.67,77.42 337.26,74.97 339.84,72.48 342.43,69.93 345.01,67.35 347.6,64.71 350.19,62.03 352.77,59.29 355.36,56.52 357.94,53.69 360.53,50.81 363.11,47.88 365.7,44.9 368.29,41.88 370.87,38.8 373.46,35.67 376.04,32.49 378.63,29.25 381.21,25.97 383.8,22.63 386.39,19.23 388.97,15.79 391.56,12.29 394.14,8.73" class="s1 thick"/>
+<circle cx="213.14" cy="148.73" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="206.14" y="143.73" class="s" text-anchor="end">132</text>
+<circle cx="264.86" cy="127.82" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="257.86" y="122.82" class="s" text-anchor="end">314</text>
+<circle cx="316.57" cy="93.33" r="6.07" class="s1f" style="stroke:#ffffff;stroke-width:3.03"/>
+<text x="309.57" y="88.33" class="s" text-anchor="end">612</text>
+<text x="58" y="184.86" class="s secf num" text-anchor="middle">0</text>
+<text x="135.57" y="184.86" class="s secf num" text-anchor="middle">3</text>
+<text x="213.14" y="184.86" class="s secf num" text-anchor="middle">6</text>
+<text x="264.86" y="184.86" class="s secf num" text-anchor="middle">8</text>
+<text x="316.57" y="184.86" class="s secf num" text-anchor="middle">10</text>
+<text x="430.01" y="184.86" class="s secf num" text-anchor="end">14 m/s</text>
+</g>
+<g transform="translate(0 314.51)">
+<line x1="6" y1="33.88" x2="39.38" y2="33.88" class="s1 thick"/>
+<text x="48.48" y="39.22" class="s">风</text>
+<line x1="79.17" y1="33.88" x2="112.55" y2="33.88" class="sec dash thick"/>
+<text x="121.66" y="39.22" class="s">正午的阳光，1000 W/m²</text>
+</g>
+</svg>

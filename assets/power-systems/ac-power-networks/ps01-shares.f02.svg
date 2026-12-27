@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 242.82" width="720" height="397.34" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Seen from the load, the grid is a small part of the impedance: the transformer and the cable decide</title>
+<desc id="figure-desc">Two stacked bars on one scale from 0 to 0.1 per unit, for a grid with a fault level of 7 MVA. The upper bar is the resistance from the source to bus 3: 0.01 from the transformer and 0.08 from cable A. The lower bar is the reactance: 0.0143 from the grid, 0.0387 from the transformer and 0.02 from the cable. The impedance from the source to bus 3 has a magnitude of 0.1159 per unit, a fault level of 0.863 MVA at bus 3.</desc>
+<style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
+<text x="6" y="11.92" class="t">Seen from the load, the grid is a small part of the impedance: the transformer and</text>
+<text x="6" y="23.83" class="t">the cable decide</text>
+<text x="6" y="34.47" class="s secf">Resistance and reactance from the source to bus 3, per unit on 100 kVA, by element, for a fault level of</text>
+<text x="6" y="45.1" class="s secf">the grid. Calculated from assumed data, not measured</text>
+<g transform="translate(0 51.7)">
+<line x1="58" y1="15.07" x2="58" y2="113.07" class="grid thin"/>
+<line x1="132.4" y1="15.07" x2="132.4" y2="113.07" class="grid thin"/>
+<line x1="206.8" y1="15.07" x2="206.8" y2="113.07" class="grid thin"/>
+<line x1="281.2" y1="15.07" x2="281.2" y2="113.07" class="grid thin"/>
+<line x1="355.6" y1="15.07" x2="355.6" y2="113.07" class="grid thin"/>
+<line x1="430" y1="15.07" x2="430" y2="113.07" class="grid thin"/>
+<text x="58" y="122.23" class="s secf num" text-anchor="middle">0</text>
+<text x="132.4" y="122.23" class="s secf num" text-anchor="middle">0.02</text>
+<text x="206.8" y="122.23" class="s secf num" text-anchor="middle">0.04</text>
+<text x="281.2" y="122.23" class="s secf num" text-anchor="middle">0.06</text>
+<text x="355.6" y="122.23" class="s secf num" text-anchor="middle">0.08</text>
+<text x="434.4" y="122.23" class="s secf num" text-anchor="end">0.1 pu</text>
+<line x1="58" y1="113.07" x2="430" y2="113.07" class="zero thin"/>
+<text x="58" y="15.4" class="s num" text-anchor="start">resistance: 0.0900 pu</text>
+<rect x="58.00" y="23.07" width="36.20" height="22.00" class="s2f" style="stroke:none"/>
+<rect x="95.20" y="23.07" width="296.60" height="22.00" class="s3f" style="stroke:none"/>
+<text x="58" y="79.4" class="s num" text-anchor="start">reactance: 0.0730 pu</text>
+<rect x="58.00" y="87.07" width="52.14" height="22.00" class="s1f" style="stroke:none"/>
+<rect x="111.14" y="87.07" width="143.07" height="22.00" class="s2f" style="stroke:none"/>
+<rect x="255.22" y="87.07" width="73.40" height="22.00" class="s3f" style="stroke:none"/>
+<text x="6" y="137.94" class="num" text-anchor="start">grid of 7 MVA: 0.0143 pu</text>
+<text x="6" y="149.86" class="num" text-anchor="start">source to bus 3: 0.1159 pu</text>
+<text x="6" y="161.77" class="num" text-anchor="start">fault level at bus 3: 0.863 MVA</text>
+</g>
+<g transform="translate(0 222.65)">
+<rect x="6" y="7.92" width="6.6" height="6.6" rx="1.22" class="s1f f"/>
+<text x="16.27" y="13.57" class="s">grid</text>
+<rect x="46.69" y="7.92" width="6.6" height="6.6" rx="1.22" class="s2f f"/>
+<text x="56.96" y="13.57" class="s">transformer T1</text>
+<rect x="128.45" y="7.92" width="6.6" height="6.6" rx="1.22" class="s3f f"/>
+<text x="138.72" y="13.57" class="s">cable A</text>
+</g>
+</svg>
