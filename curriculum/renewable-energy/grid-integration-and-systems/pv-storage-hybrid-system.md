@@ -18,7 +18,7 @@ Each part of the plant has had a lesson of its own. Now they run together for a 
 
 Four converters meet on the bus, and each has one duty. Converter 1 holds the array at its maximum power point, as in [Maximum power point tracking: how the converter finds the point and stays on it](../solar-photovoltaics/maximum-power-point-tracking.md). Converter 3 sets the speed of the rotor, as in [Wind turbines: the power in the wind and the power curve](../wind-energy/wind-turbine-power-and-control-regions.md).
 
-Neither of them asks what the bus needs. The inverter, converter 4, does: it holds the voltage of the DC bus by passing on whatever arrives, as in [From array to grid: system architectures and the DC link](../solar-photovoltaics/pv-inverter-architectures.md).
+Neither of them asks what the bus needs. The inverter, converter 4, does: it holds the voltage of the DC bus by passing on whatever arrives, in either direction, as in [From array to grid: system architectures and the DC link](../solar-photovoltaics/pv-inverter-architectures.md).
 
 That leaves converter 2. The power of the battery is the one free choice in the plant, and choosing it is what energy management means.
 
@@ -50,13 +50,13 @@ At noon the array delivers 7.77 kW and the turbine 0.37 kW, and the load takes 2
 
 ## The state of charge and its limits
 
-![A plot of the state of charge over the day: it falls to the lower limit by about five, stays there until nine, rises to the upper limit by about thirteen, stays there, falls to half by eighteen and stays there; the hours at a limit are shaded](../../../assets/renewable-energy/grid-integration-and-systems/re13-soc.svg)
+![A plot of the state of charge over the day: it falls to the lower limit by about five, stays there until nine, rises to the upper limit by about thirteen, stays there, falls to half by eighteen and stays there; the hours in which it is held are shaded](../../../assets/renewable-energy/grid-integration-and-systems/re13-soc.svg)
 
-*Figure 4. The state of charge through the day, and the hours in which a limit holds the battery.*
+*Figure 4. The state of charge through the day, and the hours in which the battery is held: full, empty, or at the reserve of the rule.*
 
 The day must be able to repeat, so it ends where it began: at 50 %. After noon the rule therefore stops the discharge at that level.
 
-A limit binds where the curve is flat. The battery is full for 3.5 h of the afternoon, and the surplus of those hours is exported. From 18 h it is at its floor, and the evening peak is imported.
+A limit binds where the curve is flat. The battery is full for 3.5 h of the afternoon, and the surplus of those hours is exported. From 18 h it rests at the level of midnight, the reserve that the rule keeps, and the evening peak is imported.
 
 Two other limits never bind on this day. The inverter carries at most 7.90 kW of its 10 kW, and the battery current stays below its limit. On this day the energy of the battery is the bottleneck, not its power.
 

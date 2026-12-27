@@ -68,7 +68,7 @@ Above it the blades take over. They are turned about their own axis, pitched, so
 
 ## A year of wind
 
-![Two plots against wind speed: the hours of the year at each wind speed, a hump near five metres per second with a long tail, and the energy the turbine delivers from each wind speed, a hump near nine metres per second](../../../assets/renewable-energy/wind-energy/re09-year.svg)
+![Two plots against wind speed: the hours of the year at each wind speed, a hump near five metres per second with a long tail, and the energy the turbine delivers from each wind speed, a hump between nine and ten metres per second](../../../assets/renewable-energy/wind-energy/re09-year.svg)
 
 *Figure 5. The wind of a year at the site, and where the energy of the year comes from.*
 
@@ -80,7 +80,7 @@ $$
 
 and the capacity factor is $$\bar P$$ over the rated power. The cube makes the windy hours count far more than their number.
 
-At the site of the plant the turbine is at rated power for 7.4 % of the time and takes 28.0 % of its energy there. The mean power is 1.6 times the power at the mean wind speed. The distribution used here is assumed, not measured.
+At the site of the plant the turbine is at rated power for 7.4 % of the time and takes 28 % of its energy there. The mean power is 1.6 times the power at the mean wind speed. The distribution used here is assumed, not measured: wind speeds spread about their mean in the shape that is usual for wind, with a shape factor of 2.
 
 ## Worked example
 
@@ -119,7 +119,7 @@ Predict first: the wind is 14 m/s instead of 8 m/s. Which of rotor speed, power 
 2. By 1.2 × 1.2 × 1.2 = 1.73.
 3. $$\omega = \lambda v/R$$ = 7 × 6 m/s/2.3 m = 18.3 rad/s, which is 174 rpm.
 4. The power would go on rising with the cube of the wind speed, beyond what generator, converter and the structure are built for. The surplus must be left in the wind.
-5. 11.6 MWh/(5 kW × 8760 h) = 26.5 %.
+5. 11.6 MWh/(5 kW × 8760 h) = 26.5 %. The worked example has 26.6 % because it does not round the energy first.
 
 </details>
 

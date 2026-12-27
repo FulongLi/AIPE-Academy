@@ -39,7 +39,7 @@ class WindTurbine(LessonChecks, unittest.TestCase):
             kw(v(y["mean_power"])), f(100 * v(y["capacity_factor"]), 1, "%"), f(v(y["energy"]) / 1e6, 1, "MWh"),
             f(100 * v(r["limit_of_an_ideal_rotor"]), 1, "%"), f(100 * v(r["share_of_that_limit"]), 0, "%"),
             f(100 * v(y["fixed_speed"]["share_of_the_variable_speed_energy"]), 1, "%"), f(100 * v(y["share_of_the_time"]["rated power"]), 1, "%"),
-            f(100 * v(y["share_of_the_energy"]["rated power"]), 1, "%"), f(v(y["mean_power_over_power_at_the_mean_speed"]), 1),
+            f(100 * v(y["share_of_the_energy"]["rated power"]), 0, "%"), f(v(y["mean_power_over_power_at_the_mean_speed"]), 1),
         ]
 
     def test_the_turbine_is_that_of_the_design(self):

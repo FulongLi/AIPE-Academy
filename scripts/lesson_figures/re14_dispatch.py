@@ -54,8 +54,8 @@ def soc_legend(fig: Figure) -> None:
 def fig_schedules() -> Figure:
     d = data()
     small = size("small")
-    fig = Figure(190, T("The rule empties the battery before the dear hours; the best schedule keeps it for them",
-                        "规则在电价高的时段之前就把电池放空；最优计划把电留到那个时段"),
+    fig = Figure(190, T("The rule spends most of the charge before the dear hours; the best schedule keeps it for them",
+                        "规则在电价高的时段之前就用掉了大部分电量；最优计划把电留到那个时段"),
                  T(f"State of charge in % over the {synthetic()}, under the rule and under the best schedule",
                    f"{synthetic()}中的荷电状态（%）：按规则和按最优计划"),
                  T("A plot of state of charge over 24 hours with two curves and a band from seventeen to twenty-one hours. Under the rule the "
@@ -87,7 +87,7 @@ def fig_problem() -> Figure:
                    f"{v(d['tariff']['export']):.2f} 处的虚线是上网电价。下图中净功率在夜里和早晨为负，9 时到 16 时为正，傍晚负得最多，正好落在高电价时段内。"))
     top = Plot(fig, 40, 14, 380, 60.0, (0.0, 24.0), (0.0, 0.36))
     top.band(*plant.TARIFF_PEAK)
-    top.grid([0.15, 0.30], ["0.15", "0.30"])
+    top.grid([0.05, 0.15, 0.30], ["0.05", "0.15", "0.30"])
     top.xaxis()
     top.curve([(0.0, EXPORT), (24.0, EXPORT)], "sec dash")
     top.curve(staircase(hours, [lab.price(t, PEAK) for t in hours]), "ink thick")
@@ -100,7 +100,7 @@ def fig_problem() -> Figure:
     low.curve(net, "ink")
     low.xticks([0.0, 6.0, 12.0, 18.0, 24.0], ["0", "6", "12", "18", "24 h"])
     fig.cursor = small * 0.4
-    fig.legend([("line", "ink", T("price of import; net power", "购电价格；净功率")), ("dash", "sec", T("price of export", "上网电价")),
+    fig.legend([("line", "ink", T("price of import (above), net power (below)", "购电价格（上）、净功率（下）")), ("dash", "sec", T("price of export", "上网电价")),
                 ("box", "t2", T("surplus", "富余")), ("box", "t1", T("deficit", "缺额")), ("box", "accent", T("peak hours", "高峰时段"))])
     return fig
 
@@ -145,7 +145,7 @@ def fig_price(peak: float = PEAK) -> Figure:
     small = size("small")
     head = small * 4.9
     fig = Figure(head + 120.0 + small * 2.0,
-                 T("The dearer the peak, the more it is worth to keep the battery for it", "高峰电价越高，把电池留给高峰就越值得"),
+                 T("Once the peak is dearer than stored energy, the schedule is settled and only its saving grows", "高峰电价一旦高过储存电能的成本，计划就定下来了，只是省得越来越多"),
                  T(f"State of charge in % over the {synthetic()}: the best schedule for one price of the peak hours, against the rule",
                    f"{synthetic()}中的荷电状态（%）：对应某一高峰电价的最优计划，与规则对比"),
                  T("A plot of state of charge over 24 hours with a band from seventeen to twenty-one hours. The rule gives the same curve at "

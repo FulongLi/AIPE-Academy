@@ -7,6 +7,8 @@
 <text x="6" y="74.04" class="s secf">成日中直流母线处的净功率，单位 kW</text>
 <g transform="translate(0 89.06)">
 <rect x="314.42" y="14" width="60.33" height="60" class="accent" style="stroke:none"/>
+<line x1="58" y1="65.67" x2="420" y2="65.67" class="grid thin"/>
+<text x="48.9" y="71.51" class="s secf num" text-anchor="end">0.05</text>
 <line x1="58" y1="49" x2="420" y2="49" class="grid thin"/>
 <text x="48.9" y="54.84" class="s secf num" text-anchor="end">0.15</text>
 <line x1="58" y1="24" x2="420" y2="24" class="grid thin"/>
@@ -36,14 +38,14 @@
 </g>
 <g transform="translate(0 349.83)">
 <line x1="6" y1="27.2" x2="39.38" y2="27.2" class="ink thick"/>
-<text x="48.48" y="32.54" class="s">购电价格；净功率</text>
-<line x1="196" y1="27.2" x2="229.38" y2="27.2" class="sec dash thick"/>
-<text x="238.48" y="32.54" class="s">上网电价</text>
-<rect x="319.24" y="19.69" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
-<text x="343.37" y="32.54" class="s">富余</text>
-<rect x="6" y="45.56" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
-<text x="30.12" y="58.41" class="s">缺额</text>
-<rect x="77.5" y="45.56" width="15.02" height="15.02" rx="3.03" class="accent f"/>
-<text x="101.63" y="58.41" class="s">高峰时段</text>
+<text x="48.48" y="32.54" class="s">购电价格（上）、净功率（下）</text>
+<line x1="296.14" y1="27.2" x2="329.52" y2="27.2" class="sec dash thick"/>
+<text x="338.62" y="32.54" class="s">上网电价</text>
+<rect x="6" y="45.56" width="15.02" height="15.02" rx="3.03" class="t2 f"/>
+<text x="30.12" y="58.41" class="s">富余</text>
+<rect x="77.5" y="45.56" width="15.02" height="15.02" rx="3.03" class="t1 f"/>
+<text x="101.63" y="58.41" class="s">缺额</text>
+<rect x="149.01" y="45.56" width="15.02" height="15.02" rx="3.03" class="accent f"/>
+<text x="173.13" y="58.41" class="s">高峰时段</text>
 </g>
 </svg>

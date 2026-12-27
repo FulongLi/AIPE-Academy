@@ -12,7 +12,7 @@ The battery of the plant was run by a rule that looks only at the present moment
 
 ## The key picture
 
-![A plot of the state of charge over the day with two curves and a band over the peak hours: under the rule the battery is back at half charge when the band begins, under the best schedule it falls through the whole band](../../../assets/renewable-energy/grid-integration-and-systems/re14-schedules.svg)
+![A plot of the state of charge over the day with two curves and a band over the peak hours: under the rule the battery is back at half charge an hour into the band, under the best schedule it falls through the whole band](../../../assets/renewable-energy/grid-integration-and-systems/re14-schedules.svg)
 
 *Figure 1. The state of charge through the day, under the rule and under the best schedule.*
 
@@ -58,7 +58,9 @@ $$
 
 Here $$c_k(s, s')$$ is the bill of that one step. A few lines of [Python for engineering calculations](../../foundations/computation/python-for-engineering-calculations.md) fill the table from the end to the beginning, and the schedule is read off from the beginning to the end.
 
-The best schedule discharges 16.3 kWh in the peak hours. After them it charges 8.7 kWh from the network at the low price, to end the day where it began.
+The best schedule discharges 16.3 kWh in the peak hours. After them it takes 8.7 kWh at the DC bus from the network at the low price, to end the day where it began. For that the inverter must work backwards, as a rectifier, which the rule never asked of it.
+
+That last charge is forced by the condition on the end of the day, not earned. Energy bought at the low price to be used in hours of the same price only loses the round trip. Between the lowest price of the figure and the next one the schedule changes; above that it stays as it is, and only its saving grows.
 
 ## What a forecast is worth
 
@@ -67,6 +69,8 @@ The best schedule discharges 16.3 kWh in the peak hours. After them it charges 8
 *Figure 5. The day with its cloud, run in three ways.*
 
 The search knew the whole day in advance. A real plant has a forecast instead, and the forecast can be wrong. On the day with the cloud, the plan made for a clear day costs 7.29 and the plan made for the cloud 6.84.
+
+The first number belongs to one plan of many: on the clear day several schedules cost the same, the search returns the one that moves the battery least, and another of them would fare a little better under the cloud.
 
 The rule needs no forecast at all, and on that day it costs 8.16. So even a plan built on the wrong day beats it here. That is not a law: a forecast that is wrong about the evening, where the money is, can cost more than it saves.
 

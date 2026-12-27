@@ -2,7 +2,7 @@
 
 > Module: `re.integration` · Grid integration and stability, lesson 2 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/renewable-energy/re_ramps_smoothing.py`
 
-A network can live with a plant that gives less in the afternoon than at noon. What troubles it is a plant that gives less within half a minute. This lesson measures how fast the output of the plant changes under a cloud, and what it takes to slow that down.
+A network can live with a plant that gives less in the afternoon than at noon. What troubles it is generation that falls within half a minute. One small plant does not matter, and many plants spread over an area even each other out; the lesson takes one plant to see the mechanism. This lesson measures how fast the output of the plant changes under a cloud, and what it takes to slow that down.
 
 ## What you will be able to do
 
@@ -43,10 +43,12 @@ The number depends on the window. The same cloud is a ramp of 94.0 % per minute 
 Let the array fall by $$\Delta P$$ much faster than the output may follow at the rate $$R$$, in watts per second. The battery must at first supply nearly the whole step, and the difference then shrinks in a straight line, a triangle whose area is the energy:
 
 $$
-P_{b} \approx \Delta P, \qquad E_{b} \approx \frac{\Delta P^2}{2\,R}
+P_{b} \approx \Delta P, \qquad E_{b} \approx \frac{\Delta P^2}{2\,R} - \frac{\Delta P\,T}{2}
 $$
 
-So the limit hardly changes the power the battery needs, but the energy doubles when the allowed ramp is halved. Both are small against a battery sized to move energy through the day: smoothing asks for power, briefly.
+The second term takes off what the array itself still gives during the time $$T$$ that the edge takes. Losses in the battery are left out.
+
+So the limit hardly changes the power the battery needs, but the energy roughly doubles when the allowed ramp is halved. Both are small against a battery sized to move energy through the day: smoothing asks for power, briefly.
 
 ## Storing or curtailing
 
@@ -66,7 +68,7 @@ When the cloud comes, curtailment has nothing to offer. Power that is no longer 
 
 Power held back beforehand is headroom. A plant that runs below what it could give can raise its output at once, when a cloud comes or when the frequency of the network falls.
 
-It pays for this all day. Holding one kilowatt back whenever the array could give it costs 10.7 kWh of the 53.1 kWh of the day.
+It pays for this all day. Holding back up to one kilowatt of what the array could give costs 10.7 kWh of the 53.1 kWh of the day.
 
 ## Worked example
 
