@@ -178,9 +178,9 @@ def fig_duties() -> Figure:
                  T("Besides passing power on, the inverter follows the network, limits its current and lets go", "除了传递功率，逆变器还要跟随电网、限制电流，并在必要时脱开"),
                  T("The grid side of the plant on one line, with what its controller takes and gives", "电站并网侧的单线图，以及控制器取得和给出的信号"),
                  T("A single-line diagram from left to right: the DC bus, the inverter, a filter, a breaker and the network. A block named "
-                   "controller below takes the voltage of the network and the current of the inverter, and gives the switching signals "
+                   "controller below takes the voltage on the network side of the breaker and the current of the inverter, and gives the switching signals "
                    "to the inverter and the command to the breaker.",
-                   "一幅自左向右的单线图：直流母线、逆变器、滤波器、断路器和电网。下方名为控制器的方框取得电网电压和逆变器电流，"
+                   "一幅自左向右的单线图：直流母线、逆变器、滤波器、断路器和电网。下方名为控制器的方框取得断路器电网侧的电压和逆变器电流，"
                    "向逆变器发出开关信号，向断路器发出指令。"))
     sch = Schematic(fig, y=22)
     bar = sch.bus((1, 0), 6, "v", label=T("DC bus", "直流母线"), side="above")
@@ -192,9 +192,9 @@ def fig_duties() -> Figure:
     sch.wire(inverter.pin("b"), filt.pin("a"))
     sch.wire(filt.pin("b"), breaker.pin("a"))
     sch.wire(breaker.pin("b"), (23, 3))
-    sch.box(5, 9, 14, 4, [T("controller", "控制器"), T("synchronise, limit", "同步、限流"), T("disconnect", "脱网")], "accent f")
+    sch.box(5, 9, 17, 5, [T("controller", "控制器"), T("synchronise, limit", "同步、限流"), T("disconnect", "脱网")], "accent f")
     sch.arrow((9, 3), (9, 9), sym("i"), side="left", thick=False)
-    sch.arrow((15, 3), (15, 9), sym("v"), side="right", thick=False)
+    sch.arrow((21, 3), (21, 9), sym("v"), side="right", thick=False)
     sch.arrow((6, 9), (6, 5), cls="s1", thick=False)
     sch.arrow((18, 9), (18, 4), cls="s1", thick=False)
     sch.draw()

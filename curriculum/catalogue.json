@@ -2965,7 +2965,9 @@
       "pv-inverter-architectures",
       "storage-technologies-and-sizing"
     ],
-    "next": [],
+    "next": [
+      "pv-storage-hybrid-system"
+    ],
     "learning_objectives": [
       "Measure variability as the ramp of a power curve over a time step, and compute the ramp that a passing cloud causes",
       "Compute the battery power and energy that hold the plant to a ramp limit",
@@ -3009,7 +3011,9 @@
       "pv-inverter-architectures-zh",
       "storage-technologies-and-sizing-zh"
     ],
-    "next": [],
+    "next": [
+      "pv-storage-hybrid-system-zh"
+    ],
     "learning_objectives": [
       "用功率曲线在一个时间步长内的爬坡来衡量波动性，并计算云经过时造成的爬坡",
       "计算把电站限制在爬坡率限值之内所需的电池功率和能量",
@@ -3026,6 +3030,96 @@
       "labs/renewable-energy/re_ramps_smoothing.py"
     ],
     "estimated_time": 45,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "A hybrid plant: array, turbine and battery on one DC bus",
+    "slug": "pv-storage-hybrid-system",
+    "domain": "renewable-energy",
+    "track": "grid-integration-and-systems",
+    "module": "re.hybrid-systems",
+    "concept": "pv-storage-hybrid-system",
+    "translation_status": "original",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.md",
+    "language": "en",
+    "prerequisites": [
+      "variability-ramps-and-smoothing",
+      "battery-management-and-charging",
+      "wind-turbine-power-and-control-regions"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "Describe coupling on the DC side and on the AC side, and say which converter holds the DC bus",
+      "Write the power balance of the DC bus and simulate a day step by step: the state of charge and the exchange with the network",
+      "Compute the self-sufficiency and the self-consumption of the day, and find where a limit binds"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_hybrid_plant.py"
+    ],
+    "estimated_time": 50,
+    "tools": [
+      {
+        "id": "python",
+        "licence_class": "open_source",
+        "optional": false
+      }
+    ],
+    "sources_verification": "not-verified-online"
+  },
+  {
+    "title": "混合电站：光伏、风电与电池共用一条直流母线",
+    "slug": "pv-storage-hybrid-system-zh",
+    "domain": "renewable-energy",
+    "track": "grid-integration-and-systems",
+    "module": "re.hybrid-systems",
+    "concept": "pv-storage-hybrid-system",
+    "translation_status": "machine-translation",
+    "level": "undergraduate",
+    "type": "lesson",
+    "status": "draft",
+    "format": "aipe-lesson-v3",
+    "source": "curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md",
+    "language": "zh-CN",
+    "prerequisites": [
+      "variability-ramps-and-smoothing-zh",
+      "battery-management-and-charging-zh",
+      "wind-turbine-power-and-control-regions-zh"
+    ],
+    "next": [],
+    "learning_objectives": [
+      "说明直流侧耦合与交流侧耦合，并指出由哪台变换器稳住直流母线",
+      "写出直流母线的功率平衡，逐步仿真一天：荷电状态和与电网的交换功率",
+      "计算这一天的自给率和自发自用率，并找出哪个限值在起作用"
+    ],
+    "references": [
+      "references/mit-ocw-catalogue.json"
+    ],
+    "academic_references": [
+      "mit-22-081j-2010",
+      "mit-6-061-2011"
+    ],
+    "labs": [
+      "labs/renewable-energy/re_hybrid_plant.py"
+    ],
+    "estimated_time": 50,
     "tools": [
       {
         "id": "python",

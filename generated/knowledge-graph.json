@@ -1007,7 +1007,7 @@
       }
     }
   ],
-  "lesson_count": 180,
+  "lesson_count": 182,
   "modules": [
     {
       "academic_references": [],
@@ -3299,7 +3299,10 @@
       "domain": "renewable-energy",
       "id": "re.hybrid-systems",
       "legacy": {},
-      "lessons": [],
+      "lessons": [
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh"
+      ],
       "related": [
         "ps.microgrids"
       ],
@@ -3308,7 +3311,7 @@
         "re.batteries",
         "re.wind"
       ],
-      "status": "planned",
+      "status": "draft",
       "summary": {
         "en": "Combining solar, wind, storage and conventional sources in microgrids and hybrid systems.",
         "zh": "在微电网与混合系统中组合光伏、风电、储能与常规电源。"

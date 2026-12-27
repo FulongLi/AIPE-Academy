@@ -60,7 +60,7 @@ An integral keeps every error it is given. The current sensor of the plant is as
 
 The correction is the open-circuit voltage: at rest the voltage says where on the curve the cell is. But the curve is flat.
 
-With the 5 mV of error assumed for a cell voltage, the reading is off by 3.0 % of state of charge between 20 % and 50 %, and by 5.0 % between 50 % and 80 %. Only above 90 % is it as good as 0.17 %. And the cell must have rested until the pair is empty.
+With the 5 mV of error assumed for a cell voltage, the reading is off by 3.0 % of state of charge between 20 % and 50 %, and by 5.0 % between 50 % and 80 %. Only at the two ends of the curve is it small: 0.17 % above 90 %. And the cell must have rested until the pair is empty.
 
 ## Heat and efficiency
 
@@ -96,7 +96,7 @@ python labs/renewable-energy/re_battery_model.py --current 10
 
 The script needs only Python. It takes the cells and the pack from `plant_design.py`.
 
-Predict first: the same pulse is applied at 90 % instead of 50 %. Which of the two voltage steps change?
+Predict first: the same pulse is applied at 90 % instead of 50 %. Do the two voltage steps change?
 
 ## Check yourself
 

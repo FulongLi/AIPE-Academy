@@ -14,10 +14,10 @@
   },
   "counts": {
     "available": 5,
-    "draft": 167,
+    "draft": 169,
     "external": 34,
     "outline": 8,
-    "planned": 41
+    "planned": 40
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -6441,8 +6441,8 @@
     {
       "counts": {
         "available": 1,
-        "draft": 20,
-        "planned": 5
+        "draft": 22,
+        "planned": 4
       },
       "domain": "renewable-energy",
       "modules": [
@@ -7163,12 +7163,18 @@
           "id": "re.hybrid-systems",
           "lessons": [
             {
-              "availability": "planned",
-              "covers": [],
-              "kind": "planned",
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_hybrid_plant.py"
+              ],
               "language": "en",
               "learning_objectives": [
-                "Simulate the power balance of a plant with PV, wind and a battery over a day."
+                "Describe coupling on the DC side and on the AC side, and say which converter holds the DC bus",
+                "Write the power balance of the DC bus and simulate a day step by step: the state of charge and the exchange with the network",
+                "Compute the self-sufficiency and the self-consumption of the day, and find where a limit binds"
               ],
               "prerequisites": [
                 "variability-ramps-and-smoothing",
@@ -7176,7 +7182,37 @@
                 "wind-turbine-power-and-control-regions"
               ],
               "slug": "pv-storage-hybrid-system",
-              "title": "A hybrid plant: array, turbine and battery on one DC bus"
+              "title": "A hybrid plant: array, turbine and battery on one DC bus",
+              "translations": {
+                "zh-CN": "pv-storage-hybrid-system-zh"
+              },
+              "url": "/academy/renewable-energy/pv-storage-hybrid-system/"
+            },
+            {
+              "availability": "draft",
+              "estimated_time": 50,
+              "format": "aipe-lesson-v3",
+              "kind": "lesson",
+              "labs": [
+                "labs/renewable-energy/re_hybrid_plant.py"
+              ],
+              "language": "zh-CN",
+              "learning_objectives": [
+                "说明直流侧耦合与交流侧耦合，并指出由哪台变换器稳住直流母线",
+                "写出直流母线的功率平衡，逐步仿真一天：荷电状态和与电网的交换功率",
+                "计算这一天的自给率和自发自用率，并找出哪个限值在起作用"
+              ],
+              "prerequisites": [
+                "variability-ramps-and-smoothing-zh",
+                "battery-management-and-charging-zh",
+                "wind-turbine-power-and-control-regions-zh"
+              ],
+              "slug": "pv-storage-hybrid-system-zh",
+              "title": "混合电站：光伏、风电与电池共用一条直流母线",
+              "translations": {
+                "en": "pv-storage-hybrid-system"
+              },
+              "url": "/academy/renewable-energy/pv-storage-hybrid-system-zh/"
             }
           ],
           "requires": [

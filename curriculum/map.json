@@ -642,7 +642,8 @@
         {
           "id": "re.hybrid-systems",
           "lessons": [
-            "pv-storage-hybrid-system"
+            "pv-storage-hybrid-system",
+            "pv-storage-hybrid-system-zh"
           ]
         },
         {
@@ -1562,19 +1563,6 @@
       "prerequisites": [
         "pv-inverter-architectures",
         "lines-and-cables"
-      ]
-    },
-    {
-      "slug": "pv-storage-hybrid-system",
-      "kind": "planned",
-      "title": "A hybrid plant: array, turbine and battery on one DC bus",
-      "module": "re.hybrid-systems",
-      "language": "en",
-      "learning_objective": "Simulate the power balance of a plant with PV, wind and a battery over a day.",
-      "prerequisites": [
-        "variability-ramps-and-smoothing",
-        "battery-management-and-charging",
-        "wind-turbine-power-and-control-regions"
       ]
     },
     {

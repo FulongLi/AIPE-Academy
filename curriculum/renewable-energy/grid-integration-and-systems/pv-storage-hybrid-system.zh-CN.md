@@ -16,7 +16,7 @@
 
 *图 1　课程电站及其四台变换器各自的任务。*
 
-四台变换器在母线上汇合，各有一项任务。变换器 1 把阵列保持在最大功率点，见[最大功率点跟踪：没有地图也能找到峰顶](../solar-photovoltaics/maximum-power-point-tracking.zh-CN.md)。变换器 3 设定转子的转速，见[风力机：风中的功率与功率曲线](../wind-energy/wind-turbine-power-and-control-regions.zh-CN.md)。
+四台变换器在母线上汇合，各有一项任务。变换器 1 把阵列保持在最大功率点，见[最大功率点跟踪：变换器如何找到并守住最大功率点](../solar-photovoltaics/maximum-power-point-tracking.zh-CN.md)。变换器 3 设定转子的转速，见[风力机：风中的功率与功率曲线](../wind-energy/wind-turbine-power-and-control-regions.zh-CN.md)。
 
 这两台都不管母线需要什么。逆变器，即变换器 4，才管：它把到来的功率全部送走，以此稳住直流母线的电压，见[从阵列到电网：系统结构与直流母线](../solar-photovoltaics/pv-inverter-architectures.zh-CN.md)。
 

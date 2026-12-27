@@ -12,8 +12,8 @@ lesson; **external** is a technical article on the AIPE website; **planned** doe
 | Power Electronics | 22 | 2 | 111 | 5 | 29 | 0 |
 | Power Systems | 15 | 1 | 0 | 0 | 4 | 20 |
 | Electric Machines and Drives | 11 | 0 | 0 | 0 | 0 | 16 |
-| Renewable Energy | 11 | 1 | 20 | 0 | 0 | 5 |
-| **All** | 71 | 5 | 167 | 8 | 34 | 41 |
+| Renewable Energy | 11 | 1 | 22 | 0 | 0 | 4 |
+| **All** | 71 | 5 | 169 | 8 | 34 | 40 |
 
 ## 1. Foundations
 
@@ -987,14 +987,12 @@ Requires: `re.pv-systems`, `re.storage`, `ps.components`.
 
 Requires: `re.integration`, `re.batteries`, `re.wind`.
 
-**0 of 1 lessons written** · 0 website articles · 1 planned
+**1 of 1 lessons written** · 0 website articles · 0 planned
 
-
-<details><summary>Planned, not written: 1</summary>
-
-- A hybrid plant: array, turbine and battery on one DC bus: Simulate the power balance of a plant with PV, wind and a battery over a day.
-
-</details>
+| Lesson | Kind | Availability | After this you can | Needs |
+| --- | --- | --- | --- | --- |
+| A hybrid plant: array, turbine and battery on one DC bus (`/academy/renewable-energy/pv-storage-hybrid-system/`, en) | lesson | draft | Describe coupling on the DC side and on the AC side, and say which converter holds the DC bus | `variability-ramps-and-smoothing`, `battery-management-and-charging`, `wind-turbine-power-and-control-regions` |
+| 混合电站：光伏、风电与电池共用一条直流母线 (`/academy/renewable-energy/pv-storage-hybrid-system-zh/`, zh-CN) | lesson | draft | 说明直流侧耦合与交流侧耦合，并指出由哪台变换器稳住直流母线 | `variability-ramps-and-smoothing-zh`, `battery-management-and-charging-zh`, `wind-turbine-power-and-control-regions-zh` |
 
 ### 5.10 Energy management (`re.energy-management`)
 

@@ -131,7 +131,7 @@ def fig_cloud(share: float = 1.0) -> Figure:
                    "power at the DC bus. Between thirteen and half past fourteen both drop to the share of the irradiance that the cloud lets through.",
                    "一幅 24 小时的图。虚线表示按额定功率和辐照度应得的功率；它下方的实线是直流母线处的功率。13 时到 14 时半之间，"
                    "两条线都降到云透过的辐照度份额。"), fixed=True)
-    fig.text(6.0, small * 1.0, T(f"The cloud lets {100 * share:.0f} % through", f"云透过 {100 * share:.0f} % 的辐照度"), "s")
+    fig.text(6.0, small * 1.0, T(f"The cloud lets {100 * share:.0f} % through", f"云透过 {100 * share:.0f} % 的辐照度") if share < 1.0 else T("No cloud: 100 % gets through", "没有云：辐照度 100 % 透过"), "s")
     fig.text(6.0, small * 2.3, T(f"sun {sun}, energy at the DC bus {energy}", f"日照 {sun}，直流母线处的能量 {energy}"), "s")
     fig.text(6.0, small * 3.6, T(f"performance ratio {ratio}", f"性能比 {ratio}"), "s")
     plot = day_plot(fig, small * 4.9, 150.0, 10.0, [2.0, 4.0, 6.0, 8.0, 10.0])
@@ -147,7 +147,7 @@ def fig_cloud(share: float = 1.0) -> Figure:
     plot.curve(series, PV + " thick")
     fig.cursor = small * 0.4
     fig.legend([("line", PV, T("at the DC bus", "直流母线处")), ("dash", "sec", T("at the rating", "按额定功率")),
-                ("box", "accent", T("cloud", "云"))])
+                ("box", "accent", T("hours of the cloud", "云的时段"))])
     return fig
 
 

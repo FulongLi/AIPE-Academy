@@ -16,7 +16,7 @@ Each part of the plant has had a lesson of its own. Now they run together for a 
 
 *Figure 1. The course plant and the duty of each of its four converters.*
 
-Four converters meet on the bus, and each has one duty. Converter 1 holds the array at its maximum power point, as in [Maximum power point tracking: finding the peak without a map](../solar-photovoltaics/maximum-power-point-tracking.md). Converter 3 sets the speed of the rotor, as in [Wind turbines: the power in the wind and the power curve](../wind-energy/wind-turbine-power-and-control-regions.md).
+Four converters meet on the bus, and each has one duty. Converter 1 holds the array at its maximum power point, as in [Maximum power point tracking: how the converter finds the point and stays on it](../solar-photovoltaics/maximum-power-point-tracking.md). Converter 3 sets the speed of the rotor, as in [Wind turbines: the power in the wind and the power curve](../wind-energy/wind-turbine-power-and-control-regions.md).
 
 Neither of them asks what the bus needs. The inverter, converter 4, does: it holds the voltage of the DC bus by passing on whatever arrives, as in [From array to grid: system architectures and the DC link](../solar-photovoltaics/pv-inverter-architectures.md).
 

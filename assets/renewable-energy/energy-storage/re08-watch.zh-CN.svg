@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 242.32" width="720" height="396.53" role="img" aria-labelledby="figure-title figure-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255.32" width="720" height="417.8" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">电池管理系统测量每个单体，它能做两件事：降低电流，或断开接触器</title>
 <desc id="figure-desc">一幅自左向右的单线图：电池、接触器、双向变换器和直流母线。下方名为电池管理系统的方框从电池取得各单体电压、温度和电流，向变换器给出电流限值，向接触器给出断开指令。</desc>
 <style>.ink{stroke:#241c10}.inkf{fill:#241c10}.sec{stroke:#6b6355}.secf{fill:#6b6355}.grid{stroke:rgba(36,28,16,.09)}.zero{stroke:rgba(36,28,16,.30)}.s1{stroke:#1f6f9c}.s1f{fill:#1f6f9c}.s2{stroke:#c8641e}.s2f{fill:#c8641e}.s3{stroke:#2e9463}.s3f{fill:#2e9463}.s4{stroke:#8a5fb5}.s4f{fill:#8a5fb5}.t1{fill:rgba(31,111,156,.10)}.t2{fill:rgba(200,100,30,.10)}.neutral{fill:#faf8f3;stroke:rgba(36,28,16,.14)}.accent{fill:#fdf3cd;stroke:#f5d54a}.white{fill:#ffffff}text{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;font-size:7.94px;fill:#241c10;stroke:none}text.secf{fill:#6b6355}.t{font-size:9.17px;font-weight:600}.s{font-size:7.33px}.num{font-variant-numeric:tabular-nums}line,polyline,path,circle,.o{fill:none;stroke-width:0.92;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:0.92}.thin{stroke-width:0.61}.thick{stroke-width:1.22}.dash{stroke-dasharray:3.67 2.44}.dot{stroke-dasharray:0.92 2.44}</style>
 <text x="6" y="11.92" class="t">电池管理系统测量每个单体，它能做两件事：降低电流，或断开接触器</text>
 <text x="6" y="22.55" class="s secf">电池的单线图，以及电池管理系统取得和给出的信号</text>
 <g transform="translate(0 26.02)">
-<rect x="92.2" y="139" width="208" height="52" rx="2.44" class="accent f"/>
-<text x="196.2" y="158.4" class="s" text-anchor="middle">电池</text>
-<text x="196.2" y="167.57" class="s secf" text-anchor="middle">管理</text>
-<text x="196.2" y="176.73" class="s secf" text-anchor="middle">系统</text>
+<rect x="92.2" y="139" width="208" height="65" rx="2.44" class="accent f"/>
+<text x="196.2" y="164.9" class="s" text-anchor="middle">电池</text>
+<text x="196.2" y="174.07" class="s secf" text-anchor="middle">管理</text>
+<text x="196.2" y="183.23" class="s secf" text-anchor="middle">系统</text>
 <polyline points="144.2,61 170.2,61" class="ink"/>
 <polyline points="222.2,61 248.2,61" class="ink"/>
 <polyline points="300.2,61 339.2,61" class="ink"/>
@@ -24,7 +24,7 @@
 <path d="M 114.3 61 L 111.7 61" class="ink"/>
 <path d="M 170.2 61 L 183.2 61" class="ink"/>
 <path d="M 222.2 61 L 209.2 61" class="ink"/>
-<path d="M 209.2 61 L 183.2 61" class="ink"/>
+<path d="M 209.2 61 L 186.45 48.65" class="ink"/>
 <circle cx="183.2" cy="61" r="1.82" class="inkf" style="stroke:none"/>
 <circle cx="209.2" cy="61" r="1.82" class="inkf" style="stroke:none"/>
 <path d="M 248.2 61 L 251.45 61" class="ink"/>
@@ -45,7 +45,7 @@
 <text x="339.2" y="13.51" class="" text-anchor="middle">直流母线</text>
 <text x="113.65" y="115.75" class="s secf" text-anchor="end"><tspan font-style="italic">v</tspan>, <tspan font-style="italic">T</tspan>, <tspan font-style="italic">i</tspan></text>
 </g>
-<g transform="translate(0 220.69)">
+<g transform="translate(0 233.69)">
 <line x1="6" y1="12.69" x2="19.44" y2="12.69" class="s2 thick"/>
 <text x="23.11" y="15.03" class="s">测量值：单体电压、温度、电流</text>
 <line x1="139.78" y1="12.69" x2="153.22" y2="12.69" class="s1 thick"/>
