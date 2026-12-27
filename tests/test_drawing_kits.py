@@ -1224,16 +1224,16 @@ class Returns(unittest.TestCase):
                                                     "shorten a text, drop a block from a return, take the return elsewhere or split the diagram"):
                 bd.check_marks()
 
-    def test_two_returns_taken_at_one_place_part_at_a_dot(self):
+    def test_two_returns_may_be_taken_at_one_place(self):
         for edition in ("wide", "narrow"):
             lib.set_edition(edition)
             fig = figure()
             self.nested(fig, take=False).draw()
             svg = frame(self, fig, edition)
             lies_on_nothing(self, svg, edition)
+            self.assertEqual(len(boxes(svg)), 4 + 2, edition)
             dots = re.findall(r'<circle cx="([0-9.]+)" cy="([0-9.]+)" r="[0-9.]+" class="inkf" style="stroke:none"/>', svg)
-            self.assertEqual(len(dots), 3, edition)
-            self.assertEqual(len(set(dots)), 2, edition)  # both leave the line at one dot; the inner return leaves the outer at a second
+            self.assertEqual((len(dots), len(set(dots))), (2, 1), edition)  # one signal: both leave the line at one dot, and no other dot is drawn
 
     def test_a_return_is_taken_after_the_block_it_names_not_after_one_that_looks_the_same(self):
         lib.set_edition("narrow")

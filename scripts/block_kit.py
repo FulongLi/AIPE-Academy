@@ -290,7 +290,6 @@ class BlockDiagram:
             if id(loop["to"]) not in place or (loop["take"] is not None and id(loop["take"]) not in place):
                 raise ValueError("Block diagram: a feedback path is taken after an element of its own forward path and returns to one of them")
             loop["at"] = (place[id(loop["to"])], place[id(loop["take"])] if loop["take"] is not None else len(elements) - 1)
-            loop["stems"] = []
         for k, first in enumerate(self.loops):
             for second in self.loops[k + 1:]:
                 if (first["level"] == 0) != (second["level"] == 0):
@@ -302,12 +301,11 @@ class BlockDiagram:
                     continue  # side by side
                 if enter == far_enter:
                     raise ValueError(f"Block diagram: {names} enter the same summing junction from the same side; give each a junction of its own")
+                # Two returns may be taken at one place: it is one signal, and the inner return turns off the line they share.
                 if not (far_enter < enter and leave <= far_leave and outer["level"] > inner["level"]):
                     raise ValueError(f"Block diagram: {names} would cross or lie on each other: of two returns on one side of the line the one "
                                      "that reaches round the other takes the higher level, and returns of one level stand side by side; "
                                      "change a level, take a return elsewhere or split the diagram")
-                if leave == far_leave:
-                    outer["stems"].append(inner)  # one signal for both: the inner return branches off the outer at a dot
         side = "below" if self.upper is not None else "above"
         for injection in self.injections:
             for loop in self.loops:
@@ -599,8 +597,6 @@ class BlockDiagram:
                     at -= gap + h
                 fig.line(x, at, x, cy, "ink")
             fig.arrow(x, cy, edge, cy, "ink", "inkf")
-            for inner in loop["stems"]:
-                fig.node(returns[inner["level"]], ty, "inkf")
             if loop["label"] and loop["level"] == 0:
                 corners.append((owner, who, x, ty, loop["label"]))
             elif loop["label"]:
@@ -848,8 +844,6 @@ class BlockDiagram:
                     x -= gap + w
                 fig.line(x, fy, sx, fy, "ink")
             fig.arrow(sx, fy, sx, y - reach if up else y + reach, "ink", "inkf")
-            for inner in loop["stems"]:
-                fig.node(tx, offsets[inner["level"]], "inkf")
             half = widest(loop["label"]) / 2 if loop["label"] else 0.0
             if 2 * half > self.right - self.left:
                 raise ValueError(f"Block diagram: the name of {who} is wider than the figure; shorten it")
