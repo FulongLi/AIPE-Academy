@@ -108,7 +108,10 @@ With $$\mathbf{V}_{bn} = V_\mathrm{ph}\left(-\tfrac{1}{2} - j\tfrac{\sqrt{3}}{2}
 
 $$
 \mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn}
-= V_\mathrm{ph}\left(\tfrac{3}{2} + j\tfrac{\sqrt{3}}{2}\right)
+$$
+
+$$
+{} = V_\mathrm{ph}\left(\tfrac{3}{2} + j\tfrac{\sqrt{3}}{2}\right)
 $$
 
 $$
@@ -141,7 +144,10 @@ With branch currents $$\mathbf{I}_{ab} = \mathbf{V}_{ab}/\mathbf{Z}$$ and so on,
 
 $$
 \mathbf{I}_a = \mathbf{I}_{ab} - \mathbf{I}_{ca}
-= \mathbf{I}_{ab}\left(1 - 1\angle 120^\circ\right)
+$$
+
+$$
+{} = \mathbf{I}_{ab}\left(1 - 1\angle 120^\circ\right)
 $$
 
 $$
@@ -165,7 +171,11 @@ The supply cannot distinguish a delta of $$\mathbf{Z}_\Delta$$ per branch from a
 With $$\mathbf{I} = \mathbf{V}/\mathbf{Z}$$ the per-phase complex power is
 
 $$
-\mathbf{S} = \mathbf{V}\left(\frac{\mathbf{V}}{\mathbf{Z}}\right)^{*} = \frac{V^2}{\mathbf{Z}^{*}} = \frac{V^2 (R + jX)}{R^2 + X^2}
+\mathbf{S} = \mathbf{V}\left(\frac{\mathbf{V}}{\mathbf{Z}}\right)^{*} = \frac{V^2}{\mathbf{Z}^{*}}
+$$
+
+$$
+{} = \frac{V^2 (R + jX)}{R^2 + X^2}
 $$
 
 $$
@@ -262,7 +272,7 @@ Sanity checks: $$\sqrt{3}\times 400\times 20.656$$ $${} = 14\,310.8\ \mathrm{VA}
 
 ### Example 2: the same impedance in delta, and its wye equivalent
 
-In delta each branch sees 400 V, so $$I_\mathrm{ph} = 400/11.180 = 35.777\ \mathrm{A}$$ and $$I_L = \sqrt{3}\times 35.777 = 61.968\ \mathrm{A}$$. The lab gives $$\mathbf{I}_{ab} = 35.777\angle 3.435^\circ$$ A and $$\mathbf{I}_a = 61.968\angle{-26.565^\circ}$$ A, 30° behind the branch current. Totals: $$P_{3\phi} = 3\times 400^2\times 10/125$$ $${} = 38\,400\ \mathrm{W}$$ and $$Q_{3\phi} = 19\,200\ \mathrm{var}$$, three times the wye values. The wye equivalent $$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3 = 3.3333 + j1.6667\ \Omega$$ gives $$I_L = 230.94/3.7268 = 61.968\ \mathrm{A}$$ and $$P_{3\phi} = 38\,400\ \mathrm{W}$$, identical to the delta.
+In delta each branch sees 400 V, so $$I_\mathrm{ph} = 400/11.180 = 35.777\ \mathrm{A}$$ and $$I_L = \sqrt{3}\times 35.777 = 61.968\ \mathrm{A}$$. The lab gives $$\mathbf{I}_{ab} = 35.777\angle 3.435^\circ$$ A and $$\mathbf{I}_a = 61.968\angle{-26.565^\circ}$$ A, 30° behind the branch current. Totals: $$P_{3\phi} = 3\times 400^2\times 10/125$$ $${} = 38\,400\ \mathrm{W}$$ and $$Q_{3\phi} = 19\,200\ \mathrm{var}$$, three times the wye values. The wye equivalent $$\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$$ $${} = 3.3333 + j1.6667\ \Omega$$ gives $$I_L = 230.94/3.7268 = 61.968\ \mathrm{A}$$ and $$P_{3\phi} = 38\,400\ \mathrm{W}$$, identical to the delta.
 
 ### Example 3: pulsating phases, constant total
 
